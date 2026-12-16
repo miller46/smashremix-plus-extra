@@ -12,6 +12,10 @@ The December 9 playtest did not identify the exact ROM. A later test reproduced 
 
 ## Bomberman
 
+December 16 R16 playtest
+
+Jack reported that grabbed opponents floated behind him and several strikes were hard to land. Check both throws, falling neutral A, down air, the low sweep, up tilt, all three jabs and smashes against another player. [R16 ROM](Playtest/EXTRA29-20261216R16-BOMBERMAN-SRAM96.z64) · [Comparison and build evidence](docs/bomberman-reach-and-throws-20261216.md)
+
 December 16 R15 playtest
 
 Jack approved R14 and asked for livelier aerials and a deeper duck. Try the two aerial punches, three kicks and held crouch with another fighter. [R15 ROM](Playtest/EXTRA29-20261216R15-BOMBERMAN-SRAM96.z64) · [Aerials and crouch](docs/bomberman-aerials-and-crouch-20261216.md)

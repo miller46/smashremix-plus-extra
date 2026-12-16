@@ -1,3 +1,5 @@
+December 16 · Bomberman R16 is the current playtest. Test the sustained neutral and down aerials, ground reach, low sweep and both throws. [ROM, comparisons and measurements](bomberman-reach-and-throws-20261216.md).
+
 December 16 · Bomberman R15 is the current playtest. Forward and up aerial punch, back and down aerial kick, and neutral air uses a scissor kick. The held duck sits lower with both boots planted. [Playtest and comparisons](bomberman-aerials-and-crouch-20261216.md).
 
 December 16 · Bomberman R14 is the current playtest. The entire bomb rolls 20° with its short wick straight out from the shell. R14 also carries the running boot slide, visible jets, animated post-jet fall and three revised smashes. [Build and match checks](bomberman-run-jet-and-bombs-20261216.md).

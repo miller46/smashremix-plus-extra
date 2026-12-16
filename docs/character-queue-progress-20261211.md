@@ -1,3 +1,5 @@
+**December 16 · Bomberman R16 delivered.** Longer airborne kicks, a two-handed grip and stronger follow-through on ground attacks. [Playtest ROM](../Playtest/EXTRA29-20261216R16-BOMBERMAN-SRAM96.z64) · [Move and build evidence](bomberman-reach-and-throws-20261216.md).
+
 **December 16 · Bomberman R15 delivered.** Five new aerials and a deeper crouch are ready for a two-player check. [Playtest ROM](../Playtest/EXTRA29-20261216R15-BOMBERMAN-SRAM96.z64) · [Comparison and coverage](bomberman-aerials-and-crouch-20261216.md).
 
 **December 16 · Bomberman R14 delivered.** Shell, wick and flame tilt together. Both Up B versions flow into fall, running A slides, and all three smashes reach with their attacking limb. [Playtest ROM](../Playtest/EXTRA29-20261216R14-BOMBERMAN-SRAM96.z64) · [Comparison and evidence](bomberman-run-jet-and-bombs-20261216.md).
