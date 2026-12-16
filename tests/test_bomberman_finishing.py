@@ -21,6 +21,7 @@ class BombermanFinishingSource(unittest.TestCase):
         cls.smashes = 'smash_revision' in cls.checked['manifest']
         cls.recovery = 'recovery_revision' in cls.checked['manifest']
         cls.aerials = 'aerial_crouch_revision' in cls.checked['manifest']
+        cls.reach = 'reach_revision' in cls.checked['manifest']
 
     def test_owned80_source_and_complete_motion_inventory(self):
         self.assertEqual(self.checked['physical_files'],
@@ -33,7 +34,7 @@ class BombermanFinishingSource(unittest.TestCase):
         if not self.has_movement:
             self.skipTest('Pre-BM64 source')
         movement = self.checked['movement']
-        expected_slots = 12 + self.stage_clear + 3 * self.smashes + 3 * self.recovery + 8 * self.aerials
+        expected_slots = 12 + self.stage_clear + 3 * self.smashes + 3 * self.recovery + 8 * self.aerials + 9 * self.reach
         self.assertEqual(movement['actions'], 80 + expected_slots)
         self.assertEqual(len(movement['movement_slots']), expected_slots)
         fighter = MF.load(self.package/'main.bin', self.package/'character.bin', 0x420, 0, 8, {})
@@ -74,7 +75,7 @@ class BombermanFinishingSource(unittest.TestCase):
                     travel = np.array(clip['values']['TransN']['tz'])
                     self.assertTrue(np.all(np.diff(travel) >= 0))
                     self.assertEqual(travel[0], 0)
-                    self.assertEqual(travel[16], 140)
+                    self.assertEqual(travel[16], 260 if self.reach else 140)
                     self.assertEqual(travel[-1], travel[16])
 
     def test_aerial_and_crouch_transitions(self):
@@ -189,6 +190,34 @@ class BombermanFinishingSource(unittest.TestCase):
         self.assertRegex(grabs, r'Moveset\.HITBOX\(16,0,0,3,2,1,65,')
         self.assertIn('throw_f_descriptor:\ndw 0x34,7,45,105,0,65,0', grabs)
         self.assertIn('throw_b_descriptor:\ndw 0x34,8,45,110,0,70,0', grabs)
+
+    def test_hold_and_both_throw_entries_share_the_opposed_capture_frame(self):
+        if not self.reach:
+            self.skipTest('Pre-throw revision')
+        fighter = MF.load(self.package/'main.bin', self.package/'character.bin', 0x420, 0, 8, {})
+
+        def poses(slot):
+            clip = FT.load(fighter, (self.package/'animations'/(slot+'.bin')).read_bytes(), flags=0x10000001)
+            self.assertIsNone(clip['note'])
+            self.assertEqual(clip['names'][-1], 'joint_24')
+            return worlds(fighter, clip)
+
+        reach = poses('GRAB_LOWER_REACH_STUDY_V1')
+        pull = poses('GRAB_PULL_LOWER_REACH_STUDY_V1')
+        forward = poses('THROW_F_NATIVE_V1')
+        back = poses('THROW_B_NATIVE_V1')
+        for t in (8, 9, 10):
+            np.testing.assert_allclose(reach[t], pull[0], atol=.3)
+        held = pull[-1]
+        for throw in (forward, back):
+            np.testing.assert_allclose(held, throw[0], atol=.3)
+        self.assertLess(abs(held[24, 0, 3]), 1)
+        self.assertGreater(held[24, 2, 3], 110)
+        self.assertLess(held[24, 2, 2], -.99)
+        for glove in (6, 12):
+            self.assertGreater(held[glove, 2, 3], 90)
+        self.assertGreater(forward[14, 24, 2, 3], held[24, 2, 3]+20)
+        self.assertLess(back[17, 24, 2, 3], -120)
 
     def test_modest_movement_speed_reduction(self):
         config = yaml.safe_load((self.package/'config.yaml').read_bytes())
