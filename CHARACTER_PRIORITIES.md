@@ -12,6 +12,10 @@ The December 9 playtest did not identify the exact ROM. A later test reproduced 
 
 ## Bomberman
 
+December 16 R17 playtest
+
+Jack approved R16 and requested more up-air reach, bombs closer to the supplied GIF, a better announcer and a results pass. Check the new call during selection and over the victory music. [R17 ROM](Playtest/EXTRA29-20261216R17-BOMBERMAN-SRAM96.z64) · [Comparisons and test coverage](docs/bomberman-results-and-up-air-20261216.md)
+
 December 16 R16 playtest
 
 Jack reported that grabbed opponents floated behind him and several strikes were hard to land. Check both throws, falling neutral A, down air, the low sweep, up tilt, all three jabs and smashes against another player. [R16 ROM](Playtest/EXTRA29-20261216R16-BOMBERMAN-SRAM96.z64) · [Comparison and build evidence](docs/bomberman-reach-and-throws-20261216.md)

@@ -1,14 +1,14 @@
 # Jack’s playtest builds
 
-**December 16 · Play [R16 — Bomberman](EXTRA29-20261216R16-BOMBERMAN-SRAM96.z64).** Pick **Bomberman 0x4F**. On EverDrive-64 PRO use **SRAM96** and **Start Game / STD**.
+**December 16 · Play [R17 — Bomberman](EXTRA29-20261216R17-BOMBERMAN-SRAM96.z64).** Pick **Bomberman 0x4F**. On EverDrive-64 PRO use **SRAM96** and **Start Game / STD**.
 
-1. Jump, start neutral A early, and fall onto the other fighter. Repeat with down air. The two kicks stay active for 20 and 16 frames.
-2. Try the three jabs and both vertical tilts beside a short opponent. Check the longer forward smash from a step away, then try up and down smash at close range.
-3. Grab a small fighter and a large one. Watch where the opponent sits between the gloves and how each throw releases.
+1. Listen for “Bomberman!” when you select him. Jump under a second fighter and try the rising punch early and late.
+2. Place a Down B bomb on the floor and throw one. Check the glossy shell, short fuse and floor contact.
+3. Finish a match each way. Listen for the call over the music, and watch for the victory jump or stage-clear dance on a win and applause on a loss.
 
-[Compare all ten attacks frame by frame](../artifacts/bomberman/r16-review/v3/reach.html) · [Hold comparison](../artifacts/bomberman/r16-hold/native/held-side.png) · [All moves and verification](../docs/bomberman-reach-and-throws-20261216.md)
+[Compare R16 and R17](../artifacts/bomberman/r17-review/v1/comparison.html) · [New name call](../artifacts/bomberman/r17-call/announcer-decoded.wav) · [Bomb comparison](../artifacts/bomberman/r17-review/v1/bomb.png) · [Checks and notes](../docs/bomberman-results-and-up-air-20261216.md)
 
-Jack approved R15’s aerials and crouch. R16 passed both Donkey Kong throw tests and all 79 roster tests offline. [R15 comparison ROM](EXTRA29-20261216R15-BOMBERMAN-SRAM96.z64) · [R15 aerials and crouch](../docs/bomberman-aerials-and-crouch-20261216.md). R16 SHA-256 `a1d528c3645e53a73298ebecc5aba092603b36ff7620c5006eb815f637e14707`.
+All 79 roster tests passed offline. [R16 comparison ROM](EXTRA29-20261216R16-BOMBERMAN-SRAM96.z64) · [R16 reach and throws](../docs/bomberman-reach-and-throws-20261216.md). R17 SHA-256 `c5c2c882aec642c6d4ad2e46962c8085b1a4471910d3ca597516f8197e96a6c8`.
 
 The archived December 7 Bomberman v10 can overflow on entering character select. [Allocation report](../docs/bomberman-stage-clear-20261215.md#december-7-v10-allocation-report)
 
@@ -22,7 +22,7 @@ Jack's earlier report that kicked bombs slow and detonate too soon remains open.
 | --- | --- | --- |
 | Scorpion | Jack still sees missing legs and a broken-looking body. R8 retains the previous roster model. | Compare the head, shins and boots on select and in a match before further move polish. |
 | Sub-Zero | Jack reports the same problem. Two isolated poses show legs offline. The reported failure is open. | Find the failing screen, costume or pose and compare it with the corrected build. |
-| Bomberman | R16 extends the falling kicks and ground attacks and revises grabs and throws. | Try the three checks above in a two-player match. |
+| Bomberman | R17 widens up air and updates bombs, the name call and results. | Try an overhead punch and play through a win and a loss. |
 | Cú Chulainn | R9 still has the spear throw at **0x54**. The recovered melee thrust puts its strong hit behind Cú while the blade points forward. | Fit the hit to the blade, then try a tap at maximum reach and punish a missed full thrust. [Recovery and comparison](../docs/cu-chulainn-r9-recovery-20261214.md) |
 
 [Stages for the rest of the roster](../docs/character-finishing-status-20261211.md) · [Playtest priorities](../CHARACTER_PRIORITIES.md)

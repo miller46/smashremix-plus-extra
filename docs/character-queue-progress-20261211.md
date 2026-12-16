@@ -1,3 +1,5 @@
+**December 16 · Bomberman R17 delivered.** Compare up air, the arena bomb, the name call and both results poses. [Playtest ROM](../Playtest/EXTRA29-20261216R17-BOMBERMAN-SRAM96.z64) · [Review](bomberman-results-and-up-air-20261216.md).
+
 **December 16 · Bomberman R16 delivered.** Longer airborne kicks, a two-handed grip and stronger follow-through on ground attacks. [Playtest ROM](../Playtest/EXTRA29-20261216R16-BOMBERMAN-SRAM96.z64) · [Move and build evidence](bomberman-reach-and-throws-20261216.md).
 
 **December 16 · Bomberman R15 delivered.** Five new aerials and a deeper crouch are ready for a two-player check. [Playtest ROM](../Playtest/EXTRA29-20261216R15-BOMBERMAN-SRAM96.z64) · [Comparison and coverage](bomberman-aerials-and-crouch-20261216.md).
