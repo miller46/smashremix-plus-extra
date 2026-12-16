@@ -20,7 +20,7 @@ MOVES = {'FSMASH': (0xCC, 0x8014FFE0), 'USMASH': (0xCF, 0x801505F0), 'DSMASH': (
 ACTIVE = {'FSMASH': range(14, 19), 'USMASH': range(13, 18), 'DSMASH': (*range(14, 19), *range(23, 28))}
 
 
-def geometry(main, character, sprites):
+def geometry(main, character, sprites, glove_joints=(12,)):
     with tempfile.TemporaryDirectory() as temp:
         main_path, body_path = Path(temp) / 'main.bin', Path(temp) / 'character.bin'
         main_path.write_bytes(main.extract('data'))
@@ -40,27 +40,28 @@ def geometry(main, character, sprites):
         clouds[joint + 4] = np.asarray(points)
     # The glove is a camera-facing textured quad. Its center stays fixed under
     # camera rotation. Confirm that point is opaque in its actual compiled texture.
-    joint, center, pieces = next(row for row in attached.parts if row[0] == 12)
-    for piece in pieces:
-        positions = piece[0]
-        weights = np.linalg.solve(np.vstack((positions[:, :2].T, np.ones(3))), [0., 0., 1.])
-        if np.min(weights) < -1e-10:
-            continue
-        uv, texture = piece[1:3]
-        height, width = texture.shape[:2]
-        xy = np.floor((weights @ uv) * [width, height]).astype(int)
-        x, y = np.clip(xy, 0, [width-1, height-1])
-        linear = piece[6][1][:, :3]
-        srgb = np.where(linear <= .0031308, linear * 12.92,
-                        1.055 * np.clip(linear, 0, 1) ** (1 / 2.4) - .055)
-        combiner, prim, env = piece[8][:3]
-        rgba = render_preview.PV.combine(combiner, texture[y, x] / 255.,
-                                         np.minimum(weights @ srgb, 1.), prim, env)
-        if rgba[3] >= 1.-1e-10:
-            clouds[joint + 4] = np.array([center])
-            break
-    if joint + 4 not in clouds:
-        raise ValueError('Could not locate an opaque point at the drawn glove center')
+    for glove_joint in glove_joints:
+        joint, center, pieces = next(row for row in attached.parts if row[0] == glove_joint)
+        for piece in pieces:
+            positions = piece[0]
+            weights = np.linalg.solve(np.vstack((positions[:, :2].T, np.ones(3))), [0., 0., 1.])
+            if np.min(weights) < -1e-10:
+                continue
+            uv, texture = piece[1:3]
+            height, width = texture.shape[:2]
+            xy = np.floor((weights @ uv) * [width, height]).astype(int)
+            x, y = np.clip(xy, 0, [width-1, height-1])
+            linear = piece[6][1][:, :3]
+            srgb = np.where(linear <= .0031308, linear * 12.92,
+                            1.055 * np.clip(linear, 0, 1) ** (1 / 2.4) - .055)
+            combiner, prim, env = piece[8][:3]
+            rgba = render_preview.PV.combine(combiner, texture[y, x] / 255.,
+                                             np.minimum(weights @ srgb, 1.), prim, env)
+            if rgba[3] >= 1.-1e-10:
+                clouds[joint + 4] = np.array([center])
+                break
+        if joint + 4 not in clouds:
+            raise ValueError('Could not locate an opaque point at the drawn glove center')
     return fighter, clouds
 
 
