@@ -1,5 +1,7 @@
 # Jack’s playtest builds
 
+[Two-player playtest card](../output/pdf/fighter-playtest-card.pdf) | [Fighter polish checklist](../docs/fighter-polish-checklist.md)
+
 **December 16 · Play [R17 — Bomberman](EXTRA29-20261216R17-BOMBERMAN-SRAM96.z64).** Pick **Bomberman 0x4F**. On EverDrive-64 PRO use **SRAM96** and **Start Game / STD**.
 
 1. Listen for “Bomberman!” when you select him. Jump under a second fighter and try the rising punch early and late.

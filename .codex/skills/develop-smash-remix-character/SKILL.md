@@ -22,6 +22,10 @@ coordination rules. Keep short checkpoints in `docs/agent-worklog.md`.
 
 ## Review motion quality
 
+Use the [fighter polish checklist](../../../docs/fighter-polish-checklist.md)
+to plan match situations and interpret player feedback. Follow inputs through
+the return of control. Pick the most revealing checks for the user's playtest.
+
 Use the dedicated [motion quality pass](references/motion-quality.md) during
 animation refinement and before calling a fighter polished. It covers every
 move family, everyday movement, and transitions. Review changed groups as work
