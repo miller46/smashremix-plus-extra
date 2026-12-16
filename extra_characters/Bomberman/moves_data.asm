@@ -181,8 +181,8 @@ Moveset.END_HITBOXES()
 dw 0x58000001 // native aerial landing flag
 Moveset.WAIT(10)
 Moveset.SFX(0x002B)
-Moveset.HITBOX(10,0,0,3,0,-1,35,1,1,8,0,0,1,25,0,90,85,0,1)
-Moveset.WAIT(5)
+Moveset.HITBOX(10,0,0,3,0,-1,74,1,1,8,0,0,1,25,0,90,85,0,1)
+Moveset.WAIT(12)
 Moveset.END_HITBOXES()
 Moveset.END()
 DAIR:
@@ -193,6 +193,15 @@ Moveset.SFX(0x002B)
 Moveset.HITBOX(22,0,0,24,0,0,65,1,1,11,0,0,1,20,0,85,270,1,1)
 Moveset.WAIT(16)
 Moveset.END_HITBOXES()
+Moveset.END()
+celebrate:
+Moveset.END_HITBOXES()
+dw 0xAC000000
+Moveset.WAIT(9)
+dw 0xAC000009
+Moveset.SFX(Bomberman.FGM.HERO_VICTORY_119)
+Moveset.WAIT(87)
+dw 0xAC000000
 Moveset.END()
 stage_clear:
 Moveset.END_HITBOXES()

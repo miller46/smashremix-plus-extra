@@ -5,7 +5,7 @@ import unittest
 
 import numpy as np
 
-from scripts.bomberman import bomb_floor, bomb_tilt, bomb_wick
+from scripts.bomberman import bomb_floor, bomb_gloss, bomb_tilt, bomb_wick
 from scripts.bomberman.runtime.preview_hero_fireball_v2 import MF, geometry
 
 
@@ -16,6 +16,8 @@ class BombermanBombFloor(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         raw = (PACKAGE / 'bomb.bin').read_bytes()
+        if bomb_floor.sha(raw) == bomb_gloss.R17_BOMB:
+            raw = bomb_gloss.prior(raw)
         if bomb_floor.sha(raw) == bomb_tilt.R14_BOMB:
             raw = bomb_tilt.prior(raw)
         if bomb_floor.sha(raw) == bomb_wick.R12_BOMB:
@@ -112,3 +114,12 @@ class BombermanBombFloor(unittest.TestCase):
                 self.assertTrue(-10<row['lowest_triangle_distance']<-7)
                 self.assertTrue(60<row['floor_section_width']<71)
                 self.assertTrue(63<row['floor_section_depth']<72)
+
+    def test_gloss_preserves_shell_positions_and_all_blast_lists(self):
+        r14 = bomb_tilt.stage(bomb_wick.stage(self.r10)[0])[0]
+        r17 = bomb_gloss.stage(r14)
+        self.assertEqual(bomb_floor.sha(r17), bomb_gloss.R17_BOMB)
+        self.assertEqual(bomb_gloss.prior(r17), r14)
+        self.assertEqual(r17[bomb_wick.END:], r14[bomb_wick.END:])
+        for at in range(bomb_gloss.START, bomb_wick.WICK, 16):
+            self.assertEqual(r17[at:at+12], r14[at:at+12])

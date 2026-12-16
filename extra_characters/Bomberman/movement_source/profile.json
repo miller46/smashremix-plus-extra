@@ -1,6 +1,6 @@
 {
   "scene": "movement_source/bomberman-bm64.blend",
-  "scene_sha256": "f96397eb311cb6544137f6cf48d694813a0f5259b87fbf1a9717b7ebf2124dbf",
+  "scene_sha256": "b73d95ee4531ec359f0e28edf6bead478671b1be3583297f00475481d501bf1c",
   "movement_slots": [
     "IDLE",
     "WALK",
@@ -37,9 +37,11 @@
     "GRAB_LOWER_REACH_STUDY_V1",
     "GRAB_PULL_LOWER_REACH_STUDY_V1",
     "THROW_F_NATIVE_V1",
-    "THROW_B_NATIVE_V1"
+    "THROW_B_NATIVE_V1",
+    "VICTORY",
+    "LOSE"
   ],
-  "actions": 116,
+  "actions": 118,
   "asset_sha256": "11cf1149a6447f4d3585c3c1e675ac967b72c2b36eb77ff5c84834fdf7849a85",
   "clips": {
     "IDLE": {
@@ -246,8 +248,8 @@
       "ticks": 34,
       "loop": false,
       "flags": 1,
-      "bytes": 5028,
-      "sha256": "e6cf217703a8d6f0e5e8af4b0ef81b33dc26c517ffcf05646b7f72921934b4cc"
+      "bytes": 5412,
+      "sha256": "7d101928c5f05874d0734871f34557f7033094f77262cfec62be0e9c71119483"
     },
     "DAIR": {
       "action": "BOMBERMAN_64_DAIR",
@@ -365,6 +367,24 @@
       "flags": 268435457,
       "bytes": 6252,
       "sha256": "d9560f5caaf9b02f19f92f99d744802ed9405f145bfcba6b9f02e96fcd74f86c"
+    },
+    "VICTORY": {
+      "action": "BOMBERMAN_64_VICTORY",
+      "frames": 105,
+      "ticks": 104,
+      "loop": false,
+      "flags": 1,
+      "bytes": 9256,
+      "sha256": "193d557524ad7110c5972e274ac1a9b90c0d7795118b2b7e521960feb92c7cb9"
+    },
+    "LOSE": {
+      "action": "BOMBERMAN_64_LOSE",
+      "frames": 57,
+      "ticks": 56,
+      "loop": true,
+      "flags": 1,
+      "bytes": 3716,
+      "sha256": "a6d7a9a354bf3e9fcdf64de61f74cbb15ee5b578863f790705ef54ce72e91538"
     },
     "FTILT": {
       "action": "BOMBERMAN_FEEDBACK_FTILT",

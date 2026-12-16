@@ -22,10 +22,11 @@ class BombermanFinishingSource(unittest.TestCase):
         cls.recovery = 'recovery_revision' in cls.checked['manifest']
         cls.aerials = 'aerial_crouch_revision' in cls.checked['manifest']
         cls.reach = 'reach_revision' in cls.checked['manifest']
+        cls.results = 'presentation_revision' in cls.checked['manifest']
 
     def test_owned80_source_and_complete_motion_inventory(self):
         self.assertEqual(self.checked['physical_files'],
-                         288 + (self.package / F.BACKUP).is_file() + 2 * self.has_movement)
+                         288 + (self.package / F.BACKUP).is_file() + 2 * self.has_movement + self.results)
         self.assertEqual(len(self.checked['profile']['complete80_Action_record_SHA256']), 80)
         self.assertEqual(len(self.checked['profile']['complete69_original_Action_record_SHA256']), 69)
         self.assertEqual(len(list((self.package/'animations').glob('*.bin'))), 199)
@@ -35,6 +36,7 @@ class BombermanFinishingSource(unittest.TestCase):
             self.skipTest('Pre-BM64 source')
         movement = self.checked['movement']
         expected_slots = 12 + self.stage_clear + 3 * self.smashes + 3 * self.recovery + 8 * self.aerials + 9 * self.reach
+        expected_slots += 2 * self.results
         self.assertEqual(movement['actions'], 80 + expected_slots)
         self.assertEqual(len(movement['movement_slots']), expected_slots)
         fighter = MF.load(self.package/'main.bin', self.package/'character.bin', 0x420, 0, 8, {})
@@ -173,17 +175,43 @@ class BombermanFinishingSource(unittest.TestCase):
         self.assertEqual(np.argmax(skid), 12)
         self.assertEqual(skid[0], skid[-1])
 
-    def test_css_pose_and_synthetic_announcer(self):
+    def test_css_pose_and_announcer(self):
         config = yaml.safe_load((self.package/'config.yaml').read_bytes())
         self.assertEqual(config['definitions']['select_pose'], 4)
         self.assertEqual(config['sounds']['7FF3'], 'announcer')
         self.assertEqual(config['announcer_fgm'], '7FF3')
         self.assertEqual(config['sounds_special']['7FF3']['sample_rate'], 16000)
-        announcer = self.checked['profile']['announcer']
-        self.assertEqual(announcer['kind'], 'synthetic offline Windows speech')
-        self.assertFalse(announcer['actor_imitation'])
+        if self.results:
+            from scripts.bomberman import presentation
+            from smashremix_extra.audio.vadpcm import decode_aifc
+            for name in (presentation.NAME, presentation.VOICE):
+                samples, rate = decode_aifc((self.package/name).read_bytes())
+                self.assertEqual(rate, 16000)
+                self.assertTrue(.6 < len(samples)/rate < 1.4)
+                self.assertGreater(np.std(samples), 1000)
+            self.assertEqual(config['sounds']['7FF4'], 'hero_victory_119')
+        else:
+            announcer = self.checked['profile']['announcer']
+            self.assertEqual(announcer['kind'], 'synthetic offline Windows speech')
+            self.assertFalse(announcer['actor_imitation'])
         self.assertIn('edit_menu_action_parameters(BOMBERMAN,4,File.BOMBERMAN_ANIM_TAUNT',
                       (self.package/'main.asm').read_text())
+
+    def test_winner_and_applause(self):
+        if not self.results:
+            self.skipTest('Pre-results revision')
+        fighter = MF.load(self.package/'main.bin', self.package/'character.bin', 0x420, 0, 8, {})
+        clap = FT.load(fighter, (self.package/'animations/LOSE.bin').read_bytes(), flags=1)
+        self.assertTrue(clap['loop'])
+        poses = worlds(fighter, clap)
+        np.testing.assert_allclose(poses[0], poses[-1], atol=.04)
+        apart = np.linalg.norm(poses[:,6,:3,3] - poses[:,12,:3,3], axis=1)
+        self.assertGreater(min(apart[[0,28]]), 70)
+        self.assertLess(max(apart[[14,42]]), 30)
+        main = (self.package/'main.asm').read_text()
+        self.assertIn('BOMBERMAN,5,File.BOMBERMAN_ANIM_LOSE,BombermanMoves.quiet', main)
+        self.assertIn('BOMBERMAN,2,File.BOMBERMAN_ANIM_TAUNT,BombermanMoves.stage_clear', main)
+        self.assertIn('BOMBERMAN,1,File.BOMBERMAN_ANIM_VICTORY,BombermanMoves.celebrate', main)
 
     def test_expanded_grab_and_throw_forces(self):
         grabs = (self.package/'grabs_data.asm').read_text()

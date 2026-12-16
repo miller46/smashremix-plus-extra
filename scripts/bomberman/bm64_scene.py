@@ -16,7 +16,7 @@ import figatree
 import model_files as MF
 from scripts.bomberman import bm64_motion_v1 as motion
 from scripts.bomberman import bm64_aerials, bm64_package, bm64_recovery, bm64_smashes, jet_visibility, stage_clear
-from scripts.bomberman import bm64_grabs, bm64_reach
+from scripts.bomberman import bm64_grabs, bm64_reach, bm64_results
 from scripts.bomberman import owned_finishing80_v1 as parent
 from scripts.bomberman.author_playtest_feedback_v2 import assets, digest, record, restore_control
 from scripts.bomberman.compatibility import linear_animation
@@ -72,10 +72,10 @@ def key_carrier(space, action, positions):
                 key.interpolation = 'LINEAR'
 
 
-def bake(space, rig, slot, reach=False):
+def bake(space, rig, slot, reach=False, results=False):
     name = 'BOMBERMAN_64_' + slot
-    if reach and name in bpy.data.actions:
-        # These five takes supersede their earlier BM64 action on the same rig.
+    if (reach or results) and name in bpy.data.actions:
+        # Replace earlier BM64 takes on the same rig, leaving the original 80 intact.
         bpy.data.actions.remove(bpy.data.actions[name])
     action = bpy.data.actions.new(name)
     action.use_fake_user = True
@@ -85,15 +85,19 @@ def bake(space, rig, slot, reach=False):
     if reach:
         times.update(bm64_reach.TICKS)
         times.update(bm64_grabs.TICKS)
+    if results:
+        times.update(bm64_results.TICKS)
     action['bomberman_ticks'] = times[slot]
-    action['bomberman_loop'] = slot in motion.LOOPS or slot == 'CROUCH'
+    action['bomberman_loop'] = slot in motion.LOOPS or slot in ('CROUCH', 'LOSE')
     space.use(action)
     # Invert the same rest-axis correction used by _GameSpace.sample. Work in
     # local axes so a squashed parent does not shear the child's rotation.
     bases = {name: local_basis(space, name) for name in space.bones}
     previous = {}
     authored = {**bm64_smashes.MATRICES, **bm64_recovery.MATRICES, 'TAUNT': stage_clear.matrices}
-    if slot in bm64_grabs.TICKS:
+    if results:
+        matrices = bm64_results.MATRICES[slot](rig)
+    elif slot in bm64_grabs.TICKS:
         action['bomberman_motion_flags'] = 0x10000001
         matrices = bm64_grabs.matrices(rig, slot)
     elif reach:
@@ -145,6 +149,7 @@ def main():
     mode.add_argument('--recovery', action='store_true', help='Author the running attack and both jetpack takes over R12')
     mode.add_argument('--aerials', action='store_true', help='Author five aerials and the three crouch states over R14')
     mode.add_argument('--reach', action='store_true', help='Extend the R15 strikes, hold and throws')
+    mode.add_argument('--results', action='store_true', help='Revise the R16 up aerial and results poses')
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:])
     if os.getenv('BLITZ_HEAVY_LOCK_HELD') != '1':
         raise ValueError('Run through heavy_resource.py')
@@ -166,6 +171,8 @@ def main():
         new_slots = list(bm64_aerials.TICKS)
     elif args.reach:
         new_slots = [*bm64_reach.TICKS, *bm64_grabs.TICKS]
+    elif args.results:
+        new_slots = list(bm64_results.TICKS)
     jet_character = None
     if new_slots:
         if not args.author:
@@ -178,8 +185,10 @@ def main():
                 expected_parent = bm64_package.R11_MANIFEST
             elif args.recovery:
                 expected_parent = bm64_package.R12_MANIFEST
-            elif args.aerials or args.reach:
+            elif args.aerials or args.reach or args.results:
                 expected_parent = bm64_package.R15_MANIFEST if args.reach else bm64_package.R14_MANIFEST
+                if args.results:
+                    expected_parent = bm64_package.R16_MANIFEST
                 profile = dict(profile, asset_sha256=previous['asset_sha256'])
                 jet_character = (package / 'character.bin').read_bytes()
             if prior['files'][bm64_package.MANIFEST] != expected_parent:
@@ -210,7 +219,7 @@ def main():
         else:
             rig = motion.Rig(fighter)
             for slot in new_slots:
-                bake(space, rig, slot, args.reach)
+                bake(space, rig, slot, args.reach, args.results)
         restore_control(space, control)
         scene = out / 'bomberman-bm64.blend'
         bpy.ops.wm.save_as_mainfile(filepath=str(scene), check_existing=False)

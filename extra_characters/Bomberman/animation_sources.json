@@ -307,13 +307,13 @@
       "sha256": "7e3fdc1c4fc5d03bb40ecb0157628504a53dab62de65911f179cae34b65888ef"
     },
     "LOSE": {
-      "action": "BOMBERMAN_LOSE",
-      "frames": 61,
-      "ticks": 60,
+      "action": "BOMBERMAN_64_LOSE",
+      "frames": 57,
+      "ticks": 56,
       "loop": true,
       "flags": 1,
-      "bytes": 176,
-      "sha256": "ddcb78a389d3015e126216ccafa78a55e5403ef1826d00d6ce8c44dc318ada85"
+      "bytes": 3716,
+      "sha256": "a6d7a9a354bf3e9fcdf64de61f74cbb15ee5b578863f790705ef54ce72e91538"
     },
     "NAIR": {
       "action": "BOMBERMAN_64_NAIR",
@@ -420,8 +420,8 @@
       "ticks": 34,
       "loop": false,
       "flags": 1,
-      "bytes": 5028,
-      "sha256": "e6cf217703a8d6f0e5e8af4b0ef81b33dc26c517ffcf05646b7f72921934b4cc"
+      "bytes": 5412,
+      "sha256": "7d101928c5f05874d0734871f34557f7033094f77262cfec62be0e9c71119483"
     },
     "USMASH": {
       "action": "BOMBERMAN_64_USMASH",
@@ -460,13 +460,13 @@
       "sha256": "b97687ab01e5f4dc90259902f39231bf478bf3566fe8c98010243e21803cd8c0"
     },
     "VICTORY": {
-      "action": "BOMBERMAN_VICTORY",
-      "frames": 91,
-      "ticks": 90,
+      "action": "BOMBERMAN_64_VICTORY",
+      "frames": 105,
+      "ticks": 104,
       "loop": false,
       "flags": 1,
-      "bytes": 628,
-      "sha256": "070f36924ade9549b506928458fb455516aefc14014f2fe6664c3ae4ccf36b62"
+      "bytes": 9256,
+      "sha256": "193d557524ad7110c5972e274ac1a9b90c0d7795118b2b7e521960feb92c7cb9"
     },
     "WALK": {
       "action": "BOMBERMAN_64_WALK",

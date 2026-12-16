@@ -23,6 +23,7 @@ R12_MANIFEST = '3c825d6d04566e97fe8a98baa57d513aa27675abb8067c94d57e74fca923f702
 R13_MANIFEST = 'fdd9eacfc249b34674c329895403d03255753633a4e82aca3126d989abc5fb02'
 R14_MANIFEST = 'c0a47cc103772931968ca7c76cf2a5f4fe615663573173239222c3112f2e03e3'
 R15_MANIFEST = 'aa2a2bdfadc7e6fda5c641e18cbea994e7bfe06c09535a13bf7db29f8ecd99ef'
+R16_MANIFEST = 'f3155eada28e903a47f882b304ed08f958c22fdb061d6813064b101e4c6a6fbf'
 FEEDBACK_FILES = ('BombermanSpecial.asm', 'bomb.bin', 'main.asm', 'moves_data.asm')
 
 
@@ -56,8 +57,9 @@ def stage_bomb_tilt(source, output):
 
 
 def stage(source, study, output, feedback_source=None, run_turn=False, smash_source=None,
-          recovery_source=None, aerial_source=None, reach_source=None):
-    revision = any((feedback_source, run_turn, smash_source, recovery_source, aerial_source, reach_source))
+          recovery_source=None, aerial_source=None, reach_source=None, presentation_audio=None):
+    revision = any((feedback_source, run_turn, smash_source, recovery_source, aerial_source,
+                    reach_source, presentation_audio))
     original = guard(source) if revision else parent.guard(source)
     movement = read(study / 'profile.json')
     if output.exists() or movement['scene'] != SCENE:
@@ -74,12 +76,17 @@ def stage(source, study, output, feedback_source=None, run_turn=False, smash_sou
         raise ValueError('The aerial and crouch revision requires the released R14 package')
     if reach_source and original['files'][MANIFEST] != R15_MANIFEST:
         raise ValueError('The reach and throw revision requires the released R15 package')
+    if presentation_audio and original['files'][MANIFEST] != R16_MANIFEST:
+        raise ValueError('R17 requires the released R16 package')
     shutil.copytree(source, output)
     (output / PROFILE).parent.mkdir(exist_ok=True)
     shutil.copyfile(study / 'bomberman-bm64.blend', output / SCENE)
     shutil.copyfile(study / 'profile.json', output / PROFILE)
     inventory = read(source / ANIMATIONS)
     manifest = original['manifest']
+    if presentation_audio:
+        from scripts.bomberman import presentation
+        presentation.stage(source, output, presentation_audio, manifest, R16_MANIFEST)
     if aerial_source or reach_source:
         shutil.copyfile((aerial_source or reach_source) / 'moves_data.asm', output / 'moves_data.asm')
         manifest['files']['moves_data.asm'] = parent.O.sha((output / 'moves_data.asm').read_bytes())
@@ -196,14 +203,21 @@ def guard(package):
         from scripts.bomberman import bomb_tilt, bomb_wick
         revision = manifest['whole_bomb_revision']
         bomb = manifest['bomb']
-        packed = (package / 'bomb.bin').read_bytes()
+        if 'presentation_revision' in manifest:
+            from scripts.bomberman import presentation
+            packed = presentation.verify(package, manifest, movement, expected, R16_MANIFEST)
+        else:
+            packed = (package / 'bomb.bin').read_bytes()
         regenerated, orientation = bomb_tilt.stage(bomb_tilt.prior(packed))
         if (revision != dict(parent_manifest_sha256=R13_MANIFEST, parent_bomb_sha256=bomb_wick.R12_BOMB)
-                or bomb['sha256'] != bomb_tilt.R14_BOMB
-                or bomb['owned_Hero_fireball']['sha256'] != bomb_tilt.R14_BOMB
-                or packed != regenerated or bomb['tilt'] != orientation
+                or packed != regenerated
+                or ('presentation_revision' not in manifest and (
+                    bomb['sha256'] != bomb_tilt.R14_BOMB
+                    or bomb['owned_Hero_fireball']['sha256'] != bomb_tilt.R14_BOMB
+                    or bomb['tilt'] != orientation))
                 or bomb['wick'] != bomb['tilt']['wick']
-                or bomb['floor_contact']['support'] != bomb['tilt']['support']):
+                or bomb['floor_contact']['support'] != orientation['support']
+                or bomb['tilt']['support'] != orientation['support']):
             raise ValueError('The body tilt or straight wick differs from the matched R14 resource')
     revised = {}
     if 'reach_revision' in manifest:
@@ -301,11 +315,12 @@ if __name__ == '__main__':
     revision.add_argument('--tilt-bomb', action='store_true', help='Rotate the complete bomb over the matched R13 source')
     revision.add_argument('--aerial-source', type=Path, help='R15 aerial contact bindings')
     revision.add_argument('--reach-source', type=Path, help='R16 reach and sustained active frames')
+    revision.add_argument('--presentation-audio', type=Path, help='R17 name and victory sounds with provenance')
     args = parser.parse_args()
     if args.tilt_bomb:
         stage_bomb_tilt(args.source, args.output)
     elif args.study:
         stage(args.source, args.study, args.output, args.feedback_source, args.run_turn, args.smash_source,
-              args.recovery_source, args.aerial_source, args.reach_source)
+              args.recovery_source, args.aerial_source, args.reach_source, args.presentation_audio)
     else:
         parser.error('Supply --study for a movement revision or --tilt-bomb for the R14 prop')
