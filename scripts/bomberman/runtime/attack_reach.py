@@ -9,7 +9,7 @@ from gamedata import read_hurtboxes
 
 
 STATUS = {'JAB1': 0xBE, 'JAB2': 0xBF, 'JAB3': 0xDC, 'UTILT': 0xC7, 'DTILT': 0xC9,
-          'FSMASH': 0xCC, 'USMASH': 0xCF, 'DSMASH': 0xD0, 'NAIR': 0xD1, 'DAIR': 0xD5}
+          'FSMASH': 0xCC, 'USMASH': 0xCF, 'DSMASH': 0xD0, 'NAIR': 0xD1, 'UAIR': 0xD4, 'DAIR': 0xD5}
 
 
 def command_bytes(rom, labels, slot):
@@ -107,7 +107,7 @@ def measure(model, clouds, target, slot, packed, hits):
                    forward=float(np.max(center[:, 2])+radius), backward=float(radius-np.min(center[:, 2])),
                    top=float(np.max(center[:, 1])+radius), bottom=float(np.min(center[:, 1])-radius),
                    center_forward_up_depth=center[:, [2, 1, 0]].round(3).tolist())
-        if slot not in ('FSMASH', 'NAIR', 'DAIR'):
+        if slot not in ('FSMASH', 'NAIR', 'UAIR', 'DAIR'):
             hit.update(standing_contact(target, center, radius, behind=index == 1))
     return dict(motion_ticks=len(poses)-1, travel=float(travel[-1]), hits=hits)
 
@@ -127,7 +127,7 @@ def summary(slot, attack):
     return result
 
 
-def compare(previous, current, aliases, routes, plan):
+def compare(previous, current, aliases, routes, plan, versions=('R15', 'R16')):
     old_rom, old_labels, old_files = previous
     rom, labels, files = current
     fighter = labels['Character.BOMBERMAN_character_struct']
@@ -149,17 +149,18 @@ def compare(previous, current, aliases, routes, plan):
         after, _ = decode_hits(candidate)
         pair = {}
         report['details'][slot] = pair
-        for tag, table, hits in [('R15', old_files, before), ('R16', files, after)]:
+        for tag, table, hits in [(versions[0], old_files, before), (versions[1], files, after)]:
             packed = bytes(table[aliases[slot]].extract('data'))
             pair[tag] = measure(model, clouds, target, slot, packed, hits)
-        old, new = (summary(slot, pair[tag]) for tag in ('R15', 'R16'))
-        report['summary'][slot] = dict(R15=old, R16=new)
+        old, new = (summary(slot, pair[tag]) for tag in versions)
+        report['summary'][slot] = dict(zip(versions, (old, new)))
         if slot == 'FSMASH' and abs(new['travel'] - 260*target['scale']) > .01:
             raise ValueError('Forward smash must finish its 260-unit root translation')
         metrics = {'FSMASH': ('forward', 'travel'), 'DSMASH': ('forward', 'backward'),
-                   'USMASH': ('top', 'forward'), 'UTILT': ('top',), 'DAIR': ('bottom',)}.get(slot, ('forward',))
+                   'USMASH': ('top', 'forward'), 'UTILT': ('top',), 'UAIR': ('top', 'forward'),
+                   'DAIR': ('bottom',)}.get(slot, ('forward',))
         for metric in metrics:
             gain = old[metric] - new[metric] if metric == 'bottom' else new[metric] - old[metric]
             if gain <= 0:
-                raise ValueError(f'{slot} lost {metric} reach from R15: {old} -> {new}')
+                raise ValueError(f'{slot} lost {metric} reach from {versions[0]}: {old} -> {new}')
     return report

@@ -24,6 +24,7 @@ def main():
     parser = argparse.ArgumentParser(allow_abbrev=False)
     parser.add_argument('--capture', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--source', type=Path, help='Matched assembled Bomberman package')
     args = parser.parse_args()
     cap = args.capture
     rom_path = cap/'EXTRA29-BOMBERMAN-R8-SRAM96.z64'
@@ -35,6 +36,9 @@ def main():
     css_path = cap/'CharacterSelect.asm'
     if not css_path.is_file():
         css_path = ROOT/'src/CharacterSelect.asm'
+    if args.source:
+        source = args.source
+        css_path = source.parents[1]/'src/CharacterSelect.asm'
     rom = LocalRom(rom_path)
     compiled = CssRom(rom_path)
     labels = symbols(cap/'symbols.log')
@@ -54,30 +58,35 @@ def main():
     midi_count = struct.unpack_from('>H', rom.data, music+2)[0]
     difference = (((midi_count+1)*8+15)&0xFFF0)-0x35C0
     ctl_pc, fgm_pc, sfx_pc = 0x8004D9F0, 0x80076D50+difference, 0x80073F80+difference
-    if not 0 < fgm < word(fgm_map):
-        raise ValueError('Announcer FGM is outside the compiled table')
-    script_at = fgm_pc+word(fgm_map+4*(fgm+1))
-    script = rom.block(script_at, 17)
-    if script[:3] != bytes.fromhex('DE00D1') or script[-1] != 0xD0:
-        raise ValueError('Announcer voice script differs')
-    sfx = ((script[3]&0x7F)<<8)|script[4]
-    sfx_at = sfx_pc+word(sfx_map+4*(sfx+1))
-    articulation = rom.block(sfx_at, 13)
-    if articulation[0] != 0x60 or articulation[3] != 0x20 or articulation[7] != 40:
-        raise ValueError('Announcer rate or reverb differs')
-    sample = ((articulation[1]&0x7F)<<8)|articulation[2]
-    params_at = ctl_pc+word(ctl+0x28+sample*4)
-    params = struct.unpack('>4I', rom.block(params_at, 16))
-    descriptor_at = ctl_pc+params[2]
-    raw_offset, length, flags, loop, book, _ = struct.unpack('>6I', rom.block(descriptor_at, 24))
-    aifc = (source/'sounds/announcer.aifc').read_bytes()
-    payload = rom.data[raw_base+raw_offset:raw_base+raw_offset+length]
-    if payload != aifc[0x100:] or rom.block(ctl_pc+book+8, 128) != aifc[0x70:0xF0]:
-        raise ValueError('Compiled announcer ADPCM or predictor book differs')
-    samples, rate = decode_aifc(aifc)
-    rms = math.sqrt(sum(x*x for x in samples)/len(samples))
-    if rate != 16000 or len(samples) != 16880 or not 1000 < rms < 10000:
-        raise ValueError('Decoded announcer audio differs')
+    def voice(fgm, filename, expected_samples):
+        if not 0 < fgm < word(fgm_map):
+            raise ValueError('Announcer FGM is outside the compiled table')
+        script_at = fgm_pc+word(fgm_map+4*(fgm+1))
+        script = rom.block(script_at, 17)
+        if script[:3] != bytes.fromhex('DE00D1') or script[-1] != 0xD0:
+            raise ValueError('Announcer voice script differs')
+        sfx = ((script[3]&0x7F)<<8)|script[4]
+        sfx_at = sfx_pc+word(sfx_map+4*(sfx+1))
+        articulation = rom.block(sfx_at, 13)
+        if articulation[0] != 0x60 or articulation[3] != 0x20 or articulation[7] != (40 if filename == 'announcer.aifc' else 0):
+            raise ValueError('Announcer rate or reverb differs')
+        sample = ((articulation[1]&0x7F)<<8)|articulation[2]
+        params_at = ctl_pc+word(ctl+0x28+sample*4)
+        params = struct.unpack('>4I', rom.block(params_at, 16))
+        descriptor_at = ctl_pc+params[2]
+        raw_offset, length, flags, loop, book, _ = struct.unpack('>6I', rom.block(descriptor_at, 24))
+        aifc = (source/'sounds'/filename).read_bytes()
+        payload = rom.data[raw_base+raw_offset:raw_base+raw_offset+length]
+        if payload != aifc[0x100:] or rom.block(ctl_pc+book+8, 128) != aifc[0x70:0xF0]:
+            raise ValueError('Compiled announcer ADPCM or predictor book differs')
+        samples, rate = decode_aifc(aifc)
+        rms = math.sqrt(sum(x*x for x in samples)/len(samples))
+        if rate != 16000 or len(samples) != expected_samples or not 1000 < rms < 10000:
+            raise ValueError('Decoded announcer audio differs')
+        return dict(FGM=hex(fgm), script=script.hex(), articulation=articulation.hex(),
+                    ADPCM_bytes=length, ADPCM_sha256=sha(payload), predictor_book_sha256=sha(aifc[0x70:0xF0]),
+                    decoded_sample_rate=rate, decoded_PCM_samples=len(samples),
+                    decoded_duration_seconds=len(samples)/rate, decoded_RMS=round(rms, 3))
 
     struct_at = labels['Character.BOMBERMAN_character_struct']
     menu = compiled.word(struct_at+0x68)
@@ -87,12 +96,30 @@ def main():
     if taunt != ids['TAUNT'] or taunt == ids['VICTORY']:
         raise ValueError('CSS pose4 does not use the owned taunt')
     report = dict(schema='bomberman-compiled-css-announcer-v1', passed=True,
-        ROM_sha256=build['rom_sha256'], FGM=hex(fgm), script=script.hex(),
-        articulation=articulation.hex(), ADPCM_bytes=length, ADPCM_sha256=sha(payload),
-        predictor_book_sha256=sha(aifc[0x70:0xF0]), decoded_sample_rate=rate,
-        decoded_PCM_samples=len(samples), decoded_duration_seconds=len(samples)/rate,
-        decoded_RMS=round(rms, 3), menu4_TAUNT=hex(taunt), select_pose=4,
-        synthetic_speech=True, live_CSS_or_RSP_or_mixed_audio_accepted=False)
+        ROM_sha256=build['rom_sha256'], menu4_TAUNT=hex(taunt), select_pose=4,
+        synthetic_speech=True, live_CSS_or_RSP_or_mixed_audio_accepted=False,
+        **voice(fgm, 'announcer.aifc', 16880))
+    if args.source:
+        fighter_id = compiled.fighter_id(struct_at)
+        def entry(key):
+            return compiled.word(labels['Character.'+key+'.table']+4*fighter_id)
+        def scalar(key):
+            return struct.unpack('>f', struct.pack('>I', entry(key)))[0]
+        css_fgm = struct.unpack('>H', compiled.block(labels['CharacterSelect.fgm_table']+2*fighter_id, 2))[0]
+        name = compiled.block(entry('str_winner_ptr'), 10)
+        if not (css_fgm == fgm == entry('winner_fgm') and name == b'BOMBERMAN\0'
+                and scalar('str_winner_lx') == 25 and scalar('str_wins_lx') == 174
+                and abs(scalar('str_winner_scale')-.7) < 1e-6):
+            raise ValueError('The compiled selection and winner name or layout changed')
+        event = labels['Bomberman.BombermanMoves.celebrate']
+        script = struct.unpack('>8I', compiled.block(event, 32))
+        shout = script[4] & 0xffff
+        if (script != (0x18000000, 0xAC000000, 0x04000009, 0xAC000009,
+                       0x38000000 | shout, 0x04000057, 0xAC000000, 0)
+                or shout == fgm or any(compiled.word(menu+slot*12+4) != event for slot in (1, 3))):
+            raise ValueError('Unexpected victory audio or expression command')
+        report.update(synthetic_speech=False, results_name=name[:-1].decode(), winner_FGM=hex(entry('winner_fgm')),
+                      victory=voice(shout, 'hero_victory_119.aifc', 19616), victory_tick=9)
     args.output.write_text(json.dumps(report, indent=2)+'\n')
     print(json.dumps(report, indent=2), flush=True)
 

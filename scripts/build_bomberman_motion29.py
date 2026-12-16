@@ -30,6 +30,8 @@ R14 = '565f90f5fd88e57a306ab9fcd51f16467728aacd700c23e3f7689edb70aa300e'
 R14_CAPTURE = ROOT / 'artifacts/bomberman-r14-20261216'
 R15 = '8bc0689d9119728b090968c0819cf4af9d2402abd4b2983e7716f9171ef41140'
 R15_CAPTURE = ROOT / 'artifacts/bomberman-r15-20261216'
+R16 = 'a1d528c3645e53a73298ebecc5aba092603b36ff7620c5006eb815f637e14707'
+R16_CAPTURE = ROOT / 'artifacts/bomberman-r16-20261216'
 R13_BOMB = '906de777013b9be686f6a7cbd82529b4b250f0ccb74b41aee945d58ba768ffba'
 R14_BOMB = 'e30b5fecbfd1f2f587d357f05d36bdb4a3376b8db12b410bf469db74fac3355d'
 SMASHES = ('FSMASH', 'USMASH', 'DSMASH')
@@ -46,6 +48,7 @@ REACH_ATTACKS = {
 }
 THROWS = ('GRAB_LOWER_REACH_STUDY_V1', 'GRAB_PULL_LOWER_REACH_STUDY_V1', 'THROW_F_NATIVE_V1', 'THROW_B_NATIVE_V1')
 REACH_MOTIONS = (*REACH_ATTACKS, *THROWS)
+RESULTS_MOTIONS = ('UAIR', 'VICTORY', 'LOSE')
 R10_GAME_INPUTS = {'BombermanSpecial.asm', 'main.asm', 'moves_data.asm', 'bomb.bin', 'bomb_fx_layout.asm'}
 LOCOMOTION = set('IDLE WALK DASH RUN BRAKE TURN RUN_TURN JUMP_SQUAT JUMP JUMP_AERIAL FALL LAND'.split())
 REGRESSIONS = (
@@ -99,6 +102,14 @@ def check_source(package, baseline, slots, *, release='r9'):
         return changed, after
     if not changed or (slots is None and changed - LOCOMOTION) or (slots is not None and changed != set(slots)):
         raise ValueError(f'Unexpected changed motions: {sorted(changed)} (requested {slots})')
+    if release == 'r17':
+        sys.path.insert(0, str(ROOT))
+        from scripts.bomberman import bm64_package, presentation
+        if (before['source-manifest.json'] != bm64_package.R16_MANIFEST
+                or set(after) != set(before) | {presentation.VOICE}
+                or bm64_package.guard(package)['files'] != after or changed != set(RESULTS_MOTIONS)
+                or any((package/name).read_bytes() != raw for name, raw in presentation.bindings(baseline).items())):
+            raise ValueError('R17 requires the matched results, bomb, audio and uppercut package')
     for name in before.keys() | after.keys():
         if before.get(name) == after.get(name) or name in new_clips:
             continue
@@ -108,6 +119,7 @@ def check_source(package, baseline, slots, *, release='r9'):
                 or release == 'r11' and name == 'main.asm'
                 or release == 'r12' and name in ('main.asm', 'moves_data.asm', 'bomb.bin')
                 or release == 'r13' and name in ('main.asm', 'moves_data.asm', 'character.bin')
+                or release == 'r17' and name in presentation.FILES
                 or release in ('r15', 'r16') and name == 'moves_data.asm'):
             raise ValueError('Non-motion game input changed: ' + name)
     if release == 'r16':
@@ -227,7 +239,7 @@ def check_descriptors(old_image, image, old_labels, labels, aliases, changed, re
     for status, index in status_indices.items():
         if old_image.word(0x80128DD8 + 20 * status) >> 22 != index:
             raise ValueError(f'Common status {status:#x} changed motion index')
-    if release in ('r13', 'r15', 'r16'):
+    if release in ('r13', 'r15', 'r16', 'r17'):
         private = labels['Character.BOMBERMAN_action_array']
         old_private = old_labels['Character.BOMBERMAN_action_array']
         count = (image.word(fighter + 0x68) - private) // 20
@@ -260,6 +272,10 @@ def check_descriptors(old_image, image, old_labels, labels, aliases, changed, re
                 aliases[slot], labels['Bomberman.BombermanMoves.' + slot], 0x40000001 if slot == 'FSMASH' else 1)
     if release == 'r13':
         replacements['action', status_indices[0x3A]] = (aliases['FALL'], labels['Bomberman.BombermanMoves.quiet'], 1)
+    if release == 'r17':
+        from scripts.bomberman.presentation import MENU
+        for index, (slot, command) in MENU.items():
+            replacements['menu', index] = aliases[slot], labels['Bomberman.BombermanMoves.'+command], 1
     shifted = []
     for name, pointer in [('action', 0x64), ('menu', 0x68)]:
         def rows(rom, actor):
@@ -320,12 +336,12 @@ def compare_files(old_rom, rom, symbols, file_asm, package, changed, *, release=
     changed_ids = {aliases[slot] for slot in changed}
     permitted = changed_ids.copy()
     bomb_id = image.word(fighter + 0x14)
-    if release in ('r10', 'r11', 'r12', 'r13', 'r15', 'r16'):
+    if release in ('r10', 'r11', 'r12', 'r13', 'r15', 'r16', 'r17'):
         if files[bomb_id].extract('data') != (package / 'bomb.bin').read_bytes():
             raise ValueError('Compiled bomb differs from the matched package')
         if release == 'r10' and files[bomb_id].data != old_files[bomb_id].data:
             permitted.add(bomb_id)
-        if release == 'r12':
+        if release in ('r12', 'r17'):
             permitted.add(bomb_id)
         if release == 'r13':
             permitted.add(image.word(fighter + 12))
@@ -340,6 +356,11 @@ def compare_files(old_rom, rom, symbols, file_asm, package, changed, *, release=
                 raise ValueError(f'Compiled motion relocation head differs for File {index}')
         if a.data != b.data:
             actual.add(index)
+    if release == 'r17':
+        from scripts.bomberman.runtime.verify_sound_shift import verify
+        sound_moves = verify(old_image, image, old_rom.parent.parent/'workspace', rom.parent.parent/'workspace',
+                             labels, old_files, files, actual-permitted)
+        permitted.update(image.word(labels[f'Character.{key}_character_struct']) for key in sound_moves)
     if actual != permitted:
         raise ValueError(f'Unexpected stored native File differences: {sorted(actual)}')
     routes, shifted = check_descriptors(old_image, image, old_labels, labels, aliases, changed, release)
@@ -355,7 +376,7 @@ def compare_files(old_rom, rom, symbols, file_asm, package, changed, *, release=
     result = dict(native_File_count=len(files), unchanged_native_Files=len(files) - len(actual),
                   changed_motions={slot: aliases[slot] for slot in sorted(changed)},
                   FALL_bindings=bindings, movement_bindings=routes, fighter_id=hex(image.fighter_id(fighter)))
-    if release in ('r10', 'r11', 'r12', 'r13', 'r15', 'r16'):
+    if release in ('r10', 'r11', 'r12', 'r13', 'r15', 'r16', 'r17'):
         from scripts.bomberman.runtime import verify_air_landing_timing
         css = labels['CharacterSelect.selection_action_table'] + 4 * image.fighter_id(fighter)
         if image.word(css) != 0x00010004:
@@ -375,12 +396,20 @@ def compare_files(old_rom, rom, symbols, file_asm, package, changed, *, release=
                       stage_clear=dict(ticks=112, expression_events=[[0, 0], [6, 9], [97, 0]],
                                        status='0xBD', menu_slots=[4, 7], CSS_selector=hex(image.word(css))),
                       shifted_script_labels=shifted)
-        old_version = {'r10': 'R9', 'r11': 'R10', 'r12': 'R11', 'r13': 'R12', 'r15': 'R14', 'r16': 'R15'}[release]
+        old_version = {'r10': 'R9', 'r11': 'R10', 'r12': 'R11', 'r13': 'R12', 'r15': 'R14',
+                       'r16': 'R15', 'r17': 'R16'}[release]
         result['landing_timing'] = {
             old_version: verify_air_landing_timing.verify(old_rom, old_labels, aliases,
                          old_rom.parent.parent / 'workspace/extra_characters/Bomberman', old=old_version == 'R9'),
             release.upper(): verify_air_landing_timing.verify(rom, labels, aliases, package),
         }
+        if release == 'r17':
+            from scripts.bomberman.runtime import attack_reach
+            from scripts.bomberman.bm64_results import UP_HIT
+            result['stage_clear']['menu_slots'] = [2, 4, 7]
+            result['verified_sound_relocations'] = sound_moves
+            result['attack_reach'] = attack_reach.compare((old_image, old_labels, old_files),
+                    (image, labels, files), aliases, routes, {'UAIR': UP_HIT}, ('R16', 'R17'))
         if release == 'r16':
             from scripts.bomberman.runtime import attack_reach
             for slot, status, ticks in zip(THROWS, (0xA6, 0xA7, 0xA9, 0xAA), (28, 12, 36, 40)):
@@ -553,7 +582,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('--package', required=True, type=Path)
     parser.add_argument('--output', required=True, type=Path)
-    parser.add_argument('--release', choices=('r9', 'r10', 'r11', 'r12', 'r13', 'r14', 'r15', 'r16'), default='r9')
+    parser.add_argument('--release', choices=('r9', 'r10', 'r11', 'r12', 'r13', 'r14', 'r15', 'r16', 'r17'), default='r9')
     parser.add_argument('--baseline', type=Path, help='Predecessor capture containing workspace/ and candidate/')
     parser.add_argument('--callback-check', type=Path, help='Compiled bomb callback suite')
     parser.add_argument('--baseline-reversal', type=Path, help='Qualified R10 historical direct-reversal actor.json')
@@ -569,7 +598,7 @@ def main():
     followup = release != 'r9'
     base = (args.baseline or {'r9': BASELINE, 'r10': R9_CAPTURE, 'r11': R10_CAPTURE,
                               'r12': R11_CAPTURE, 'r13': R12_CAPTURE, 'r14': R13_CAPTURE, 'r15': R14_CAPTURE,
-                              'r16': R15_CAPTURE}[release]).resolve()
+                              'r16': R15_CAPTURE, 'r17': R16_CAPTURE}[release]).resolve()
     source, out = args.package.resolve(), args.output.resolve()
     if os.getenv('BLITZ_HEAVY_LOCK_HELD') != '1':
         raise ValueError('Run through scripts/heavy_resource.py')
@@ -578,7 +607,14 @@ def main():
         raise ValueError('Select a fresh artifacts directory outside the package and R8 capture')
     old, frozen = base / 'candidate', base / 'workspace'
     old_rom = old / ('ssb64asm_extra.z64' if followup else 'EXTRA29-BOMBERMAN-R8-SRAM96.z64')
-    if release == 'r16':
+    if release == 'r17':
+        previous = read(old / 'qualification.json')
+        if (not previous['passed'] or previous['ROM_SHA256'] != R16 or previous['baseline_ROM_SHA256'] != R15
+                or digest(old / previous['paired_throws']) != previous['paired_throws_receipt_SHA256']
+                or previous['symbols_SHA256'] != digest(old / 'symbols.log') or previous['stability_checks'] != 79):
+            raise ValueError('R17 requires the qualified R16 roster and paired throws')
+        expected_sha = R16
+    elif release == 'r16':
         previous = read(old / 'qualification.json')
         if (not previous['passed'] or previous['ROM_SHA256'] != R15 or previous['baseline_ROM_SHA256'] != R14
                 or previous['aerial_crouch_receipt_SHA256'] != digest(old / 'R15-aerial-crouch/actor.json')
@@ -612,10 +648,10 @@ def main():
     changed, source_inventory = check_source(source, frozen / 'extra_characters/Bomberman',
                     args.slots or {'r9': None, 'r10': ['TAUNT'], 'r11': ['RUN_TURN'],
                                    'r12': SMASHES, 'r13': RECOVERY, 'r14': (), 'r15': AERIAL_CROUCH,
-                                   'r16': REACH_MOTIONS}[release], release=release)
+                                   'r16': REACH_MOTIONS, 'r17': RESULTS_MOTIONS}[release], release=release)
     workspace, candidate = out / 'workspace', out / 'candidate'
     checkpoint = candidate / 'verified-capture.json'
-    retry_throws = args.resume_built and release == 'r16' and checkpoint.is_file()
+    retry_throws = args.resume_built and release in ('r16', 'r17') and checkpoint.is_file()
     if args.resume_built:
         if (read(candidate / 'source-inputs.json') != source_inventory or (candidate / 'qualification.json').exists()
                 or (candidate / 'native-File-delta.json').exists() and not retry_throws):
@@ -708,7 +744,29 @@ def main():
             or not translation['passed']
             or not all(row['stack_restored'] for row in translation['rows'])):
         raise ValueError('Native sizing, callback or translation evidence differs')
-    if release == 'r16':
+    if release == 'r17':
+        capture = candidate / 'native-capture'
+        if not retry_throws:
+            stage_native_capture(workspace, candidate, capture)
+            write(checkpoint, capture_checkpoint(candidate, callback_script))
+        # A repeat uses a fresh folder, keeping partial native traces intact.
+        proof = candidate / ('presentation' if not retry_throws else f'presentation-{time.time_ns()}')
+        proof.mkdir()
+        run(workspace, proof, 'audio', [sys.executable, '-B', ROOT / 'scripts/bomberman/audit_announcer_compiled_v1.py',
+            '--capture', candidate, '--source', staged, '--output', proof / 'audio.json'])
+        run(workspace, proof, 'uppercut', [sys.executable, '-B', ROOT / 'scripts/bomberman/runtime/aerial_crouch.py',
+            '--capture', capture, '--output', proof / 'uppercut', '--uppercut'])
+        upper = read(proof / 'uppercut/actor.json')
+        if (not upper['passed'] or upper['rom_sha256'] != identity['rom_sha256']
+                or set(upper['aerial_crouch']['attacks']['UAIR']) != {'1','-1'}):
+            raise ValueError('Missing native up-air contacts')
+        run(workspace, proof, 'bomb-floor', [sys.executable, '-B', ROOT / 'scripts/bomberman/verify_bomb_floor.py',
+            '--baseline', R10_CAPTURE / 'candidate/R9-native-capture', '--capture', capture,
+            '--candidate-label', 'R17', '--output', proof / 'bomb-floor'])
+        floor = read(proof / 'bomb-floor/floor.json')
+        if not floor['passed'] or floor['R17']['ROM_sha256'] != identity['rom_sha256'] or floor['R9']['ROM_sha256'] != R9:
+            raise ValueError('Native R17 placed-bomb floor comparison failed')
+    elif release == 'r16':
         if not retry_throws:
             stage_native_capture(workspace, candidate, candidate / 'native-capture')
             write(checkpoint, capture_checkpoint(candidate, callback_script))
@@ -855,7 +913,12 @@ def main():
                    motion_heap_bytes=heap['complete_motion_heap_bytes'], null_translation_guard=True,
                    boot_checks_passed=boot['offline_boot_checks_passed'], native_File_delta=delta,
                    hardware_or_live_match_acceptance=False)
-    if followup and release not in ('r15', 'r16'):
+    if release == 'r17':
+        receipt.update(release='R17', regression_log=suite+'.log', attack_reach=delta['attack_reach']['summary'],
+            presentation=proof.name, audio=read(proof / 'audio.json'),
+            uppercut_SHA256=digest(proof / 'uppercut/actor.json'),
+            bomb_floor_receipt_SHA256=digest(proof / 'bomb-floor/floor.json'))
+    elif followup and release not in ('r15', 'r16'):
         receipt['bomb_floor_receipt_SHA256'] = digest(candidate / 'bomb-floor/floor.json')
     if followup:
         receipt['bomb_callback_checker_SHA256'] = digest(callback_script)

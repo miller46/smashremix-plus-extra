@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT), str(ROOT / 'tests')]
-from scripts.bomberman import bomb_floor, bomb_tilt, bomb_wick, probe_native_source_kick_v1 as kick
+from scripts.bomberman import bomb_floor, bomb_gloss, bomb_tilt, bomb_wick, probe_native_source_kick_v1 as kick
 from scripts.bomberman.runtime.preview_hero_fireball_v2 import MF, PV, geometry
 from scripts.skellington.probe_entry_placement import MatrixRom, Mips, unpack_matrix
 
@@ -120,7 +120,7 @@ def capture(subject, path, out):
     seated = subject != 'R9'
     expected = {'R9': bomb_floor.R9_BOMB, 'R10': bomb_floor.R10_BOMB,
                 'R11': bomb_floor.R10_BOMB, 'R12': bomb_wick.R12_BOMB, 'R13': bomb_wick.R12_BOMB,
-                'R14': bomb_tilt.R14_BOMB}
+                'R14': bomb_tilt.R14_BOMB, 'R17': bomb_gloss.R17_BOMB}
     if digest != expected[subject]:
         raise ValueError('Capture contains the wrong bomb for '+subject)
     rom = MatrixRom(path/'ssb64asm_extra.z64')
@@ -145,7 +145,8 @@ def capture(subject, path, out):
     tris,_ = geometry(raw,pointers,visible)
     mesh = np.concatenate([tri[0] for tri in tris])
     wick_top = 91 if digest == bomb_wick.R12_BOMB else 120
-    minimum, maximum = (([-59,-60,-58],[59,86,58]) if subject == 'R14'
+    rolled = subject in ('R14', 'R17')
+    minimum, maximum = (([-59,-60,-58],[59,80 if subject=='R17' else 86,58]) if rolled
                         else ([-58,-60,-58],[58,wick_top,58]))
     if len(tris)!=174 or not np.array_equal(mesh.min(axis=0),minimum) or not np.array_equal(mesh.max(axis=0),maximum):
         raise ValueError('The compiled visible child differs from its matched sphere and fuse')
@@ -171,7 +172,7 @@ def capture(subject, path, out):
         else:
             if sample['kinetics'] != 0 or sample['shape'] != 0 or sample['draw_offset'] != visible:
                 raise ValueError('Timed grounded item did not publish the flight display list')
-            row.update(footprint(tris,matrix,sample,rolled=subject=='R14'))
+            row.update(footprint(tris,matrix,sample,rolled=rolled))
             if phase == 'settled':
                 rendered = (tris,matrix,sample)
         rows[phase] = row
@@ -207,7 +208,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ('baseline','capture','output'):
         parser.add_argument('--'+arg,type=Path,required=True)
-    parser.add_argument('--candidate-label', choices=('R10', 'R11', 'R12', 'R13', 'R14'), default='R10')
+    parser.add_argument('--candidate-label', choices=('R10', 'R11', 'R12', 'R13', 'R14', 'R17'), default='R10')
     args=parser.parse_args()
     if os.environ.get('BLITZ_HEAVY_LOCK_HELD')!='1':
         raise ValueError('Use the shared heavy-resource lease')
@@ -220,7 +221,8 @@ def main():
     old=result['R9']['observations']['settled']
     new=result[args.candidate_label]['observations']['settled']
     ratio=new['draw_width']/old['draw_width']
-    expected_ratio=(118 if args.candidate_label=='R14' else 116)*bomb_floor.GROUND_SCALE/116
+    rolled = args.candidate_label in ('R14', 'R17')
+    expected_ratio=(118 if rolled else 116)*bomb_floor.GROUND_SCALE/116
     if not (45.5<old['lowest_triangle_distance']<46.5 and abs(ratio-expected_ratio)<.001):
         raise ValueError('Unexpected R9 hover or measured candidate diameter ratio')
     for phase in ('contact','settled'):
@@ -228,7 +230,7 @@ def main():
         if not (-10<row['lowest_triangle_distance']<0 and 60<row['floor_section_width']<74
                 and 60<row['floor_section_depth']<74 and row['samples_touching_or_below_floor']>0):
             raise ValueError('The shell must visibly intersect the actual floor across a broad footprint')
-        if args.candidate_label!='R14' and not -2<row['first_ring_distance'][0]<=row['first_ring_distance'][1]<0:
+        if not rolled and not -2<row['first_ring_distance'][0]<=row['first_ring_distance'][1]<0:
             raise ValueError('The upright support ring must meet the actual floor')
     image=Image.new('RGB',(images[0].width*2,images[0].height))
     for i,img in enumerate(images):

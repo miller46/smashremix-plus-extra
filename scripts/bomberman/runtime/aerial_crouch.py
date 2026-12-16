@@ -20,7 +20,7 @@ AERIAL = {'NAIR': (0xD1, 9, 0, 0), 'FAIR': (0xD2, 12, 65, 0), 'BAIR': (0xD3, 10,
           'UAIR': (0xD4, 10, 0, 65), 'DAIR': (0xD5, 13, 0, -65)}
 
 
-def collect(cpu, rom, labels, files, actor, fp, run, report):
+def collect(cpu, rom, labels, files, actor, fp, run, report, *, uppercut=False):
     fighter = labels['Character.BOMBERMAN_character_struct']
     model, clouds = geometry(*(files.table[rom.word(fighter+i)] for i in (0, 12, 0x18)), glove_joints=(6, 12))
     top, pad, scratch = cpu.read(actor+0x74), 0x80045228, 0x81005600
@@ -151,6 +151,8 @@ def collect(cpu, rom, labels, files, actor, fp, run, report):
                 if status() == 0x0A:
                     break
         for slot, (target, first, x, y) in AERIAL.items():
+            if uppercut and slot != 'UAIR':
+                continue
             if status() != 0x0A or signed(cpu.read(fp+0x44)) != facing:
                 raise ValueError('Expected the facing-matched grounded Wait before a jump')
             for _ in range(25):
@@ -197,9 +199,16 @@ def collect(cpu, rom, labels, files, actor, fp, run, report):
                 tick()
             ticks = sorted({r['tick'] for r in attack['contacts']})
             natural = {0x1A, 0x1B, 0x1F, 0x20, target+5, 0x0A}
-            if (ticks != list(range(first, first+5)) or len(attack['contacts']) != 5 or status() != 0x0A or
+            duration = 12 if uppercut else 5
+            if (ticks != list(range(first, first+duration)) or len(attack['contacts']) != duration or status() != 0x0A or
                     any(s not in natural for s in attack['exit_route'])):
-                raise ValueError(f'{slot}/{facing} expected five native contact ticks and Wait, got {ticks}, {attack["exit_route"]}')
+                raise ValueError(f'{slot}/{facing} expected {duration} native contact ticks and Wait, got {ticks}, {attack["exit_route"]}')
+            if uppercut:
+                if any(row['joint'] != 10 or row['radius'] != 74 or row['damage'] != 8 or
+                       row['offset'] != [3,0,-1] or row['nearest_visible'] > 74 or
+                       row['center_relative'][1] + row['radius'] <= row['helmet_top_relative']
+                       for row in attack['contacts']):
+                    raise ValueError(f'Incorrect upward contact at facing {facing}')
             print(f'{slot} {facing:+} native contacts {ticks} and exit {attack["exit_route"]}', flush=True)
 
 
@@ -268,10 +277,13 @@ def main():
     p.add_argument('--capture', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--baseline-receipt', type=Path)
+    p.add_argument('--uppercut', action='store_true', help='Verify the R17 upward strike in both directions')
     a=p.parse_args()
+    if a.uppercut and a.baseline_receipt:
+        p.error('R17 uses the compiled R16 reach control, not the R14 crouch comparison')
     def scenario(cpu, rom, labels, files, own, actor, fp, run, report):
         report['schema']='bomberman-native-aerial-crouch-v1'
-        collect(cpu, rom, labels, files, actor, fp, run, report)
+        collect(cpu, rom, labels, files, actor, fp, run, report, uppercut=a.uppercut)
         if a.baseline_receipt:
             report['comparison'] = compare(json.loads(a.baseline_receipt.read_bytes()), report)
     sys.argv=[battle.__file__, '--capture', str(a.capture), '--output', str(a.output)]
