@@ -1,3 +1,5 @@
+December 16 · Bomberman R15 is the current playtest. Forward and up aerial punch, back and down aerial kick, and neutral air uses a scissor kick. The held duck sits lower with both boots planted. [Playtest and comparisons](bomberman-aerials-and-crouch-20261216.md).
+
 December 16 · Bomberman R14 is the current playtest. The entire bomb rolls 20° with its short wick straight out from the shell. R14 also carries the running boot slide, visible jets, animated post-jet fall and three revised smashes. [Build and match checks](bomberman-run-jet-and-bombs-20261216.md).
 
 December 15 · Bomberman R11 is the daily playtest build. Pick fighter 0x4F, run right and snap left, then reverse again. The exact R9 ROM reproduced Jack's exception on the first reverse input. R11 skidded and resumed Run both ways. R9's visible bomb gap and prolonged aerial landing reproduced offline. R11 plants the larger bomb, plays the stage-clear dance in both spots and returns both down-air and neutral-air to idle in 12 ticks. Jack's live check is next. [Build and evidence](bomberman-stage-clear-20261215.md).

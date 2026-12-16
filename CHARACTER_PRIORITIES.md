@@ -12,6 +12,10 @@ The December 9 playtest did not identify the exact ROM. A later test reproduced 
 
 ## Bomberman
 
+December 16 R15 playtest
+
+Jack approved R14 and asked for livelier aerials and a deeper duck. Try the two aerial punches, three kicks and held crouch with another fighter. [R15 ROM](Playtest/EXTRA29-20261216R15-BOMBERMAN-SRAM96.z64) · [Aerials and crouch](docs/bomberman-aerials-and-crouch-20261216.md)
+
 December 16 R14 playtest
 
 Jack clarified the wick sits straight on the tilted bomb. R14 rotates the complete shell and fuse. Running A slides, grounded and aerial Up B lead into his animated fall, and all three smashes have updated reach. [Playtest ROM](Playtest/EXTRA29-20261216R14-BOMBERMAN-SRAM96.z64) · [Move and build evidence](docs/bomberman-run-jet-and-bombs-20261216.md)

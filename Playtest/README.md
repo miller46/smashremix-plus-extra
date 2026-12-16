@@ -1,15 +1,14 @@
 # Jack’s playtest builds
 
-**December 16 · Play [R14 — Bomberman](EXTRA29-20261216R14-BOMBERMAN-SRAM96.z64).** Pick **Bomberman 0x4F**. On EverDrive-64 PRO, use **SRAM96** and **Start Game / STD**.
+**December 16 · Play [R15 — Bomberman](EXTRA29-20261216R15-BOMBERMAN-SRAM96.z64).** Pick **Bomberman 0x4F**. On EverDrive-64 PRO, use **SRAM96** and **Start Game / STD**.
 
-1. Place Down B. The shell and highlight tip together, with a straight little wick and flame. Check its base on flat ground and a slope.
-2. Run and tap A in both directions. Look for the low boot slide and how far it carries him.
-3. Use Up B from the ground, then in midair. Watch the jets ignite and his gloves and boots move as he drops.
-4. Try forward smash just outside the old range, up smash underneath a platform, and down smash with someone behind you.
+1. Punch forward in the air, then try the uppercut on a fighter above you. Watch which glove connects.
+2. Jump past a second fighter and back-kick them. Try the neutral scissor kick and the downward stomp on the way down.
+3. Hold down through a breath, then release. Watch how far his helmet drops and how his boots stay planted.
 
-[Whole-bomb comparison](../artifacts/bomberman-r14-20261216/candidate/tilt/tilt-profile.png) · [Running slide](../artifacts/bomberman/r13-review/v1/DASH_ATTACK-side.gif) · [Jetpack comparison](../artifacts/bomberman-r13-20261216/candidate/jetpack/jet-comparison.png) · [Move and build evidence](../docs/bomberman-run-jet-and-bombs-20261216.md)
+[Uppercut comparison](../artifacts/bomberman/r15-review/v2/UAIR.gif) · [Crouch comparison](../artifacts/bomberman/r15-review/v2/CROUCH.gif) · [All five moves and verification](../docs/bomberman-aerials-and-crouch-20261216.md).
 
-R14 passed fresh prop, floor, bomb callback, motion memory and boot checks. R13 passed the controller and attack checks and all 79 roster regressions. R11’s stage-clear dance and quick aerial landings carry forward. [R13 comparison ROM](EXTRA29-20261216R13-BOMBERMAN-SRAM96.z64) · [R11 ROM](EXTRA29-20261215R11-BOMBERMAN-SRAM96.z64). R14 SHA-256 `565f90f5fd88e57a306ab9fcd51f16467728aacd700c23e3f7689edb70aa300e`.
+R15 passed the raw controller checks in both directions and all 79 roster tests. Jack approved R14’s tilted bomb, running attack, jetpack recovery and smashes. [R14 comparison ROM](EXTRA29-20261216R14-BOMBERMAN-SRAM96.z64) · [R14 build notes](../docs/bomberman-run-jet-and-bombs-20261216.md). R15 SHA-256 `8bc0689d9119728b090968c0819cf4af9d2402abd4b2983e7716f9171ef41140`.
 
 The archived December 7 Bomberman v10 can overflow on entering character select. [Allocation report](../docs/bomberman-stage-clear-20261215.md#december-7-v10-allocation-report)
 
@@ -23,7 +22,7 @@ Jack's earlier report that kicked bombs slow and detonate too soon remains open.
 | --- | --- | --- |
 | Scorpion | Jack still sees missing legs and a broken-looking body. R8 retains the previous roster model. | Compare the head, shins and boots on select and in a match before further move polish. |
 | Sub-Zero | Jack reports the same problem. Two isolated poses show legs offline. The reported failure is open. | Find the failing screen, costume or pose and compare it with the corrected build. |
-| Bomberman | R14 has the tilted bomb, running slide, jetpack recovery and revised smashes. | Try the four checks above with a second fighter on screen. |
+| Bomberman | R15 revises all five aerials and gives him a deeper held crouch. | Try the aerials against another fighter and watch the duck and rise in a match. |
 | Cú Chulainn | R9 still has the spear throw at **0x54**. The recovered melee thrust puts its strong hit behind Cú while the blade points forward. | Fit the hit to the blade, then try a tap at maximum reach and punish a missed full thrust. [Recovery and comparison](../docs/cu-chulainn-r9-recovery-20261214.md) |
 
 [Stages for the rest of the roster](../docs/character-finishing-status-20261211.md) · [Playtest priorities](../CHARACTER_PRIORITIES.md)

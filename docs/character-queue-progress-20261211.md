@@ -1,3 +1,5 @@
+**December 16 · Bomberman R15 delivered.** Five new aerials and a deeper crouch are ready for a two-player check. [Playtest ROM](../Playtest/EXTRA29-20261216R15-BOMBERMAN-SRAM96.z64) · [Comparison and coverage](bomberman-aerials-and-crouch-20261216.md).
+
 **December 16 · Bomberman R14 delivered.** Shell, wick and flame tilt together. Both Up B versions flow into fall, running A slides, and all three smashes reach with their attacking limb. [Playtest ROM](../Playtest/EXTRA29-20261216R14-BOMBERMAN-SRAM96.z64) · [Comparison and evidence](bomberman-run-jet-and-bombs-20261216.md).
 
 **December 15 · Bomberman R11 delivered.** Direct run reversals now use the native skid joint. Larger placed bombs meet the floor in the native draw-matrix check. The in-match and select dances share the new stage-clear take. Down-air and neutral-air land in 12 ticks. [Playtest ROM](../Playtest/EXTRA29-20261215R11-BOMBERMAN-SRAM96.z64) · [Comparison and evidence](bomberman-stage-clear-20261215.md).
