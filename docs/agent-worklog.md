@@ -1,3 +1,5 @@
+December 16 · [Bomberman R23](bomberman-arena-20261216.md) is the current playtest over R22. Compare the new silhouette, idle glance, expressions and antenna on both sides. The 15 normal attack windows and centers match. The draw checks stop at renderer entry. Live play remains open. Preserve artifacts/bomberman-r23-playtest/workspace and the matched package in extra_characters/Bomberman.
+
 December 16 · Bomberman R17 is the current playtest. Check up air, the glossy bomb, the new name call and both sides of the results screen. [ROM, sound clips and checks](bomberman-results-and-up-air-20261216.md).
 
 December 16 · [Fighter polish checklist](fighter-polish-checklist.md) and [two-player card](../output/pdf/fighter-playtest-card.pdf) carry the Bomberman playtest lessons forward. Use the same row numbers for match notes and follow-up fixes.

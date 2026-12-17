@@ -1,3 +1,5 @@
+**December 16 · Bomberman R23 delivered.** Check the rounder model, spring and face at match distance, then run and turn on each side. [ROM](../Playtest/EXTRA29-20261216R23-BOMBERMAN-SRAM96.z64) · [Review](bomberman-arena-20261216.md).
+
 **December 16 · Bomberman R17 delivered.** Compare up air, the arena bomb, the name call and both results poses. [Playtest ROM](../Playtest/EXTRA29-20261216R17-BOMBERMAN-SRAM96.z64) · [Review](bomberman-results-and-up-air-20261216.md).
 
 **December 16 · Bomberman R16 delivered.** Longer airborne kicks, a two-handed grip and stronger follow-through on ground attacks. [Playtest ROM](../Playtest/EXTRA29-20261216R16-BOMBERMAN-SRAM96.z64) · [Move and build evidence](bomberman-reach-and-throws-20261216.md).

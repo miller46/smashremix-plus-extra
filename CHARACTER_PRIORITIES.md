@@ -12,6 +12,10 @@ The December 9 playtest did not identify the exact ROM. A later test reproduced 
 
 ## Bomberman
 
+December 16 R23 playtest
+
+Check the new helmet, face, boots and gloves during a match. Watch idle, run, reversal and landing in both directions. Compare attack reach with R22. [R23 ROM](Playtest/EXTRA29-20261216R23-BOMBERMAN-SRAM96.z64) · [Viewer and test coverage](docs/bomberman-arena-20261216.md)
+
 December 16 R17 playtest
 
 Jack approved R16 and requested more up-air reach, bombs closer to the supplied GIF, a better announcer and a results pass. Check the new call during selection and over the victory music. [R17 ROM](Playtest/EXTRA29-20261216R17-BOMBERMAN-SRAM96.z64) · [Comparisons and test coverage](docs/bomberman-results-and-up-air-20261216.md)
