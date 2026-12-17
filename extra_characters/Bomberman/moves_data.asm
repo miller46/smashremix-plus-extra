@@ -1,5 +1,15 @@
 // Generated from the saved Bomberman scene and explicit move timings.
 scope BombermanMoves {
+look_around:
+Moveset.END_HITBOXES()
+blink:
+dw 0xAC000000
+Moveset.WAIT(80)
+dw 0xAC000001
+Moveset.WAIT(5)
+dw 0xAC000000
+Moveset.WAIT(131)
+Moveset.GO_TO(blink)
 quiet:
 Moveset.END_HITBOXES()
 dw 0xAC000000
@@ -38,7 +48,11 @@ Moveset.END()
 hurt:
 Moveset.END_HITBOXES()
 dw 0xAC000003
-Moveset.WAIT(18)
+Moveset.WAIT(4)
+dw 0xAC000002
+Moveset.WAIT(10)
+dw 0xAC000001
+Moveset.WAIT(4)
 dw 0xAC000000
 Moveset.END()
 dizzy:
@@ -117,8 +131,10 @@ Moveset.END_HITBOXES()
 Moveset.END()
 FSMASH:
 Moveset.END_HITBOXES()
+dw 0xAC000001
+Moveset.WAIT(3)
 dw 0xAC00000A
-Moveset.WAIT(14)
+Moveset.WAIT(11)
 Moveset.SFX(0x002B)
 Moveset.HITBOX(16,0,0,3,0,1,65,1,1,14,0,0,1,30,0,100,40,0,1)
 Moveset.WAIT(5)
@@ -127,8 +143,10 @@ dw 0xAC000000
 Moveset.END()
 USMASH:
 Moveset.END_HITBOXES()
+dw 0xAC000001
+Moveset.WAIT(3)
 dw 0xAC00000A
-Moveset.WAIT(13)
+Moveset.WAIT(10)
 Moveset.SFX(0x002B)
 Moveset.HITBOX(12,0,0,0,22,39,96,1,1,13,0,0,1,30,0,95,85,0,1)
 Moveset.WAIT(7)
@@ -137,8 +155,10 @@ dw 0xAC000000
 Moveset.END()
 DSMASH:
 Moveset.END_HITBOXES()
+dw 0xAC000001
+Moveset.WAIT(3)
 dw 0xAC00000A
-Moveset.WAIT(14)
+Moveset.WAIT(11)
 Moveset.SFX(0x002B)
 Moveset.HITBOX(27,0,0,27,0,6,64,1,1,11,0,0,1,28,0,95,35,1,1)
 Moveset.WAIT(5)

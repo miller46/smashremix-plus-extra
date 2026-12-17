@@ -11,8 +11,8 @@ Clip lengths that the game uses as frame data (dash, brake, turns, jumpsquat,
 jumps, landing) are unchanged; only loop lengths (IDLE, RUN) are retimed.
 WALK stays 64 ticks because the walk animation-length attributes are 64.
 
-The antenna ball is a camera-facing sprite on the head joint, so its
-follow-through is not keyed here.
+The antenna ball is a camera-facing sprite on the head joint. R23 adds
+independent spring keys and a longer idle through bm64_acting.
 """
 from pathlib import Path
 import math

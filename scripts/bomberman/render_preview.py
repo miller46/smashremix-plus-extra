@@ -37,6 +37,8 @@ import model_files as MF
 import preview as PV
 
 VIEWS = {'front': 0., 'side': math.pi / 2}
+GLANCE = {'IDLE', 'WALK', 'DASH', 'RUN', 'BRAKE', 'RUN_TURN'}
+SPRING = GLANCE | {'TURN', 'JUMP_SQUAT', 'JUMP', 'JUMP_AERIAL', 'FALL', 'LAND'}
 LIMITS = [
     'CPU orthographic rasterization; not native GPU or live gameplay.',
     'Native figatree bytes drive all body joints; no Blender Action sampling.',
@@ -278,16 +280,39 @@ class AttachedSprites:
                     (np.tile([0., 0., 1.], (3, 1)), rgba), desc['geom'] & 0x600, shading, rmode & 0x30, None))
             self.parts.append((joint, center, pieces))
 
-    def geometry(self, pose, yaw):
+    def geometry(self, pose, yaw, movement=None):
         world, scale_x = pose
         camera = PV.rotation(yaw, 0.)
         result = []
         for joint, center, pieces in self.parts:
+            if joint == 8 and movement in SPRING:
+                # BombermanSprites.refresh_ takes the two flex channels from the
+                # neck's local translation, after reading the fixed head anchor.
+                local = np.linalg.solve(world[2], world[7])
+                center = center + np.array([0, local[0, 3], local[2, 3]])
             anchor = (world[joint] @ np.r_[center, 1.])[:3]
             for piece in pieces:
                 p = piece[0] * scale_x[joint] @ camera + anchor
                 result.append((p, *piece[1:]))
         return result
+
+
+def display_pose(pose, slot, yaw):
+    """Match BombermanSprites.draw_pose_ for side views. Leave the source pose intact."""
+    if slot not in GLANCE or yaw not in (-math.pi/2, math.pi/2):
+        return pose
+    world, scale = pose
+    local = np.linalg.solve(world[7], world[8])
+    axes = local[:3, :3]
+    lengths = np.linalg.norm(axes, axis=0)
+    rot = axes / lengths
+    rx = np.arctan2(rot[2, 1], rot[2, 2])
+    ry = np.arcsin(np.clip(-rot[2, 0], -1, 1))
+    rz = np.arctan2(rot[1, 0], rot[0, 0])
+    axes[:] = MF.rot_zyx(rx, math.copysign(ry, -yaw), rz) * lengths
+    shown = world.copy()
+    shown[8] = world[7] @ local
+    return shown, scale
 
 
 def clip_data(package, fighter, selected):
@@ -369,6 +394,14 @@ def run(args):
     events = VisualEvents(package)
     model = AnimatedModel(package, export, fighter, args.costume)
     sprites = AttachedSprites(package, fighter)
+    arena = 'arena_revision' in json.loads((package / 'source-manifest.json').read_bytes())
+
+    def geometry_for(pose, slot, frame, yaw):
+        face, parts = states[slot][frame]
+        if arena:
+            pose = display_pose(pose, slot, yaw)
+        return model.geometry(pose, face, parts) + sprites.geometry(pose, yaw, slot if arena else None)
+
     clips = clip_data(package, fighter, args.clips)
     # Actual event states determine when the packed alternate body DL replaces
     # its ordinary torso DL, including the frame-35 exhaust cutoff.
@@ -397,8 +430,7 @@ def run(args):
         low, high = np.full(3, np.inf), np.full(3, -np.inf)
         for slot, (_meta, poses_) in clips.items():
             for frame, pose in enumerate(poses_):
-                face, parts = states[slot][frame]
-                geometry = model.geometry(pose, face, parts) + sprites.geometry(pose, yaw)
+                geometry = geometry_for(pose, slot, frame, yaw)
                 a, b = PV.bounds_of(geometry, yaw, 0.)
                 low, high = np.minimum(low, a), np.maximum(high, b)
         bounds[view] = square_bounds(low, high)
@@ -427,8 +459,7 @@ def run(args):
             frame_dir = out / 'frames' / slot / view
             frame_dir.mkdir(parents=True, exist_ok=True)
             for frame, pose in enumerate(poses_):
-                face, parts = states[slot][frame]
-                geometry = model.geometry(pose, face, parts) + sprites.geometry(pose, yaw)
+                geometry = geometry_for(pose, slot, frame, yaw)
                 image = PV.render(geometry, yaw, args.size, bounds[view])
                 if image.width != args.size:
                     # Generic preview uses int(span * scale) for its width;
@@ -442,6 +473,7 @@ def run(args):
                 labeled = Image.new('RGB', (args.size, args.size + 30), (20, 20, 20))
                 labeled.paste(image, (0, 30))
                 draw = ImageDraw.Draw(labeled)
+                face, parts = states[slot][frame]
                 draw.text((4, 2), f'CPU {slot} {view} {frame:03d}/{len(poses_) - 1:03d}', fill='white')
                 draw.text((args.size-28, 2), f'{frame:03d}', fill='white')
                 draw.text((4, 15), f'face {face}  parts {parts or "base"}', fill=(180, 200, 200))

@@ -20,7 +20,7 @@ AERIAL = {'NAIR': (0xD1, 9, 0, 0), 'FAIR': (0xD2, 12, 65, 0), 'BAIR': (0xD3, 10,
           'UAIR': (0xD4, 10, 0, 65), 'DAIR': (0xD5, 13, 0, -65)}
 
 
-def collect(cpu, rom, labels, files, actor, fp, run, report, *, uppercut=False):
+def collect(cpu, rom, labels, files, actor, fp, run, report, *, uppercut=False, arena=False):
     fighter = labels['Character.BOMBERMAN_character_struct']
     model, clouds = geometry(*(files.table[rom.word(fighter+i)] for i in (0, 12, 0x18)), glove_joints=(6, 12))
     top, pad, scratch = cpu.read(actor+0x74), 0x80045228, 0x81005600
@@ -150,6 +150,9 @@ def collect(cpu, rom, labels, files, actor, fp, run, report, *, uppercut=False):
                 tick()
                 if status() == 0x0A:
                     break
+        if arena:
+            from scripts.bomberman.runtime.check_arena import check_idle
+            check_idle(cpu, actor, fp, facing, tick, point, report, run, labels)
         for slot, (target, first, x, y) in AERIAL.items():
             if uppercut and slot != 'UAIR':
                 continue
@@ -278,12 +281,13 @@ def main():
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--baseline-receipt', type=Path)
     p.add_argument('--uppercut', action='store_true', help='Verify the R17 upward strike in both directions')
+    p.add_argument('--arena', action='store_true', help='Check live idle head and antenna transforms')
     a=p.parse_args()
     if a.uppercut and a.baseline_receipt:
         p.error('R17 uses the compiled R16 reach control, not the R14 crouch comparison')
     def scenario(cpu, rom, labels, files, own, actor, fp, run, report):
         report['schema']='bomberman-native-aerial-crouch-v1'
-        collect(cpu, rom, labels, files, actor, fp, run, report, uppercut=a.uppercut)
+        collect(cpu, rom, labels, files, actor, fp, run, report, uppercut=a.uppercut, arena=a.arena)
         if a.baseline_receipt:
             report['comparison'] = compare(json.loads(a.baseline_receipt.read_bytes()), report)
     sys.argv=[battle.__file__, '--capture', str(a.capture), '--output', str(a.output)]

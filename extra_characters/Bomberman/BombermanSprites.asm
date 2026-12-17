@@ -150,6 +150,45 @@ scope BombermanSprites {
         sw t3,0x20(s2)
         lw t3,16(t2)
         sw t3,0x24(s2)
+        // Only the third sprite belongs to the helmet. Exclude inherited
+        // capture and damage animations which use neck translation normally.
+        lw t5,0x24(sp)
+        lli t6,2
+        bne t5,t6,_flex_done
+        nop
+        lw t5,0x24(s1)
+        addiu t6,t5,-0xA
+        sltiu t6,t6,4          // Idle, Walk1..3
+        bnez t6,_flex
+        addiu t6,t5,-0xF
+        sltiu t6,t6,13         // Dash through FallAerial
+        bnez t6,_flex
+        addiu t6,t5,-0x1F
+        sltiu t6,t6,2          // Light and heavy land
+        bnez t6,_flex
+        lli t6,Action.FallSpecial
+        beq t5,t6,_flex
+        lli t6,Action.LandingAirN
+        beq t5,t6,_flex
+        lli t6,Action.LandingAirD
+        bne t5,t6,_flex_done
+        nop
+        _flex:
+        lw t5,0x14(t4)         // reacquired head's parent
+        lw t6,0x914(s1)        // joint 7 + four engine joints
+        bne t5,t6,_flex_done
+        sltiu t6,t5,2
+        bnez t6,_flex_done
+        nop
+        lwc1 f4,0x1C(t5)
+        lwc1 f6,0x20(s2)
+        lwc1 f8,0x24(t5)
+        lwc1 f10,0x24(s2)
+        add.s f4,f4,f6
+        add.s f8,f8,f10
+        swc1 f4,0x20(s2)
+        swc1 f8,0x24(s2)
+        _flex_done:
         // Source circular sprites are hidden with the owner or attachment.
         // Cloak hides them completely rather than leaving opaque pink circles.
         lw t0,0x84(s0)
@@ -235,6 +274,61 @@ scope BombermanSprites {
         addiu sp,sp,0x20
     }
 
+    scope fighter_draw_: {
+        li t9,0x800F293C
+        j draw_pose_
+        lw a1,0x84(a0)
+    }
+
+    // a0 = drawn GObj, a1 = Bomberman FTStruct, t9 = native renderer.
+    scope draw_pose_: {
+        beqz a1,_pass
+        nop
+        lw t0,8(a1)
+        lli t1,Character.id.BOMBERMAN
+        bne t0,t1,_pass
+        nop
+        lw t0,0x24(a1)
+        addiu t1,t0,-0xA
+        sltiu t1,t1,4          // idle, walks
+        bnez t1,_look
+        addiu t1,t0,-0xF
+        sltiu t1,t1,3          // dash, run, brake
+        bnez t1,_look
+        lli t1,Action.TurnRun
+        bne t0,t1,_pass
+        nop
+        _look:
+        lw t0,0x918(a1)       // joint 8 plus four engine joints
+        sltiu t1,t0,2
+        bnez t1,_pass
+        nop
+        lw t2,0x44(a1)
+        lw t1,0x34(t0)
+        slt t2,r0,t2
+        sll t2,t2,31
+        sll t3,t1,1
+        srl t3,t3,1
+        or t3,t3,t2
+        beq t3,t1,_pass
+        nop
+        addiu sp,sp,-0x20
+        sw ra,0x14(sp)
+        sw t0,0x18(sp)
+        sw t1,0x1C(sp)
+        jalr t9
+        sw t3,0x34(t0)
+        lw t0,0x18(sp)
+        lw t1,0x1C(sp)
+        lw ra,0x14(sp)
+        sw t1,0x34(t0)
+        jr ra
+        addiu sp,sp,0x20
+        _pass:
+        jr t9
+        nop
+    }
+
     scope display_: {
         addiu sp,sp,-0x20
         sw ra,0x14(sp)
@@ -246,8 +340,9 @@ scope BombermanSprites {
         lbu t0,0x54(t0)
         bnez t0,_end
         nop
-        jal 0x80013E68 // native root-DObj renderer and camera-aware matrix cache
-        nop
+        li t9,0x80013E68
+        jal draw_pose_
+        or a1,v1,r0
         _end:
         lw ra,0x14(sp)
         jr ra
@@ -283,6 +378,14 @@ scope BombermanSprites {
         li t2,MAGIC
         bne t1,t2,_end
         nop
+        // Leave alternate renderers and an already installed wrapper alone.
+        lw t0,0x2C(s0)
+        li t1,0x800F293C
+        bne t0,t1,_parts
+        nop
+        li t1,fighter_draw_
+        sw t1,0x2C(s0)
+        _parts:
         or s2,r0,r0
         _part:
         li s3,MAGIC

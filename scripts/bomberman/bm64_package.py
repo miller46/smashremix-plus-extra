@@ -57,9 +57,9 @@ def stage_bomb_tilt(source, output):
 
 
 def stage(source, study, output, feedback_source=None, run_turn=False, smash_source=None,
-          recovery_source=None, aerial_source=None, reach_source=None, presentation_audio=None):
+          recovery_source=None, aerial_source=None, reach_source=None, presentation_audio=None, arena=False):
     revision = any((feedback_source, run_turn, smash_source, recovery_source, aerial_source,
-                    reach_source, presentation_audio))
+                    reach_source, presentation_audio, arena))
     original = guard(source) if revision else parent.guard(source)
     movement = read(study / 'profile.json')
     if output.exists() or movement['scene'] != SCENE:
@@ -78,12 +78,18 @@ def stage(source, study, output, feedback_source=None, run_turn=False, smash_sou
         raise ValueError('The reach and throw revision requires the released R15 package')
     if presentation_audio and original['files'][MANIFEST] != R16_MANIFEST:
         raise ValueError('R17 requires the released R16 package')
+    if arena:
+        from scripts.bomberman import bm64_appearance
+        if original['files'][MANIFEST] != bm64_appearance.PARENT:
+            raise ValueError('The arena revision requires R17 Bomberman as carried by R22')
     shutil.copytree(source, output)
     (output / PROFILE).parent.mkdir(exist_ok=True)
     shutil.copyfile(study / 'bomberman-bm64.blend', output / SCENE)
     shutil.copyfile(study / 'profile.json', output / PROFILE)
     inventory = read(source / ANIMATIONS)
     manifest = original['manifest']
+    if arena:
+        bm64_appearance.install(source, study, output, manifest, movement)
     if presentation_audio:
         from scripts.bomberman import presentation
         presentation.stage(source, output, presentation_audio, manifest, R16_MANIFEST)
@@ -168,6 +174,8 @@ def guard(package):
     slots = movement['movement_slots']
     recovery = manifest.get('recovery_revision')
     asset_sha = recovery['asset_sha256'] if recovery else profile['asset_sha256']
+    if 'arena_revision' in manifest:
+        asset_sha = manifest['arena_revision']['asset_sha256']
     if (len(slots) != len(set(slots)) or not set(slots) <= set(inventory['owned'])
             or movement['actions'] != 80 + len(slots) or movement['scene'] != SCENE
             or movement['asset_sha256'] != asset_sha
@@ -219,6 +227,9 @@ def guard(package):
                 or bomb['floor_contact']['support'] != orientation['support']
                 or bomb['tilt']['support'] != orientation['support']):
             raise ValueError('The body tilt or straight wick differs from the matched R14 resource')
+    if 'arena_revision' in manifest:
+        from scripts.bomberman import bm64_appearance
+        bm64_appearance.verify(manifest, movement, expected)
     revised = {}
     if 'reach_revision' in manifest:
         from scripts.bomberman import bm64_grabs, bm64_reach
@@ -316,11 +327,12 @@ if __name__ == '__main__':
     revision.add_argument('--aerial-source', type=Path, help='R15 aerial contact bindings')
     revision.add_argument('--reach-source', type=Path, help='R16 reach and sustained active frames')
     revision.add_argument('--presentation-audio', type=Path, help='R17 name and victory sounds with provenance')
+    revision.add_argument('--arena', action='store_true', help='Stage R23 fitted assets and movement over R17')
     args = parser.parse_args()
     if args.tilt_bomb:
         stage_bomb_tilt(args.source, args.output)
     elif args.study:
         stage(args.source, args.study, args.output, args.feedback_source, args.run_turn, args.smash_source,
-              args.recovery_source, args.aerial_source, args.reach_source, args.presentation_audio)
+              args.recovery_source, args.aerial_source, args.reach_source, args.presentation_audio, args.arena)
     else:
         parser.error('Supply --study for a movement revision or --tilt-bomb for the R14 prop')

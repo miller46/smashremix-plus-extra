@@ -110,12 +110,14 @@ def apply_scene():
     return changed
 
 
-def verify_scene(raw):
+def verify_scene(raw, arena=False):
     """Verify the saved source geometry, vertex color and weighted attachment against the native File."""
     import bpy
     from mathutils import Matrix
-    if sha(raw)!=R13:
-        raise ValueError('Verify the final R13 character File')
+    if arena:
+        from scripts.bomberman.bm64_appearance import CHARACTER
+    if sha(raw)!=(CHARACTER if arena else R13):
+        raise ValueError('Unexpected fighter model for the Jet check')
     A = Matrix(((1,0,0,0),(0,0,-1,0),(0,1,0,0),(0,0,0,1)))
     joint = Matrix.Translation((0,110.5,0))
     rows=[]

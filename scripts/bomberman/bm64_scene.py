@@ -16,7 +16,7 @@ import figatree
 import model_files as MF
 from scripts.bomberman import bm64_motion_v1 as motion
 from scripts.bomberman import bm64_aerials, bm64_package, bm64_recovery, bm64_smashes, jet_visibility, stage_clear
-from scripts.bomberman import bm64_grabs, bm64_reach, bm64_results
+from scripts.bomberman import bm64_grabs, bm64_reach, bm64_results, bm64_appearance, bm64_acting
 from scripts.bomberman import owned_finishing80_v1 as parent
 from scripts.bomberman.author_playtest_feedback_v2 import assets, digest, record, restore_control
 from scripts.bomberman.compatibility import linear_animation
@@ -72,9 +72,9 @@ def key_carrier(space, action, positions):
                 key.interpolation = 'LINEAR'
 
 
-def bake(space, rig, slot, reach=False, results=False):
+def bake(space, rig, slot, reach=False, results=False, arena=False):
     name = 'BOMBERMAN_64_' + slot
-    if (reach or results) and name in bpy.data.actions:
+    if (reach or results or arena) and name in bpy.data.actions:
         # Replace earlier BM64 takes on the same rig, leaving the original 80 intact.
         bpy.data.actions.remove(bpy.data.actions[name])
     action = bpy.data.actions.new(name)
@@ -87,6 +87,8 @@ def bake(space, rig, slot, reach=False, results=False):
         times.update(bm64_grabs.TICKS)
     if results:
         times.update(bm64_results.TICKS)
+    if arena:
+        times['IDLE'] = bm64_acting.IDLE_TICKS
     action['bomberman_ticks'] = times[slot]
     action['bomberman_loop'] = slot in motion.LOOPS or slot in ('CROUCH', 'LOSE')
     space.use(action)
@@ -95,7 +97,9 @@ def bake(space, rig, slot, reach=False, results=False):
     bases = {name: local_basis(space, name) for name in space.bones}
     previous = {}
     authored = {**bm64_smashes.MATRICES, **bm64_recovery.MATRICES, 'TAUNT': stage_clear.matrices}
-    if results:
+    if arena:
+        matrices = bm64_acting.matrices(rig, slot)
+    elif results:
         matrices = bm64_results.MATRICES[slot](rig)
     elif slot in bm64_grabs.TICKS:
         action['bomberman_motion_flags'] = 0x10000001
@@ -150,6 +154,7 @@ def main():
     mode.add_argument('--aerials', action='store_true', help='Author five aerials and the three crouch states over R14')
     mode.add_argument('--reach', action='store_true', help='Extend the R15 strikes, hold and throws')
     mode.add_argument('--results', action='store_true', help='Revise the R16 up aerial and results poses')
+    mode.add_argument('--arena', action='store_true', help='Fit the arena silhouette and animate secondary motion')
     args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:])
     if os.getenv('BLITZ_HEAVY_LOCK_HELD') != '1':
         raise ValueError('Run through heavy_resource.py')
@@ -173,6 +178,8 @@ def main():
         new_slots = [*bm64_reach.TICKS, *bm64_grabs.TICKS]
     elif args.results:
         new_slots = list(bm64_results.TICKS)
+    elif args.arena:
+        new_slots = list(motion.CLIPS)
     jet_character = None
     if new_slots:
         if not args.author:
@@ -185,10 +192,12 @@ def main():
                 expected_parent = bm64_package.R11_MANIFEST
             elif args.recovery:
                 expected_parent = bm64_package.R12_MANIFEST
-            elif args.aerials or args.reach or args.results:
+            elif args.aerials or args.reach or args.results or args.arena:
                 expected_parent = bm64_package.R15_MANIFEST if args.reach else bm64_package.R14_MANIFEST
                 if args.results:
                     expected_parent = bm64_package.R16_MANIFEST
+                if args.arena:
+                    expected_parent = bm64_appearance.PARENT
                 profile = dict(profile, asset_sha256=previous['asset_sha256'])
                 jet_character = (package / 'character.bin').read_bytes()
             if prior['files'][bm64_package.MANIFEST] != expected_parent:
@@ -200,6 +209,12 @@ def main():
             slots = new_slots
             original_scene = parent.SCENE
         space, control = load(package, package / original_scene, args.reference, profile)
+        if args.arena:
+            jet_character, sprites = bm64_appearance.stage(package, fighter)
+            bm64_appearance.apply_scene(fighter, jet_character, sprites, out)
+            profile = dict(profile, asset_sha256=digest(assets(space.arm)))
+            (out / 'character.bin').write_bytes(jet_character)
+            (out / 'sprites.bin').write_bytes(sprites)
         if args.recovery:
             historical = assets(space.arm)
             changed = set(jet_visibility.apply_scene())
@@ -219,7 +234,9 @@ def main():
         else:
             rig = motion.Rig(fighter)
             for slot in new_slots:
-                bake(space, rig, slot, args.reach, args.results)
+                bake(space, rig, slot, args.reach, args.results, args.arena)
+            if args.arena:
+                attach_turn_run_carrier(space, fighter, package)
         restore_control(space, control)
         scene = out / 'bomberman-bm64.blend'
         bpy.ops.wm.save_as_mainfile(filepath=str(scene), check_existing=False)
@@ -232,7 +249,10 @@ def main():
             jet_character = (package / 'character.bin').read_bytes()
     space, control = load(package, scene, args.reference, profile)
     if jet_character is not None:
-        jet_visibility.verify_scene(jet_character)
+        arena = args.arena or 'arena_revision' in bm64_package.read(package / bm64_package.MANIFEST)
+        jet_visibility.verify_scene(jet_character, arena=arena)
+        if arena:
+            bm64_appearance.verify_scene(fighter, jet_character)
     if len(bpy.data.actions) != 80 + len(slots):
         raise ValueError('Incomplete saved action library')
     # Historical combat and special actions replay on the same rig too.

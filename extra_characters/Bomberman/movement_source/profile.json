@@ -1,6 +1,6 @@
 {
   "scene": "movement_source/bomberman-bm64.blend",
-  "scene_sha256": "b73d95ee4531ec359f0e28edf6bead478671b1be3583297f00475481d501bf1c",
+  "scene_sha256": "d4b053eccad03371a3875a763b05dfa22cb202be03953e2a5385d0f89c148677",
   "movement_slots": [
     "IDLE",
     "WALK",
@@ -42,16 +42,16 @@
     "LOSE"
   ],
   "actions": 118,
-  "asset_sha256": "11cf1149a6447f4d3585c3c1e675ac967b72c2b36eb77ff5c84834fdf7849a85",
+  "asset_sha256": "24f77665adcb3a824e7e9f718739f47e0d69a5e17a54c2f96217bdcfb29daadb",
   "clips": {
     "IDLE": {
       "action": "BOMBERMAN_64_IDLE",
-      "frames": 91,
-      "ticks": 90,
+      "frames": 217,
+      "ticks": 216,
       "loop": true,
       "flags": 1,
-      "bytes": 2504,
-      "sha256": "123ede813702240f767f9783179caa6dfee29ba0c910d08926bbc00191b16c23"
+      "bytes": 8212,
+      "sha256": "1fb5b3492a8bdee87aa4071c098f92e47e9ede927f4fa6ecc2f71e1f6e2fbb09"
     },
     "WALK": {
       "action": "BOMBERMAN_64_WALK",
@@ -59,8 +59,8 @@
       "ticks": 64,
       "loop": true,
       "flags": 1,
-      "bytes": 6604,
-      "sha256": "c00a834557af559ba8d4bb2448cc0337a86893344a56e5d706db9fec52ac7fde"
+      "bytes": 6860,
+      "sha256": "cb37868641d1e8e551116e5c22b405f3abe00b1388d3c81ee60d23b6be761235"
     },
     "RUN": {
       "action": "BOMBERMAN_64_RUN",
@@ -68,8 +68,8 @@
       "ticks": 24,
       "loop": true,
       "flags": 1,
-      "bytes": 3648,
-      "sha256": "01b140ebbd9575ee945c66c2b345f3244df690581dfd2f529f035b41c8664a71"
+      "bytes": 3952,
+      "sha256": "d0128031b215802d7729500ac46b5b2f7d781a7b1eb69f4c1e07bdc83c4a982c"
     },
     "DASH": {
       "action": "BOMBERMAN_64_DASH",
@@ -77,8 +77,8 @@
       "ticks": 16,
       "loop": false,
       "flags": 1,
-      "bytes": 2404,
-      "sha256": "cba65d1c3be61fe9a6bff384ec215987170a69c6d96c5e402499a3fe3f6542a9"
+      "bytes": 2588,
+      "sha256": "227b3ceb3557ba50f7583368566dc15ada06f7abc8d0e98dc06d9cd7c5040a7d"
     },
     "BRAKE": {
       "action": "BOMBERMAN_64_BRAKE",
@@ -86,8 +86,8 @@
       "ticks": 16,
       "loop": false,
       "flags": 1,
-      "bytes": 2272,
-      "sha256": "ccba696a454b4f750a245fee5a00d3bfacb71367cff62bacec2534f3234d329e"
+      "bytes": 2500,
+      "sha256": "e949279dc5f232b54b926f3d3fa58a3498e9d17e611135fc0705f849765c7794"
     },
     "TURN": {
       "action": "BOMBERMAN_64_TURN",
@@ -95,8 +95,8 @@
       "ticks": 12,
       "loop": false,
       "flags": 1,
-      "bytes": 1608,
-      "sha256": "4add70dd9c40f8f2875eac69afe61030541071f0e0f228eec13b596cb731ee05"
+      "bytes": 1768,
+      "sha256": "381a85cbe5f7002926d8a063d6558e450186fc875373b6fa2f1b0d68f0899672"
     },
     "RUN_TURN": {
       "action": "BOMBERMAN_64_RUN_TURN",
@@ -104,8 +104,8 @@
       "ticks": 18,
       "loop": false,
       "flags": 1073741825,
-      "bytes": 2516,
-      "sha256": "fdf59388732d9be028c36819987f02a12a8183439f24de83f2dabfad1fac50ce"
+      "bytes": 2752,
+      "sha256": "71d2c25210ea9baf74482fdd6f3be6fefa3425907a889df2af857d99450ece25"
     },
     "JUMP_SQUAT": {
       "action": "BOMBERMAN_64_JUMP_SQUAT",
@@ -113,8 +113,8 @@
       "ticks": 4,
       "loop": false,
       "flags": 1,
-      "bytes": 804,
-      "sha256": "87ce170cbb5e8046982ac48344993ddfe0651e2f026714e6174728e6fd7fcafd"
+      "bytes": 848,
+      "sha256": "74b022e18d40a2dc877bd57c02bfb27b451e5415ec154bb2ee3c6a9f3c98de46"
     },
     "JUMP": {
       "action": "BOMBERMAN_64_JUMP",
@@ -122,8 +122,8 @@
       "ticks": 28,
       "loop": false,
       "flags": 1,
-      "bytes": 3420,
-      "sha256": "10bad93fa7d501c7ac310f169482778dd269212dc20fe65ae9e9216129ee6376"
+      "bytes": 3680,
+      "sha256": "dbc5403bf6ca08e6cb054c31220f067d398027d8171f5439040035e814bdd624"
     },
     "JUMP_AERIAL": {
       "action": "BOMBERMAN_64_JUMP_AERIAL",
@@ -131,8 +131,8 @@
       "ticks": 24,
       "loop": false,
       "flags": 1,
-      "bytes": 2128,
-      "sha256": "304622d4295a66569762d6a1b467afe84dfe0d3a5f9f755d629ecd949239b814"
+      "bytes": 2412,
+      "sha256": "c863a35d12a25998f5d54393ff40ff0dcbc29e8b3ad01da1ce5841cd7253814d"
     },
     "FALL": {
       "action": "BOMBERMAN_64_FALL",
@@ -140,8 +140,8 @@
       "ticks": 30,
       "loop": true,
       "flags": 1,
-      "bytes": 3564,
-      "sha256": "ba3a22a0df6d1b7a7f910bb422ed07e1edc92187f8fceb755f26956e75b0f8cf"
+      "bytes": 3824,
+      "sha256": "18d3eafe0a492502bfd86d52c658a9048c99f009a1a1768ef6a20456ee7c15c5"
     },
     "LAND": {
       "action": "BOMBERMAN_64_LAND",
@@ -149,8 +149,8 @@
       "ticks": 12,
       "loop": false,
       "flags": 1,
-      "bytes": 1540,
-      "sha256": "d956aa5a15d65af905242cc4273692b9418a40e25b33288f39c2cc4ae0895e6f"
+      "bytes": 1732,
+      "sha256": "baf105a6cb527663186c0f687a5b851106226854ca79cd49eeb7747ed528c6a6"
     },
     "TAUNT": {
       "action": "BOMBERMAN_64_TAUNT",
