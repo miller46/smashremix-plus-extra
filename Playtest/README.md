@@ -2,32 +2,44 @@
 
 [Two-player playtest card](../output/pdf/fighter-playtest-card.pdf) | [Fighter polish checklist](../docs/fighter-polish-checklist.md)
 
-**December 18 · Play [R34 — Jack in motion](EXTRA29-20261218R34-JACK-MOTION-SRAM96.z64).** Pick **Jack Skellington 0x65**. On EverDrive-64 PRO choose **SRAM96** and **Start Game / STD**. R34 uses R33’s save layout. If you’re coming from R27, use a separate save.
+**December 19 · Play [R42 — full roster](EXTRA29-20261219R42-NINJAS-SRAM96.z64).** Pick **Scorpion 0x64** and **Sub-Zero 0x67**. On EverDrive-64 PRO use **SRAM96** and **Start Game / STD**. R41 and R42 share a save layout. Keep older saves separate.
 
-**What changed.** Jack keeps moving through long falls and has a distinct descent after aerial Up B. His head leads the running turn. All 57 Jack checks and 81 roster tests passed offline. Landing and turn timing still need a controller check. [R34 qualification](../artifacts/j34/candidate/qualification.json)
+R42 reshapes both fighters’ waists and upper legs and opens up their guards. It passed 81 roster tests and 22 focused checks offline. Jack still sees a gap under the hood and an angular hip crease. On Dream Land, swap sides, take one step and jab. Watch how each fighter settles back into guard.
 
-**On Dream Land, run through center stage, reverse twice and release the stick.** Try a walk-off, then a back jump and a double jump. Compare the ordinary fall with air Up B and let both land. Watch for a stuck pose, sliding boot or abrupt turn.
+[Before and after](../artifacts/n42/view/before-after.png) | [Rotate or hide the arms](../artifacts/n42/view/index.html) | [Check the hip profile](../artifacts/n42/view/profile.png) | [Notes and evidence](../docs/ninjas-r42.md)
 
-[Watch Jack move](../artifacts/j34/review/movement.gif) · [Compare with R33](../artifacts/j34/review/index.html) · [R34 notes](../docs/skellington-r34.md)
+## Separate Scorpion test
+
+**December 19 · [Scorpion sprint test ROM](../artifacts/n46/SCORPION-SPRINT-20261219-SRAM32.z64)** · This build adds only **Scorpion 0x4D** to the base roster. Use **32 KB SRAM** and a separate save from R42. Run several strides each way, reverse and try running A. Watch the tighter arm swing and lower knees. [Compare the runs](../artifacts/n46/view/index.html) · [Test notes](../docs/scorpion-sprint.md)
+
+R42 stays the full-roster pick while the new sprint awaits a match check. Sub-Zero’s [new body study](../docs/ninja-body-study.md) remains offline.
+
+Earlier 32 KB comparisons · [Phase 2 ROM](../artifacts/n45/SCORPION-PHASE2-20261219-SRAM32.z64) · [Motion](../artifacts/n45/view/index.html) · [Phase 2 notes](../docs/scorpion-phase-two.md) · [Phase 1 ROM](../artifacts/n44/SCORPION-PHASE1-20261219-SRAM32.z64) · [Poses](../artifacts/n44/view/index.html) · [Phase 1 notes](../docs/scorpion-phase-one.md)
 
 ## Where work stands
 
-Hold Scorpion and Sub-Zero move testing until their [stance and walk repair](../docs/ninja-stance-walk-plan.md). [R28 knee comparison](../artifacts/ninja-stance-r28/right-knee.png)
-
-Bomberman’s kicked bombs still need a check for slowing down and exploding too soon. Run reversals, throws, select audio and Hyrule Castle visuals also await feedback on this build.
+The [four-player Tag Team loading and Hyrule Castle fixes](../docs/cu-fall-r38.md) still need hardware checks. Check whether Bomberman’s kicked bombs slow and explode too soon. His run reversals, throws and selection audio also await feedback.
 
 | Pass | Last checkpoint | Next stopping point |
 | --- | --- | --- |
-| Scorpion | R28 has the revised specials. His fast walk still reverses the right knee and his slower steps shuffle. | Fix the knee and make each boot take the lead. Check the guard, walk and stop from both sides. |
-| Sub-Zero | His idle locks the knees and both boots line up from the side. | Give him a relaxed guard and a smooth shift of weight into the first step. |
+| Scorpion | The sprint revision keeps the arms closer to the ribs and lowers the knees. | Hold a run, reverse and try running A. Check both directions. |
+| Sub-Zero | R42 carries the same body fit into a slightly shorter guard. | Stand on both sides. Look at the back, wrists and elbows before and after a step. |
 | Bomberman | R29 expands all 15 normal attacks and grab, and adds a new stock icon. | Try running A, forward and back air, a close grab and a long grab against shield. Check both throws and the new icon after a KO. |
-| Cú Chulainn | R32 replaces the shield knock with the Ríastrad. | Check the roar at match volume, both facings and interruption by hit or grab. Irish pronunciation and R31 victory checks are still open. |
+| Cú Chulainn | R38 adds a descending guard and a distinct Up B fall and landing. | Check both descents and the first step after landing. R37 rapid A and up tilt feedback is still welcome. |
 | Jack Skellington | R34 revises 19 movement clips, including both falls and the running turn. | Check a quick reversal, abrupt stop, long fall, air Up B and both landings. R33 eye and interruption checks remain open. [Notes](../docs/skellington-r34.md) |
 
 [Stages for the rest of the roster](../docs/character-finishing-status-20261211.md) · [Playtest priorities](../CHARACTER_PRIORITIES.md)
 
 ## Earlier builds
 
+- [R41](EXTRA29-20261219R41-NINJAS-SRAM96.z64) is the previous build for comparing idle silhouettes. [R41 notes](../docs/ninjas-r41.md)
+- [R40](EXTRA29-20261219R40-NINJAS-SRAM96.z64) is the previous ninja build for comparing arms and posture. [R40 notes](../docs/ninjas-r40.md)
+- [R39](EXTRA29-20261219R39-NINJAS-SRAM96.z64) establishes the ninja guards, forward knee guides and planted walk cycles. [R39 notes](../docs/ninjas-r39.md)
+- [R38](EXTRA29-20261219R38-CU-TAG-CASTLE-SRAM96.z64) revises Cú’s falls, Tag Team allocations and Bomberman’s draw settings. [R38 notes](../docs/cu-fall-r38.md)
+- [R37](EXTRA29-20261219R37-CU-RISING-SPEAR-SRAM96.z64) extended rapid A and added a rising spear up tilt. Jack reported four-player Tag Team and Hyrule Castle problems on hardware. [Notes](../docs/cu-rising-spear-r37.md)
+- [R36](EXTRA29-20261219R36-CU-HERO-LIGHT-SRAM96.z64) introduced the human Ríastrad. Jack reported short bursts during continued A taps and a stiff up tilt. [Notes](../docs/cu-hero-light-r36.md)
+- [R35](EXTRA29-20261218R35-CU-HOUND-SRAM96.z64) repaired the rapid-A crash path, increased neutral B launch and used a wolf form. [R35 notes](../docs/cu-hound-r35.md)
+- [R34](EXTRA29-20261218R34-JACK-MOTION-SRAM96.z64) updated Jack Skellington’s movement. Repeated neutral A with Cú can crash R34. Use R42 to test it. [R34 notes](../docs/skellington-r34.md) · [Crash and repair](../docs/cu-hound-r35.md)
 - [R33](EXTRA29-20261218R33-SKELLINGTON-SRAM96.z64) added Jack’s new look and idle. [R33 notes](../docs/skellington-r33.md)
 
 - [R32](EXTRA29-20261218R32-CU-RIASTRAD-SRAM96.z64) added the Ríastrad and Irish roar. [R32 notes](../docs/cu-riastrad-r32.md)
