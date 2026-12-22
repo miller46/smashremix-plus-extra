@@ -2,35 +2,78 @@
 
 [Two-player playtest card](../output/pdf/fighter-playtest-card.pdf) | [Fighter polish checklist](../docs/fighter-polish-checklist.md)
 
-**December 19 · Play [R42 — full roster](EXTRA29-20261219R42-NINJAS-SRAM96.z64).** Pick **Scorpion 0x64** and **Sub-Zero 0x67**. On EverDrive-64 PRO use **SRAM96** and **Start Game / STD**. R41 and R42 share a save layout. Keep older saves separate.
+**December 21 · Keep [R42 — full roster](EXTRA29-20261219R42-NINJAS-SRAM96.z64).** No need to recopy it. Only the separate ninja test has changed since R42 passed full-roster checks.
 
-R42 reshapes both fighters’ waists and upper legs and opens up their guards. It passed 81 roster tests and 22 focused checks offline. Jack still sees a gap under the hood and an angular hip crease. On Dream Land, swap sides, take one step and jab. Watch how each fighter settles back into guard.
+On EverDrive-64 PRO use **SRAM96** and **Start Game / STD**. R41 and R42 share a save layout. Keep older saves separate.
+
+R42 reshaped both ninjas’ waists and thighs and opened up their guards. Its SHA-256 still matches the [passing receipt](../artifacts/n42/candidate/qualification.json) for 81 roster tests and 22 focused checks offline. The hood gap and angular hip crease remain open.
+
+**Quick match on Dream Land.** Pick **Scorpion 0x64** and **Sub-Zero 0x67**. Swap sides, take one step and jab. Watch how each fighter settles back into guard.
 
 [Before and after](../artifacts/n42/view/before-after.png) | [Rotate or hide the arms](../artifacts/n42/view/index.html) | [Check the hip profile](../artifacts/n42/view/profile.png) | [Notes and evidence](../docs/ninjas-r42.md)
 
-## Separate Scorpion test
+## Optional ninja test · separate 32 KB SRAM save
 
-**December 19 · [Scorpion sprint test ROM](../artifacts/n46/SCORPION-SPRINT-20261219-SRAM32.z64)** · This build adds only **Scorpion 0x4D** to the base roster. Use **32 KB SRAM** and a separate save from R42. Run several strides each way, reverse and try running A. Watch the tighter arm swing and lower knees. [Compare the runs](../artifacts/n46/view/index.html) · [Test notes](../docs/scorpion-sprint.md)
+**December 20 · [Play N56 spear into uppercut](../artifacts/n56/MK-COMBO-20261220-SRAM32.z64)** · Scorpion **0x4D** vs. Sub-Zero **0x4E**. In [ten offline checks](../docs/mk-combo.md), P2 stayed stunned for 28 ticks after Scorpion could move again. As neutral B reels P2 in, flick up and tap A together. Have P2 mash jump. [Contact poses](../artifacts/n56/view/combo.png)
 
-R42 stays the full-roster pick while the new sprint awaits a match check. Sub-Zero’s [new body study](../docs/ninja-body-study.md) remains offline.
-
-Earlier 32 KB comparisons · [Phase 2 ROM](../artifacts/n45/SCORPION-PHASE2-20261219-SRAM32.z64) · [Motion](../artifacts/n45/view/index.html) · [Phase 2 notes](../docs/scorpion-phase-two.md) · [Phase 1 ROM](../artifacts/n44/SCORPION-PHASE1-20261219-SRAM32.z64) · [Poses](../artifacts/n44/view/index.html) · [Phase 1 notes](../docs/scorpion-phase-one.md)
+**Throw crash still open.** Scorpion crashed on a throw after the N53 handoff. The exact ROM and platform are unknown. N56 includes the [N54 throw changes](../docs/mk-ring.md). The next match check is whether both throw directions release cleanly and P2 can escape the spear follow-up.
 
 ## Where work stands
 
 The [four-player Tag Team loading and Hyrule Castle fixes](../docs/cu-fall-r38.md) still need hardware checks. Check whether Bomberman’s kicked bombs slow and explode too soon. His run reversals, throws and selection audio also await feedback.
 
+<details>
+<summary>Fighter checkpoints and next match checks</summary>
+
 | Pass | Last checkpoint | Next stopping point |
 | --- | --- | --- |
-| Scorpion | The sprint revision keeps the arms closer to the ribs and lowers the knees. | Hold a run, reverse and try running A. Check both directions. |
-| Sub-Zero | R42 carries the same body fit into a slightly shorter guard. | Stand on both sides. Look at the back, wrists and elbows before and after a step. |
+| Scorpion | N56 extends the opening after a spear pull. | Delay the uppercut slightly, then try a second spear at close range. |
+| Sub-Zero | N55 added the two-handed ice ball, rising ice uppercut and a longer ground slide. | In N56, try Up B during a fall. Check the low slide from just outside the old range and try to punish a miss. |
 | Bomberman | R29 expands all 15 normal attacks and grab, and adds a new stock icon. | Try running A, forward and back air, a close grab and a long grab against shield. Check both throws and the new icon after a KO. |
 | Cú Chulainn | R38 adds a descending guard and a distinct Up B fall and landing. | Check both descents and the first step after landing. R37 rapid A and up tilt feedback is still welcome. |
 | Jack Skellington | R34 revises 19 movement clips, including both falls and the running turn. | Check a quick reversal, abrupt stop, long fall, air Up B and both landings. R33 eye and interruption checks remain open. [Notes](../docs/skellington-r34.md) |
 
 [Stages for the rest of the roster](../docs/character-finishing-status-20261211.md) · [Playtest priorities](../CHARACTER_PRIORITIES.md)
 
-## Earlier builds
+</details>
+
+<details>
+<summary>Earlier ninja tests and comparisons · 32 KB SRAM</summary>
+
+### Shared Mortal Kombat attacks
+
+**December 20 · [Play N55 specials](../artifacts/n55/MK-ELEMENTS-20261220-SRAM32.z64)** · Pick **Scorpion 0x4D** and **Sub-Zero 0x4E**. Use **32 KB SRAM**. Have P2 mash jump through a spear while P1 taps A on the reel-in. Swap roles. Try the ice ball, slide from farther out and use Up B after falling below the ledge. [Watch N54 and N55](../artifacts/n55/view/attacks.gif) · [Move notes](../docs/mk-elements.md)
+
+**December 20 · [N54 throws and introductions](../artifacts/n54/MK-RING-20261220-SRAM32.z64)** · Pick **Scorpion 0x4D** and **Sub-Zero 0x4E**. Use **32 KB SRAM** and a save separate from R42. Confirm each fighter and listen for the name. Start with Scorpion, grab and hold, then throw each way. Miss, taunt, swap fighters and repeat. [Compare](../artifacts/n54/view/index.html) · [Watch](../artifacts/n54/view/attacks.gif) · [Notes](../docs/mk-ring.md)
+
+**Crash reported after the N53 handoff.** Scorpion crashed during a throw. The exact file and platform are unconfirmed.
+
+**December 19 · [N53 landings, falls and Sub-Zero’s run](../artifacts/n53/MK-FLOW-20261219-SRAM32.z64)** · Pick **Scorpion 0x4D** and **Sub-Zero 0x4E**. Use **32 KB SRAM** with a save separate from R42. Land with the Up Air boot still high, then repeat as it retracts. Try all five aerials on both fighters. Compare the run into a knee and the drop after Up B. [Watch](../artifacts/n53/view/attacks.gif) · [Compare with N52](../artifacts/n53/view/index.html) · [Notes](../docs/mk-flow.md)
+
+**December 19 · [Back Air and Down Air ROM](../artifacts/n52/MK-REAR-AIR-20261219-SRAM32.z64)** · Pick **Scorpion 0x4D** and **Sub-Zero 0x4E**. Use **32 KB SRAM** with a save separate from R42. Jump past the other player and kick back. Try the hammer fist just before touching down and repeat with a Z-cancel. [Full speed](../artifacts/n52/view/attacks.gif) · [Compare with N51](../artifacts/n52/view/index.html) · [Move notes](../docs/mk-rear-air.md)
+
+**December 19 · [Tilts and dash knee ROM](../artifacts/n51/MK-TILTS-20261219-SRAM32.z64)** · Pick **Scorpion 0x4D** and **Sub-Zero 0x4E**. Use **32 KB SRAM** with a save separate from R42. Try the three standing kicks, elbow and low poke. Dash into a knee, then miss and turn around. [Full speed](../artifacts/n51/view/attacks.gif) · [Compare with N50](../artifacts/n51/view/index.html) · [Move notes](../docs/mk-tilts.md)
+
+**December 19 · [Jump attack test ROM](../artifacts/n50/MK-AERIALS-20261219-SRAM32.z64)** · Pick **Scorpion 0x4D** and **Sub-Zero 0x4E**. Use **32 KB SRAM** with a separate save from R42. Double jump backward, then try Forward Air mid-tuck. Check Neutral Air on a short hop and Up Air under a platform. [Full speed](../artifacts/n50/view/attacks.gif) · [Compare N49 and N50](../artifacts/n50/view/index.html) · [Plan and checks](../docs/mk-air-plan.md)
+
+**December 19 · [High punch and uppercut ROM](../artifacts/n49/MK-PUNCHES-20261219-SRAM32.z64)** · Pick **Scorpion 0x4D** and **Sub-Zero 0x4E**. Use **32 KB SRAM** and a separate save. Hold A, release on either hand, then compare quick and charged Up Smashes. [Full speed](../artifacts/n49/view/attacks.gif) · [Compare with the last build in silhouette](../artifacts/n49/view/index.html) · [Test notes](../docs/mk-punches.md)
+
+**December 19 · [Two-player attack test ROM](../artifacts/n48/MK-ATTACKS-20261219-SRAM32.z64)** · Pick **Scorpion 0x4D** and **Sub-Zero 0x4E**. Use **32 KB SRAM** with a separate save. Tap A, hold A and release. Try the Up Smash uppercut, Down Smash sweep from both sides and Forward Smash roundhouse. [Full speed](../artifacts/n48/view/attacks.gif) · [Compare and scrub](../artifacts/n48/view/index.html) · [Test notes](../docs/mk-attacks.md)
+
+### Separate Scorpion tests
+
+**December 19 · [Scorpion guard and descent test ROM](../artifacts/n47/SCORPION-GUARD-20261219-SRAM32.z64)** · Pick **Scorpion 0x4D**. Use **32 KB SRAM** and a separate save from R42. Walk slowly, speed up, release to idle and repeat facing the other way. Jump, double jump and use Up B above a platform. [Compare the motion](../artifacts/n47/view/index.html) · [Test notes](../docs/scorpion-guard.md)
+
+**December 19 · [Scorpion sprint test ROM](../artifacts/n46/SCORPION-SPRINT-20261219-SRAM32.z64)** · This build adds only **Scorpion 0x4D** to the base roster. Use **32 KB SRAM** and a separate save from R42. Run several strides each way, reverse and try running A. Watch the tighter arm swing and lower knees. [Compare the runs](../artifacts/n46/view/index.html) · [Test notes](../docs/scorpion-sprint.md)
+
+[Sub-Zero’s offline body study](../docs/ninja-body-study.md)
+
+Earlier 32 KB comparisons · [Phase 2 ROM](../artifacts/n45/SCORPION-PHASE2-20261219-SRAM32.z64) · [Motion](../artifacts/n45/view/index.html) · [Phase 2 notes](../docs/scorpion-phase-two.md) · [Phase 1 ROM](../artifacts/n44/SCORPION-PHASE1-20261219-SRAM32.z64) · [Poses](../artifacts/n44/view/index.html) · [Phase 1 notes](../docs/scorpion-phase-one.md)
+
+</details>
+
+<details>
+<summary>Earlier full-roster builds and crash reports</summary>
 
 - [R41](EXTRA29-20261219R41-NINJAS-SRAM96.z64) is the previous build for comparing idle silhouettes. [R41 notes](../docs/ninjas-r41.md)
 - [R40](EXTRA29-20261219R40-NINJAS-SRAM96.z64) is the previous ninja build for comparing arms and posture. [R40 notes](../docs/ninjas-r40.md)
@@ -62,3 +105,5 @@ The [four-player Tag Team loading and Hyrule Castle fixes](../docs/cu-fall-r38.m
 - [R16](EXTRA29-20261216R16-BOMBERMAN-SRAM96.z64) changed Bomberman’s [reach and throws](../docs/bomberman-reach-and-throws-20261216.md).
 
 **Older crash reports.** Bomberman can crash R9 when reversing a run and R7 when stopping. R11 passed the reversal test. The archived December 7 v10 can overflow on character select. [Reversal and allocation checks](../docs/bomberman-stage-clear-20261215.md) · [R7 crash and R8 repair](../docs/bomberman-followup-20261213.md)
+
+</details>
