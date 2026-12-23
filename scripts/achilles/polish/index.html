@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Achilles · Αχιλλέας</title>
+<style>
+:root{color-scheme:dark;--gold:#ffd385;--line:#45546a;--muted:#b5c7da}
+*{box-sizing:border-box}
+body{background:#101928;color:#fff2d7;margin:0;font:15px/1.5 "Segoe UI",sans-serif}
+main{max-width:1000px;margin:auto;padding:24px}
+header,footer,.controls,nav,.name,.switches{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+h1{font:normal 45px/1.15 Cambria,Georgia,serif;margin:0}
+#face{width:68px;height:68px;image-rendering:pixelated;border:2px solid #fcbd60}
+small,.upper{text-transform:uppercase;font-weight:600;color:var(--gold);font-size:12px;letter-spacing:.14em}
+.name{gap:16px}
+button,select{font:600 14px/1.4 "Segoe UI",sans-serif;border-radius:6px;border:1px solid var(--line);background:#1c2c42;padding:10px 15px;color:inherit;cursor:pointer}
+button:hover,select:hover{border-color:var(--gold)}
+button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#324561}
+#lock{font-size:17px;color:#201910;background:var(--gold);border-color:var(--gold);padding:11px 25px}
+nav{margin:20px 0 12px;display:grid;grid-template-columns:repeat(6,1fr)}
+#arena{border:1px solid var(--line);background:radial-gradient(ellipse at center,#354e68,#18283d 75%);border-radius:12px 12px 0 0;position:relative;isolation:isolate;overflow:hidden}
+canvas{width:100%;height:clamp(365px,52vh,560px);display:block;cursor:grab;touch-action:none}
+#crest{position:absolute;top:3%;right:3%;opacity:.35;width:12%;mix-blend-mode:screen;pointer-events:none}
+#text{position:absolute;left:3%;top:5%;pointer-events:none}
+#greek{display:block;font:normal 30px Cambria,serif}
+#pose{color:var(--gold);letter-spacing:.12em;text-transform:uppercase;font-weight:600;font-size:12px}
+.controls{background:#152337;border:1px solid var(--line);border-top:none;border-radius:0 0 12px 12px;padding:10px 14px}
+#scrub{flex:1;min-width:80px}
+#play{min-width:76px}
+output{font:14px Consolas,monospace;color:var(--muted);min-width:62px}
+input{accent-color:var(--gold);cursor:pointer}
+footer{margin-top:14px}
+label{display:flex;align-items:center;gap:5px}
+p{color:var(--muted);margin:10px 0}
+#stock{image-rendering:pixelated;width:24px}
+#hud{width:34px;mix-blend-mode:screen}
+@media(max-width:700px){
+main{padding:12px}h1{font-size:34px}#face{width:56px;height:56px}small{font-size:10px}
+#lock{width:100%;padding:9px}nav{grid-template-columns:repeat(3,1fr);gap:6px;margin:11px 0}
+button,select{font-size:13px;padding:7px 9px}
+canvas{height:338px}#text{top:3%}#greek{font-size:21px}#pose{font-size:10px}
+#scrub{order:-1;flex-basis:100%}#counter{margin-left:auto}#crest{width:16%}
+}
+</style>
+<main>
+<header>
+<div class="name"><img id="face" alt="Achilles" src="@@portrait@@"><div><h1>Achilles</h1><small>A08 · Name call and poses</small></div></div>
+<button id="lock">▶ Select Achilles</button>
+</header>
+<nav aria-label="Preview motion"></nav>
+<div id="arena">
+<canvas aria-label="Achilles, drag to rotate"></canvas>
+<div id="text"><span id="greek" lang="el">Αχιλλέας</span><span id="pose"></span></div>
+<img id="crest" src="@@series_logo@@" alt="">
+</div>
+<div class="controls">
+<button id="play">Pause</button><button id="back">−1</button><button id="next">+1</button>
+<input type="range" id="scrub" min="0" aria-label="Frame" step="1">
+<output id="counter"></output>
+<select id="rate" aria-label="Speed"><option value="1">1× speed</option><option value="0.5">½ speed</option></select>
+</div>
+<footer>
+<div class="switches"><button id="hear">▶ Name only</button>
+<button id="front">Front</button><button id="side">Side</button></div>
+<div class="switches"><img id="stock" src="@@stock_icon_0@@" alt="Stock"><img id="hud" src="@@hud@@" alt="Winged spear emblem">
+<label><input id="mute" type="checkbox">Mute</label></div>
+</footer>
+<p>Select Achilles or play a win to hear the name from the ROM. Drag to turn the model. The recording stays at its original speed. Game music, reverb and the in-game camera are absent from this preview.</p>
+<audio id="voice" preload="auto" src="@@call@@"></audio>
+</main>
+<script>
+/*RASTER*/
+const actor=/*ACTOR*/;
+const $=q=>document.querySelector(q),canvas=$('canvas'),g=canvas.getContext('2d'),voice=$('#voice');
+const layer=document.createElement('canvas'),b=layer.getContext('2d');
+const portrait=$('#face').src,flash='@@portrait_flash@@';
+const labels={IDLE:'Guard',SELECTED:'Select',WIN_1:'Win I',WIN_2:'Win II',WIN_3:'Win III',LOSS:'Defeat'};
+const initial={IDLE:-17,SELECTED:-14,WIN_1:-36,WIN_2:25,WIN_3:-12,LOSS:-14};
+let move='IDLE',t=0,playing=true,angle=initial.IDLE,drag=null,phase=0,last=performance.now();
+function paint(ctx,key,f,a,w,h){
+ const scale=Math.min(.81*h/({IDLE:900,SELECTED:1040,LOSS:915,WIN_1:1130,WIN_2:1080,WIN_3:1170}[key]),
+   w/(key==='WIN_2'?1550:1170));
+ const ground=.922*h,offset=45*Math.sin(a*Math.PI/180);
+ if(layer.width!==w||layer.height!==h){layer.width=w;layer.height=h}
+ b.putImageData(new ImageData(draw(actor,{slot:key+f,angle:a,elevation:0,width:w,height:h,scale,ground,offset}),w,h),0,0);
+ ctx.clearRect(0,0,w,h);
+ ctx.fillStyle='#06101c80';ctx.beginPath();ctx.ellipse(w/2+offset*scale,ground,scale*242,scale*23,0,0,7);ctx.fill();
+ ctx.fillStyle='#96abb955';ctx.fillRect(0,ground,w,1);ctx.drawImage(layer,0,0);
+}
+function render(){
+ $('#scrub').value=t;$('#counter').value=t+' / '+actor.lengths[move];
+ const src=move==='SELECTED'&&t>14&&t<26?flash:portrait;
+ if($('#face').src!==src)$('#face').src=src;
+ paint(g,move,t,angle,canvas.width,canvas.height);
+}
+function resize(){
+ const d=Math.min(1.5,1330/canvas.clientWidth);
+ canvas.width=Math.round(canvas.clientWidth*d);canvas.height=Math.round(canvas.clientHeight*d);
+ render();
+}
+function play(on){last=performance.now();phase=0;playing=on;$('#play').textContent=on?'Pause':'Play'}
+function ring(){
+ voice.currentTime=0;
+ if(!$('#mute').checked)voice.play().catch(e=>{if(e.name!=='AbortError')$('#pose').textContent='Click Name only to play audio'});
+}
+function select(key,sound=true){
+ move=key;t=0;angle=initial[key];voice.pause();
+ $('#scrub').max=actor.lengths[key];
+ $('#pose').textContent=labels[key];
+ for(const b of $('nav').children)b.setAttribute('aria-pressed',b.dataset.k===key);
+ if(sound&&(key==='SELECTED'||key.startsWith('WIN_')))ring();
+ play(true);render();
+}
+for(const [k,label] of Object.entries(labels)){
+ const btn=document.createElement('button');btn.dataset.k=k;btn.textContent=label;
+ btn.onclick=()=>select(k);$('nav').append(btn);
+}
+function seek(n){play(false);voice.pause();t=Math.max(0,Math.min(n,actor.lengths[move]));render()}
+$('#lock').onclick=()=>select('SELECTED');
+$('#hear').onclick=()=>{$('#mute').checked=false;ring()};
+$('#mute').onchange=()=>{if($('#mute').checked)voice.pause()};
+$('#play').onclick=()=>{if(!playing&&t===actor.lengths[move])select(move);else{if(playing)voice.pause();play(!playing)}};
+$('#back').onclick=()=>seek(t-1);$('#next').onclick=()=>seek(t+1);
+$('#front').onclick=()=>{angle=0;render()};$('#side').onclick=()=>{angle=-75;render()};
+$('#scrub').oninput=()=>seek(+$('#scrub').value);
+canvas.onpointerdown=e=>{drag=[e.clientX,angle];canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(drag){angle=drag[1]+(e.clientX-drag[0])*.47;render()}};
+canvas.onlostpointercapture=()=>drag=null;
+function update(now){
+ if(playing){
+  phase+=.06*Math.max(0,Math.min(150,now-last))*Number($('#rate').value);
+  if(phase>=1){
+   t+=Math.floor(phase);phase%=1;
+   if(t>=actor.lengths[move]){
+    if(move==='IDLE'||move==='LOSS')t%=actor.lengths[move];
+    else{t=actor.lengths[move];play(false)}
+   }
+   render();
+  }
+ }
+ last=now;requestAnimationFrame(update);
+}
+resize();select('IDLE',false);if(matchMedia('(prefers-reduced-motion:reduce)').matches)play(false);
+window.onresize=resize;requestAnimationFrame(update);
+</script></html>

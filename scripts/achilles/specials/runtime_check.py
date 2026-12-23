@@ -10,8 +10,8 @@ from scripts.build_bomberman_motion29 import inventory,digest
 from install import events
 
 # Also exercise the same special callbacks in later scoped builds.
-if any(f'--{k}' in sys.argv for k in ('ground','air','throws','fury')):
-    OUT=check.OUT=OUT.parent/('fury' if '--fury' in sys.argv else 'throws' if '--throws' in sys.argv else 'air' if '--air' in sys.argv else 'ground')
+if any(f'--{k}' in sys.argv for k in ('ground','air','throws','fury','polish')):
+    OUT=check.OUT=OUT.parent/('polish' if '--polish' in sys.argv else 'fury' if '--fury' in sys.argv else 'throws' if '--throws' in sys.argv else 'air' if '--air' in sys.argv else 'ground')
     check.WORK=OUT/'workspace'
     DEST=check.DEST=check.WORK/'extra_characters/Achilles'
     check.info=check.read(DEST/'source-manifest.json')
