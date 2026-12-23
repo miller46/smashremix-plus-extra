@@ -1,16 +1,16 @@
 {
   "schema": "drmundo-animation-sources-v2",
   "gameplay": {
-    "mode": "63 owned clips and 159 retained resources. Manual match review pending.",
+    "mode": "67 owned clips and 159 retained resources. Manual match review pending.",
     "custom_action_overrides": {
       "Neutral B ground/air": "Infected Cleaver. Separate planted and airborne throws, release 14, end 46, 12-tick spin, independent empty grip.",
       "Down B ground/air": "Burning Agony. Toggle on tick 7. Three orbiting fires, self damage, normal movement after tick 22.",
       "Idle": "144 ticks. Two breaths, glance at the cleaver, lagging wrist.",
       "Up B ground/air": "Code Purple. Chest thump, steerable launch on 7, rising hit 8 through 17, 32-tick scrambling fall and heavy landing.",
-      "A jabs/tilts": "Original finite left punch/cleaver jab chain, three forward heights/up/down cleaver tilts; common native callbacks; no recovered League motion/timing claim",
-      "smashes/aerials/landings": "Original physical cleaver smashes, rear fist and belly/cleaver aerials, finite own landings; native optional charge/autocancel; no heal/armor/source-game motion claim",
+      "A jabs/tilts": "Left palm to cleaver on 14. Five aimed checks, overhead hook, low sweep back to crouch.",
+      "smashes/aerials/landings": "Five butcher chops, rising heave and two-sided slam with a late backhand. Optional charge. Existing aerials and landings.",
       "Grab/Pull/ForwardThrow/BackThrow": "Original physical free-left-palm search/hold/shove/back toss; right cleaver preserved; native29 upright victim basis with measured unscaled left10 local point; native A8 sentinel retains terminal Pull; no pre-release damage/source-game motion claim",
-      "Dash Attack": "Original physical classic cleaver/shoulder dash;40ticks/contact9..16; original native TransN/callbacks/AV clocks retained; no armor/heal/magic/source-game animation claim",
+      "Dash Attack": "Shoulder and braced steel on 9 to 16. Original native carry and callbacks.",
       "Major ground movement": "Original walks, staggered run, turning and braking, three crouch actions. Keep native movement and events.",
       "Major air movement": "Shared jump squat, four jumps, two falling loops, light and heavy landing. Preserve hidden root programs.",
       "Taunt": "Original quiet classic-Mundo free-left boast/head acknowledgment; finite60ticks, exact ownedIdle endpoints, native callbacks/physics retained; no League animation or authentic voice claim"
@@ -505,6 +505,22 @@
     },
     "CROUCH_END": {
       "action": "DRMUNDO_CROUCH_END",
+      "loop": false
+    },
+    "FTILT_MID_HIGH": {
+      "action": "DRMUNDO_FTILT_MID_HIGH",
+      "loop": false
+    },
+    "FTILT_MID_LOW": {
+      "action": "DRMUNDO_FTILT_MID_LOW",
+      "loop": false
+    },
+    "FSMASH_MID_HIGH": {
+      "action": "DRMUNDO_FSMASH_MID_HIGH",
+      "loop": false
+    },
+    "FSMASH_MID_LOW": {
+      "action": "DRMUNDO_FSMASH_MID_LOW",
       "loop": false
     }
   },

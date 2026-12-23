@@ -282,6 +282,11 @@ minor movement/recovery refinements. Preserve what is working.
 
 ## Dr. Mundo
 
+**December 23 · [Mundo M06](docs/drmundo-ground.md)** covers both jabs, dash A,
+all five angles of forward tilt and forward smash, and both vertical pairs.
+Check the low sweep against Kirby, both sides of down smash, sound at impact
+and control after a miss. Next are the aerials and landing animations.
+
 **December 23 · [Mundo M05](docs/drmundo-movement.md)** covers idle, the
 three walks, dash and run, braking, both turns, crouch, the jump family,
 three falls and their landings. Check the two feet through a reversal and

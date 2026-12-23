@@ -1,4 +1,4 @@
-"""Read-only re-export of special and movement actions and held-blade mask."""
+"""Read-only re-export of the installed actions and held-blade mask."""
 from pathlib import Path
 import sys,json,os,bpy
 from mathutils import Matrix
@@ -28,6 +28,10 @@ if 'movement' in manifest:
     ref=evidence(pkg)
     assert set(manifest['movement']['actions'])==set(SLOTS)
     checks.update({s:manifest['animations'][s] for s in SLOTS})
+if 'ground' in manifest:
+    from scripts.drmundo.ground.casebook import SLOTS as strikes,pack
+    assert set(manifest['ground']['actions'])==set(strikes)
+    checks.update({s:manifest['animations'][s] for s in strikes})
 for slot,info in checks.items():
     binding=bindings[slot]
     action=bpy.data.actions[binding['action']]
@@ -36,5 +40,8 @@ for slot,info in checks.items():
     if 'movement' in manifest and slot in MIXED:
         assert data.hex()==manifest['air_body_animation_hex'][slot]
         data=packed(slot,data,ref)
+    if slot=='DASH_ATTACK':
+        assert data.hex()==manifest['dash_body_animation_hex']
+        data=pack(data,manifest)
     assert data==(pkg/'animations'/(slot+'.bin')).read_bytes(),slot
     print(slot,'saved source matches',len(data))

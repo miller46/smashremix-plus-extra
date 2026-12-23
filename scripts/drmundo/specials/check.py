@@ -137,6 +137,9 @@ def check():
             (folder/'cleaver.json').write_text(json.dumps(ctor,indent=2))
     files={k:int(v,16) for k,v in re.findall(r'constant (\w+)\(0x([a-fA-F0-9]+)\)',(folder/'File.asm').read_text())}
     bindings=json.loads((PKG/'animation_sources.json').read_bytes())['bindings']
+    if 'ground' in json.loads((PKG/'source-manifest.json').read_bytes()):
+        from scripts.drmundo.ground.verify import verify_ground
+        verify_ground(folder,PKG,image,L,files,kind,WORK/'build/extra_characters/DrMundo')
     for slot in bindings:
         fid=files['DRMUNDO_ANIM_'+slot]
         assert bytes(table[fid].extract('data'))==(PKG/'animations'/(slot+'.bin')).read_bytes(),slot

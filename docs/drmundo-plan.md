@@ -1,7 +1,10 @@
 # Dr. Mundo · From the cleaver throw to the next round
 
+**December 23 · [M06 ground attacks](drmundo-ground.md)** includes M05 movement and M04 specials.
+[Compare all 17 attacks](../artifacts/drmundo/ground/M06/index.html) with sound and contact circles. Next are aerials and their landings.
+
 **December 23 · [M05 movement](drmundo-movement.md)** includes the M04 specials.
-[Compare the two builds](../artifacts/drmundo/movement/M05/index.html) from idle through turns, jumps, falls and landings. Ground A is next.
+[Compare the two builds](../artifacts/drmundo/movement/M05/index.html) from idle through turns, jumps, falls and landings.
 
 December 23, 2026 · [R43 full roster](../Playtest/EXTRA29-20261222R43-BORIS-SRAM96.z64) · [Current moves](../extra_characters/DrMundo/animation_sources.json) · [Playtest notes](../CHARACTER_PRIORITIES.md#dr-mundo)
 

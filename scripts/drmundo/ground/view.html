@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Mundo • Ground attacks</title>
+<style>
+:root{color-scheme:dark;--green:#c5ff8f;--pale:#c2bbcF;--panel:#242033}
+*{box-sizing:border-box}
+body{background:#11101a;margin:0;color:#f6f5ff;font:16px/1.48 "Segoe UI",system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:2.1vh 24px}
+h1{font:900 clamp(30px,5vw,54px)/1 'Arial Black',sans-serif;letter-spacing:-.05em;margin:13px 0 20px}
+.row,nav,header,footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+header,footer,.spread{justify-content:space-between}
+header,output,figcaption,label{font:600 13px/1.4 Consolas,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--pale)}
+em{font-style:normal;color:var(--green)}
+button,select{font:600 14px/1.45 'Segoe UI',sans-serif;border-radius:7px;border:1px solid #453d5c;background:var(--panel);color:inherit;padding:8px 14px;cursor:pointer}
+button:hover,select:hover{border-color:#caafff}
+button[aria-pressed=true],#play{color:#141423;background:var(--green);border-color:transparent}
+section{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0;align-items:center}
+figure{margin:0;min-width:0;background:radial-gradient(ellipse at 50% 62%,#3a344c,#211e31);border-radius:11px;position:relative;overflow:hidden}
+figcaption{position:absolute;display:flex;justify-content:space-between;inset:12px 14px auto}
+canvas{display:block;width:100%;height:auto}#boxes[aria-pressed=true],#audio[aria-pressed=true]{background:#c5ff8f;color:#16141c}
+input{flex:1;cursor:pointer;accent-color:var(--green);min-width:80px}
+output{min-width:75px}
+h2{font-size:22px;margin:20px 0 3px}
+p{margin:0 0 14px;color:#d5cfe4}
+#chapters button{font-size:13px;padding:6px 11px;color:#e1cbff}
+footer{border-top:1px solid #38334a;color:var(--pale);margin-top:20px;padding-top:14px;font-size:14px}
+label{display:flex;align-items:center;gap:8px}
+@media(max-width:680px){main{padding:16px 10px}section{gap:4px}figure{border-radius:6px}figcaption{inset:6px 8px auto;font-size:10px}header{font-size:11px}.row,nav{gap:5px}button,select{font-size:13px;padding:7px 9px}input{order:5;flex-basis:100%}figcaption span{display:none}h2{font-size:19px}}
+</style>
+<main>
+<header><em>Dr. Mundo &nbsp; / &nbsp; Ground attacks</em><span>M05 &nbsp; → &nbsp; M06</span></header>
+<h1>Walk-ins welcome</h1>
+<nav id="cuts"></nav>
+<section>
+<figure><figcaption>M05 <span>Previous</span></figcaption><canvas></canvas></figure>
+<figure><figcaption><em>M06</em><span id="phase"></span></figcaption><canvas></canvas></figure>
+</section>
+<div class="row spread">
+<div class="row"><button id="play">Pause</button><button id="prev" aria-label="Previous frame">−1</button><button id="next" aria-label="Next frame">+1</button></div>
+<input type="range" value="0" min="0" aria-label="Timeline" id="scrub">
+<output></output>
+<select aria-label="Speed" id="rate"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select>
+<select aria-label="Camera" id="view"><option value="-85">Right</option><option value="85">Left</option><option value="-40">¾ view</option><option value="0">Front</option></select>
+<button id="audio" aria-pressed="false">Sound off</button>
+<button id="boxes" aria-pressed="false">Contact</button>
+<button id="scale">Match scale</button>
+</div>
+<h2></h2>
+<p></p>
+<div class="row" id="chapters"></div>
+<footer>Offline replay at equal scale. Contact circles show the projected strike volumes. Sound plays the custom M06 cues. Dash travel, target response, game effects and the live mix need a match. Space pauses and arrows step.</footer>
+</main><script>
+/* RASTER */
+const actor=/* ACTOR */
+const idle=['IDLE',16],crouch=['CROUCH_IDLE',14]
+const angles=(s,n,hold=0)=>['HIGH','MID_HIGH','','MID_LOW','LOW'].flatMap(a=>[[s+(a?'_'+a:''),n,hold],idle])
+const cuts=[
+ ['Jab','Say ah','A quick left checks the patient. A second A at the first opening brings the cleaver across. The solo jab is last.',idle,['JAB_1',14],['JAB_2',32],idle,['JAB_1',24],idle],
+ ['Dash','Make way','Two strides into a shoulder check. He braces the blade, skids and catches his balance. The camera follows him.',['DASH',16],['RUN',40],['DASH_ATTACK',40],idle],
+ ['Forward tilt','Check the reflexes','From chin to knees, with a different wrist and shoulder line for each angle.',idle,...angles('FTILT',34)],
+ ['Up tilt','Where did patient go?','He flips the blade up past his ear and cranes his neck to follow it.',idle,['UTILT',36],idle],
+ ['Down tilt','Ankle exam','Watch him hook low across the floor, then settle back into a crouch.',crouch,['DTILT',32],crouch,['CROUCH_END',10],idle],
+ ['Forward smash','Major operation','Mundo points with his left, swings from behind his head and yanks the cleaver back. Five heights, without a charge.',idle,...angles('FSMASH',48)],
+ ['Up smash','A second opinion','Crouch over the handle, heave up to full extension and look around for the patient.',idle,['USMASH',44],idle],
+ ['Down smash','Two patients','He slams the blade in front, glances over his shoulder and swats behind with his empty hand.',idle,['DSMASH',54],idle],
+ ['Charge','Hold still','A short example hold at each optional charge point, then release. The blade flash and dust play in the game.',idle,['FSMASH',48,32],idle,['USMASH',44,32],idle,['DSMASH',54,32],idle],
+ ['Late jab','One more test','Compare a delayed second tap with full recovery and a new jab.',idle,['JAB_1',20],['JAB_2',32],idle,['JAB_1',24],['JAB_1',14],['JAB_2',32],idle]
+]
+const $=s=>document.querySelector(s), cvs=[...document.querySelectorAll('canvas')]
+const W=400,H=315,ground=292
+for(const c of cvs){c.width=W;c.height=H}
+const names={JAB_1:'Palm',JAB_2:'Backhand',FTILT:'Level',FSMASH:'Level',DTILT:'Sweep',UTILT:'Hook',USMASH:'Heave',DSMASH:'Double',CROUCH_IDLE:'Crouch',CROUCH_END:'Rise'}
+const pretty=s=>names[s]||s.replace(/^F(TILT|SMASH)_/,'').replaceAll('_',' ').toLowerCase().replace(/^./,a=>a.toUpperCase())
+const sounds={},cache=new Map()
+let seq=[],index=0,t=0,clock=0,last=0,playing=true,small=false,show=false,audio=false,ac
+async function unlock(){
+  if(ac){await ac.resume();return}
+  ac=new AudioContext()
+  await ac.resume()
+  for(const [name,src] of Object.entries(actor.sounds)){
+    const bytes=Uint8Array.from(atob(src),v=>v.charCodeAt(0))
+    sounds[name]=await ac.decodeAudioData(bytes.buffer)
+  }
+}
+function playCue(frame){
+  if(!audio||frame.hold)return
+  for(const c of actor.routes[frame.slot]?.cues||[]){
+    if(c[0]!==frame.k||c[1]!=='sound'||!sounds[c[2]])continue
+    const node=ac.createBufferSource()
+    node.buffer=sounds[c[2]]
+    node.connect(ac.destination)
+    node.start()
+  }
+}
+function button(id,label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;$(id).appendChild(b)}
+function toggle(v){playing=v;last=0;$('#play').textContent=v?'Pause':'Play'}
+function seek(k){toggle(false);clock=t=Math.max(0,Math.min(k,seq.length-1));paint()}
+function select(j){
+  index=j;clock=last=t=0;seq=[];cache.clear()
+  const [title,hint,desc,...steps]=cuts[j]
+  $('h2').textContent=hint;$('p').textContent=desc
+  ;[...$('#cuts').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===j))
+  $('#chapters').replaceChildren()
+  for(let [slot,len,delay] of steps){
+    const start=seq.length,route=actor.routes[slot]
+    if(route){
+      button('#chapters',pretty(slot)+' · hit',()=>seek(start+route.marks.HIT_ON+(delay||0)))
+      if(slot==='DSMASH')button('#chapters','Backhand',()=>seek(start+32+(delay||0)))
+      if(delay)button('#chapters','Hold',()=>seek(start+route.marks.CHARGE_READY+1))
+    }
+    for(let k=0;k<len;k++){
+      seq.push({slot,k})
+      if(delay&&k===route.marks.CHARGE_READY)for(let h=0;h<delay;h++)seq.push({slot,k,hold:true})
+    }
+  }
+  $('#scrub').max=seq.length-1;paint()
+}
+function get(frame,base){
+  const {slot}=frame
+  let k=slot==='RUN'?frame.k%20:frame.k
+  const angle=Number($('#view').value),scale=small ? .104 : .193
+  const key=[slot,k,base].join('/')
+  if(!cache.has(key)){
+    const cfg={slot,t:k,base,W,H,angle,scale,center:0,ground}
+    cache.set(key,new ImageData(draw(actor,cfg),W,H))
+  }
+  return [cache.get(key),angle,scale]
+}
+function paint(){
+  const frame=seq[t], {slot,k}=frame
+  const r=actor.routes[slot]
+  const hits=r?.hits.filter(b=>k>=b.t&&k<r.clears.find(clear=>clear>b.t))||[]
+  cvs.forEach((canvas,j)=>{
+    const ctx=canvas.getContext('2d'),[im,angle,scale]=get(frame,j===0)
+    ctx.putImageData(im,0,0)
+    ctx.fillStyle='#837895';ctx.fillRect(0,ground,W,1)
+    const theta=angle*Math.PI/180
+    if(show)for(const b of hits){
+      const f=actor.motion[(j?'new':'old')+slot][k][b.joint-4]
+      const [x,y,z]=f.map(row=>row[3]+b.center.reduce((sum,v,i)=>sum+v*row[i],0))
+      ctx.beginPath()
+      ctx.arc(W/2+(x*Math.cos(theta)-z*Math.sin(theta))*scale,ground-y*scale,b.radius*scale,0,Math.PI*2)
+      ctx.strokeStyle='#ffe388';ctx.fillStyle='#ffbb4c33';ctx.fill();ctx.stroke()
+    }
+    if(hits.length){ctx.fillStyle='#c5ff8f';ctx.fillRect(0,H-5,W,5)}
+  })
+  $('#phase').textContent=(hits.length?'Hit '+hits.map(b=>b.damage+'%').join(' / '):frame.hold?'Hold':pretty(slot))+' · '+k
+  $('#scrub').value=t
+  $('output').textContent=t+' / '+(seq.length-1)
+}
+function tick(now){
+  if(playing){
+    if(last)clock=(clock+Math.min(100,now-last)*.06*Number($('#rate').value))%seq.length
+    last=now
+    if(Math.floor(clock)!==t){const end=Math.floor(clock);while(t!==end){t=(t+1)%seq.length;playCue(seq[t])}paint()}
+  }
+  requestAnimationFrame(tick)
+}
+cuts.forEach(([name],i)=>button('#cuts',name,()=>select(i)))
+$('#play').onclick=()=>toggle(!playing)
+$('#prev').onclick=()=>seek(t-1);$('#next').onclick=()=>seek(t+1)
+$('#view').onchange=()=>{cache.clear();paint()}
+$('#boxes').onclick=()=>{show=!show;$('#boxes').setAttribute('aria-pressed',show);paint()}
+$('#audio').onclick=async()=>{await unlock();audio=!audio;$('#audio').setAttribute('aria-pressed',audio);$('#audio').textContent=audio?'Sound on':'Sound off'}
+$('#scale').onclick=()=>{small=!small;$('#scale').textContent=small?'Close up':'Match scale';cache.clear();paint()}
+$('#scrub').oninput=e=>seek(+e.target.value)
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT')return
+ if(e.key===' ')toggle(!playing)
+ else if(e.key==='ArrowLeft')seek(t-1)
+ else if(e.key==='ArrowRight')seek(t+1)
+ else return
+ e.preventDefault()
+})
+select(0);requestAnimationFrame(tick)
+</script></html>

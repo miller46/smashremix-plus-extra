@@ -1,9 +1,9 @@
 // Original physical classic cleaver smashes/aerials/finite landings.
 include "./combat_data.asm"
 Character.edit_action_parameters(DRMUNDO,Action.FSmashHigh,File.DRMUNDO_ANIM_FSMASH_HIGH,DrMundoCombatData.fsmash_high,0x1)
-Character.edit_action_parameters(DRMUNDO,Action.FSmashMidHigh,File.DRMUNDO_ANIM_FSMASH_HIGH,DrMundoCombatData.fsmash_high,0x1)
+Character.edit_action_parameters(DRMUNDO,Action.FSmashMidHigh,File.DRMUNDO_ANIM_FSMASH_MID_HIGH,DrMundoCombatData.fsmash_mid_high,0x1)
 Character.edit_action_parameters(DRMUNDO,Action.FSmash,File.DRMUNDO_ANIM_FSMASH,DrMundoCombatData.fsmash,0x1)
-Character.edit_action_parameters(DRMUNDO,Action.FSmashMidLow,File.DRMUNDO_ANIM_FSMASH_LOW,DrMundoCombatData.fsmash_low,0x1)
+Character.edit_action_parameters(DRMUNDO,Action.FSmashMidLow,File.DRMUNDO_ANIM_FSMASH_MID_LOW,DrMundoCombatData.fsmash_mid_low,0x1)
 Character.edit_action_parameters(DRMUNDO,Action.FSmashLow,File.DRMUNDO_ANIM_FSMASH_LOW,DrMundoCombatData.fsmash_low,0x1)
 Character.edit_action_parameters(DRMUNDO,Action.USmash,File.DRMUNDO_ANIM_USMASH,DrMundoCombatData.usmash,0x1)
 Character.edit_action_parameters(DRMUNDO,Action.DSmash,File.DRMUNDO_ANIM_DSMASH,DrMundoCombatData.dsmash,0x1)
