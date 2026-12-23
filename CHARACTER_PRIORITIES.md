@@ -414,6 +414,8 @@ December 9 additional user playtest feedback:
 
 ## Achilles
 
+- [ ] **[Throw crash](docs/achilles-throw-crash.md) · December 23.** Jack reports a crash when Achilles throws. Check both directions through release and the next input before voice and polish.
+
 December 11 user playtest feedback:
 
 - [ ] **Make Up B stronger.** The user wants a stronger Up B; the exact tuning

@@ -1,0 +1,15 @@
+# Achilles · Throw crash plan
+
+December 23, 2026. Jack reports a crash when Achilles throws. The exact ROM, opponent, direction and failure point are open. No live reproduction or fix yet. Treat this as the next Achilles priority.
+
+## What the earlier checks missed
+
+The [A06b throw pass](achilles-throws.md) and [A09](achilles-voice.md) share the same grab callbacks, throw event data and five grab and throw clips. Neither has a confirmed live pass for this interaction. The A06b tests ran the joint player and the paired interaction separately. [Carry](../scripts/achilles/throws/carry.py) supplied an animation link for hidden joint 29. [Paired throws](../scripts/achilles/throws/verify_grips.py) supplied contact, a computed attachment transform and several game services. The test stopped at the request to return to idle. A09 did not repeat those paired tests. This puts the handoff between the two players high on the list of suspects. It does not establish a cause.
+
+## Repair sequence
+
+1. Identify the failing ROM from any available playtest details. Start with the [A09 single-fighter build](../artifacts/achilles/redesign/voice/A09/ssb64asm_extra.z64) and compare its compiled action rows with A06b. Distinguish the older R43 fighter if that was the one in play. Keep a clean baseline.
+2. Run both players together through contact, pull, short and long holds, throw selection, release, landing and a second grab. Exercise the actual status loader, joint creation, victim motion and return to control together. Check both player update orders. Record the first bad object, callback, animation pointer or throw descriptor, including the last valid frame. If offline checks stay clean, prepare a diagnostic build for Jack’s manual Project64 run.
+3. Isolate the failing phase. At throw entry check that the hold preserves joint 29 and that the new animation rebinds it before the opponent follows it. At release check both ownership links, the victim’s thrown animation and exactly one damage event. After release check that no callback still follows the old partner. Compare an Achilles-only version using native capture and release with the same authored attachment and poses, as in the [Scorpion investigation](mk-ring.md). Use this to narrow the failure. Retain the smallest proven repair and keep the spear, shield and throw timing.
+4. Add the failing sequence to regression tests. Cover both directions and facings, quick and delayed throws, A and timeout, misses, interrupted holds, ledges, mirror matches, a short and a heavy opponent, and zero and full rage. Verify release on tick 9 forward and 12 back, correct damage and direction, both links cleared, and both players able to act and grab again.
+5. Deliver a separate A10 candidate with its actual fighter ID, checksum and offline coverage. Compare the [paired poses](../artifacts/achilles/redesign/throws/index.html) at the same scale. Keep the crash open until Jack can repeat both throws and start another round in a two-player match. Record emulator and hardware outcomes separately.
