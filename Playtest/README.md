@@ -29,7 +29,7 @@ The [four-player Tag Team loading and Hyrule Castle fixes](../docs/cu-fall-r38.m
 
 | Pass | Last checkpoint | Next stopping point |
 | --- | --- | --- |
-| Achilles | [Rotate the new model](../artifacts/achilles/redesign/model/index.html). R43 still has the original fighter. | Check Guard and Pursuit from both sides and slide damage up to 120%. [Compare with Cú](../artifacts/achilles/redesign/model/comparison.png) |
+| Achilles | [A02 test ROM](../artifacts/achilles/redesign/motion/A02/ssb64asm_extra.z64) · [Watch the movement](../artifacts/achilles/redesign/motion/index.html). Achilles alone, **0x4D**, separate 32 KB save. R43 keeps the original. | [Compare falls](../docs/achilles-motion-a02.md) after jump and Up B, then reverse a sprint. Check shield reach and frame rate with two Achilles. |
 | Boris | R43 updates the name, glasses and 15 animations. | Confirm the label and close jab against Kirby. The selection turn, throws, point-blank Up A and HUD emblem still need work. |
 | Scorpion | N56 extends the opening after a spear pull. | Delay the uppercut slightly, then try a second spear at close range. |
 | Sub-Zero | N55 added the two-handed ice ball, rising ice uppercut and a longer ground slide. | In N56, try Up B during a fall. Check the low slide from just outside the old range and try to punish a miss. |

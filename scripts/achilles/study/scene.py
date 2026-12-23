@@ -134,32 +134,33 @@ def verify(path):
     print(report)
     (OUT/'scene-check.json').write_text(json.dumps(report,indent=2)+'\n')
 
-bpy.ops.wm.read_factory_settings(use_empty=True)
-model=Model()
-coords=np.array(model.vert)
-rig=armature()
-ob=build_mesh(rig)
-scene=bpy.context.scene
-poses(scene,rig)
-scene['Read me']='Static studies on frames 1 to 5. Change Rage on the armature in Material Preview. Original geometry and poses, native joint names. Offline only.'
-scene.view_settings.view_transform='Standard'
-scene.render.engine='BLENDER_WORKBENCH'
-scene.display.shading.color_type='VERTEX'
-scene.display.shading.light='STUDIO'
-for area in bpy.context.screen.areas:
-    if area.type=='VIEW_3D':
-        space=area.spaces.active
-        space.overlay.show_overlays=False
-        space.shading.type='SOLID'
-        space.shading.color_type='VERTEX'
-        space.shading.light='STUDIO'
-        reg=space.region_3d
-        reg.view_location=(0,0,1.23)
-        reg.view_distance=3.8
-        reg.view_rotation=Quaternion((0,0,1),-.39)@Quaternion((1,0,0),pi/2-.05)
-        reg.view_perspective='ORTHO'
-bpy.context.preferences.filepaths.save_version=0
-OUT.mkdir(parents=True,exist_ok=True)
-path=OUT/'Achilles.blend'
-bpy.ops.wm.save_as_mainfile(filepath=str(path),compress=True)
-verify(path)
+if __name__=='__main__':
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    model=Model()
+    coords=np.array(model.vert)
+    rig=armature()
+    ob=build_mesh(rig)
+    scene=bpy.context.scene
+    poses(scene,rig)
+    scene['Read me']='Static studies on frames 1 to 5. Change Rage on the armature in Material Preview. Original geometry and poses, native joint names. Offline only.'
+    scene.view_settings.view_transform='Standard'
+    scene.render.engine='BLENDER_WORKBENCH'
+    scene.display.shading.color_type='VERTEX'
+    scene.display.shading.light='STUDIO'
+    for area in bpy.context.screen.areas:
+        if area.type=='VIEW_3D':
+            space=area.spaces.active
+            space.overlay.show_overlays=False
+            space.shading.type='SOLID'
+            space.shading.color_type='VERTEX'
+            space.shading.light='STUDIO'
+            reg=space.region_3d
+            reg.view_location=(0,0,1.23)
+            reg.view_distance=3.8
+            reg.view_rotation=Quaternion((0,0,1),-.39)@Quaternion((1,0,0),pi/2-.05)
+            reg.view_perspective='ORTHO'
+    bpy.context.preferences.filepaths.save_version=0
+    OUT.mkdir(parents=True,exist_ok=True)
+    path=OUT/'Achilles.blend'
+    bpy.ops.wm.save_as_mainfile(filepath=str(path),compress=True)
+    verify(path)

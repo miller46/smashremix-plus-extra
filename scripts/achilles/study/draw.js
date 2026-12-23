@@ -1,9 +1,13 @@
 // Self-contained orthographic triangle preview. Positive angle shows the shield arm.
-function draw(actor, {slot='Guard',angle=-70,elevation=3,width:W,height:H,scale,ground,heat=0,offset=0}){
+function draw(actor, {slot='Guard',angle=-70,elevation=3,width:W,height:H,scale,ground,heat=0,offset=0,unlit=false}){
     const rgba=new Uint8ClampedArray(W*H*4), z=new Float32Array(W*H).fill(-Infinity);
     const t=angle*Math.PI/180, c=Math.cos(t),s=Math.sin(t);
     const p=elevation*Math.PI/180, b=Math.cos(p),d=Math.sin(p);
-    const raw=actor.poses ? actor.poses[slot] : actor.v;
+    const frame=actor.frames?.[slot];
+    const raw=frame ? actor.v.map(([i,x,y,z])=>{
+        const [a,b,c]=frame[i];
+        return [a,b,c].map(m=>x*m[0]+y*m[1]+z*m[2]+m[3])
+    }) : actor.poses ? actor.poses[slot] : actor.v;
     let q=raw.map(([x,y,h])=>{
         let u=x*c-h*s, depth=x*s+h*c;
         return [W/2+(u+offset)*scale,ground-(y*b-depth*d)*scale,(depth*b+y*d)*scale]
@@ -17,7 +21,7 @@ function draw(actor, {slot='Guard',angle=-70,elevation=3,width:W,height:H,scale,
         let color=parseInt(normal.replace('#',''),16), high=hot?parseInt(hot,16):color;
         function channel(n){return ((color>>n)&255)*(1-heat)+((high>>n)&255)*heat}
         let r=channel(16),g=channel(8),blue=channel(0);
-        if(hot){
+        if(hot&&!unlit){
             let lx=((by-cy)*(az-cz)-(ay-cy)*(bz-cz))/area;
             let ly=((cx-bx)*(az-cz)-(cx-ax)*(bz-cz))/area;
             let length=Math.sqrt(1+lx*lx+ly*ly);

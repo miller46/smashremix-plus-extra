@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Achilles • Movement</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#f6f1e4;background:#0d1623;font:16px/1.4 "Segoe UI",sans-serif;--gold:#ffce7b;--edge:#38485f;--soft:#afc1d9}
+main{max-width:1136px;margin:auto;padding:22px 30px 36px}
+header,nav,.row,.controls,.angles{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:16px}
+h1{font:normal 48px/1 Cambria,Georgia,serif;margin:0}
+small,.kicker{color:var(--gold);font:600 12px/1.5 "Segoe UI",sans-serif;letter-spacing:.16em;text-transform:uppercase}
+h1 small{margin-left:14px;vertical-align:middle}
+a{font-size:14px;color:var(--soft);text-underline-offset:4px}
+button,select{border:1px solid var(--edge);border-radius:6px;background:#182537;color:inherit;font:600 14px/1.3 "Segoe UI",sans-serif;cursor:pointer;padding:9px 15px}
+button:hover,select:hover{border-color:var(--gold)}
+button[aria-pressed=true],select.active,#play{background:var(--gold);border-color:var(--gold);color:#261c12}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:3px}
+nav select{margin-left:auto;max-width:100%}
+#stage{position:relative;overflow:hidden;isolation:isolate;margin-top:15px;background:radial-gradient(ellipse at 50% 52%,#2b405c 0%,#1b2a40 64%,#172338 100%);border:1px solid #36485e;border-radius:11px 11px 0 0}
+canvas{display:block;width:100%;height:clamp(326px,54vh,618px);cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+#stamp,#hint{position:absolute;pointer-events:none;top:16px;color:#bdd0e8;font-size:13px;font-variant-numeric:tabular-nums}
+#stamp{left:20px}
+#hint{right:20px}
+#stamp strong{color:var(--gold);font-weight:600;margin-right:8px}
+.controls{padding:13px 16px;background:#131f30;border:1px solid #36485e;border-top:none;border-radius:0 0 11px 11px}
+#play{width:82px}
+#scrub{min-width:82px;flex:1;margin:0 8px}
+output{font:14px Consolas,monospace;color:#d7e5f6}
+input{accent-color:var(--gold);cursor:pointer}
+.row{margin-top:15px;justify-content:space-between;gap:12px}
+.row label{font-size:14px;display:flex;align-items:center;gap:6px;color:#d3dfee}
+p{color:var(--soft);font-size:14px;max-width:920px;margin:14px 0 0}
+#note{color:#f8ebcf;font-size:17px}
+@media(max-width:750px){main{padding:16px 12px}h1{font-size:36px}h1 small{display:block;margin:5px 0}button,select{font-size:13px;padding:8px 10px}nav select{margin-left:0}#hint{display:none}.controls{padding:10px;gap:6px}.controls #scrub{order:-1;flex-basis:100%}#counter{margin-left:auto}#stamp{top:10px;left:12px}}
+</style>
+<main>
+<header><h1>Achilles<small>Movement study · A02</small></h1><a href="comparison.png">Compare with R43 ↗</a></header>
+<nav aria-label="Motion">
+<button>Guard</button><button>Walk</button><button>Sprint</button><button>Jump</button><button>Up B</button>
+<select id="more" aria-label="More motions"><option value="">More motions</option></select>
+</nav>
+<div id="stage">
+<canvas aria-label="Drag to rotate Achilles"></canvas>
+<div id="stamp"><strong id="clip"></strong><span id="tick"></span></div><span id="hint">Drag to rotate</span>
+</div>
+<div class="controls">
+<button id="play">Pause</button><button id="prev" aria-label="Previous tick">−1</button><button id="next" aria-label="Next tick">+1</button>
+<input id="scrub" aria-label="Sequence tick" type="range" min="0" step="1">
+<output id="counter"></output>
+<select id="speed" aria-label="Playback rate"><option value="1">1× speed</option><option value=".5">½ speed</option><option value=".25">¼ speed</option></select>
+</div>
+<div class="row">
+<div class="angles"><button data-angle="-90">Spear side</button><button data-angle="-58">Three-quarter</button><button data-angle="0">Front</button><button data-angle="74">Shield side</button></div>
+<label><input id="flat" type="checkbox"> Flat colours</label>
+<label>Rage preview<input id="heat" type="range" min="0" max="120" value="0"><output id="damage">0%</output></label>
+</div>
+<p id="note"></p>
+<p>Offline playback of A02’s packed joints and triangles at 60 ticks per second. Jump height, airtime, lighting and damage colours are illustrative. The engine supplies travel, turn timing and the backward somersault. Space pauses and the arrow keys step through the motion.</p>
+</main>
+<script>
+/*RASTER*/
+const actor=/*ACTOR*/,sequences=/*SEQUENCES*/;
+const notes={
+ Guard:"Two breaths, then a quick test of the distance behind the shield.",
+ Walk:"The shield covers his lead shoulder as the spear tracks the opponent.",
+ Sprint:"He coils, drives off the rear foot and carries the spear above his eyes. The front heel catches his weight as he brakes.",
+ Jump:"A short dip, then the knee rises behind the shield. The spear turns down before the lead foot reaches for the floor.",
+ "Up B":"The rising thrust leaves his arms spread. He drops with the spear high and plants the shield low on landing.",
+ "Descent":"A guarded fall. The tip still threatens the space in front of him.",
+ "After Up B":"An open, vulnerable fall. His shield hangs out to the side until he touches down.",
+ "Double jump":"The second lift tucks both legs before he reaches down into the heavier landing."
+};
+const $=s=>document.querySelector(s),canvas=$('canvas'),ctx=canvas.getContext('2d'),surface=document.createElement('canvas'),buffer=surface.getContext('2d');
+const buttons=[...document.querySelectorAll('nav button')],more=$('#more'),play=$('#play'),scrub=$('#scrub');
+for(const key of Object.keys(sequences).slice(buttons.length))more.add(new Option(key,key));
+let name,seq,i=0,az=-58,playing=true,base=0,frac=0,touch=null,dpr=1;
+function angle(a){
+ az=a;
+ for(const el of document.querySelectorAll('[data-angle]'))el.setAttribute('aria-pressed',Number(el.dataset.angle)===az);
+ render();
+}
+function choose(key){
+ if(!key)return;
+ name=key;seq=sequences[key];i=0;frac=0;
+ for(const b of buttons)b.setAttribute('aria-pressed',b.textContent===key);
+ more.value=buttons.some(b=>b.textContent===key)?'':key;
+ more.classList.toggle('active',more.value!=='');
+ scrub.max=seq.length-1;
+ $('#note').textContent=notes[key]||'Use the arrow keys to inspect the footwork and the path of the spear.';
+ render();
+}
+function framing(){
+ const width=name.toLowerCase().includes('turn')?1370:1170;
+ const height=({'Up B':1540,'Jump':1270,'Double jump':1270,'After Up B':1120,
+     'Back jump body':970,'Back air jump body':1080})[name]||882;
+ return {width,height};
+}
+function render(){
+ if(!seq)return;
+ const [slot,t,h]=seq[i],heat=Number($('#heat').value)/120;
+ const W=canvas.width,H=canvas.height,{width,height}=framing();
+ const scale=Math.min(W/width,H/height),ground=Math.min(H*.919,(H+height*scale*.838)/2);
+ const offset=82*Math.sin(az*Math.PI/180);
+ ctx.clearRect(0,0,W,H);
+ ctx.fillStyle='#0b142598';ctx.fillRect(0,ground,W,H-ground);
+ ctx.fillStyle='#7589a8';ctx.fillRect(0,ground,W,1);
+ ctx.fillStyle='#0b13216e';ctx.beginPath();ctx.ellipse(W/2+offset*scale,ground,269*scale*(1-h/1560),18*scale,0,0,Math.PI*2);ctx.fill();
+ const pixels=draw(actor,{slot:slot+t,angle:az,width:W,height:H,ground:ground-h*scale,scale,offset,heat,elevation:2,unlit:$('#flat').checked});
+ buffer.putImageData(new ImageData(pixels,W,H),0,0);ctx.drawImage(surface,0,0);
+ $('#clip').textContent=slot.replaceAll('_',' ');$('#tick').textContent='· '+t;
+ scrub.value=i;$('#counter').value=(i+1)+' / '+seq.length;$('#damage').value=Math.round(120*heat)+'%';
+}
+function resize(){
+ dpr=Math.min(1.4,window.devicePixelRatio||1,1500/canvas.clientWidth);
+ canvas.width=surface.width=Math.round(canvas.clientWidth*dpr);canvas.height=surface.height=Math.round(canvas.clientHeight*dpr);render();
+}
+function setPlay(b){playing=b;play.textContent=b?'Pause':'Play';base=performance.now()}
+function seek(k){setPlay(false);i=(k+seq.length)%seq.length;frac=0;render()}
+buttons.forEach(b=>b.onclick=()=>choose(b.textContent));more.onchange=()=>choose(more.value);
+for(const el of document.querySelectorAll('[data-angle]'))el.onclick=()=>angle(+el.dataset.angle);
+play.onclick=()=>setPlay(!playing);$('#prev').onclick=()=>seek(i-1);$('#next').onclick=()=>seek(i+1);
+scrub.oninput=()=>seek(+scrub.value);$('#heat').oninput=render;$('#flat').onchange=render;
+canvas.onpointerdown=e=>{touch=[e.clientX,az];canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(touch)angle(touch[1]+(e.clientX-touch[0])*.45)};
+canvas.onlostpointercapture=()=>touch=null;
+window.onkeydown=e=>{
+ if(e.target.matches('select,input'))return;
+ if(e.code==='Space'){e.preventDefault();setPlay(!playing)}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seek(i+(e.key==='ArrowLeft'?-1:1))}
+};
+function frame(now){
+ if(playing){
+   frac+=Math.min(150,Math.max(0,now-base))*.06*Number($('#speed').value);
+   if(frac>=1){i=(i+Math.floor(frac))%seq.length;frac%=1;render()}
+ }
+ base=now;requestAnimationFrame(frame)
+}
+resize();choose('Guard');angle(az);window.onresize=resize;setPlay(true);requestAnimationFrame(frame)
+</script>
+</html>

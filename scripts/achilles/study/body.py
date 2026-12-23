@@ -264,6 +264,8 @@ class Model:
                     (39,127,127),(36,122,122),(41,119,119),(54,77,77),(63,27,27)],
                    ['dark','bronze','gold','rim','gold','dark','navy','navy'],
                    20,ctr,rx(pi/2),caps=(False,True))
+        self.badge(ctr)
+    def badge(self,ctr):
         def emblem(c,pts):
             self.panel(c,[ctr+v(x,y,65.5-.00166*(x*x+y*y)) for x,y in pts])
         def radial(t,r):
