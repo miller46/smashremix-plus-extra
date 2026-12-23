@@ -6,6 +6,8 @@
 
 December 23 · R43 remains the daily pick. Mundo M06 and Achilles A10 are separate single-fighter tests.
 
+**Avoid throws with Achilles, Dr. Mundo, Scorpion and Sub-Zero in R43.** Both directions can freeze the game. [The same bug](../docs/throw-audit.md) affects R42 and Mundo M06 and M07. Use [A10](../artifacts/achilles/redesign/throw-fix/A10/ssb64asm_extra.z64) for Achilles or [N56](../artifacts/n56/MK-COMBO-20261220-SRAM32.z64) for the ninjas to test throws with separate 32 KB saves.
+
 On EverDrive-64 PRO use **SRAM96** and **Start Game / STD**. R43 keeps the [R42](EXTRA29-20261219R42-NINJAS-SRAM96.z64) save layout.
 
 Only Boris changed. His name now matches the roster lettering, his glasses are larger and he carries the gun higher. He has a longer idle, revised jumps and landings, and three downward slaps. **The torso twist and facing on character select remain open.**
@@ -14,7 +16,7 @@ Only Boris changed. His name now matches the roster lettering, his glasses are l
 
 The ROM’s SHA-256 matches the [offline results](../artifacts/boris-r43-dec22/candidate/qualification.json). All 81 roster checks passed. The 155 Boris checks used both full and isolated builds. Project64 and N64 play are unverified.
 
-**Throw crash still open.** On December 11, Boris crashed the game when throwing after a grab. The build, platform and direction are unknown. R43 leaves throws unchanged.
+**Boris’s December 11 throw crash remains open.** Boris passed the check for this particular bug in R6, R42 and R43. The original build, platform and direction are unknown.
 
 ## Dr. Mundo M06 · separate 32 KB SRAM save
 
@@ -26,7 +28,7 @@ Pick **Dr. Mundo 0x4D** against Kirby on Dream Land. Tap A once, twice, then a l
 
 **December 20 · [Play N56 spear into uppercut](../artifacts/n56/MK-COMBO-20261220-SRAM32.z64)** · Scorpion **0x4D** vs. Sub-Zero **0x4E**. In [ten offline checks](../docs/mk-combo.md), P2 stayed stunned for 28 ticks after Scorpion could move again. As neutral B reels P2 in, flick up and tap A together. Have P2 mash jump. [Contact poses](../artifacts/n56/view/combo.png)
 
-**Throw crash still open.** Scorpion crashed on a throw after the N53 handoff. The exact ROM and platform are unknown. N56 includes the [N54 throw changes](../docs/mk-ring.md). The next match check is whether both throw directions release cleanly and P2 can escape the spear follow-up.
+**Scorpion throw retest.** N52 and N53 reproduce the Achilles bug offline. [N54](../docs/mk-ring.md) removed the faulty callbacks for both ninjas. N56 passes the same check. Try both directions and grab again after release. The exact ROM for the original crash is unknown.
 
 ## Where work stands
 
