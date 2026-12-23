@@ -9,9 +9,9 @@ from test_achilles_signatures import AchillesCompiledTests,AchillesRom,O,FP,TOP,
 from scripts.build_bomberman_motion29 import inventory,digest
 from install import events
 
-# Also exercise the same special callbacks after newer ground actions are linked.
-if '--ground' in sys.argv:
-    OUT=check.OUT=OUT.parent/'ground'
+# Also exercise the same special callbacks in later scoped builds.
+if '--ground' in sys.argv or '--air' in sys.argv:
+    OUT=check.OUT=OUT.parent/('air' if '--air' in sys.argv else 'ground')
     check.WORK=OUT/'workspace'
     DEST=check.DEST=check.WORK/'extra_characters/Achilles'
     check.info=check.read(DEST/'source-manifest.json')

@@ -26,7 +26,7 @@ def decode(slot):
             m=np.array(local(unpack_pose(tr.sample(i))))
             w.append(w[PARENT[j]]@m if j else m)
         yield np.array(w)[:,:3]
-def collect(extra=None,sample_extra=None):
+def collect(extra=None,sample_extra=None,*,airborne=()):
     extra=extra or {}
     data=(DEST/'character.bin').read_bytes()
     palette={c:hot for k in P for c,hot in [swatch(k)]}
@@ -91,7 +91,9 @@ def collect(extra=None,sample_extra=None):
         assert distance<3,(a,b,distance)
     write(OUT/'parity.json',report)
     assert max(c.get('max_axis_error',0) for c in report.values())<6
-    assert min(c.get('low',0) for c in report.values())>-3
+    # An airborne weapon may reach below the fighter's origin. Keep the floor
+    # bound for every grounded motion, including the catch after an aerial.
+    assert min(c.get('low',0) for k,c in report.items() if k not in airborne)>-3
     return actor
 
 def verify(folder):

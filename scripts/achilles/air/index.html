@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Achilles • Aerial attacks</title>
+<style>
+/*SKIN*/
+#rail{display:flex;height:5px;background:#1b2a40}
+#rail span{flex:1}
+#stage canvas{height:clamp(290px,48vh,505px)}
+#sub #title{font-size:23px}
+#caption span{white-space:pre-wrap}
+nav{grid-template-columns:repeat(5,1fr)}
+nav button{font-size:15px;padding:11px 0}
+#title{font:normal 23px Cambria,serif;color:var(--gold)}
+#sub{min-height:39px}
+#sub button{padding:7px 12px}
+#sub label{margin-left:6px}
+#stage canvas{height:clamp(300px,46vh,520px)}
+#caption{margin-top:8px}
+#description{margin:5px 0}
+#caption span{letter-spacing:.09em;color:var(--gold);font-size:13px;text-transform:uppercase;font-weight:600}
+@media(max-width:820px){
+ nav{grid-template-columns:repeat(5,1fr);gap:5px}
+ nav button{height:38px;font-size:13px;padding:3px}
+ #sub button{font-size:12px;padding:6px 7px}
+ #variants{gap:4px}
+ #stage canvas{height:clamp(260px,73vw,375px)}
+ #reading,#score{letter-spacing:.045em}
+ #title{font-size:21px}
+}
+</style>
+<main>
+<header><h1>Achilles<small>Aerial attacks · A05</small></h1><a href="comparison.png">Compare A04 ↗</a></header>
+<nav aria-label="Attack"></nav>
+<div class="row" id="sub"><div id="title"></div><div class="buttons"><div class="buttons" id="variants"></div>
+</div></div>
+<div id="stage"><canvas aria-label="Achilles, drag to rotate"></canvas><div id="reading"></div><div id="score"></div></div>
+<div id="rail"></div><div class="controls">
+<button id="play">Pause</button><button id="prev" aria-label="Previous tick">−1</button><button id="next" aria-label="Next tick">+1</button>
+<input id="scrub" type="range" min="0" step="1" aria-label="Motion tick"><output id="counter"></output>
+<select id="speed" aria-label="Playback rate"><option value="1">1× speed</option><option value=".5" selected>½ speed</option><option value=".25">¼ speed</option></select>
+</div>
+<div id="settings" class="row">
+<div class="buttons" id="angles"><button data-a="-90">Spear side</button><button data-a="-62">Three-quarter</button><button data-a="0">Front</button><button data-a="69">Shield side</button></div>
+<label><input type="checkbox" id="boxes">Hitboxes</label>
+<label>Damage <input type="range" id="damage" min="0" max="120" step="1" value="0"><output id="pct"></output></label>
+</div>
+<div class="row" id="caption"><span id="window"></span><button id="impact">Go to contact</button></div>
+<p id="description"></p><p id="note"></p>
+<p>Drag to turn. Space pauses, arrow keys step through the motion. The player uses A05’s packed poses and contact windows. Drift, lighting and effects are illustrative. Landing shows an early touchdown. Z-cancel shows the same approach with a timed Z press. Damage assumes fresh hits at normal size.</p>
+</main>
+<script>
+/*RASTER*/
+const actor=/*ACTOR*/,record=/*ATTACKS*/;
+/*PLAYER*/
+</script>
+</html>

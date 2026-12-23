@@ -3,7 +3,12 @@ from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 ground='ground' in sys.argv
-if ground:
+air='air' in sys.argv
+if air:
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'air'))
+    from aerials import *
+    from stage import OUT,PARENT,DEST,dash_root
+elif ground:
     sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'ground'))
     from normals import *
     from stage import OUT,PARENT,DEST,dash_root
@@ -33,7 +38,7 @@ def bake():
         if old:bpy.data.actions.remove(old)
         frames=[frame(slot,t) for t in range(n+1)]
         rigging.author(rig,slot,spec=(n,loop),frames=frames,markers=markers.items())
-    focus='FSMASH' if ground else 'USP_GROUND'
+    focus='UAIR' if air else 'FSMASH' if ground else 'USP_GROUND'
     rig.animation_data.action=bpy.data.actions['ACHILLES_'+focus]
     sc=bpy.context.scene
     sc.frame_start=0
