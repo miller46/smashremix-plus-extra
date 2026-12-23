@@ -30,7 +30,7 @@ Build the Irish hero with his Gáe Bulg spear, bronze hurley, shield and Crúad�
 
 ### Achilles
 
-A spear-and-shield fighter who gets stronger and visibly angrier as he takes damage. Neutral B charges a spear strike. Down B reflects projectiles. The A attacks should have the precision of Marth in Melee. Jack likes the red effect and wants to read anger and charge more clearly. [gamekorp’s selected warrior mesh](https://opengameart.org/content/achilles-spartan-greek-warrior) · [Package and previews](docs/achilles-validation.md)
+Start fresh from the [Achilles redesign plan](docs/achilles-redesign-plan.md). He gets stronger, redder and visibly angrier as he takes damage. Sharing a spear and shield with Cú is fine. Aim for the precision of Marth in Melee on A. Keep a charged spear strike on Neutral B and projectile reflection on Down B. Make rage and charge easy to tell apart. The [first warrior mesh by gamekorp](https://opengameart.org/content/achilles-spartan-greek-warrior) and [old package](docs/achilles-validation.md) remain available for comparison.
 
 ### Ludwig von Mises
 

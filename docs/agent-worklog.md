@@ -1,3 +1,5 @@
+December 22 | [Achilles redesign plan](achilles-redesign-plan.md) · [Composure and wrath](../artifacts/achilles/redesign/composure-and-wrath.png). Jack chose a fresh start for Achilles. Next compare a new body in calm guard, wrath, held B and Down B with R43 Achilles and Cú at match scale, both facings. Start from artifacts/boris-r43-dec22/workspace. One owner for the matched Achilles package. Planning only. R43 remains the playtest pick.
+
 December 16 · [Bomberman R23](bomberman-arena-20261216.md) is the current playtest over R22. Compare the new silhouette, idle glance, expressions and antenna on both sides. The 15 normal attack windows and centers match. The draw checks stop at renderer entry. Live play remains open. Preserve artifacts/bomberman-r23-playtest/workspace and the matched package in extra_characters/Bomberman.
 
 December 16 · Bomberman R17 is the current playtest. Check up air, the glossy bomb, the new name call and both sides of the results screen. [ROM, sound clips and checks](bomberman-results-and-up-air-20261216.md).
