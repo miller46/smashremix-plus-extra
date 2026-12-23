@@ -8,6 +8,7 @@
 | Ninja pair N52 and N53 | Scorpion 0x4D and Sub-Zero 0x4E |
 | Ninja pair N54, N55 and N56 | None |
 | Dr. Mundo M06 and M07 | Dr. Mundo 0x4D |
+| [Dr. Mundo M07b](drmundo-aerials.md) · [Separate retest](../artifacts/drmundo/aerials/M07b/hold.json) | None |
 | Achilles A09 | Achilles 0x4D |
 | [Achilles A10](../artifacts/achilles/redesign/throw-fix/A10/ssb64asm_extra.z64) | None |
 

@@ -1,9 +1,14 @@
-"""Bake the M06 ground actions onto the preserved classic rig."""
+"""Bake ground or aerial attacks onto the same fitted classic rig."""
 from pathlib import Path
 import sys, bpy, math
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from casebook import *
-from rounds import pose
+if '--aerials' in sys.argv:
+    from scripts.drmundo.aerials.ward import SLOTS,SRC,PKG,AERIALS
+    from scripts.drmundo.aerials.acting import pose
+else:
+    from rounds import pose
+    AERIALS=()
 from mathutils import Matrix,Vector,Euler
 from scripts.blitz_humanoid.profile import load_profile,target
 from scripts.blitz_humanoid.rig import runtime_world_matrices
@@ -23,7 +28,7 @@ data=rig.data.bones
 retain_original_ids()
 original=snapshot(rig)
 old_names=set(a.name for a in bpy.data.actions)
-assert len(old_names)==64
+assert len(old_names)==len(source['animations'])+1
 names=[j['name'] for j in profile['joints']]
 animated=[i for i in range(26) if i not in profile['authoring']['immutable_joints']]
 rest=[data[name].matrix_local.to_3x3().normalized() for name in names]
@@ -77,7 +82,8 @@ def body(slot,t,n):
             correction=(angles[1]-hip)@(head[i]-head[1])
             ankles[sign]+=correction
             bottom[index]+=correction.z
-    dz=-min(bottom)+f('float')
+    # Flight height belongs to the engine. Only ground poses solve the sole.
+    dz=f('float') if slot in AERIALS else -min(bottom)+f('float')
     shift=Vector((f('shift'),-f('advance'),dz))
     # Keep one boot planted as the striking side steps through. Boot contact
     # comes from the actual toe mesh. The dash carrier supplies world travel.
@@ -151,4 +157,4 @@ for s,(payload,report,markers) in clips.items():
 (PKG/'drmundo.blend').write_bytes(tmp.read_bytes())
 save(dest/'binding.json',bind)
 save(dest/'draft.json',source)
-print('All 17 ground actions and original fitted mesh saved and reopened.',flush=True)
+print('Saved and reopened',len(clips),'attack actions and original fitted mesh.',flush=True)

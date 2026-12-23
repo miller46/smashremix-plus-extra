@@ -1,7 +1,10 @@
 # Dr. Mundo · From the cleaver throw to the next round
 
+**December 23 · [M07b aerials and landings](drmundo-aerials.md)** keeps all previous attacks and fixes the recursive throw request in the single-fighter build.
+[Compare all five aerials](../artifacts/drmundo/aerials/M07b/index.html) and try different landing times. Next are grab and throw acting, reactions and escapes.
+
 **December 23 · [M06 ground attacks](drmundo-ground.md)** includes M05 movement and M04 specials.
-[Compare all 17 attacks](../artifacts/drmundo/ground/M06/index.html) with sound and contact circles. Next are aerials and their landings.
+[Compare all 17 attacks](../artifacts/drmundo/ground/M06/index.html) with sound and contact circles.
 
 **December 23 · [M05 movement](drmundo-movement.md)** includes the M04 specials.
 [Compare the two builds](../artifacts/drmundo/movement/M05/index.html) from idle through turns, jumps, falls and landings.

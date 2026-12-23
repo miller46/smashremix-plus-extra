@@ -282,6 +282,11 @@ minor movement/recovery refinements. Preserve what is working.
 
 ## Dr. Mundo
 
+**December 23 · [Mundo M07b](docs/drmundo-aerials.md)** covers all five aerials
+and their dedicated landings. The single-fighter build also fixes the recursive
+throw request. Check fast-fall down air, back air spacing, Z-cancels and both
+throw directions in a match. Grabs and reactions are next.
+
 **December 23 · [Mundo M06](docs/drmundo-ground.md)** covers both jabs, dash A,
 all five angles of forward tilt and forward smash, and both vertical pairs.
 Check the low sweep against Kirby, both sides of down smash, sound at impact

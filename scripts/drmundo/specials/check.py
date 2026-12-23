@@ -140,6 +140,9 @@ def check():
     if 'ground' in json.loads((PKG/'source-manifest.json').read_bytes()):
         from scripts.drmundo.ground.verify import verify_ground
         verify_ground(folder,PKG,image,L,files,kind,WORK/'build/extra_characters/DrMundo')
+    if 'aerials' in json.loads((PKG/'source-manifest.json').read_bytes()):
+        from scripts.drmundo.aerials.verify import verify_air
+        verify_air(folder,PKG,image,L,files,kind,WORK/'build/extra_characters/DrMundo')
     for slot in bindings:
         fid=files['DRMUNDO_ANIM_'+slot]
         assert bytes(table[fid].extract('data'))==(PKG/'animations'/(slot+'.bin')).read_bytes(),slot

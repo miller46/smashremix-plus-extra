@@ -81,7 +81,9 @@ class MundoGrabRuntimeTests(unittest.TestCase):
             cpu.run(0x800E8518,a0=actor);cpu.write(fp+0xA0C,0);cpu.write(actor+0x78,start)
             record=0x80128DD8+action*20 if action<0xDC else self.labels['Character.DRMUNDO_action_array']+(action-0xDC)*20
             motion=self.rom.word(record)>>22;cpu.write(fp+0x28,motion)
-            for i,off in enumerate((0x9D4,0x9D8,0x9E0,0x9E4),1):cpu.write(fp+off,self.rom.word(record+i*4))
+            # The status exit and per-frame input callbacks are separate.
+            cpu.write(fp+0x9D8,0)
+            for i,off in enumerate((0x9D4,0x9DC,0x9E0,0x9E4),1):cpu.write(fp+off,self.rom.word(record+i*4))
             if actor==O and motion!=0x3FE:
                 param=self.labels['Character.DRMUNDO_param_array']+motion*12;flags=self.rom.word(param+8)
                 cpu.write(FP+0x95C,HEAVY if flags&0x10000000 else 0);script=self.rom.word(param+4)
@@ -227,7 +229,9 @@ class MundoGrabRuntimeTests(unittest.TestCase):
             for back in (False,True):
                 c=self.fixture(facing=facing);self.held(c);before=transform(np.asarray([PALM_LOCAL_NATIVE]),self.actor_world(c,6))[0];lr=c.read(FP+0x44)
                 c.write(FP+0xB18,5 if back else 0);c.write(FP+0x1C2,(-facing*80)&255,1);c.write(FP+0x1C4,0,1)
-                c.run(self.label('wait_interrupt_'),a0=O);slot='THROW_B'if back else 'THROW_F'
+                self.assertEqual(c.read(FP+0x9D8),0)
+                self.assertEqual(c.read(FP+0x9DC),self.label('wait_interrupt_'))
+                c.run(c.read(FP+0x9DC),a0=O);slot='THROW_B'if back else 'THROW_F'
                 self.assertEqual(c.read(FP+0x24),0xAA if back else 0xA9);self.assertEqual(c.read(FP+0x44),lr)
                 self.set_pose(c,slot,0);after=transform(np.asarray([PALM_LOCAL_NATIVE]),self.actor_world(c,6))[0]
                 self.assertLess(float(np.linalg.norm(after-before)),.3);self.assertEqual(c.read(VFP+0x9E0),self.label('victim_physics_'))

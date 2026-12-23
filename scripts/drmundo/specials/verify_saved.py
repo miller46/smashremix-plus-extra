@@ -32,6 +32,10 @@ if 'ground' in manifest:
     from scripts.drmundo.ground.casebook import SLOTS as strikes,pack
     assert set(manifest['ground']['actions'])==set(strikes)
     checks.update({s:manifest['animations'][s] for s in strikes})
+if 'aerials' in manifest:
+    from scripts.drmundo.aerials.ward import SLOTS as air
+    assert set(manifest['aerials']['actions'])==set(air)
+    checks.update({s:manifest['animations'][s] for s in air})
 for slot,info in checks.items():
     binding=bindings[slot]
     action=bpy.data.actions[binding['action']]

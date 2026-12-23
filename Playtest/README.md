@@ -4,7 +4,7 @@
 
 **December 22 · [R43 — Boris, full roster](EXTRA29-20261222R43-BORIS-SRAM96.z64)** · [Motion and name comparison](../artifacts/boris-r43-dec22/view.html) · [Changes and checks](../docs/boris-r43.md)
 
-December 23 · R43 remains the daily pick. Mundo M06 and Achilles A10 are separate single-fighter tests.
+December 23 · R43 remains the daily pick. Mundo M07b and Achilles A10 are separate single-fighter tests.
 
 **Avoid throws with Achilles, Dr. Mundo, Scorpion and Sub-Zero in R43.** Both directions can freeze the game. [The same bug](../docs/throw-audit.md) affects R42 and Mundo M06 and M07. Use [A10](../artifacts/achilles/redesign/throw-fix/A10/ssb64asm_extra.z64) for Achilles or [N56](../artifacts/n56/MK-COMBO-20261220-SRAM32.z64) for the ninjas to test throws with separate 32 KB saves.
 
@@ -18,11 +18,11 @@ The ROM’s SHA-256 matches the [offline results](../artifacts/boris-r43-dec22/c
 
 **Boris’s December 11 throw crash remains open.** Boris passed the check for this particular bug in R6, R42 and R43. The original build, platform and direction are unknown.
 
-## Dr. Mundo M06 · separate 32 KB SRAM save
+## Dr. Mundo M07b · separate 32 KB SRAM save
 
-[Play M06](../artifacts/drmundo/ground/M06/ssb64asm_extra.z64) · [Compare the hits with M05](../artifacts/drmundo/ground/M06/index.html) · [Attack checks](../docs/drmundo-ground.md) · [Movement](../docs/drmundo-movement.md) · [Specials](../docs/drmundo-specials.md)
+[Play M07b](../artifacts/drmundo/aerials/M07b/ssb64asm_extra.z64) · [Compare with M06](../artifacts/drmundo/aerials/M07b/index.html) · [Half speed](../artifacts/drmundo/aerials/M07b/reel.gif) · [Air checks](../docs/drmundo-aerials.md) · [Ground attacks](../docs/drmundo-ground.md) · [Movement](../docs/drmundo-movement.md) · [Specials](../docs/drmundo-specials.md)
 
-Pick **Dr. Mundo 0x4D** against Kirby on Dream Land. Tap A once, twice, then a little late. Sweep at crouching Kirby, run through his shield with dash A and try the angled chops. Stand between two fighters for down smash. The blade hits first and the left palm catches the one behind. Project64 and N64 checks are open.
+Pick **Dr. Mundo 0x4D** against Kirby on Dream Land. Jump into neutral A, turn away for a backhand and catch Kirby above a platform with up air. Compare a late forward chop with a fast-fall spike. Repeat with Z just before landing. **Use M07b for throws.** Grab twice and throw in opposite directions. The recursion fix passed offline. Project64 and N64 checks are open.
 
 ## Optional ninja test · separate 32 KB SRAM save
 
@@ -39,7 +39,7 @@ The [four-player Tag Team loading and Hyrule Castle fixes](../docs/cu-fall-r38.m
 
 | Pass | Last checkpoint | Next stopping point |
 | --- | --- | --- |
-| Dr. Mundo | [M06 ground attacks](../docs/drmundo-ground.md) · [Next passes](../docs/drmundo-plan.md#the-rest-of-the-match). R43 **0x56** has the older version. | Check close jabs, dash A, both sides of down smash and the first input after a miss. Aerials are next. |
+| Dr. Mundo | [M07b aerials and landings](../docs/drmundo-aerials.md) · [Next passes](../docs/drmundo-plan.md#the-rest-of-the-match). R43 **0x56** has the older version. | Check the spike, the first input after landing and both throws in M07b. |
 | Achilles | [A10 throw repair](../artifacts/achilles/redesign/throw-fix/A10/ssb64asm_extra.z64) · [Cue preview](../artifacts/achilles/redesign/voice/A09/index.html) · [Name and poses](../artifacts/achilles/redesign/polish/index.html) · [Taunt and wins](../artifacts/achilles/redesign/fury/index.html) · [Throws](../artifacts/achilles/redesign/throws/index.html) · [Aerials](../artifacts/achilles/redesign/air/index.html) · [Ground](../artifacts/achilles/redesign/ground/index.html) · [Specials](../artifacts/achilles/redesign/specials/index.html). Achilles alone, **0x4D**, separate 32 KB save. R43 keeps the original. | **[A09 crashed on back throw](../docs/achilles-throw-crash.md).** Fresh boot A10. In Training Mode at Hyrule Castle, face left, grab Jigglypuff, flick right. Try a forward throw and grab again. No confirmed live fallback yet. |
 | Boris | R43 updates the name, glasses and 15 animations. | Confirm the label and close jab against Kirby. The selection turn, throws, point-blank Up A and HUD emblem still need work. |
 | Scorpion | N56 extends the opening after a spear pull. | Delay the uppercut slightly, then try a second spear at close range. |

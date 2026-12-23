@@ -187,7 +187,7 @@ scope DrMundoGrabs {
         bne a1,t0,_throw
         nop
         li t0,wait_interrupt_
-        sw t0,0x9D8(a0)
+        sw t0,0x9DC(a0) // GrabWait input, never status exit
         b _ground
         nop
         _throw:

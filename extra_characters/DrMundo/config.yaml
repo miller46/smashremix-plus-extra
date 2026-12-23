@@ -12,6 +12,8 @@ sounds:
   "7FC1": glove
   "7FC2": hew
   "7FC3": clank
+  "7FC4": belly
+  "7FC5": boots
 files: [["bonesaw", "0000", "3FFFC"], "0x15E", "0x14D", "0x0"]
 tag_team_preloads: ["bonesaw", "0x14D", "0x15E"]
 shield_pose: ["04D4", "3FFFC"]

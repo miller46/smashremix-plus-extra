@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Mundo • Aerials & landings</title>
+<style>
+:root{color-scheme:dark;--green:#c5ff8f;--pale:#c2bbcF;--panel:#242033}
+*{box-sizing:border-box}
+body{background:#11101a;margin:0;color:#f6f5ff;font:16px/1.48 "Segoe UI",system-ui,sans-serif}
+main{max-width:1020px;margin:auto;padding:2.1vh 24px}
+h1{font:900 clamp(30px,5vw,54px)/1 'Arial Black',sans-serif;letter-spacing:-.05em;margin:13px 0 20px}
+.row,nav,header,footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+header,footer,.spread{justify-content:space-between}
+header,output,figcaption,label{font:600 13px/1.4 Consolas,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--pale)}
+em{font-style:normal;color:var(--green)}
+button,select{font:600 14px/1.45 'Segoe UI',sans-serif;border-radius:7px;border:1px solid #453d5c;background:var(--panel);color:inherit;padding:8px 14px;cursor:pointer}
+button:hover,select:hover{border-color:#caafff}
+button[aria-pressed=true],#play{color:#141423;background:var(--green);border-color:transparent}
+section{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0;align-items:center}
+figure{margin:0;min-width:0;background:radial-gradient(ellipse at 50% 62%,#3a344c,#211e31);border-radius:11px;position:relative;overflow:hidden}
+figcaption{position:absolute;display:flex;justify-content:space-between;inset:12px 14px auto}
+canvas{display:block;width:100%;height:auto}#boxes[aria-pressed=true],#audio[aria-pressed=true]{background:#c5ff8f;color:#16141c}
+input{flex:1;cursor:pointer;accent-color:var(--green);min-width:80px}
+output{min-width:75px}
+h2{font-size:22px;margin:20px 0 3px}
+p{margin:0 0 14px;color:#d5cfe4}
+#chapters button{font-size:13px;padding:6px 11px;color:#e1cbff}
+#paths{margin-top:12px}#branch{min-width:166px;color:var(--green)}footer{border-top:1px solid #38334a;color:var(--pale);margin-top:20px;padding-top:14px;font-size:14px}
+label{display:flex;align-items:center;gap:8px}
+@media(max-width:680px){main{padding:16px 10px}section{gap:4px}figure{border-radius:6px}figcaption{inset:6px 8px auto;font-size:10px}header{font-size:11px}.row,nav{gap:5px}button,select{font-size:13px;padding:7px 9px}input{order:5;flex-basis:100%}figcaption span{display:none}h2{font-size:19px}}
+</style>
+<main>
+<header><em>Dr. Mundo &nbsp; / &nbsp; Aerials & landings</em><span>M06 &nbsp; → &nbsp; M07</span></header>
+<h1>Flying doctor</h1>
+<nav id="cuts"></nav>
+<section>
+<figure><figcaption>M06 <span>Previous</span></figcaption><canvas></canvas></figure>
+<figure><figcaption><em>M07</em><span id="phase"></span></figcaption><canvas></canvas></figure>
+</section>
+<div class="row spread">
+<div class="row"><button id="play">Pause</button><button id="prev" aria-label="Previous frame">−1</button><button id="next" aria-label="Next frame">+1</button></div>
+<input type="range" value="0" min="0" aria-label="Timeline" id="scrub">
+<output id="timeline"></output>
+<select aria-label="Speed" id="rate"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select>
+<select aria-label="Camera" id="view"><option value="-85">Right</option><option value="85">Left</option><option value="-40">¾ view</option><option value="0">Front</option></select>
+<button id="audio" aria-pressed="false">Sound off</button>
+<button id="boxes" aria-pressed="false">Contact</button>
+<button id="scale">Match scale</button>
+</div>
+<div id="paths" class="row">
+<select aria-label="Path" id="mode">
+<option value="plant">Land during A</option><option value="full">Finish in air</option><option value="z">Z-cancel</option>
+</select>
+<select aria-label="Jump" id="jump"><option>Jump</option><option>Double jump</option></select>
+<select aria-label="Speed on landing" id="speed"><option value="31">Normal fall</option><option value="32">Fast fall</option><option value="10">Soft touch</option></select>
+<label for="cut">Land after</label><input type="range" id="cut" min="0" value="12"><output id="branch"></output>
+</div>
+<h2></h2>
+<p></p>
+<div class="row" id="chapters"></div>
+<footer>Equal scale, decoded poses and projected hitboxes. The jump height and floor are illustrative. Sound previews M07’s custom cues. Effects, hitstop and the final mix need a match. Space pauses and arrow keys step.</footer>
+</main><script>
+/* RASTER */
+const actor=/* ACTOR */
+const cuts=[
+ ['Neutral','NAIR',12,'Belly first','He bunches up, sticks out his gut and kicks both boots back. The belly wobbles after the boots hit.'],
+ ['Forward','FAIR',16,'Hold very still','Mundo picks his spot with the free hand, winds the cleaver behind his head and folds right over the cut.'],
+ ['Back','BAIR',14,'Wrong way, patient','He spots trouble behind him. A boot shoots out front as the free hand swats back. His head is last to turn around.'],
+ ['Up','UAIR',11,'Where patient go?','He throws the blade overhead and paws at the sky. On landing the elbow buckles before he looks down.'],
+ ['Down','DAIR',18,'Stuck again','Both boots fly up as he drives the edge straight down. On landing he has to bend his knees twice to pry it loose.']
+]
+const $=s=>document.querySelector(s), cvs=[...document.querySelectorAll('canvas')]
+const W=400,H=345,floorY=H-21
+for(const c of cvs){c.width=W;c.height=H}
+const pretty=s=>s.replace('LANDING_','Land ').replaceAll('_',' ').toLowerCase().replace(/^./,a=>a.toUpperCase())
+const sounds={},cache=new Map()
+let seq=[],index=0,t=0,clock=0,last=0,playing=true,small=false,show=false,audio=false,ac
+async function unlock(){
+  if(ac){await ac.resume();return}
+  ac=new AudioContext()
+  await ac.resume()
+  for(const [name,src] of Object.entries(actor.sounds)){
+    const bytes=Uint8Array.from(atob(src),v=>v.charCodeAt(0))
+    sounds[name]=await ac.decodeAudioData(bytes.buffer)
+  }
+}
+function playCue(frame){
+  if(!audio)return
+  for(const c of actor.routes[frame.slot]?.cues||[]){
+    if(c[0]!==frame.k||c[1]!=='sound'||!sounds[c[2]])continue
+    const node=ac.createBufferSource()
+    node.buffer=sounds[c[2]]
+    node.connect(ac.destination)
+    node.start()
+  }
+}
+function button(id,label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;$(id).appendChild(b)}
+function toggle(v){playing=v;last=0;$('#play').textContent=v?'Pause':'Play'}
+function seek(k){toggle(false);clock=t=Math.max(0,Math.min(k,seq.length-1));paint()}
+function select(j,reset=true){
+  const [title,attack,normal,hint,desc]=cuts[j],m=actor.marks[attack]
+  const full=$('#mode').value==='full',z=$('#mode').value==='z',twice=$('#jump').selectedIndex===1
+  index=j;clock=last=t=0;seq=[];cache.clear()
+  $('h2').textContent=hint;$('p').textContent=desc
+  ;[...$('#cuts').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===j))
+  $('#chapters').replaceChildren()
+  $('#cut').max=m.END-1
+  if(reset)$('#cut').value=normal
+  $('#cut').disabled=$('#speed').disabled=full
+  const touch=+$('#cut').value,on=touch>=m.AUTO_CANCEL_OFF&&touch<m.AUTO_CANCEL_ON
+  const status=on&&!z?'LANDING_'+attack:({10:'IDLE',31:'LANDING_LIGHT',32:'LANDING_HEAVY'})[$('#speed').value]
+  $('#branch').textContent=full?'Return to fall':touch+' · '+(on?(z?'Z-cancel':'Full landing'):'Autocancel')
+  const lev=+$('#speed').value===32?59:43
+  const add=(slot,n,lift=()=>0)=>{for(let k=0;k<n;k++)seq.push({slot,k,lift:lift(k)})}
+  const approach=twice?'AIR_JUMP_F':'JUMP_F'
+  add(approach,16,k=>Math.round((twice?33:0)+(twice?19:52)*Math.sin((k+1)*Math.PI/32)))
+  let start=seq.length
+  button('#chapters','Windup',()=>seek(start))
+  const n=full?m.END:touch+1
+  add(attack,n,k=>full?53:Math.min(52,Math.round(lev*Math.min(1,(n-k)/8))))
+  if(m.HIT_ON<n)button('#chapters','Hit '+m.HIT_ON+'–'+(Math.min(n,m.HIT_OFF)-1),()=>seek(start+m.HIT_ON))
+  const end=seq.length
+  if(full){
+    add(twice?'FALL_AERIAL':'FALL',22,k=>53+Math.round(7*Math.sin(k/8)))
+    button('#chapters','Fall',()=>seek(end))
+  }else{
+    if(status!=='IDLE')add(status,actor.motion['new'+status].length-1)
+    const wait=seq.length
+    add('IDLE',24)
+    button('#chapters',pretty(status),()=>seek(end))
+    if(wait>end)button('#chapters','Idle',()=>seek(wait))
+  }
+  $('#scrub').max=seq.length-1;paint()
+}
+function get(frame,base){
+  const {slot,k,lift}=frame
+  const angle=Number($('#view').value),scale=small ? .104 : .181
+  const ground=floorY-Math.round(lift*scale/.181)
+  const key=[slot,k,ground,base].join('/')
+  if(!cache.has(key)){
+    const cfg={slot,t:k,base,W,H,angle,scale,center:0,ground}
+    cache.set(key,new ImageData(draw(actor,cfg),W,H))
+  }
+  return [cache.get(key),angle,scale,ground]
+}
+function paint(){
+  const frame=seq[t], {slot,k}=frame
+  const r=actor.routes[slot]
+  const hits=r?.hits.filter(b=>k>=b.t&&k<r.clears.find(clear=>clear>b.t))||[]
+  cvs.forEach((canvas,j)=>{
+    const ctx=canvas.getContext('2d'),[im,angle,scale,ground]=get(frame,j===0)
+    ctx.putImageData(im,0,0)
+    ctx.fillStyle='#837895';ctx.fillRect(0,floorY,W,1)
+    const theta=angle*Math.PI/180
+    if(show)for(const b of hits){
+      const f=actor.motion[(j?'new':'old')+slot][k][b.joint-4]
+      const [x,y,z]=f.map(row=>row[3]+b.center.reduce((sum,v,i)=>sum+v*row[i],0))
+      ctx.beginPath()
+      ctx.arc(W/2+(x*Math.cos(theta)-z*Math.sin(theta))*scale,ground-y*scale,b.radius*scale,0,Math.PI*2)
+      ctx.strokeStyle='#ffe388';ctx.fillStyle='#ffbb4c33';ctx.fill();ctx.stroke()
+    }
+    if(hits.length){ctx.fillStyle='#c5ff8f';ctx.fillRect(0,H-5,W,5)}
+  })
+  $('#phase').textContent=(hits.length?'Hit '+hits.map(b=>b.damage+'%').join(' / '):pretty(slot))+' · '+k
+  $('#scrub').value=t
+  $('#timeline').textContent=t+' / '+(seq.length-1)
+}
+function tick(now){
+  if(playing){
+    if(last)clock=(clock+Math.min(100,now-last)*.06*Number($('#rate').value))%seq.length
+    last=now
+    if(Math.floor(clock)!==t){const end=Math.floor(clock);while(t!==end){t=(t+1)%seq.length;playCue(seq[t])}paint()}
+  }
+  requestAnimationFrame(tick)
+}
+cuts.forEach(([name],i)=>button('#cuts',name,()=>select(i)))
+for(const id of ['#jump','#speed','#mode'])$(id).onchange=()=>select(index,false)
+$('#cut').oninput=()=>{select(index,false);seek(17+Number($('#cut').value))}
+$('#play').onclick=()=>toggle(!playing)
+$('#prev').onclick=()=>seek(t-1);$('#next').onclick=()=>seek(t+1)
+$('#view').onchange=()=>{cache.clear();paint()}
+$('#boxes').onclick=()=>{show=!show;$('#boxes').setAttribute('aria-pressed',show);paint()}
+$('#audio').onclick=async()=>{await unlock();audio=!audio;$('#audio').setAttribute('aria-pressed',audio);$('#audio').textContent=audio?'Sound on':'Sound off'}
+$('#scale').onclick=()=>{small=!small;$('#scale').textContent=small?'Close up':'Match scale';cache.clear();paint()}
+$('#scrub').oninput=e=>seek(+e.target.value)
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT'||e.target.id==='cut')return
+ if(e.key===' ')toggle(!playing)
+ else if(e.key==='ArrowLeft')seek(t-1)
+ else if(e.key==='ArrowRight')seek(t+1)
+ else return
+ e.preventDefault()
+})
+select(0);requestAnimationFrame(tick)
+</script></html>
