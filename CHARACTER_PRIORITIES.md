@@ -282,6 +282,13 @@ minor movement/recovery refinements. Preserve what is working.
 
 ## Dr. Mundo
 
+**December 23 · [Mundo M04](docs/drmundo-specials.md)** brings all three
+specials to the [single-fighter build](artifacts/drmundo/specials/M04/ssb64asm_extra.z64).
+The cleaver leaves his grip, Burning Agony replaces healing, and Code Purple
+launches him behind his left fist. Check repeat throws on both sides, fire
+escapes and fast-fall recovery in a live match. Next animation pass starts
+with the run and transitions. R43 still carries the old kit.
+
 **December 23 · [Mundo is the current focus](docs/drmundo-plan.md).** Keep
 the classic model. Jack reported the duplicate blade and stiff flight again.
 Make the whole throw convincing first, then the fire ring, recovery, movement,

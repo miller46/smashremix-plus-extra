@@ -4,7 +4,7 @@
 
 **December 22 · [R43 — Boris, full roster](EXTRA29-20261222R43-BORIS-SRAM96.z64)** · [Motion and name comparison](../artifacts/boris-r43-dec22/view.html) · [Changes and checks](../docs/boris-r43.md)
 
-December 23 · R43 remains the daily pick. Achilles A09 is a separate single-fighter test while two-player checks are open.
+December 23 · R43 remains the daily pick. Mundo M04 and Achilles A09 are separate single-fighter tests.
 
 On EverDrive-64 PRO use **SRAM96** and **Start Game / STD**. R43 keeps the [R42](EXTRA29-20261219R42-NINJAS-SRAM96.z64) save layout.
 
@@ -15,6 +15,12 @@ Only Boris changed. His name now matches the roster lettering, his glasses are l
 The ROM’s SHA-256 matches the [offline results](../artifacts/boris-r43-dec22/candidate/qualification.json). All 81 roster checks passed. The 155 Boris checks used both full and isolated builds. Project64 and N64 play are unverified.
 
 **Throw crash still open.** On December 11, Boris crashed the game when throwing after a grab. The build, platform and direction are unknown. R43 leaves throws unchanged.
+
+## Dr. Mundo M04 · separate 32 KB SRAM save
+
+[Play the three specials](../artifacts/drmundo/specials/M04/ssb64asm_extra.z64) · [Compare R43 and M04](../artifacts/drmundo/specials/M04/index.html) · [Checks and tuning](../docs/drmundo-specials.md)
+
+Pick **Dr. Mundo 0x4D** against Kirby on Dream Land. Throw twice, then light the belt with Down B and chase Kirby. Watch for a spinning blade, an empty grip and 1% self-damage every half second. From below the ledge, press Up B and aim inward as Mundo thumps his chest. Try it from a fast fall too. No Project64 or N64 result yet.
 
 ## Optional ninja test · separate 32 KB SRAM save
 
@@ -31,7 +37,7 @@ The [four-player Tag Team loading and Hyrule Castle fixes](../docs/cu-fall-r38.m
 
 | Pass | Last checkpoint | Next stopping point |
 | --- | --- | --- |
-| Dr. Mundo | [Plan and pose review](../docs/drmundo-plan.md). R43 **0x56** still has the duplicate, stiff cleaver. | First test will be Neutral B on the ground and in the air. Watch for an empty hand at release, a tumbling blade and a clean second throw. |
+| Dr. Mundo | [M04 specials](../docs/drmundo-specials.md) · [Next passes](../docs/drmundo-plan.md#the-rest-of-the-match). R43 **0x56** still has the old specials. | Compare thrown and held blades, try shielding the fire and steer the recovery at both ledges. |
 | Achilles | [A09 voice cleanup](../artifacts/achilles/redesign/voice/A09/ssb64asm_extra.z64) · [Cue preview](../artifacts/achilles/redesign/voice/A09/index.html) · [Name and poses](../artifacts/achilles/redesign/polish/index.html) · [Taunt and wins](../artifacts/achilles/redesign/fury/index.html) · [Throws](../artifacts/achilles/redesign/throws/index.html) · [Aerials](../artifacts/achilles/redesign/air/index.html) · [Ground](../artifacts/achilles/redesign/ground/index.html) · [Specials](../artifacts/achilles/redesign/specials/index.html). Achilles alone, **0x4D**, separate 32 KB save. R43 keeps the original. | [Actor recordings pending](../docs/achilles-voice.md). Listen for movement and impact sounds without inherited shouts on double jumps, techs and ledge attacks. The announcer still says Αχιλλέας. |
 | Boris | R43 updates the name, glasses and 15 animations. | Confirm the label and close jab against Kirby. The selection turn, throws, point-blank Up A and HUD emblem still need work. |
 | Scorpion | N56 extends the opening after a spear pull. | Delay the uppercut slightly, then try a second spear at close range. |

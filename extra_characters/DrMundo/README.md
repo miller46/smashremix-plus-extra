@@ -1,5 +1,18 @@
 # Dr. Mundo
 
+## M04 specials
+
+Infected Cleaver swaps the weapon out of the throwing hand on release.
+Burning Agony replaces the former healing move in the DOSAGE slots.
+Code Purple uses a chest thump, a steerable leap and a dedicated fall and landing.
+All eight clips live in the original scene. The two hand display lists share
+the original vertices. The release sound is an original generated swish,
+trimmed to 270 ms and filtered to 16 kHz mono for the sound bank.
+See [the review and rebuild notes](../../docs/drmundo-specials.md).
+The manifest's files and specials sections describe this package.
+
+## Earlier model and motion history
+
 The installed main costume now uses the actual classic patch11.11 Riot source,
 with the112 back-syringe faces omitted. Its matched5295-triangle model,
 calibrated26-joint native profile,159 transported motion/menu resources, owned

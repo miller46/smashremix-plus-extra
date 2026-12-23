@@ -69,6 +69,13 @@ scripts/zangief/tilt_owned_seed.py text eol=lf
 scripts/zangief/tilt_data.py text eol=lf
 extra_characters/DrMundo/main.asm text eol=lf
 extra_characters/DrMundo/animation_sources.json text eol=lf
+extra_characters/DrMundo/MundoFire.asm text eol=lf
+extra_characters/DrMundo/MundoHand.asm text eol=lf
+extra_characters/DrMundo/MundoPulse.asm text eol=lf
+extra_characters/DrMundo/cleaver_hand.asm text eol=lf
+extra_characters/DrMundo/burn_data.asm text eol=lf
+extra_characters/DrMundo/pulse_data.asm text eol=lf
+extra_characters/DrMundo/sounds/*.wav -text
 extra_characters/DrMundo/taunt_data.asm text eol=lf
 extra_characters/DrMundo/taunt-source.json text eol=lf
 extra_characters/DrMundo/source-manifest.json text eol=lf

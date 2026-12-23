@@ -1,18 +1,20 @@
-// Original physical cleaver-leading Smash recovery, not a League ability.
+// One group. The left fist and upper arm lead, with a softer body hit.
 scope DrMundoRecoveryData {
     usp_ground:
     Moveset.END_HITBOXES()
     Moveset.WAIT(8)
-    Moveset.HITBOX(16,0,0,-2,-148,-56,276,1,1,11,0,0,1,30,0,85,80,5,2)
-    Moveset.HITBOX(6,1,0,48,22,7,293,1,1,7,0,0,1,30,0,85,80,0,2)
+    Moveset.HITBOX(10,0,0,0,0,0,148,1,1,11,0,0,1,32,0,85,78,0,2)
+    Moveset.HITBOX(8,1,0,0,0,0,176,1,1,9,0,0,1,30,0,85,80,0,2)
+    Moveset.HITBOX(6,2,0,48,22,7,168,1,1,7,0,0,1,30,0,85,80,0,2)
     Moveset.WAIT(10)
     Moveset.END_HITBOXES()
     Moveset.END()
     usp_air:
     Moveset.END_HITBOXES()
     Moveset.WAIT(8)
-    Moveset.HITBOX(16,0,0,-2,-148,-56,276,1,1,11,0,0,1,30,0,85,80,5,2)
-    Moveset.HITBOX(6,1,0,48,22,7,293,1,1,7,0,0,1,30,0,85,80,0,2)
+    Moveset.HITBOX(10,0,0,0,0,0,148,1,1,11,0,0,1,32,0,85,78,0,2)
+    Moveset.HITBOX(8,1,0,0,0,0,176,1,1,9,0,0,1,30,0,85,80,0,2)
+    Moveset.HITBOX(6,2,0,48,22,7,168,1,1,7,0,0,1,30,0,85,80,0,2)
     Moveset.WAIT(10)
     Moveset.END_HITBOXES()
     Moveset.END()
@@ -23,7 +25,7 @@ scope DrMundoRecoveryData {
     Moveset.END_HITBOXES()
     Moveset.END()
     rise_velocity:
-    float32 11.0,58.0
+    float32 0.3125,82.0
     fall_drift:
     float32 0.55
     landing_speed:

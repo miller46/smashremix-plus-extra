@@ -754,6 +754,4 @@ Character.edit_action_parameters(DRMUNDO,Action.Grab,File.DRMUNDO_ANIM_GRAB,DrMu
 Character.edit_action_parameters(DRMUNDO,Action.GrabPull,File.DRMUNDO_ANIM_GRAB_PULL,DrMundoGrabsData.grab_pull,0x10000001)
 Character.edit_action_parameters(DRMUNDO,Action.ThrowF,File.DRMUNDO_ANIM_THROW_F,DrMundoGrabsData.throw_f,0x10000001)
 Character.edit_action_parameters(DRMUNDO,Action.ThrowB,File.DRMUNDO_ANIM_THROW_B,DrMundoGrabsData.throw_b,0x10000001)
-Character.table_patch_start(on_action_changed,Character.id.DRMUNDO,4)
-dw DrMundoGrabs.on_action_changed_
-OS.patch_end()
+// MundoHand.changed_ chains this callback before updating the grip.

@@ -1,12 +1,12 @@
 {
   "schema": "drmundo-animation-sources-v2",
   "gameplay": {
-    "mode": "Fifty-four owned clips plus159 calibrated bank/214 routes; original classic acting with all existing mechanics preserved; live acceptance pending.",
+    "mode": "60 owned clips and 159 calibrated resources. Manual match review pending.",
     "custom_action_overrides": {
-      "Neutral B ground/air": "DRMUNDO_BONESAW_GROUND / DRMUNDO_BONESAW_AIR; one-arm overhand windup, elbow lead, wrist release and follow-through; free hand stays low; release14, recovery46",
-      "Down B ground/air": "DRMUNDO_DOSAGE_GROUND / DRMUNDO_DOSAGE_AIR; 180ticks, heal1 at30/60/90/120/150",
+      "Neutral B ground/air": "Infected Cleaver. Separate planted and airborne throws, release 14, end 46, 12-tick spin, independent empty grip.",
+      "Down B ground/air": "Burning Agony. Toggle on tick 7. Three orbiting fires, self damage, normal movement after tick 22.",
       "Idle": "DRMUNDO_IDLE; original breathing96tick loop",
-      "Up B ground/air": "Original physical cleaver-leading leap;40ticks,launch7,hit8..17, native helpless/22tick landing; not a League ability/motion claim",
+      "Up B ground/air": "Code Purple. Chest thump, steerable launch on 7, shoulder hit 8 through 17, fall and heavy landing.",
       "A jabs/tilts": "Original finite left punch/cleaver jab chain, three forward heights/up/down cleaver tilts; common native callbacks; no recovered League motion/timing claim",
       "smashes/aerials/landings": "Original physical cleaver smashes, rear fist and belly/cleaver aerials, finite own landings; native optional charge/autocancel; no heal/armor/source-game motion claim",
       "Grab/Pull/ForwardThrow/BackThrow": "Original physical free-left-palm search/hold/shove/back toss; right cleaver preserved; native29 upright victim basis with measured unscaled left10 local point; native A8 sentinel retains terminal Pull; no pre-release damage/source-game motion claim",
@@ -25,7 +25,7 @@
   },
   "signature_identity_targets": {
     "infected_bonesaw_cleaver_projectile": "implemented offline; physical actual-source bonesaw, normal hitstun, no separate movement slow yet; manual acceptance pending",
-    "maximum_dosage_regeneration": "implemented offline; vulnerable channel removes up to5percent, never below0; manual acceptance pending",
+    "maximum_dosage_regeneration": "Replaced by Burning Agony. No healing.",
     "mad_physician_acting_and_taunt": "pending",
     "official_reference": "https://www.leagueoflegends.com/en-au/champions/drmundo/"
   },

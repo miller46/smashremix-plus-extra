@@ -6,7 +6,6 @@ scope DrMundoSpecials {
     constant DOSAGE_GROUND(0xE6)
     constant DOSAGE_AIR(0xE7)
     constant EVENT_COUNT(0x17C)
-    constant NEXT_HEAL(0x180)
     constant STARTED(0x184)
     constant STATUS_CALLBACK(0xA0C)
     OS.align(4)
@@ -40,8 +39,6 @@ scope DrMundoSpecials {
         lw t0, 0x84(a0)
         sw r0, EVENT_COUNT(t0)
         sw r0, STARTED(t0)
-        lli t1, DrMundoMovesData.HEAL_INTERVAL
-        sw t1, NEXT_HEAL(t0)
         li t1, cleanup_
         sw t1, STATUS_CALLBACK(t0)
         lw ra, 0x14(sp)
@@ -119,7 +116,7 @@ scope DrMundoSpecials {
         lli t2, DOSAGE_GROUND
         beq t1, t2, _active
         lli t2, DOSAGE_AIR
-        bne t1, t2, _end // stale saved callbacks cannot heal a later status
+        bne t1, t2, _end // stale callbacks cannot ignite a later status
         nop
         _active:
         lwc1 f4, 0x78(a0)
@@ -140,35 +137,20 @@ scope DrMundoSpecials {
         _running:
         lli t1, 1
         sw t1, STARTED(t0)
-        // Catch skipped frames, consume each milestone before healing, and
-        // bound the loop to five. Repeated hitlag frames cannot heal twice.
-        _heal_loop:
-        lw a0, 0x18(sp)
-        lw t0, 0x84(a0)
         lw t1, EVENT_COUNT(t0)
-        sltiu t2, t1, DrMundoMovesData.HEAL_COUNT
-        beqz t2, _duration
+        bnez t1, _duration
         nop
-        lw t2, NEXT_HEAL(t0)
-        mtc1 t2, f6
+        lli t1, DrMundoMovesData.IGNITION
+        mtc1 t1, f6
         cvt.s.w f6, f6
-        lwc1 f4, 0x78(a0)
         c.le.s f6, f4
         nop
         bc1f _duration
         nop
-        addiu t1, t1, 1
+        lli t1, 1
         sw t1, EVENT_COUNT(t0)
-        addiu t2, t2, DrMundoMovesData.HEAL_INTERVAL
-        sw t2, NEXT_HEAL(t0)
-        lw t1, 0x2C(t0)
-        blez t1, _heal_loop // native add_percent must never make percent negative
-        nop
-        or a0, t0, r0
-        jal Character.add_percent_
-        addiu a1, r0, -1
-        b _heal_loop
-        nop
+        jal MundoFire.toggle_
+        lw a0, 0x18(sp)
         _duration:
         lli t1, DrMundoMovesData.DOSAGE_DURATION
         mtc1 t1, f6
@@ -192,7 +174,7 @@ scope DrMundoSpecials {
         sw r0, EVENT_COUNT(t0)
         sw r0, STARTED(t0)
         jr ra
-        sw r0, NEXT_HEAL(t0)
+        nop
     }
     scope physics_: {
         lw t0, 0x84(a0)
@@ -202,7 +184,7 @@ scope DrMundoSpecials {
         j 0x800D8BB4
         nop
         _air:
-        j 0x800D90E0 // normal gravity/drift, including airborne medicine channel
+        j 0x800D90E0 // normal gravity/drift, including airborne ignition
         nop
     }
     scope collision_: {
@@ -279,10 +261,18 @@ scope DrMundoSpecials {
         bgez t2, _visual_right
         nop
         li t2, 0x40490FDB // float32 pi
-        b _end
+        b _released
         sw t2, 0x38(t1)
         _visual_right:
         sw r0, 0x38(t1)
+        _released:
+        sw r0, 0x3C(t1)
+        sw v0, 0x2C(sp)
+        jal MundoHand.release_
+        lw a0, 0x18(sp)
+        jal FGM.play_
+        lli a0, MundoSounds.FGM.CLEAVER
+        lw v0, 0x2C(sp)
         _end:
         lw s1, 0x30(sp)
         lw ra, 0x14(sp)
@@ -290,8 +280,20 @@ scope DrMundoSpecials {
         addiu sp, sp, 0x40
     }
     scope projectile_main_: {
-        j 0x80167FE8 // finite native lifetime; no fighter/target ownership cache
+        // Turn about the screen normal. The native reflector owns yaw.
+        lw t1, 0x74(a0)
         lw a0, 0x84(a0)
+        lw t2, 0x18(a0)
+        li t3, 0x3F060A92 // pi/6
+        bltz t2, _turn
+        lui t4, 0x8000
+        or t3, t3, t4
+        _turn:
+        mtc1 t3, f4
+        lwc1 f6, 0x3C(t1)
+        add.s f6, f6, f4
+        j 0x80167FE8
+        swc1 f6, 0x3C(t1)
     }
     scope remove_: {
         jr ra

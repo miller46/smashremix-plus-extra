@@ -1,13 +1,17 @@
-// Actual Riot source model with owned bonesaw/medicine Actions and specials.
+// Classic Dr. Mundo. The historical DOSAGE action slots now ignite the ring.
+scope MundoSounds {
+}
 include "./falcon_runtime.asm"
 include "./inherited_bank.asm"
 include "./moves_data.asm"
 include "./cleaver_visual.asm"
+include "./MundoFire.asm"
 include "./DrMundoSpecials.asm"
 include "./DrMundoRecovery.asm"
 include "./DrMundoAttacks.asm"
 include "./DrMundoCombat.asm"
 include "./DrMundoGrabs.asm"
+include "./MundoHand.asm"
 include "./dash_data.asm"
 include "./motions_data.asm"
 include "./air_motions_data.asm"

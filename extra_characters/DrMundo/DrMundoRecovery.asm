@@ -1,5 +1,6 @@
-// Original physical cleaver-leading Smash leap; no League jump/armor claim.
+// Code Purple. A free-hand chest thump and shoulder-first emergency jump.
 include "./recovery_data.asm"
+include "./MundoPulse.asm"
 scope DrMundoRecovery {
     constant GROUND(0xEB)
     constant AIR(0xEE)
@@ -53,6 +54,12 @@ scope DrMundoRecovery {
         sw t1,STATE(t0)
         li t1,cleanup_
         sw t1,0xA0C(t0)
+        // A fast-falling Mundo could lose more height in the windup than
+        // the original leap gained. Arrest his fall as he loads the jump.
+        lbu t1,0x18D(t0)
+        andi t1,t1,0x7F
+        sb t1,0x18D(t0)
+        sw r0,0x4C(t0)
         lw t1,0x14C(t0)
         bnez t1,_commit
         nop
@@ -213,7 +220,19 @@ scope DrMundoRecovery {
         beqz v0,_end
         nop
         sw v0,0x1C(sp)
-        lw t0,0x44(v0)
+        // Aim in world space. Centre stick rises vertically. Native drift
+        // and gravity continue after the impulse.
+        lb t0,0x1C2(v0)
+        slti t1,t0,-80
+        beqz t1,_right
+        nop
+        addiu t0,r0,-80
+        _right:
+        slti t1,t0,81
+        bnez t1,_aim
+        nop
+        lli t0,80
+        _aim:
         mtc1 t0,f4
         cvt.s.w f4,f4
         li t0,DrMundoRecoveryData.rise_velocity
@@ -238,6 +257,8 @@ scope DrMundoRecovery {
         nop
         jal commit_jumps_
         or a0,v0,r0
+        jal MundoPulse.emit_
+        lw a0,0x24(sp)
         _end:
         lw ra,0x20(sp)
         jr ra

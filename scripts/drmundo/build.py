@@ -26,7 +26,14 @@ def main():
         raise RuntimeError('Run through scripts/heavy_resource.py so shared outputs are serialized')
     if digest(ROOT/'src/InputDelay.asm')!=digest(ROOT/'smashremix/src/InputDelay.asm'):
         raise RuntimeError('InputDelay differs from canonical source')
-    prospective_arrival=bool(json.loads((ROOT/'extra_characters/DrMundo/source-manifest.json').read_text(encoding='utf-8')).get('own_original_arrival'))
+    manifest=json.loads((ROOT/'extra_characters/DrMundo/source-manifest.json').read_text(encoding='utf-8'))
+    if manifest.get('schema')=='drmundo-specials-v1':
+        # The legacy arrival pipeline would overwrite the eight new clips
+        # and restore the former healing move. Use the matched special set.
+        builder=ROOT/'scripts/drmundo/specials/build.py'
+        subprocess.run([sys.executable,'-B','-u',str(builder),'--installed',*sys.argv[1:]],cwd=ROOT,check=True)
+        return
+    prospective_arrival=bool(manifest.get('own_original_arrival'))
     arrival_preflight=None
     if prospective_arrival:
         from scripts.drmundo.arrival_public_contract_v2 import preflight
