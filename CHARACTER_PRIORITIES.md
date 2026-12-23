@@ -419,7 +419,7 @@ December 9 additional user playtest feedback:
 
 ## Achilles
 
-- [ ] **[Throw crash](docs/achilles-throw-crash.md) · December 23.** Jack reports a crash when Achilles throws. Check both directions through release and the next input before voice and polish.
+- [ ] **[Throw crash](docs/achilles-throw-crash.md) · A10 live check.** A09 failed on a back throw against Jigglypuff in Hyrule Castle Training Mode. A10 fixes the recursive hold exit in the saved match replay. Verify both directions and another grab on Project64.
 
 December 11 user playtest feedback:
 

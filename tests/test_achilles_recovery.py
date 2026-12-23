@@ -80,13 +80,20 @@ class AchillesRecoveryCompiledTests(unittest.TestCase):
             # No actor status loader may receive a substituted hand in slot29.
             if actor==O:
                 c.loader_nodes.append(cpu.read(fp+0x95C));self.assertNotEqual(cpu.read(fp+0x95C),HAND)
+            # Native SetStatus calls the outgoing 0x9D8 hook before the
+            # status write. A throw selector there re-enters SetStatus.
+            # Fail on a bad GrabWait binding rather than recursing in Python.
+            if actor==O and cpu.read(fp+0x24)==0xA8:
+                self.assertEqual(cpu.read(fp+0x9D8),0,'GrabWait exit would re-enter SetStatus')
+                self.assertEqual(cpu.read(fp+0x9DC),self.grablabel('wait_interrupt_'))
             old=cpu.read(fp+0xA0C)
             if old:cpu.run(old,a0=actor)
             cpu.run(0x800E8518,a0=actor);cpu.write(fp+0xA0C,0);cpu.write(fp+0x24,action);cpu.write(actor+0x78,frame)
             if action<0xDC:record=0x80128DD8+action*20
             else:record=self.labels['Character.ACHILLES_action_array']+(action-0xDC)*20
             motion=self.rom.word(record)>>22
-            for i,off in enumerate((0x9D4,0x9D8,0x9E0,0x9E4),1):cpu.write(fp+off,self.rom.word(record+i*4))
+            cpu.write(fp+0x9D8,0)
+            for i,off in enumerate((0x9D4,0x9DC,0x9E0,0x9E4),1):cpu.write(fp+off,self.rom.word(record+i*4))
             if actor==O and motion!=0x3FE:
                 param=self.labels['Character.ACHILLES_param_array']+motion*12;flags=self.rom.word(param+8)
                 cpu.write(FP+0x95C,HEAVY if flags&0x10000000 else 0)

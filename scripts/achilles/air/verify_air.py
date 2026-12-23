@@ -46,7 +46,7 @@ def enter(s,face=1,pct=0):
     c.r[4:7]=[O,a,0]
     c.traps[0x800E6F24](c)
     c.traps.pop(0x800EDF24)
-    assert callbacks(a)==[c.read(FP+o) for o in (0x9d4,0x9d8,0x9e0,0x9e4)]
+    assert callbacks(a)==[c.read(FP+o) for o in (0x9d4,0x9dc,0x9e0,0x9e4)]
     return c
 def step(c,t):
     c.float_at(O+0x78,t)

@@ -50,7 +50,7 @@ def enter(s):
     c.traps[0x800EABDC]=effect
     c.r[4:7]=[O,a,0]
     c.traps[0x800E6F24](c)
-    assert callbacks(a)==[c.read(FP+o) for o in (0x9d4,0x9d8,0x9e0,0x9e4)]
+    assert callbacks(a)==[c.read(FP+o) for o in (0x9d4,0x9dc,0x9e0,0x9e4)]
     return c
 def step(c,t):
     c.float_at(O+0x78,t)

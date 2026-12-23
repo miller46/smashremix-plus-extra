@@ -157,7 +157,8 @@ def stick(c,x,prior=0,button=0):
     c.write(FP+0x1c2,x&255,1)
     c.write(FP+0x1c4,prior&255,1)
     c.write(FP+0x1be,button,2)
-    c.run(c.read(FP+0x9d8),a0=O)
+    assert c.read(FP+0x9d8)==0 and c.read(FP+0x9dc)==case.grablabel('wait_interrupt_')
+    c.run(c.read(FP+0x9dc),a0=O)
     return c.read(FP+0x24)
 
 def attempt(face,back,pct,scale=1.,other=1.,when=4,mirror=False):
