@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Achilles · The shield</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111a2a;color:#f7efdb;font:16px/1.48 "Segoe UI",sans-serif}
+main{max-width:1380px;margin:auto;padding:20px 32px}
+h1,h2{font:700 40px/1.16 Georgia,serif;margin:0}
+h2{font-size:32px;margin:8px 0 16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+small,label,b{font-size:13px;letter-spacing:1.8px;text-transform:uppercase;color:#ffcd7c;font-weight:700}
+#grid,#past{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#past{grid-template-columns:repeat(4,1fr)}#past canvas{width:80%;display:block;margin:auto}#past .small{display:none}#past span{display:block;margin:8px 0}
+#past b{margin-right:10px}#first{margin-top:22px}
+button{font:600 15px/1.25 "Segoe UI";background:#1d2a40;border:2px solid transparent;cursor:pointer;color:inherit;padding:10px 16px;border-radius:9px}
+button:hover{background-color:#2e405f}button[aria-pressed=true]{border-color:#edbb68;background-color:#2a3954}
+button:focus-visible{outline:3px solid white}
+#grid button{padding:12px 6px 18px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap}
+#grid canvas{width:73%;display:block;max-width:244px}
+#grid span{width:100%;font:700 21px Georgia;margin-top:9px}
+#grid b{font-family:'Segoe UI';margin-right:9px}
+#grid .small{width:48%;margin:6px auto 0}#grid span{margin:3px 0 4px}
+p{color:#c7d4e9}
+section{display:grid;grid-template-columns:1fr 36%;border-radius:14px;overflow:hidden;background:#1c293e}
+article{padding:36px 28px;background:#152135}
+figure{background:radial-gradient(ellipse at center,#324561,#1c293e);margin:0;display:grid;place-items:center}
+#fighter{display:block;width:100%;touch-action:none;cursor:grab}
+input{display:block;accent-color:#ffbf58;width:100%;margin:16px 0 26px}
+#poses{display:flex;flex-wrap:wrap;gap:6px;margin:24px 0}#poses button{padding:9px 13px}
+output{float:right;color:#ffce80;font-weight:700}
+@media(max-width:850px){#grid,#past{grid-template-columns:repeat(2,1fr)}main{padding:18px 12px}section{display:block}h1{font-size:30px}#grid span{font-size:16px}#grid b{font-size:11px}article{padding:18px}}
+</style><main>
+<div id="sheet"><header><h1>Achilles &nbsp;·&nbsp; Greek shield designs</h1><small>Guard &nbsp; / &nbsp; Full rage</small></header>
+<div id="grid"></div></div>
+<p>Select a shield to see it on Achilles. Drag the fighter to rotate him. &nbsp; <a style="color:#f6c16e" href="#first">See the first eight designs ↓</a></p>
+<section id="try"><figure><canvas id="fighter" width="1280" height="1050" aria-label="Achilles in the chosen pose and shield design"></canvas></figure>
+<article><small id="book"></small><h2 id="name"></h2><p id="note"></p>
+<div id="poses"><button>Challenge</button><button>Guard</button><button>Pursuit</button></div>
+<output id="value" for="damage"></output><label for="damage">Damage</label>
+<input type="range" min="0" max="120" value="0" id="damage">
+<label for="turn">Angle</label><input type="range" min="-180" max="180" value="11" id="turn">
+<button id="again">Choose another shield ↑</button></article></section>
+<div id="first"><header><h2>The first eight designs</h2></header><div id="past"></div></div>
+<p>Model 01 · Offline colour and emblem previews. The in-game shield is unchanged.</p>
+</main><script>
+/*RASTER*/
+/*MOTIFS*/
+const actor=/*MODEL*/;
+const $=s=>document.querySelector(s),stage=$('#fighter'),turn=$('#turn'),damage=$('#damage');
+let pick=13,mode='Challenge',drag=null;
+function render(canvas,model,settings){
+ const width=canvas.width,height=canvas.height;
+ const pixels=draw(model,{width,height,...settings});
+ canvas.getContext('2d').putImageData(new ImageData(pixels,width,height),0,0);
+}
+const vertices=new Set(actor.shield);
+const shield={poses:{Detail:actor.poses.Detail},f:actor.f.filter(([i])=>vertices.has(i)),uv:actor.uv};
+ideas.forEach(([name],index)=>{
+ const b=document.createElement('button'),disk=document.createElement('canvas');
+ disk.width=disk.height=576;
+ shield.paint=artwork(index,0,512);
+ render(disk,shield,{slot:'Detail',angle:0,elevation:0,scale:1.92,ground:288});
+ const text=document.createElement('span');text.innerHTML='<b>'+String(index).padStart(2,'0')+'</b>'+name;
+ const examples=['Guard','Pursuit'].map((slot,j)=>{
+     const sample=document.createElement('canvas');
+     sample.width=320;sample.height=290;sample.className='small';
+     actor.paint=artwork(index,j,128);
+     render(sample,actor,{slot,heat:j,angle:slot==='Pursuit'?76:90,scale:.356,ground:slot==='Pursuit'?289:268,offset:slot==='Guard'?115:64});
+     return sample;
+ });
+ b.append(disk,text,...examples);$(index>7?'#grid':'#past').appendChild(b);b.dataset.index=index;
+ b.onclick=()=>{pick=index;show();$('#try').scrollIntoView({block:'center'})};
+});
+function show(){
+ const angle=+turn.value,heat=damage.value/120;
+ actor.paint=artwork(pick,heat);
+ const s=Math.sin(angle*Math.PI/180);
+ render(stage,actor,{slot:mode,angle,heat,scale:1.18,ground:mode==='Pursuit'?1020:mode==='Guard'?950:1000,offset:s*({Guard:116,Pursuit:62,Challenge:66}[mode])});
+ const [name,book,note]=ideas[pick];
+ $('#name').textContent=name;$('#note').textContent=note;$('#book').textContent=book;
+ $('#value').value=damage.value+'%';
+ document.querySelectorAll('[data-index]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.index)===pick));
+ document.querySelectorAll('#poses button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===mode));
+}
+document.querySelectorAll('#poses button').forEach(b=>b.onclick=()=>{mode=b.textContent;turn.value=({Challenge:11,Guard:90,Pursuit:74})[mode];show()});
+turn.oninput=damage.oninput=show;
+stage.onpointerdown=e=>{stage.setPointerCapture(e.pointerId);drag=[e.clientX,+turn.value]};
+stage.onlostpointercapture=()=>drag=null;
+stage.onpointermove=e=>{if(drag){turn.value=((drag[1]+(e.clientX-drag[0])*.5+540)%360+360)%360-180;show()}};
+$('#again').onclick=()=>$('#sheet').scrollIntoView();
+show();
+</script></html>

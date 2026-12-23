@@ -6,6 +6,14 @@ December 22, 2026 · [Rotate the model](../artifacts/achilles/redesign/model/ind
 
 Jack chose the spear and shield in the [left-hand design](../artifacts/achilles/redesign/achilles-pursuit.png). Both stay in his hands. In the viewer, try **Guard**, switch sides, then use **Pursuit** and drag damage from 0 to 120%. The crest and bronze turn red while the shield face, skirt and spearhead keep their colours. The poses are independent of the slider.
 
+## Shield ideas
+
+[Try all 14 designs](../artifacts/achilles/redesign/shields/index.html) · [Six Greek designs on the model](../artifacts/achilles/redesign/shields/shields.png)
+
+Jack is considering a broader Greek or Achaean motif. Model 01 keeps its original sun and wave. Try 08 and 13 to see how a [Greek key border](https://www.metmuseum.org/exhibitions/listings/2003/goddess) changes the original sun and the winged spear. The spear has the clearest link to his speed. The [crested helmet](https://www.metmuseum.org/art/collection/search/250922) in 09 is the strongest cue to a Greek warrior. The [Achaean fleet](https://classics.mit.edu/Homer/iliad.2.ii.html) in 11 and [Lion Gate of Mycenae](https://etc.usf.edu/clipart/58000/58081/58081_lion_gate.htm) in 12 connect him to a wider army. These are original interpretations. No emblem has been selected.
+
+The shield viewer applies artwork to the existing dish in the browser. All 14 options rendered at 0% and 120% in Challenge, Guard and Pursuit. The small samples are offline previews. Check how much of the narrow border survives native texture packing before adopting it.
+
 ## What came through
 
 The old idle loses both weapons in profile. The broad rim, high crest and extended lead leg make the new guard recognizable even in the small comparison. The shield side hides the far elbow in pursuit, but you can follow the point above the helmet. The spear side shows the bent arm driving forward. The first guard obscured his mouth and the first greave trim lifted clear of his shin. The revised grip and fitted trim are in the [front and side views](../artifacts/achilles/redesign/model/review.png).
@@ -27,4 +35,5 @@ Run from the checkout root with the matched R43 workspace and locked dependencie
 ```powershell
 .venv/Scripts/python.exe -B scripts/heavy_resource.py --task "Achilles scene" -- "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe" --background --factory-startup --threads 2 --python-exit-code 1 --python scripts/achilles/study/scene.py
 .venv/Scripts/python.exe -B scripts/heavy_resource.py --task "Achilles views" -- .venv/Scripts/python.exe -B scripts/achilles/study/view.py --ref
+.venv/Scripts/python.exe -B scripts/heavy_resource.py --task "Shield options" -- .venv/Scripts/python.exe -B scripts/achilles/study/shields.py
 ```

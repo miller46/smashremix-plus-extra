@@ -8,7 +8,9 @@ function draw(actor, {slot='Guard',angle=-70,elevation=3,width:W,height:H,scale,
         let u=x*c-h*s, depth=x*s+h*c;
         return [W/2+(u+offset)*scale,ground-(y*b-depth*d)*scale,(depth*b+y*d)*scale]
     });
-    for(let [i,j,k,normal,hot,metal] of actor.f){
+    for(let [i,j,k,normal,hot,metal,paint] of actor.f){
+        if(paint==='original' && actor.paint) continue;
+        const image=paint==='face' && actor.paint;
         let [ax,ay,az]=q[i],[bx,by,bz]=q[j],[cx,cy,cz]=q[k];
         let area=(by-cy)*(ax-cx)+(cx-bx)*(ay-cy);
         if(Math.abs(area)<1e-6) continue;
@@ -33,7 +35,23 @@ function draw(actor, {slot='Guard',angle=-70,elevation=3,width:W,height:H,scale,
             let depth=cz+a*(az-cz)+b*(bz-cz),id=y*W+x;
             if(depth<=z[id])continue;
             z[id]=depth;
-            id*=4;rgba[id]=r;rgba[id+1]=g;rgba[id+2]=blue;rgba[id+3]=255;
+            id*=4;
+            if(image){
+                const [u,v]=actor.uv[i],[u1,v1]=actor.uv[j],[u2,v2]=actor.uv[k];
+                const x0=Math.floor((a*u+b*u1+(1-a-b)*u2)*image.width);
+                const y0=Math.floor((a*v+b*v1+(1-a-b)*v2)*image.height);
+                const at=(y0*image.width+x0)*4;
+                const alpha=image.data[at+3]/255;
+                if(alpha>0){
+                    const light=g/35;
+                    rgba[id]=r*(1-alpha)+alpha*image.data[at]*light;
+                    rgba[id+1]=g*(1-alpha)+alpha*image.data[at+1]*light;
+                    rgba[id+2]=blue*(1-alpha)+alpha*image.data[at+2]*light;
+                    rgba[id+3]=255;
+                    continue;
+                }
+            }
+            rgba[id]=r;rgba[id+1]=g;rgba[id+2]=blue;rgba[id+3]=255;
         }
     }
     return rgba;
