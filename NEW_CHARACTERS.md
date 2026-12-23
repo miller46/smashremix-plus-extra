@@ -30,7 +30,7 @@ Build the Irish hero with his Gáe Bulg spear, bronze hurley, shield and Crúad�
 
 ### Achilles
 
-Start fresh from the [Achilles redesign plan](docs/achilles-redesign-plan.md). He gets stronger, redder and visibly angrier as he takes damage. Sharing a spear and shield with Cú is fine. Aim for the precision of Marth in Melee on A. Keep a charged spear strike on Neutral B and projectile reflection on Down B. Make rage and charge easy to tell apart. The [first warrior mesh by gamekorp](https://opengameart.org/content/achilles-spartan-greek-warrior) and [old package](docs/achilles-validation.md) remain available for comparison.
+Start fresh from the [Achilles redesign plan](docs/achilles-redesign-plan.md). Battle fury from the first frame. Make everything fast, including attacks, reversals and landings. As damage rises, turn him redder and scale his power linearly, rounding hits up. Compare spear and shield with spear alone. Pick one kit for the whole match. Aim for the precision of Marth in Melee on A. Keep the charged spear strike and projectile reflection. The [first warrior mesh by gamekorp](https://opengameart.org/content/achilles-spartan-greek-warrior) and [old package](docs/achilles-validation.md) remain available for comparison.
 
 ### Ludwig von Mises
 

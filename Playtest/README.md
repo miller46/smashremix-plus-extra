@@ -29,7 +29,7 @@ The [four-player Tag Team loading and Hyrule Castle fixes](../docs/cu-fall-r38.m
 
 | Pass | Last checkpoint | Next stopping point |
 | --- | --- | --- |
-| Achilles | [Redesign plan and concept art](../docs/achilles-redesign-plan.md). R43 still has the original fighter. | Compare the shield and spear at low and high damage, then try two Achilles on one stage. |
+| Achilles | [Speed, rage and two equipment options](../docs/achilles-redesign-plan.md). R43 still has the original fighter. | Race from a standstill, reverse and chase. Compare two Achilles at different damage percentages. |
 | Boris | R43 updates the name, glasses and 15 animations. | Confirm the label and close jab against Kirby. The selection turn, throws, point-blank Up A and HUD emblem still need work. |
 | Scorpion | N56 extends the opening after a spear pull. | Delay the uppercut slightly, then try a second spear at close range. |
 | Sub-Zero | N55 added the two-handed ice ball, rising ice uppercut and a longer ground slide. | In N56, try Up B during a fall. Check the low slide from just outside the old range and try to punish a miss. |

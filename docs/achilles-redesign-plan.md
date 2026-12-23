@@ -1,58 +1,54 @@
-# Achilles · Composure and wrath
+# Achilles · Swift-footed and furious
 
-December 22, 2026 · Design proposal · [R43 comparison build](boris-r43.md) · [Jack’s playtest notes](../CHARACTER_PRIORITIES.md#achilles)
+December 22, 2026 · Revised design proposal · [R43 comparison build](boris-r43.md) · [Earlier playtest notes](../CHARACTER_PRIORITIES.md#achilles)
 
-**At the start of a stock you see his shield first. By the end you see his face first.** Achilles begins with his eyes just over the rim, measuring the distance. Hurt him enough and he pulls the shield back to his hip, lifts his rear heel and leans so far forward you can tell who he’s coming for. Now his hardest hits are a real threat and one good hit can send him offstage.
+**Give him the fastest first step on the roster.** He’s already furious at 0%. Knock someone off a platform and he should be waiting for them where they land. The more damage he takes, the redder he gets and the harder he hits. He has the same equipment and speed the whole stock.
 
-![Original concept sketch of Achilles watching over his shield, then driving forward past it as the crest and bronze turn red](../artifacts/achilles/redesign/composure-and-wrath.png)
+![Two equipment studies of Achilles sprinting at full rage, with a shield on the left and both hands on the spear on the right](../artifacts/achilles/redesign/achilles-pursuit.png)
 
-The [concept sketch](../artifacts/achilles/redesign/composure-and-wrath.png) shows the extreme of a stride on the right. Ease back from that lean for a sustainable angry idle. Model the shield strapped to the left forearm and the spear in the right hand. Check the attachments from both sides since the sketch hides the shield arm.
+[Full-size concept art](../artifacts/achilles/redesign/achilles-pursuit.png) · Both drawings show the same moment in a chase. Pick one kit for the entire match. The choice is still open.
 
-## What makes him Achilles
+## Which Achilles?
 
-Give him a runner’s legs, a strong jaw visible between bronze cheek guards, blond curls, a high ivory crest and a short split navy skirt. His broad shield carries a gold sun over one ivory wave. Use that emblem on the HUD and the helmet profile for the stock icon. The dense decoration on the shield in [Iliad XVIII](https://classics.mit.edu/Homer/iliad.18.xviii.html) becomes two shapes you can read across the room.
+**I’d keep the shield and lead with it.** In [Iliad XXII](https://classics.mit.edu/Homer/iliad.22.xxii.html), Achilles races after Hector, cuts him off when he makes for the gates, turns aside his spear with the shield, then rushes straight at him in a fury with the shield in front of his chest. That last charge is the pose. The rim gets there a fraction before the point.
 
-[Cú’s rhythm](cu-rising-spear-r37.md) is to keep the other player at spear range with repeated stabs. He can hold a level thrust and [throw his head back in delight](cu-hero-light-r36.md). Let them share the pleasure of landing a perfectly spaced point. Give Achilles the thrill of **catching someone who thought they’d escaped**. He sprints, plants hard, knocks them away with the shield and chases the landing with one spear strike. Jump the strike or bait the plant and there’s time to hit him back.
+[Book XIX](https://classics.mit.edu/Homer/iliad.19.xix.html) gives us greaves, a breastplate, a bronze sword, a great shining shield, a gold-plumed helmet and the heavy ash spear of Peleus. The armour feels almost weightless to him. The [Warrior Krater from Mycenae](https://www.namuseum.gr/en/monthly_artefact/the-face-of-farewell/) shows [helmeted spearmen carrying shields](https://gcc.glendale.edu/ceramics/mycenaeanwarriorkrater.html). It gives us a period reference for the equipment. Achilles’ exact appearance is unknown.
 
-The quieter side is grief. On select he touches his brow to the shield rim and takes one slow breath. His taunt exposes his chest and dares you to come closer. In one victory he starts to raise the spear, stops, lowers it and rests his brow against the rim again. Think of [Achilles remembering Patroclus with Priam](https://classics.mit.edu/Homer/iliad.24.xxiv.html). That’s enough duality for the first pass. He never needs a second meter or a stance button.
+For the game, give him a runner’s build, bright bronze, an open face with clenched teeth, a windblown gold crest that goes scarlet and a short navy kilt. Leave the sword out of the fighting kit. Keep a broad sun and wave on the shield for readability at N64 size.
 
-## Rage that both players can read
-
-Use Achilles’ **current percentage**. [R43](../scripts/achilles/signature_data.py) uses 50, 100 and 150% with three fixed red tints. Try bringing each increase forward so the final stage gets play before a KO. Keep R43’s multipliers as the first comparison. These breakpoints are tuning proposals.
-
-| His damage | Direct hits and throws | What the other player sees and hears |
+| Whole-match option | What makes it fun | Tradeoff |
 | --- | --- | --- |
-| 0–39% | ×1.00 | Ivory crest, bright bronze, eyes over the rim. The spear rides diagonally as he breathes. |
-| 40–79% | ×1.10 | Red spreads from the root of the crest. His shield hand tightens on a slow pulse along the rim. |
-| 80–119% | ×1.20 | The crest is mostly red. His brow drops, shield opens, spear levels at his belt. A double pulse follows a sharper breath. |
-| 120% and up | ×1.30 | Scarlet crest and deep red bronze. His shoulder leads the shield. A single ragged cry on crossing into wrath, then short hard breaths. |
+| **Spear and shield** · first choice | Carry the shield ahead of the ribs, spear cocked above it. Sprint into a rim check and stab over the top. Down B snaps a projectile back. | The disk can hide his stride. Angle it outward and keep the knee and jaw clear on both sides. |
+| **Spear only** · alternative | Both hands slide along the shaft. Switch from a long running thrust to a close butt strike, vault up with the spear, bat a projectile back with a fast sweep. | Cleaner silhouette and more room for handwork. Loses the famous shield and the natural explanation for reflection. |
 
-Pulse the metal gently with his breath. Leave the costume panels, shield face and silver point legible, including on a red costume. Keep the colour change visible while running or airborne. Use the two main body poses for the first prototype. Test the smaller changes at the middle tiers before investing in more clips.
+[Cú](cu-rising-spear-r37.md) can stand his ground and keep stabbing. Achilles uses his feet to get a second hit. His signature play is to dash past the opponent’s first landing spot, reverse and catch the retreat. On select he lunges toward the camera. His idle rocks on the balls of his feet. His taunt is a sharp challenge. He wins with a raised spear and a roar.
 
-Apply the bonus once, before stale moves reduce damage. A fresh 10% hit should show 10, 11, 12 and 13%. Check rounding on weak attacks and actual launches on heavy ones. Keep movement speed, timing, protection, recovery distance and attack reach consistent across tiers. No extra launch multiplier. Healing lowers rage, a new stock starts calm, and damage flashes and invincibility take visual priority.
+## Rage
 
-## What to press
+**Add 1% to outgoing damage for every 4 percentage points on Achilles.** Start with a +30% cap at 120% as a tuning proposal. Calculate the fraction at every point of damage. The examples below are samples of one straight line.
 
-| Input | Proposed payoff |
-| --- | --- |
-| A, A | A short shield check pushes a close opponent into a low spear follow-up. Stop after the check to chase a retreat. Two deliberate beats. |
-| Tilts and dash A | Angle the forward tilt to fence at three heights. Scoop a jumper with up tilt or sweep the ankle with down tilt. Running A carries a shoulder-driven shield bash into a planted stop. |
-| Smashes | Forward drives a long straight thrust from the hip. Up punches the rim overhead. Down scythes the point ahead and the butt behind. A missed commitment leaves his weight on the lead foot. |
-| In the air | Neutral swings the shield across his chest. Forward stabs down and out at a fleeing target. Back strikes with the butt, up spears through a platform, down drives the point below his feet. Give each its own landing. |
-| Grab and throws | Catch with the shield arm, shove forward with the rim or pivot and sling behind. Track the other fighter through release. |
-| **Neutral B** | Tap for a quick overhand stab. Hold to draw the spear **above his ear**, point aimed down. A silver glint and rising metal note telegraph the release. At full charge he drives off the back foot and drops the point over the rim with one long step. Roll behind him and punish the miss. |
-| **Down B** | Even in wrath, he takes one controlled breath, plants wide and slams the shield squarely in front. Reflect a projectile with a bronze crack and a whole-body recoil. A melee hit can still beat him. |
-| **Up B** | Spring diagonally up behind the shield, leading with the rim and tucking the trailing knee. Start by reaching a ledge the old rising spear just misses. Test attack strength separately. Give the fall and heavy landing their own poses. |
+| Achilles’ damage | 0% | 20% | 40% | 60% | 80% | 100% | 120%+ |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Bonus | 0% | 5% | 10% | 15% | 20% | 25% | 30% |
+| Fresh 20% hit | 20 | 21 | 22 | 23 | 24 | 25 | 26 |
 
-Keep the first B comparison at [12 ticks of windup, 30 and 60 held ticks](../extra_characters/Achilles/moves_data.asm) with automatic release at full charge. Test tap, partial and full against the same target before extending the hold or increasing power. In the air, carry the overhand arc through descent without a second jump. Reserve red for rage and the high spear for charge. Down B brings the shield back in front without spending rage.
+Use `1 + min(currentPercent, 120) / 400` once on direct hits and throws. Keep the [existing round-up](../extra_characters/Achilles/AchillesStrength.asm) before stale moves reduce damage. Jack is happy with the early extra point on small hits. Healing reduces rage and the next stock starts at base power.
+
+Drive the crest and bronze tint from that same fraction. Let a red pulse across the armour quicken, his breathing get harder and his battle cries grow rougher. Keep costume colours distinct and native hit flashes visible. Neither the shield position nor the moves change with rage. Save a silver flash and a ringing sound for charged B.
+
+## Make every action quick
+
+- **Movement.** Aim for the fastest opening dash and a top-tier sprint. Quick walk, hard cuts in either direction, immediate brake, short jump squat, fast air steering, sharp fall and springy landing. Race Sonic and Falcon from a standstill, then turn back after one body length. Check the first step after landing too.
+- **A attacks.** Start with a three-frame close check into a short thrust. Give the angled forward tilts a precise tip, up tilt a fast scoop and down tilt an ankle cut. Carry momentum through dash attack. Smashes snap forward, overhead or low on both sides. For the big lunge, let a miss carry him past the target so the other player can turn and punish.
+- **Aerials and throws.** Quick neutral sweep, diving forward point, rear butt strike, rising point and a straight downward stab. Give each a quick landing that flows into a dash. Grab on the move and throw with a hard forward shove or a fast pivot.
+- **Neutral B.** Tap for an immediate overhand stab. Hold to draw the hand behind the helmet, tip angled down. Try half a second to full charge, then a single explosive stride. In the air, angle down through descent. Check that the charge pose reads differently from the running carry.
+- **Down B and Up B.** Snap the shield forward to reflect. Launch up and forward behind its rim for recovery. Test a ledge R43 just misses, then check attack power separately. Try the sweep and vault in the table if we choose spear only.
 
 ## Build order
 
-1. **Prove the silhouette.** Start from the [matched R43 workspace](../artifacts/boris-r43-dec22/workspace/). Preserve the old package and [original source](../extra_characters/Achilles/SOURCE_LICENSE.txt) for comparison. Both weapons stand out in the old [front view](../artifacts/achilles/signatures/source-review/front.png) and almost disappear in the [side view](../artifacts/achilles/identity-20261128/packed-v2/achilles-idle-native-side.sheet.png). Author a new body, textures, equipment and poses in an editable scene. Check the native rig, hand attachments, joints and packed cost early. Line up old Achilles, new Achilles and Cú at one camera scale, both ways. Show calm, wrath, B held and Down B in colour and grayscale.
-2. **Make the first two-player build about rage.** Bind selection, breathing guard, walk, sprint, reverse, jump, fall, landing, shield check and spear follow-up. Use [Boris’s weapon clearance checks](boris-r43.md) and the [ninja profile study](ninja-body-study.md) through each transition. Fit damage and shield reactions too. Export the model, actions and move data together. Identify any temporary motions. Confirm one Achilles can change colour and hit harder without changing the other.
-3. **Finish the fight.** Build all three specials on ground and in air, then the remaining attacks, grabs and throws. Match contact to the new equipment from touching through just past the point against Kirby, Mario and DK. Compare full B at zero and maximum rage, including the old 20% tip reaching 26% before staling. Check misses, interruptions, reflection overload, platform edges, ledge recovery and the first frame back in control.
-4. **Carry him into the next round.** Finish costumes, labels, portrait, calls, entrance, taunt and results. Watch complete actions in both directions at game speed, including hurt, ledge, KO, respawn and rematch. Record unreviewed moves. Check two-player colours, drawing cleanup, Tag Team swaps and memory before full-roster promotion. Hand off the exact ROM, build-reported ID, hash and comparisons. Keep offline checks separate from Jack’s Project64 and N64 results.
+1. Start fresh from the [R43 workspace](../artifacts/boris-r43-dec22/workspace/). Preserve the original package as a control. Author a new body, textures, equipment and poses. Check front, profile, both hands and packed cost. Compare against R43 Achilles and Cú at match scale in both directions. Start with the shield sprint shown above.
+2. Make the first playable build about speed and rage. Bind selection, idle, sprint, pivot, jumps, landings, shield and hurt reactions, close A and the running attack. Export the scene, model, motions and move data together. Race, turn, chase and hit. Check that two Achilles can have different colours and power. Lose a stock and repeat.
+3. Finish specials, grounded moves, aerials, grabs and throws. Check touching through tip range against Kirby, Mario and DK. Watch hit, miss, interruption, landing and return of control at normal speed. Tune recovery and shield safety against a second player trying to escape.
+4. Finish costumes, portrait, calls, entrance, taunt and results. Review the remaining actions and transitions through respawn and rematch. Check memory, drawing cleanup and Tag Team. Hand off a qualified ROM with its actual ID, hash, comparisons and outstanding checks. Record Jack’s Project64 and N64 results separately.
 
-**First match on Dream Land.** Pick two Achilles costumes. Damage just one and have the other player call out when he looks dangerous with the HUD covered. Trade the same fresh hit, lose a stock and check the reset. Once specials are ready, ask the other player to call out an angry idle versus a held B. Then swap one player to Cú. Try to catch his retreat after the last jab.
-
-Planning and reference review only. R43 remains the full-roster pick. No new model, motion, balance change or ROM has been tested.
+Concept and source review only. R43 still contains the original fighter.
