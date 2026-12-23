@@ -6,7 +6,7 @@ December 22, 2026 · Revised design proposal · [R43 comparison build](boris-r43
 
 ![Two equipment studies of Achilles sprinting at full rage, with a shield on the left and both hands on the spear on the right](../artifacts/achilles/redesign/achilles-pursuit.png)
 
-[Full-size concept art](../artifacts/achilles/redesign/achilles-pursuit.png) · Both drawings show the same moment in a chase. Pick one kit for the entire match. The choice is still open.
+[Full-size concept art](../artifacts/achilles/redesign/achilles-pursuit.png) · Jack chose the spear and shield on the left for the entire match. [First 3D model and comparison](achilles-model-study.md)
 
 ## Which Achilles?
 
@@ -18,8 +18,8 @@ For the game, give him a runner’s build, bright bronze, an open face with clen
 
 | Whole-match option | What makes it fun | Tradeoff |
 | --- | --- | --- |
-| **Spear and shield** · first choice | Carry the shield ahead of the ribs, spear cocked above it. Sprint into a rim check and stab over the top. Down B snaps a projectile back. | The disk can hide his stride. Angle it outward and keep the knee and jaw clear on both sides. |
-| **Spear only** · alternative | Both hands slide along the shaft. Switch from a long running thrust to a close butt strike, vault up with the spear, bat a projectile back with a fast sweep. | Cleaner silhouette and more room for handwork. Loses the famous shield and the natural explanation for reflection. |
+| **Spear and shield** · selected | Carry the shield ahead of the ribs, spear cocked above it. Sprint into a rim check and stab over the top. Down B snaps a projectile back. | The disk can hide his stride. Angle it outward and keep the knee and jaw clear on both sides. |
+| **Spear only** · set aside | Both hands slide along the shaft. Switch from a long running thrust to a close butt strike, vault up with the spear, bat a projectile back with a fast sweep. | Cleaner silhouette and more room for handwork. Loses the famous shield and the natural explanation for reflection. |
 
 [Cú](cu-rising-spear-r37.md) can stand his ground and keep stabbing. Achilles uses his feet to get a second hit. His signature play is to dash past the opponent’s first landing spot, reverse and catch the retreat. On select he lunges toward the camera. His idle rocks on the balls of his feet. His taunt is a sharp challenge. He wins with a raised spear and a roar.
 
@@ -42,7 +42,7 @@ Drive the crest and bronze tint from that same fraction. Let a red pulse across 
 - **A attacks.** Start with a three-frame close check into a short thrust. Give the angled forward tilts a precise tip, up tilt a fast scoop and down tilt an ankle cut. Carry momentum through dash attack. Smashes snap forward, overhead or low on both sides. For the big lunge, let a miss carry him past the target so the other player can turn and punish.
 - **Aerials and throws.** Quick neutral sweep, diving forward point, rear butt strike, rising point and a straight downward stab. Give each a quick landing that flows into a dash. Grab on the move and throw with a hard forward shove or a fast pivot.
 - **Neutral B.** Tap for an immediate overhand stab. Hold to draw the hand behind the helmet, tip angled down. Try half a second to full charge, then a single explosive stride. In the air, angle down through descent. Check that the charge pose reads differently from the running carry.
-- **Down B and Up B.** Snap the shield forward to reflect. Launch up and forward behind its rim for recovery. Test a ledge R43 just misses, then check attack power separately. Try the sweep and vault in the table if we choose spear only.
+- **Down B and Up B.** Snap the shield forward to reflect. Launch up and forward behind its rim for recovery. Test a ledge R43 just misses, then check attack power separately.
 
 ## Build order
 
@@ -51,4 +51,4 @@ Drive the crest and bronze tint from that same fraction. Let a red pulse across 
 3. Finish specials, grounded moves, aerials, grabs and throws. Check touching through tip range against Kirby, Mario and DK. Watch hit, miss, interruption, landing and return of control at normal speed. Tune recovery and shield safety against a second player trying to escape.
 4. Finish costumes, portrait, calls, entrance, taunt and results. Review the remaining actions and transitions through respawn and rematch. Check memory, drawing cleanup and Tag Team. Hand off a qualified ROM with its actual ID, hash, comparisons and outstanding checks. Record Jack’s Project64 and N64 results separately.
 
-Concept and source review only. R43 still contains the original fighter.
+The [editable model study](achilles-model-study.md) is ready. R43 still contains the original fighter.

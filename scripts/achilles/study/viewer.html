@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Achilles · Model study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101824;color:#f4efe8;font:16px/1.5 'Segoe UI',sans-serif}
+main{margin:auto;width:min(1180px,95%);padding:4vh 8px}header{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;margin-bottom:18px}h1{margin:0;font:700 44px/1.15 Georgia,serif}small,label{font-weight:700;text-transform:uppercase;letter-spacing:2px;color:#ffcb76;font-size:12px}
+a{color:#ccd8eb;margin-left:auto}
+section{display:grid;grid-template-columns:minmax(0,1fr) 300px;background:#1a2637;border-radius:14px;overflow:hidden}
+figure{position:relative;display:flex;align-items:center;margin:0;min-width:0;background:radial-gradient(ellipse at 50% 54%,#374963,#192536)}
+canvas{width:100%;touch-action:none;cursor:grab;display:block}canvas:active{cursor:grabbing}
+aside{padding:26px 22px;background:#152130}aside>div{margin:10px 0 23px;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+button{border-radius:6px;background:#23344c;border:1px solid #42546e;color:inherit;padding:10px 8px;cursor:pointer;font:600 14px 'Segoe UI'}
+button:hover{border-color:#ffd17b}button[aria-pressed=true]{background:#f3be67;color:#211e23;border-color:transparent}button:focus-visible,input:focus-visible{outline:3px solid #9dd6ff}
+input{display:block;width:100%;accent-color:#f9c373;margin:14px 0 26px}output{float:right;font-variant-numeric:tabular-nums}
+p{font-size:14px;color:#b7c7dc}#value{font-size:17px;color:#ffda9d}
+@media(max-width:800px){section{grid-template-columns:1fr}main{padding-top:14px}aside{padding:16px}h1{font-size:36px}header{gap:10px}aside>div{margin-bottom:12px}a{font-size:14px}input{margin:10px 0}}
+</style>
+<main>
+<header><h1>Achilles</h1><small>Model study &nbsp; / &nbsp; 01</small><a href="comparison.png">Compare with R43 and Cú ↗</a></header>
+<section>
+<figure><canvas id="stage" width="1392" height="1280" aria-label="Drag to rotate the Achilles model"></canvas></figure>
+<aside>
+<label>Pose</label>
+<div id="poses"><button>Challenge</button><button>Guard</button><button>Pursuit</button><button>Fitting</button></div>
+<label for="damage">Damage</label><output id="value" for="damage"></output>
+<input type="range" min="0" max="120" value="0" id="damage">
+<label for="turn">View</label><output id="degrees" for="turn"></output>
+<input type="range" min="-180" max="180" value="-25" id="turn">
+<div id="views"><button data-a="-90">Spear side</button><button data-a="90">Shield side</button><button data-a="0">Front</button><button data-a="180">Back</button></div>
+<label for="zoom">Zoom</label>
+<input type="range" min="80" max="215" value="100" id="zoom">
+<p>Drag the model to turn it. Switch to Pursuit and set damage to 120% for full rage.</p>
+</aside>
+</section>
+<p>Four still poses on the same rig. The slider previews the proposed red tint. Lighting and highlights are for review. Movement and damage scaling are still in design.</p>
+</main>
+<script>
+/*RASTER*/
+const actor=/*MODEL*/;
+const $=s=>document.querySelector(s),canvas=$('#stage'),ctx=canvas.getContext('2d'),turn=$('#turn'),rage=$('#damage'),zoom=$('#zoom');
+const buffer=document.createElement('canvas'); buffer.width=canvas.width;buffer.height=canvas.height;
+let slot='Challenge',drag=null,request=0;
+function refresh(){
+    request=0;
+    const W=canvas.width,H=canvas.height,angle=+turn.value,heat=rage.value/120,mag=zoom.value/100;
+    const s=Math.sin(angle*Math.PI/180),shift={Pursuit:63,Challenge:66,Guard:102,Fitting:40}[slot];
+    const scale=1.39*mag,ground=H*.50+scale*({Pursuit:408,Guard:350,Challenge:410,Fitting:370}[slot]+Math.max(0,mag-1)*130);
+    const pixels=draw(actor,{slot,angle,elevation:3,width:W,height:H,scale,ground,heat,offset:s*shift});
+    buffer.getContext('2d').putImageData(new ImageData(pixels,W,H),0,0);
+    ctx.clearRect(0,0,W,H);ctx.beginPath();
+    ctx.ellipse(W/2,ground,210*scale,19*scale,0,0,Math.PI*2);ctx.fillStyle='#07101c73';ctx.fill();ctx.drawImage(buffer,0,0);
+    $('#value').value=rage.value+'%';$('#degrees').value=angle+'°';
+    document.querySelectorAll('#poses button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===slot));
+    document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===angle));
+}
+function update(){if(!request)request=requestAnimationFrame(refresh)}
+document.querySelectorAll('#poses button').forEach(b=>b.onclick=()=>{slot=b.textContent;turn.value={Challenge:-25,Guard:-68,Pursuit:-82,Fitting:0}[slot];zoom.value=100;update()});
+document.querySelectorAll('#views button').forEach(b=>b.onclick=()=>{turn.value=b.dataset.a; update()});
+[turn,zoom,rage].forEach(inp=>inp.oninput=update);
+canvas.onpointerdown=e=>{drag=[e.clientX,+turn.value];canvas.setPointerCapture(e.pointerId)};
+canvas.onlostpointercapture=()=>drag=null;
+canvas.onpointermove=e=>{if(drag){turn.value=((drag[1]+(e.clientX-drag[0])*.55+540)%360+360)%360-180;update()}};
+refresh();
+</script>
+</html>
