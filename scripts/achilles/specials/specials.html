@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Achilles • Specials</title>
+<style>
+:root{--ink:#111b2b;--bg:#0c1421;--soft:#b9cade;--gold:#ffd087;--frame:#37485f;color-scheme:dark}
+*{box-sizing:border-box}body{background:var(--bg);color:#fff0d7;margin:0;font:15px/1.5 "Segoe UI",sans-serif}
+main{max-width:1120px;margin:auto;padding:18px 30px 36px}
+header,.buttons,.pair,.row,nav,.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+h1{font:normal 46px/1.15 Cambria,Georgia,serif;margin:0 0 10px}
+small{margin-left:16px;vertical-align:middle;letter-spacing:.2em;color:var(--gold);font:600 12px "Segoe UI",sans-serif;text-transform:uppercase}
+a{color:var(--soft);text-underline-offset:4px}
+button,select{font:600 14px/1.25 "Segoe UI",sans-serif;background:#19263a;color:#f7f0df;border:1px solid var(--frame);padding:9px 13px;border-radius:6px;cursor:pointer}
+button:hover,select:hover{border-color:var(--gold)}
+input{accent-color:var(--gold);cursor:pointer}
+nav{display:grid;grid-template-columns:repeat(3,1fr);margin:8px 0 14px}
+nav button{display:flex;align-items:center;justify-content:center;gap:14px;padding:11px 8px;font-size:17px}
+kbd{font:600 14px "Segoe UI",sans-serif;white-space:nowrap;padding:2px 8px;background:#0003;border:1px solid #8997a988;border-radius:5px}
+button[aria-pressed=true],#play{background:var(--gold);color:#23190f;border-color:var(--gold)}
+button[aria-pressed=true] kbd{background:#ffedc9;border-color:#ae7b43}
+#stage{isolation:isolate;position:relative;background:radial-gradient(ellipse at 49% 55%,#304865 0%,#1b2b41 64%,#152236);overflow:hidden;border:1px solid var(--frame);border-radius:12px 12px 0 0;margin-top:14px}
+canvas{display:block;width:100%;height:clamp(325px,49vh,570px);cursor:grab;touch-action:none}
+canvas:active{cursor:grabbing}
+#reading,#score{position:absolute;top:13px;pointer-events:none;font:600 12px/1.5 "Segoe UI",sans-serif;letter-spacing:.11em;text-transform:uppercase}
+#reading{left:18px;color:var(--gold)}#score{right:18px;color:#fee5bb}
+.controls{background:#131f31;padding:10px;border:1px solid var(--frame);border-top:none;border-radius:0 0 12px 12px}
+#scrub{flex:1;min-width:60px}#play{width:80px}output{font:14px Consolas,monospace;color:var(--soft);min-width:55px;text-align:center}
+#settings{margin:12px 0 6px}
+label{display:flex;align-items:center;gap:6px;color:#dbe5f3;font-size:14px}
+p{margin:12px 0 0;max-width:960px;color:var(--soft);font-size:14px}
+#description{color:#f8e5c6;font-size:17px}
+@media(max-width:700px){
+ main{padding:12px}h1{font-size:34px}small{display:block;margin:1px;font-size:10px}
+ nav{gap:5px}nav button{height:79px;display:flex;flex-direction:column;gap:6px;padding:5px 3px;font-size:13px}
+ button,select{font-size:13px;padding:8px 10px}header a{font-size:13px}
+ #reading,#score{font-size:10px;top:9px}#reading{left:10px}#score{right:10px}
+ #scrub{order:-1;flex-basis:100%}#counter{margin-left:auto}
+ .controls{gap:6px;padding:9px}#settings{gap:12px}
+}
+</style>
+<main>
+<header><h1>Achilles<small>Specials · A03</small></h1><a href="comparison.png">Compare with A02 ↗</a></header>
+<nav aria-label="Special"><button><kbd>B</kbd>Pelian Rush</button><button><kbd>↓ B</kbd>Bronze Reversal</button><button><kbd>↑ B</kbd>Skybreaker</button></nav>
+<div class="row"><div class="buttons" id="variants" aria-label="Variation"></div><div class="pair" id="terrain"><button>Ground</button><button>Air</button></div></div>
+<div id="stage">
+<canvas aria-label="Achilles in motion, drag to rotate"></canvas>
+<div id="reading"></div><div id="score"></div>
+</div>
+<div class="controls">
+<button id="play">Pause</button><button id="prev" aria-label="Previous tick">−1</button><button id="next" aria-label="Next tick">+1</button>
+<input id="scrub" type="range" min="0" step="1" aria-label="Motion tick"><output id="counter"></output>
+<select id="speed" aria-label="Playback rate"><option value="1">1× speed</option><option value=".5" selected>½ speed</option><option value=".25">¼ speed</option></select>
+</div>
+<div class="row" id="settings">
+<div class="buttons" id="angles"><button data-a="-90">Spear side</button><button data-a="-61">Three-quarter</button><button data-a="0">Front</button><button data-a="75">Shield side</button></div>
+<label><input type="checkbox" id="boxes">Hitboxes</label>
+<label>Damage <input type="range" id="damage" min="0" max="120" step="1" value="0"><output id="pct"></output></label>
+</div>
+<p id="description"></p>
+<p>Drag to rotate. Space pauses and the arrows step one tick. The poses, hit windows and launch samples come from A03. The camera follows the action. The bolt, particles, lighting, freefall and landing timing are illustrative. Damage shows fresh hits before staling. This silent preview starts at half speed.</p>
+</main>
+<script>
+/*RASTER*/
+const actor=/*ACTOR*/,record=/*CUES*/,flight=/*FLIGHT*/;
+/*PLAYER*/
+</script>
+</html>

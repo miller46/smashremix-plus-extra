@@ -147,8 +147,8 @@ def targets(slot,t):
     raise KeyError(slot)
 
 soles={h:coords[coords[:,0]==h+3,1:] for _,_,h in LIMBS}
-def build(slot,t):
-    p=targets(slot,t)
+def build(slot,t,parameters=None):
+    p=targets(slot,t) if parameters is None else parameters
     y,z,x,twist,lean,yaw,roll,look=p[:8]
     hip=rx(.04)@ry(twist)
     chest=rx(lean)@ry(yaw)@rz(roll)

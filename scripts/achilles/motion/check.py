@@ -23,7 +23,8 @@ def decode(slot):
             m=np.array(local(unpack_pose(tr.sample(i))))
             w.append(w[PARENT[j]]@m if j else m)
         yield np.array(w)[:,:3]
-def collect():
+def collect(extra=None,sample_extra=None):
+    extra=extra or {}
     data=(DEST/'character.bin').read_bytes()
     palette={c:hot for k in P for c,hot in [swatch(k)]}
     metal={swatch(k)[0] for k in ('bronze','dark','gold','rim','steel','metal','silver')}
@@ -54,14 +55,14 @@ def collect():
     report={}
     for slot in info['animations']:
         frames=list(decode(slot))
-        if slot not in CLIPS and not slot.startswith('USP_'):continue
+        if slot not in CLIPS and slot not in extra and not slot.startswith('USP_'):continue
         n=len(frames)-1
         max_err=0
         low=1000
         for t,m in enumerate(frames):
             actor['frames'][slot+str(t)]=m.round(6).tolist()
-            if slot not in CLIPS:continue
-            world=build(slot,t)[joints]
+            if slot not in CLIPS and slot not in extra:continue
+            world=(sample_extra if slot in extra else build)(slot,t)[joints]
             got=m[joints]
             delta=(np.einsum('nij,nj->ni',got[:,:,:3],native)+got[:,:,3]-
                    np.einsum('nij,nj->ni',world[:,:,:3],coords[:,1:])-world[:,:,3])
@@ -70,8 +71,9 @@ def collect():
             y=np.einsum('ni,ni->n',actual[:,1,:3],packed[:,1:])+actual[:,1,3]
             low=min(low,float(y.min()))
         if slot in CLIPS and CLIPS[slot][-1]:assert np.allclose(frames[0],frames[-1])
+        if slot in extra and extra[slot][1]:assert np.allclose(frames[0],frames[-1])
         print(slot,'ticks',n,'error',round(max_err,2),'floor',round(low,1))
-        report[slot]=dict(ticks=n,max_axis_error=max_err,low=low) if slot in CLIPS else dict(ticks=n)
+        report[slot]=dict(ticks=n,max_axis_error=max_err,low=low) if slot in CLIPS or slot in extra else dict(ticks=n)
     for a,b in [('USP_AIR','FALL_SPECIAL'),('USP_GROUND','FALL_SPECIAL'),('JUMP_F','FALL'),
                 ('FALL','FALL_AERIAL'),('LANDING_LIGHT','IDLE'),('LANDING_HEAVY','IDLE'),
                 ('LANDING_SPECIAL','IDLE'),('RUN_BRAKE','IDLE')]:

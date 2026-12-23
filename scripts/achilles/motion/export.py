@@ -89,9 +89,10 @@ def compatibility(slot,n):
             pos=pos.lerp(q,alpha)
         yield r,pos
 
-def author(rig,slot):
-    n,loop=slots[slot]
-    frames=[sample(slot,t) for t in range(n+1)] if slot in CLIPS else list(compatibility(slot,n))
+def author(rig,slot,*,spec=None,frames=None,markers=None):
+    n,loop=slots[slot] if spec is None else spec
+    if frames is None:
+        frames=[sample(slot,t) for t in range(n+1)] if slot in CLIPS else list(compatibility(slot,n))
     if loop:frames[-1]=frames[0]
     act=bpy.data.actions.new('ACHILLES_'+slot)
     act.use_fake_user=True
@@ -120,7 +121,8 @@ def author(rig,slot):
         curve.keyframe_points.foreach_set('co',values)
         for key in curve.keyframe_points:key.interpolation='LINEAR'
         curve.update()
-    for mark,f in source.get(slot,{}).get('markers',[]):act.pose_markers.new(mark).frame=f
+    if markers is None:markers=source.get(slot,{}).get('markers',[])
+    for mark,f in markers:act.pose_markers.new(mark).frame=f
     rig.animation_data.action=None
 
 def scene(path):
