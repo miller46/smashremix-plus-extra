@@ -4,7 +4,7 @@
 
 **December 22 · [R43 — Boris, full roster](EXTRA29-20261222R43-BORIS-SRAM96.z64)** · [Motion and name comparison](../artifacts/boris-r43-dec22/view.html) · [Changes and checks](../docs/boris-r43.md)
 
-December 23 · R43 remains the daily pick. The new Achilles attacks are in a separate single-fighter test while two-player checks are open.
+December 23 · R43 remains the daily pick. Achilles A07 is a separate single-fighter test while two-player checks are open.
 
 On EverDrive-64 PRO use **SRAM96** and **Start Game / STD**. R43 keeps the [R42](EXTRA29-20261219R42-NINJAS-SRAM96.z64) save layout.
 
@@ -31,7 +31,7 @@ The [four-player Tag Team loading and Hyrule Castle fixes](../docs/cu-fall-r38.m
 
 | Pass | Last checkpoint | Next stopping point |
 | --- | --- | --- |
-| Achilles | [A06b test ROM](../artifacts/achilles/redesign/throws/A06b/ssb64asm_extra.z64) · [Grab and throws](../artifacts/achilles/redesign/throws/index.html) · [Aerials](../artifacts/achilles/redesign/air/index.html) · [Ground attacks](../artifacts/achilles/redesign/ground/index.html) · [Specials](../artifacts/achilles/redesign/specials/index.html). Achilles alone, **0x4D**, separate 32 KB save. R43 keeps the original. | [Grab a small opponent, then a heavy one](../docs/achilles-throws.md). Try forward and back near both ledges, wait out the hold, interrupt the grab and compare at 120%. Check the turn into the throw and the return to guard. |
+| Achilles | [A07 test ROM](../artifacts/achilles/redesign/fury/A07/ssb64asm_extra.z64) · [Taunt, entrance and wins](../artifacts/achilles/redesign/fury/index.html) · [Throws](../artifacts/achilles/redesign/throws/index.html) · [Aerials](../artifacts/achilles/redesign/air/index.html) · [Ground](../artifacts/achilles/redesign/ground/index.html) · [Specials](../artifacts/achilles/redesign/specials/index.html). Achilles alone, **0x4D**, separate 32 KB save. R43 keeps the original. | [Try an Achilles mirror](../docs/achilles-fury.md). Check both landings, tap L to hear all three shield hits, win a few rounds and check the spear and shield framing. Return from results to another match. |
 | Boris | R43 updates the name, glasses and 15 animations. | Confirm the label and close jab against Kirby. The selection turn, throws, point-blank Up A and HUD emblem still need work. |
 | Scorpion | N56 extends the opening after a spear pull. | Delay the uppercut slightly, then try a second spear at close range. |
 | Sub-Zero | N55 added the two-handed ice ball, rising ice uppercut and a longer ground slide. | In N56, try Up B during a fall. Check the low slide from just outside the old range and try to punish a miss. |

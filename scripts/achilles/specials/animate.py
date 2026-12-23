@@ -5,7 +5,14 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 ground='ground' in sys.argv
 air='air' in sys.argv
 throws='throws' in sys.argv
-if throws:
+fury='fury' in sys.argv
+if fury:
+    sys.path[:0]=[str(Path(__file__).resolve().parents[1]/k) for k in ('fury','throws')]
+    from perform import *
+    from stage import OUT,PARENT,DEST,dash_root
+    from clinch import attach,META as GRIPS
+    from scripts.scorpion.entrance_native16 import native_clip as entry_clip
+elif throws:
     sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'throws'))
     from clinch import *
     from stage import OUT,PARENT,DEST,dash_root
@@ -43,7 +50,7 @@ def bake():
         if old:bpy.data.actions.remove(old)
         frames=[frame(slot,t) for t in range(n+1)]
         rigging.author(rig,slot,spec=(n,loop),frames=frames,markers=markers.items())
-    focus='THROW_B' if throws else 'UAIR' if air else 'FSMASH' if ground else 'USP_GROUND'
+    focus='TAUNT' if fury else 'THROW_B' if throws else 'UAIR' if air else 'FSMASH' if ground else 'USP_GROUND'
     rig.animation_data.action=bpy.data.actions['ACHILLES_'+focus]
     sc=bpy.context.scene
     sc.frame_start=0
@@ -69,7 +76,9 @@ def export():
         action=bpy.data.actions['ACHILLES_'+s]
         raw,report=export_action(rigging.profile,rig,action,loop=loop)
         packed,error=rigging.compact(raw,13200)
-        if throws and s in META:
+        if fury and s in ('ENTRY_START','ENTRY_END'):
+            packed=entry_clip(packed,n)
+        if (throws and s in META) or (fury and s in GRIPS):
             packed=attach(s,packed,rigging.profile)
         if s=='DASH_ATTACK':
             from scripts.scorpion.dash_layout import native_clip

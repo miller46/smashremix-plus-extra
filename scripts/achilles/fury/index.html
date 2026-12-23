@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Achilles · Battle fury</title>
+<style>
+/*SKIN*/
+nav{grid-template-columns:repeat(5,1fr)}
+nav button{height:auto;font-size:15px;padding:10px 3px}
+#title{font:normal 26px Cambria,serif;color:var(--gold)}
+#sub{gap:6px;min-height:40px}
+#beats{gap:5px}
+#beats button{font-size:13px;padding:7px 10px}
+#stage canvas{height:clamp(300px,49vh,520px)}
+#rail{position:relative;height:4px;background:#354d67}
+#rail i{position:absolute;top:-5px;width:3px;height:9px;background:#ffbc54}
+#description{min-height:27px}
+@media(max-width:740px){
+  #title{font-size:22px}#beats button,#settings button{font-size:12px;padding:6px 9px}
+  nav button{font-size:12px;padding:8px 1px}
+  #stage canvas{height:310px}#sub{flex-direction:column;align-items:start}
+  #score{max-width:47%;text-align:right}#description{font-size:15px}
+  #settings{gap:8px}#angles{gap:4px}.controls{gap:4px}
+}
+</style>
+<main>
+<header><h1>Achilles<small>Battle fury · A07</small></h1><a href="comparison.png">Compare taunts ↗</a></header>
+<nav aria-label="Performance"></nav>
+<div class="row" id="sub"><div id="title"></div><div class="buttons" id="beats"></div></div>
+<div id="stage"><canvas aria-label="Achilles, drag to rotate"></canvas><div id="reading"></div><div id="score"></div></div>
+<div id="rail"></div><div class="controls">
+<button id="play">Pause</button><button id="prev" aria-label="Previous tick">−1</button><button id="next" aria-label="Next tick">+1</button>
+<input id="scrub" type="range" min="0" step="1" aria-label="Motion tick"><output id="counter"></output>
+<select id="speed" aria-label="Playback rate"><option value="1">1× speed</option><option value=".5">½ speed</option><option value=".25">¼ speed</option></select>
+</div>
+<div id="settings" class="row">
+<div class="buttons" id="angles"><button data-a="-90">Spear side</button><button data-a="-52">Angled</button><button data-a="0">Front</button><button data-a="80">Shield side</button></div>
+<label><input type="checkbox" id="sound">Shield audio</label>
+<label><input type="checkbox" id="fx" checked>Effects</label>
+<label><input type="checkbox" id="heat">Rage preview</label>
+</div>
+<p id="description"></p>
+<p>Drag to turn. Space pauses and the arrow keys step through the motion. Tap a beat to freeze it. The player uses the exported poses and the shield strike sample. Sparks, dust, colors and camera are illustrative.</p>
+</main>
+<script>
+/*RASTER*/
+const actor=/*ACTOR*/;
+/*PLAYER*/
+</script>
+</html>
