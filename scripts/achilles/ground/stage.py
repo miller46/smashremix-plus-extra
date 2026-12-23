@@ -1,4 +1,4 @@
-"""Stage A03 in its own R43 workspace. No edits to either earlier playtest."""
+"""Stage the previous checkpoint in a separate R43 workspace."""
 from pathlib import Path
 import os,sys,json,shutil,runpy
 HERE=Path(__file__).resolve().parent
@@ -9,16 +9,17 @@ from arms import ROOT,SOURCE
 assert os.environ['BLITZ_HEAVY_LOCK_HELD']=='1'
 A03=arms.OUT.parent/'specials'
 air='--air' in sys.argv or 'air' in sys.argv or Path(sys.argv[0]).resolve().parent==HERE.parent/'air'
-PREVIOUS=A03.parent/'ground' if air else A03
+throws='--throws' in sys.argv or 'throws' in sys.argv or Path(sys.argv[0]).resolve().parent==HERE.parent/'throws'
+PREVIOUS=A03.parent/'air' if throws else A03.parent/'ground' if air else A03
 PARENT=PREVIOUS/'workspace/extra_characters/Achilles'
-OUT=A03.parent/('air' if air else 'ground')
+OUT=A03.parent/('throws' if throws else 'air' if air else 'ground')
 WORK=OUT/'workspace'
 DEST=WORK/'extra_characters/Achilles'
 arms.OUT,arms.WORK,arms.DEST=OUT,WORK,DEST
 
 def stage():
     from scripts.build_bomberman_motion29 import inventory
-    previous='A04' if air else 'A03'
+    previous='A05' if throws else 'A04' if air else 'A03'
     assert inventory(PARENT)==json.loads((PREVIOUS/previous/'build.json').read_bytes())['inputs']
     runpy.run_path(str(MOTION/'build.py'),run_name='__main__')
     shutil.copytree(PARENT,DEST,dirs_exist_ok=True)
@@ -28,7 +29,7 @@ def dash_root():
     """Only the native, non-visual C0 travel program. The entire visible actor is ours."""
     import hashlib
     from scripts.scorpion.dash_layout import ROOT_SHA
-    package=PARENT if air else SOURCE.parent/'Scorpion'
+    package=PARENT if throws or air else SOURCE.parent/'Scorpion'
     packet=(package/'animations/DASH_ATTACK.bin').read_bytes()
     carrier=packet[104:4*int.from_bytes(packet[6:8],'big')]
     assert hashlib.sha256(carrier).hexdigest()==ROOT_SHA

@@ -10,8 +10,8 @@ from scripts.build_bomberman_motion29 import inventory,digest
 from install import events
 
 # Also exercise the same special callbacks in later scoped builds.
-if '--ground' in sys.argv or '--air' in sys.argv:
-    OUT=check.OUT=OUT.parent/('air' if '--air' in sys.argv else 'ground')
+if any(f'--{k}' in sys.argv for k in ('ground','air','throws')):
+    OUT=check.OUT=OUT.parent/('throws' if '--throws' in sys.argv else 'air' if '--air' in sys.argv else 'ground')
     check.WORK=OUT/'workspace'
     DEST=check.DEST=check.WORK/'extra_characters/Achilles'
     check.info=check.read(DEST/'source-manifest.json')

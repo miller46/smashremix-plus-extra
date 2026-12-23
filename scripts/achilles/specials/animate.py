@@ -4,7 +4,12 @@ import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 ground='ground' in sys.argv
 air='air' in sys.argv
-if air:
+throws='throws' in sys.argv
+if throws:
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'throws'))
+    from clinch import *
+    from stage import OUT,PARENT,DEST,dash_root
+elif air:
     sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'air'))
     from aerials import *
     from stage import OUT,PARENT,DEST,dash_root
@@ -38,7 +43,7 @@ def bake():
         if old:bpy.data.actions.remove(old)
         frames=[frame(slot,t) for t in range(n+1)]
         rigging.author(rig,slot,spec=(n,loop),frames=frames,markers=markers.items())
-    focus='UAIR' if air else 'FSMASH' if ground else 'USP_GROUND'
+    focus='THROW_B' if throws else 'UAIR' if air else 'FSMASH' if ground else 'USP_GROUND'
     rig.animation_data.action=bpy.data.actions['ACHILLES_'+focus]
     sc=bpy.context.scene
     sc.frame_start=0
@@ -64,6 +69,8 @@ def export():
         action=bpy.data.actions['ACHILLES_'+s]
         raw,report=export_action(rigging.profile,rig,action,loop=loop)
         packed,error=rigging.compact(raw,13200)
+        if throws and s in META:
+            packed=attach(s,packed,rigging.profile)
         if s=='DASH_ATTACK':
             from scripts.scorpion.dash_layout import native_clip
             from scripts.scorpion.dash_decode import split_body
