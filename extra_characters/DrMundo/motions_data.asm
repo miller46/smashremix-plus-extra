@@ -8,3 +8,8 @@ Character.edit_action_parameters(DRMUNDO,0x0F,File.DRMUNDO_ANIM_DASH,-1,0x000000
 Character.edit_action_parameters(DRMUNDO,0x10,File.DRMUNDO_ANIM_RUN,-1,0x00000001)
 Character.edit_action_parameters(DRMUNDO,0x11,File.DRMUNDO_ANIM_RUN_BRAKE,-1,0x00000001)
 Character.edit_action_parameters(DRMUNDO,0x12,File.DRMUNDO_ANIM_TURN,-1,0x00000001)
+
+// Crouch entry, breathing hold and release retain their native commands.
+Character.edit_action_parameters(DRMUNDO,0x1C,File.DRMUNDO_ANIM_CROUCH,-1,0x00000001)
+Character.edit_action_parameters(DRMUNDO,0x1D,File.DRMUNDO_ANIM_CROUCH_IDLE,-1,0x00000001)
+Character.edit_action_parameters(DRMUNDO,0x1E,File.DRMUNDO_ANIM_CROUCH_END,-1,0x00000001)

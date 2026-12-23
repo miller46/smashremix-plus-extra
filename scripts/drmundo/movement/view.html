@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Mundo • Movement</title>
+<style>
+:root{color-scheme:dark;--green:#c5ff8f;--pale:#c2bbcF;--panel:#242033}
+*{box-sizing:border-box}
+body{background:#11101a;margin:0;color:#f6f5ff;font:16px/1.48 "Segoe UI",system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:3.8vh 24px}
+h1{font:900 clamp(30px,5vw,54px)/1 'Arial Black',sans-serif;letter-spacing:-.05em;margin:13px 0 20px}
+.row,nav,header,footer{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+header,footer,.spread{justify-content:space-between}
+header,output,figcaption,label{font:600 13px/1.4 Consolas,monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--pale)}
+em{font-style:normal;color:var(--green)}
+button,select{font:600 14px/1.45 'Segoe UI',sans-serif;border-radius:7px;border:1px solid #453d5c;background:var(--panel);color:inherit;padding:8px 14px;cursor:pointer}
+button:hover,select:hover{border-color:#caafff}
+button[aria-pressed=true],#play{color:#141423;background:var(--green);border-color:transparent}
+section{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0;align-items:center}
+figure{margin:0;min-width:0;background:radial-gradient(ellipse at 50% 62%,#3a344c,#211e31);border-radius:11px;position:relative;overflow:hidden}
+figcaption{position:absolute;display:flex;justify-content:space-between;inset:12px 14px auto}
+canvas{display:block;width:100%;height:auto}
+input{flex:1;cursor:pointer;accent-color:var(--green);min-width:80px}
+output{min-width:75px}
+h2{font-size:22px;margin:20px 0 3px}
+p{margin:0 0 14px;color:#d5cfe4}
+#chapters button{font-size:13px;padding:6px 11px;color:#e1cbff}
+footer{border-top:1px solid #38334a;color:var(--pale);margin-top:20px;padding-top:14px;font-size:14px}
+label{display:flex;align-items:center;gap:8px}
+@media(max-width:680px){main{padding:16px 10px}section{gap:4px}figure{border-radius:6px}figcaption{inset:6px 8px auto;font-size:10px}header{font-size:11px}.row,nav{gap:5px}button,select{font-size:13px;padding:7px 9px}input{order:5;flex-basis:100%}figcaption span{display:none}h2{font-size:19px}}
+</style>
+<main>
+<header><em>Dr. Mundo &nbsp; / &nbsp; Movement</em><span>M04 &nbsp; → &nbsp; M05</span></header>
+<h1>House calls</h1>
+<nav id="cuts"></nav>
+<section>
+<figure><figcaption>M04 <span>Previous</span></figcaption><canvas></canvas></figure>
+<figure><figcaption><em>M05</em><span id="phase"></span></figcaption><canvas></canvas></figure>
+</section>
+<div class="row spread">
+<div class="row"><button id="play">Pause</button><button id="prev" aria-label="Previous frame">−1</button><button id="next" aria-label="Next frame">+1</button></div>
+<input type="range" value="0" min="0" aria-label="Timeline" id="scrub">
+<output></output>
+<select aria-label="Speed" id="rate"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select>
+<select aria-label="Camera" id="view"><option value="-85">Right</option><option value="85">Left</option><option value="-40">¾ view</option><option value="0">Front</option></select>
+<button id="scale">Match scale</button>
+</div>
+<h2></h2>
+<p></p>
+<div class="row" id="chapters"></div>
+<footer>Offline replay of the packed movement. The camera follows Mundo at equal scale. Floor marks illustrate travel at sample speeds. Jump height and landing times are illustrative. Space pauses, arrows step.</footer>
+</main><script>
+/* RASTER */
+const actor=/* ACTOR */
+const cuts=[
+ ['Run','A head start','He pitches into the dash, swings the free arm across each stride, then digs in and lets the cleaver swing past him.',['DASH',16],['RUN',60],['RUN_BRAKE',30],['IDLE',18]],
+ ['Turn','An urgent change of plans','The head leads a standing turn. At speed he throws his weight back, pivots under it and drives off the other boot.',['IDLE',10],['TURN',12],['IDLE',12],['DASH',16],['RUN',40],['RUN_TURN',28],['RUN',40],['RUN_BRAKE',30]],
+ ['Walk','Three gears','Watch the weight move from boot to boot. At the faster pace his shoulders roll and his free hand swings farther.',['WALK_SLOW',85],['WALK_MEDIUM',95],['WALK_FAST',64]],
+ ['Idle','A second opinion','Two uneven breaths. He brings the cleaver up for a closer look, tilts his head, then lets his wrist drop.',['IDLE',144]],
+ ['Crouch','Checking under the bed','Hips go back, shoulders come forward. He peeks out over the blade before he stands back up.',['IDLE',12],['CROUCH',8],['CROUCH_IDLE',80],['CROUCH_END',10],['IDLE',18]],
+ ['Jump','Off both boots','He loads both knees. Forward, the free hand leads. Backward, he leans away and keeps the blade out front.',['JUMP_SQUAT',4],['JUMP_F',35],['FALL',32],['LANDING_LIGHT',11],['IDLE',15],['JUMP_SQUAT',4],['JUMP_B',40],['FALL',32],['LANDING_HEAVY',22]],
+ ['Double jump','One more push','A reach overhead on the second jump. Then watch him tuck around his belly on the backward somersault.',['FALL',12],['AIR_JUMP_F',50],['FALL_AERIAL',32],['LANDING_HEAVY',22],['IDLE',10],['JUMP_SQUAT',4],['JUMP_B',40],['AIR_JUMP_B',35],['FALL_AERIAL',32],['LANDING_LIGHT',11]],
+ ['Falls','Three ways down','After a jump he braces. After a double jump he reaches up. After Code Purple he kicks and flails. Each fall loops twice here.',['FALL',64],['FALL_AERIAL',64],['FALL_SPECIAL',64]],
+ ['Up B','The prognosis is gravity','The original launch flows into a frantic scramble. Both boots hit hard, the shoulders collapse and then he straightens.',['USP_AIR',40],['FALL_SPECIAL',64],['LANDING_SPECIAL',22],['IDLE',24]],
+ ['Stop & jab','From full tilt to a left slap','Follow the two strides through the skid, back into his stance and into the existing jab.',['DASH',16],['RUN',40],['RUN_BRAKE',30],['JAB_1',actor.motion.newJAB_1.length-1],['IDLE',16]]
+]
+const $=sel=>document.querySelector(sel), cvs=[...document.querySelectorAll('canvas')]
+const W=384,H=266
+for(const c of cvs){c.width=W;c.height=H}
+const names={RUN_BRAKE:'Brake',RUN_TURN:'Reverse',FALL_SPECIAL:'Helpless fall',LANDING_SPECIAL:'Up B landing',JUMP_SQUAT:'Gather',JUMP_F:'Jump forward',JUMP_B:'Jump back',AIR_JUMP_F:'Double forward',AIR_JUMP_B:'Backflip',FALL_AERIAL:'Spent fall',USP_AIR:'Code Purple',JAB_1:'Jab',CROUCH_IDLE:'Hold',CROUCH_END:'Stand'}
+const pretty=s=>names[s]||s.replaceAll('_',' ').toLowerCase().replace(/^./,a=>a.toUpperCase())
+const cache=new Map()
+let seq=[],index=0,t=0,clock=0,last=0,playing=true,small=false
+function button(id,label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;$(id).appendChild(b)}
+function toggle(v){playing=v;last=0;$('#play').textContent=v?'Pause':'Play'}
+function seek(k){toggle(false);clock=t=Math.max(0,Math.min(k,seq.length-1));paint()}
+function select(j){
+  index=j;clock=last=t=0;seq=[];cache.clear()
+  const [title,hint,desc,...steps]=cuts[j]
+  $('h2').textContent=hint;$('p').textContent=desc
+  ;[...$('#cuts').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===j))
+  $('#chapters').replaceChildren()
+  let dir=1,x=0
+  for(let [slot,len] of steps){
+    let start=seq.length
+    button('#chapters',pretty(slot),()=>seek(start))
+    for(let k=0;k<len;k++){
+      let speed=({WALK_SLOW:3.2,WALK_MEDIUM:12.8,WALK_FAST:22.4,DASH:80,RUN:75})[slot]||0
+      if(slot==='RUN_BRAKE')speed=Math.max(0,72.75-k*3)
+      if(slot==='RUN_TURN')speed=75*Math.cos(Math.PI*k/len)
+      const air=/^(JUMP_[FB]|AIR_JUMP|FALL|USP)/.test(slot)
+      let lift=air?1:0
+      if(slot.startsWith('JUMP_')&&air)lift=Math.min(1,k/6)
+      if(slot==='USP_AIR')lift=Math.min(1,Math.max(0,k-7)/5)
+      if(slot.startsWith('FALL')&&title!=='Falls'&&len>=32)lift=Math.min(1,(len-k)/7)
+      seq.push({slot,k,dir,x,lift})
+      x+=dir*speed
+    }
+    if(slot==='TURN'||slot==='RUN_TURN')dir=-dir
+  }
+  $('#scrub').max=seq.length-1;paint()
+}
+function get(frame,base){
+  let {slot,k,dir}=frame
+  const air=/^(JUMP_[FB]|AIR_JUMP|FALL|USP)/.test(slot)
+  if(slot==='LANDING_HEAVY')slot+='_HALF'
+  const last=actor.motion[(base?'old':'new')+slot].length-1
+  if(/^(WALK|RUN$|IDLE|CROUCH_IDLE|FALL)/.test(slot)&&!(base&&slot==='FALL'))k%=last
+  k=Math.min(k,last)
+  let angle=Number($('#view').value)+(dir<0?180:0)
+  const scale=small ? .099 : .188
+  const ground=232-30*frame.lift
+  const key=[slot,k,dir,base,ground].join('_')
+  if(!cache.has(key)){
+    const cfg={slot,t:k,base,W,H,angle,scale,center:0,ground}
+    cache.set(key,new ImageData(draw(actor,cfg),W,H))
+  }
+  return [cache.get(key),air,scale]
+}
+function paint(){
+  const frame=seq[t]
+  cvs.forEach((canvas,j)=>{
+    const ctx=canvas.getContext('2d'),[im,air,scale]=get(frame,j===0)
+    ctx.putImageData(im,0,0)
+    if(!air){
+      ctx.fillStyle='#837895';ctx.fillRect(0,232,W,1)
+      const step=scale*300,phase=frame.x*scale*Math.sin(Number($('#view').value)*Math.PI/180)
+      for(let x=phase%step;x<W;x+=step)ctx.fillRect(Math.round(x),233,1,5)
+    }
+  })
+  $('#phase').textContent=pretty(frame.slot)
+  $('#scrub').value=t
+  $('output').textContent=t+' / '+(seq.length-1)
+}
+function tick(now){
+  if(playing){
+    if(last)clock=(clock+Math.min(100,now-last)*.06*Number($('#rate').value))%seq.length
+    last=now
+    if(Math.floor(clock)!==t){t=Math.floor(clock);paint()}
+  }
+  requestAnimationFrame(tick)
+}
+cuts.forEach(([name],i)=>button('#cuts',name,()=>select(i)))
+$('#play').onclick=()=>toggle(!playing)
+$('#prev').onclick=()=>seek(t-1);$('#next').onclick=()=>seek(t+1)
+$('#view').onchange=()=>{cache.clear();paint()}
+$('#scale').onclick=()=>{small=!small;$('#scale').textContent=small?'Close up':'Match scale';cache.clear();paint()}
+$('#scrub').oninput=e=>seek(+e.target.value)
+document.addEventListener('keydown',e=>{
+ if(e.target.tagName==='SELECT')return
+ if(e.key===' ')toggle(!playing)
+ else if(e.key==='ArrowLeft')seek(t-1)
+ else if(e.key==='ArrowRight')seek(t+1)
+ else return
+ e.preventDefault()
+})
+select(0);requestAnimationFrame(tick)
+</script></html>

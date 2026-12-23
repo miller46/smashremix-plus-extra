@@ -282,6 +282,11 @@ minor movement/recovery refinements. Preserve what is working.
 
 ## Dr. Mundo
 
+**December 23 · [Mundo M05](docs/drmundo-movement.md)** covers idle, the
+three walks, dash and run, braking, both turns, crouch, the jump family,
+three falls and their landings. Check the two feet through a reversal and
+the first input after landing in a live match. Next are grounded A attacks.
+
 **December 23 · [Mundo M04](docs/drmundo-specials.md)** brings all three
 specials to the [single-fighter build](artifacts/drmundo/specials/M04/ssb64asm_extra.z64).
 The cleaver leaves his grip, Burning Agony replaces healing, and Code Purple

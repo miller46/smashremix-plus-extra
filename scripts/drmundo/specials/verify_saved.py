@@ -1,4 +1,4 @@
-"""Read-only re-export of the eight saved actions and held-blade mask."""
+"""Read-only re-export of special and movement actions and held-blade mask."""
 from pathlib import Path
 import sys,json,os,bpy
 from mathutils import Matrix
@@ -10,7 +10,8 @@ from scripts.blitz_humanoid.rig import runtime_world_matrices
 
 assert os.environ['BLITZ_HEAVY_LOCK_HELD']=='1'
 pkg=Path(bpy.data.filepath).parent
-meta=json.loads((pkg/'source-manifest.json').read_bytes())['specials']
+manifest=json.loads((pkg/'source-manifest.json').read_bytes())
+meta=manifest['specials']
 bindings=json.loads((pkg/'animation_sources.json').read_bytes())['bindings']
 profile=load_profile(pkg/'profile.json')
 rig=bpy.data.objects['HumanoidRig']
@@ -20,11 +21,20 @@ m=runtime_world_matrices(profile)[12].inverted()@Matrix(profile['authoring_to_ru
 blade=[[[round(x) for x in m@obj.data.vertices[i].co] for i in p.vertices]
        for p in obj.data.polygons if mask.data[p.index].value]
 assert blade==meta['blade'] and len(blade)==104
-assert len(bpy.data.actions)==61 and len(meta['actions'])==8
-for slot,info in meta['actions'].items():
+assert len(bpy.data.actions)==len(bindings)+1 and len(meta['actions'])==8
+checks=meta['actions'].copy()
+if 'movement' in manifest:
+    from scripts.drmundo.movement.core import SLOTS,MIXED,evidence,packed
+    ref=evidence(pkg)
+    assert set(manifest['movement']['actions'])==set(SLOTS)
+    checks.update({s:manifest['animations'][s] for s in SLOTS})
+for slot,info in checks.items():
     binding=bindings[slot]
     action=bpy.data.actions[binding['action']]
     assert {e.name:e.frame for e in action.pose_markers}==info['markers']
     data,_=export_action(profile,rig,action,loop=binding['loop'])
+    if 'movement' in manifest and slot in MIXED:
+        assert data.hex()==manifest['air_body_animation_hex'][slot]
+        data=packed(slot,data,ref)
     assert data==(pkg/'animations'/(slot+'.bin')).read_bytes(),slot
     print(slot,'saved source matches',len(data))

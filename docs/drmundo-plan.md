@@ -1,5 +1,8 @@
 # Dr. Mundo · From the cleaver throw to the next round
 
+**December 23 · [M05 movement](drmundo-movement.md)** includes the M04 specials.
+[Compare the two builds](../artifacts/drmundo/movement/M05/index.html) from idle through turns, jumps, falls and landings. Ground A is next.
+
 December 23, 2026 · [R43 full roster](../Playtest/EXTRA29-20261222R43-BORIS-SRAM96.z64) · [Current moves](../extra_characters/DrMundo/animation_sources.json) · [Playtest notes](../CHARACTER_PRIORITIES.md#dr-mundo)
 
 **December 23 update** · [Play M04](../artifacts/drmundo/specials/M04/ssb64asm_extra.z64) · [Review all three specials](drmundo-specials.md). M04 combines the three passes below with the final grip, knee and audio fixes. The R43 assessment and initial design notes follow.

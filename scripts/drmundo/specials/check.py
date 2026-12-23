@@ -143,13 +143,39 @@ def check():
     for a,slot in [(228,'BONESAW_GROUND'),(229,'BONESAW_AIR'),(230,'DOSAGE_GROUND'),(231,'DOSAGE_AIR'),(235,'USP_GROUND'),(238,'USP_AIR')]:
         idx=image.word(L['Character.DRMUNDO_action_array']+(a-220)*20)>>22
         assert image.word(image.word(base+0x64)+idx*12)==files['DRMUNDO_ANIM_'+slot]
-    print('All 60 custom motion payloads, six inputs and three model files matched.')
+    motion={}
+    if 'movement' in json.loads((PKG/'source-manifest.json').read_bytes()):
+        from scripts.drmundo.movement.core import SLOTS,MIXED,read
+        from scripts.blitz_humanoid.animation import decode_tracks
+        bank=read(PKG/'native-bank-report.json')['routes']
+        meta=read(PKG/'source-manifest.json')
+        for slot,(action,duration,loop) in SLOTS.items():
+            data=(PKG/'animations'/(slot+'.bin')).read_bytes()
+            if slot in MIXED:
+                from scripts.drmundo.movement.core import packed,evidence
+                body=bytes.fromhex(meta['air_body_animation_hex'][slot])
+                assert packed(slot,body,evidence(PKG))==data
+                data=body
+            tracks=decode_tracks(data,26)
+            assert all(t.duration==duration and t.loop==loop for t in tracks.values()),slot
+            for act in ([20,21] if action==20 else [action]):
+                idx=image.word(0x80128dd8+20*act)>>22
+                ptr=image.word(base+0x64)+idx*12
+                command=bank[idx]['command'] if act<58 else L['DrMundoRecoveryData.'+slot.lower()]
+                assert image.word(ptr)==files['DRMUNDO_ANIM_'+slot]
+                assert image.word(ptr+4)==command and image.word(ptr+8)==1+MIXED.get(slot,0)
+                if slot in ('FALL','FALL_AERIAL','FALL_SPECIAL'):
+                    assert not image.word(0x80128dd8+20*act+4)
+                motion[hex(act)]=dict(slot=slot,ticks=duration,loop=loop,index=idx)
+        assert len(motion)==24
+        (folder/'movement.json').write_text(json.dumps(motion,indent=2))
+    print('All',len(bindings),'custom motion payloads,',len(motion),'movement routes, six inputs and three model files matched.')
     (folder/'boot.json').write_text(json.dumps(audit(r,s),indent=2))
     mem=verify(r,s)
     assert int(mem['fighter_id'],16)==kind and mem['all_motion_and_menu_bindings_accounted']
     (folder/'heap.json').write_text(json.dumps(mem,indent=2))
     print('Offline boot and allocation checks passed',mem['complete_motion_heap_bytes'])
-    (folder/'checks.json').write_text(json.dumps(dict(sha256=digest(r),compiled=True,routes=6,clips=len(bindings),
+    (folder/'checks.json').write_text(json.dumps(dict(sha256=digest(r),compiled=True,routes=6,clips=len(bindings),movement_routes=len(motion),
         hand=dict(triangles_removed=104,triangles_preserved=213,release=14,turn_ticks=12,rotation_ticks=280,swish='once per spawn'),
         fire=dict(lifetime=180,cost_ticks=[0,30,60,90,120,150],rehit=30,damage=3,distinct_owners=2),
         recovery=dict(launch_cases=20,launch=7,active=[8,17],damage=[11,9,7],helpless=40),

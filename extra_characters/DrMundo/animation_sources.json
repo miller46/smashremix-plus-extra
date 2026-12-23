@@ -1,18 +1,18 @@
 {
   "schema": "drmundo-animation-sources-v2",
   "gameplay": {
-    "mode": "60 owned clips and 159 calibrated resources. Manual match review pending.",
+    "mode": "63 owned clips and 159 retained resources. Manual match review pending.",
     "custom_action_overrides": {
       "Neutral B ground/air": "Infected Cleaver. Separate planted and airborne throws, release 14, end 46, 12-tick spin, independent empty grip.",
       "Down B ground/air": "Burning Agony. Toggle on tick 7. Three orbiting fires, self damage, normal movement after tick 22.",
-      "Idle": "DRMUNDO_IDLE; original breathing96tick loop",
-      "Up B ground/air": "Code Purple. Chest thump, steerable launch on 7, shoulder hit 8 through 17, fall and heavy landing.",
+      "Idle": "144 ticks. Two breaths, glance at the cleaver, lagging wrist.",
+      "Up B ground/air": "Code Purple. Chest thump, steerable launch on 7, rising hit 8 through 17, 32-tick scrambling fall and heavy landing.",
       "A jabs/tilts": "Original finite left punch/cleaver jab chain, three forward heights/up/down cleaver tilts; common native callbacks; no recovered League motion/timing claim",
       "smashes/aerials/landings": "Original physical cleaver smashes, rear fist and belly/cleaver aerials, finite own landings; native optional charge/autocancel; no heal/armor/source-game motion claim",
       "Grab/Pull/ForwardThrow/BackThrow": "Original physical free-left-palm search/hold/shove/back toss; right cleaver preserved; native29 upright victim basis with measured unscaled left10 local point; native A8 sentinel retains terminal Pull; no pre-release damage/source-game motion claim",
       "Dash Attack": "Original physical classic cleaver/shoulder dash;40ticks/contact9..16; original native TransN/callbacks/AV clocks retained; no armor/heal/magic/source-game animation claim",
-      "Major ground movement": "Original heavy classic seven-motion gait; measured native clocks/speeds/callbacks/commands retained; owned idle and all36 prior clips exact; no world carry baked twice",
-      "Major air movement": "Original chunky classic-Mundo ten-clip air acting on eleven measured native routes; shared normal/shield squat; copied TransN/Root2; native callbacks, commands, inputs and physics retained; heavy landing keeps half animation rate",
+      "Major ground movement": "Original walks, staggered run, turning and braking, three crouch actions. Keep native movement and events.",
+      "Major air movement": "Shared jump squat, four jumps, two falling loops, light and heavy landing. Preserve hidden root programs.",
       "Taunt": "Original quiet classic-Mundo free-left boast/head acknowledgment; finite60ticks, exact ownedIdle endpoints, native callbacks/physics retained; no League animation or authentic voice claim"
     },
     "source_game_animations_imported": false
@@ -228,7 +228,7 @@
     },
     "FALL": {
       "action": "DRMUNDO_FALL",
-      "loop": false
+      "loop": true
     },
     "FALL_AERIAL": {
       "action": "DRMUNDO_FALL_AERIAL",
@@ -494,6 +494,18 @@
       "native_body_and_root_codec": "typed16",
       "native_callbacks_and_physics_preserved": true,
       "new_car_effect_voice_or_gameplay_physics": false
+    },
+    "CROUCH": {
+      "action": "DRMUNDO_CROUCH",
+      "loop": false
+    },
+    "CROUCH_IDLE": {
+      "action": "DRMUNDO_CROUCH_IDLE",
+      "loop": true
+    },
+    "CROUCH_END": {
+      "action": "DRMUNDO_CROUCH_END",
+      "loop": false
     }
   },
   "inherited_retarget": {
