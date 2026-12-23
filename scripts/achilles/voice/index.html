@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Achilles • Voice cues</title>
+<style>
+*{box-sizing:border-box}body{color:#fff5e2;background:#101925;margin:0 auto;max-width:1030px;padding:24px;font:16px/1.5 "Segoe UI",sans-serif}
+header,nav,section,.controls,.legend{display:flex;align-items:center;gap:12px}header,.legend{justify-content:space-between}
+h1,h2{font:normal 44px Cambria,serif;margin:0}h2{font-size:36px;color:#ffce85}p{margin:8px 0 20px}small,.legend,header span{color:#b5c8dc;font-size:14px}
+nav{gap:4px;margin:22px 0 12px}button,.file{background:#23364d;border:1px solid #455971;color:inherit;padding:10px 12px;font:inherit;border-radius:4px;cursor:pointer}
+button:hover,.file:hover{border-color:#ffcb75}nav button{flex:1}button[aria-pressed=true],#play{color:#172033;background:#ffcb75;font-weight:600}
+section{background:radial-gradient(ellipse at 26% 58%,#34445c,#172536 65%);border:1px solid #344258;border-radius:6px;overflow:hidden}
+article{flex:1;padding:22px}canvas{width:55%;display:block}#sub{color:#c7d9ee;font-size:18px}#status{display:block;min-height:40px;margin-top:16px}
+#rail{height:12px;background:#344258;position:relative;border-radius:2px;margin:22px 0 9px}i{position:absolute;height:100%;border-radius:2px}#window{background:#e6944f}#name{background:#7cb1df}#now{top:-6px;height:24px;width:3px;background:white}
+.controls{flex-wrap:wrap;margin:14px 0}#play{min-width:140px}#time{font-variant-numeric:tabular-nums;margin-left:auto}input{accent-color:#ffa960}#load{position:absolute;width:1px;height:1px;opacity:0}.file:focus-within{outline:2px solid #ffe094}
+@media(max-width:740px){body{padding:14px}section{display:block}canvas{width:100%;height:34vh;object-fit:contain}article{padding:14px}nav button{font-size:14px;padding:8px 2px}h1,h2{font-size:30px}header span{text-align:right}.legend{font-size:12px}#time{margin-left:0}}
+</style>
+<header><h1>Achilles</h1><span>Voice rehearsal &nbsp; / &nbsp; A09</span></header>
+<nav aria-label="Performance"><button>Battle cry</button><button>Challenge</button><button>Salute</button><button>Taunt</button></nav>
+<section>
+<canvas width="650" height="510" aria-label="Achilles performing the selected pose"></canvas>
+<article><small id="label"></small><h2></h2><div id="sub"></div>
+<p id="note"></p>
+<label class="file">Load a local take<input type="file" accept="audio/*" id="load"></label>
+<small id="status" role="status"></small></article>
+</section>
+<div id="rail"><i id="window"></i><i id="name"></i><i id="now"></i></div>
+<div class="legend"><span id="windowText"></span><span id="announceText">Announcer at 1.50 s</span></div>
+<div class="controls"><button id="play">Play scene</button><button id="cue">Show cue</button>
+<label id="nameToggle"><input type="checkbox" checked id="hear"> Include announcer</label><span id="time"></span></div>
+<small>The orange band marks the actor’s window. The blue band plays the existing Greek name call. Only the announcer is included. Local takes stay in this tab. The preview omits game music and effects.</small>
+<script>
+/*DRAW*/
+const [actor,rows]=/*DATA*/;
+const lines=[
+ ['Victory I','Battle roar','Wordless','Uncoil over the shield. Let the roar break loose as the spear goes up. Reach full force with the chest open, then cut to a short, spent breath.',-46,1110,0],
+ ['Victory II','Ποιος άλλος;','Who else?','Turn on the next challenger. Bite off the question as the spear comes level. Hold the stare in silence.',23,1070,45],
+ ['Victory III','Μυρμιδόνες!','Myrmidons!','Plant the spear. Call out to the ranks as the shield rises. Drive the stressed syllable through the top of the lift.',-12,1160,0],
+ ['Taunt','Έλα!','Come on!','Let the third strike ring. Bark one quick invitation over the rim as the spear comes forward.',-66,1000,143]
+];
+const $=s=>document.querySelector(s),canvas=$('canvas'),ctx=canvas.getContext('2d'),takes={};
+const buttons=[...document.querySelectorAll('nav button')];
+let index=0,ac,announcement,sources=[],run=0,playing=false;
+const end=()=>index===3?94:164,limit=()=>index===3?88:86;
+function paint(t){
+ const row=rows[index],a=lines[index],w=canvas.width,h=canvas.height;
+ const frame=Math.min(row.end,t);
+ ctx.putImageData(new ImageData(draw(actor,{slot:row.slot+frame,angle:a[4],elevation:0,width:w,height:h,
+ scale:Math.min(.84*h/a[5],w/(index===1?1750:index===3?1500:1300)),ground:h*.924,offset:a[6]*Math.sin(a[4]*Math.PI/180)}),w,h),0,0);
+ $('#now').style.left=(t/end()*100)+'%';
+ $('#time').textContent='Tick '+t+'  /  '+(t/60).toFixed(2)+' s';
+}
+function stop(){
+ run++;playing=false;
+ for(const s of sources)s.stop();
+ sources=[];$('#play').textContent='Play scene';
+}
+function status(){
+ const b=takes[index],length=(limit()-rows[index].start)/60;
+ $('#status').textContent=!b?'Awaiting '+rows[index].voice+'.wav':b.duration.toFixed(3)+' s · '+(b.duration>length?'Longer than the window':'Fits the window');
+}
+function choose(i){
+ stop();index=i;const row=rows[i],a=lines[i];
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
+ $('#label').textContent=a[0]+'   /   Tick '+row.start;
+ $('h2').textContent=a[1];$('#sub').textContent=a[2];$('#note').textContent=a[3];
+ $('#window').style.left=(100*row.start/end())+'%';$('#window').style.width=(100*(limit()-row.start)/end())+'%';
+ $('#name').style.left=100*90/end()+'%';$('#name').style.width=100*68/end()+'%';
+ for(const id of ['#name','#nameToggle','#announceText'])$(id).hidden=i===3;
+ $('#windowText').textContent='Actor  '+(row.start/60).toFixed(2)+' – '+(limit()/60).toFixed(2)+' s';
+ $('#load').value='';status();paint(row.start);
+}
+$('#load').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ stop();const i=index;
+ try{
+  ac??=new AudioContext();takes[i]=await ac.decodeAudioData(await f.arrayBuffer());
+  if(i===index)status()
+ }catch{delete takes[i];if(i===index)$('#status').textContent='Unable to decode this recording.'}
+};
+$('#play').onclick=async()=>{
+ if(playing){stop();return}
+ stop();playing=true;const token=run;
+ ac??=new AudioContext();await ac.resume();
+ announcement??=await ac.decodeAudioData(Uint8Array.from(atob('/*ANNOUNCER*/'),x=>x.charCodeAt(0)).buffer);
+ if(run!==token)return;
+ const start=ac.currentTime+.07;
+ function schedule(buffer,t){
+  const source=ac.createBufferSource();source.buffer=buffer;source.connect(ac.destination);
+  source.start(start+t/60);sources.push(source)
+ }
+ if(takes[index])schedule(takes[index],rows[index].start);
+ if(index!==3&&$('#hear').checked)schedule(announcement,90);
+ $('#play').textContent='Stop';
+ function animate(){
+  if(run!==token)return;
+  const t=Math.max(0,Math.floor((ac.currentTime-start)*60));paint(Math.min(t,end()));
+  if(t<end())requestAnimationFrame(animate);else stop()
+ }
+ animate();
+};
+$('#cue').onclick=()=>{stop();paint(rows[index].start)};
+buttons.forEach((b,i)=>b.onclick=()=>choose(i));choose(0);
+</script></html>

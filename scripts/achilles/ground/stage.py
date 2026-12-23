@@ -12,16 +12,17 @@ air='--air' in sys.argv or 'air' in sys.argv or Path(sys.argv[0]).resolve().pare
 throws='--throws' in sys.argv or 'throws' in sys.argv or Path(sys.argv[0]).resolve().parent==HERE.parent/'throws'
 fury='--fury' in sys.argv or 'fury' in sys.argv or Path(sys.argv[0]).resolve().parent==HERE.parent/'fury'
 polish='--polish' in sys.argv or 'polish' in sys.argv or Path(sys.argv[0]).resolve().parent==HERE.parent/'polish'
-PREVIOUS=A03.parent/'fury' if polish else A03.parent/'throws' if fury else A03.parent/'air' if throws else A03.parent/'ground' if air else A03
+voice='--voice' in sys.argv or Path(sys.argv[0]).resolve().parent==HERE.parent/'voice'
+PREVIOUS=A03.parent/'polish' if voice else A03.parent/'fury' if polish else A03.parent/'throws' if fury else A03.parent/'air' if throws else A03.parent/'ground' if air else A03
 PARENT=PREVIOUS/'workspace/extra_characters/Achilles'
-OUT=A03.parent/('polish' if polish else 'fury' if fury else 'throws' if throws else 'air' if air else 'ground')
+OUT=A03.parent/('voice' if voice else 'polish' if polish else 'fury' if fury else 'throws' if throws else 'air' if air else 'ground')
 WORK=OUT/'workspace'
 DEST=WORK/'extra_characters/Achilles'
 arms.OUT,arms.WORK,arms.DEST=OUT,WORK,DEST
 
 def stage():
     from scripts.build_bomberman_motion29 import inventory
-    previous='A07' if polish else 'A06b' if fury else 'A05' if throws else 'A04' if air else 'A03'
+    previous='A08' if voice else 'A07' if polish else 'A06b' if fury else 'A05' if throws else 'A04' if air else 'A03'
     assert inventory(PARENT)==json.loads((PREVIOUS/previous/'build.json').read_bytes())['inputs']
     runpy.run_path(str(MOTION/'build.py'),run_name='__main__')
     shutil.copytree(PARENT,DEST,dirs_exist_ok=True)
@@ -31,7 +32,7 @@ def dash_root():
     """Only the native, non-visual C0 travel program. The entire visible actor is ours."""
     import hashlib
     from scripts.scorpion.dash_layout import ROOT_SHA
-    package=PARENT if polish or fury or throws or air else SOURCE.parent/'Scorpion'
+    package=PARENT if voice or polish or fury or throws or air else SOURCE.parent/'Scorpion'
     packet=(package/'animations/DASH_ATTACK.bin').read_bytes()
     carrier=packet[104:4*int.from_bytes(packet[6:8],'big')]
     assert hashlib.sha256(carrier).hexdigest()==ROOT_SHA
