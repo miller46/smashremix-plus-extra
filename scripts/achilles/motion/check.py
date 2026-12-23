@@ -12,8 +12,11 @@ info=read(DEST/'source-manifest.json')
 def decode(slot):
     b=(DEST/'animations'/(slot+'.bin')).read_bytes()
     offsets=[4*x for x in struct.unpack_from('>52H',b)[1::2]]+[len(b)]
-    start=int(slot in ROOT_PROGRAM_SHA)
-    if start:assert hashlib.sha256(b[offsets[0]:offsets[1]-2]).hexdigest()==ROOT_PROGRAM_SHA[slot]
+    start=int(slot in ROOT_PROGRAM_SHA or slot=='DASH_ATTACK')
+    if slot=='DASH_ATTACK':
+        from scripts.scorpion.dash_layout import ROOT_SHA
+        assert hashlib.sha256(b[offsets[0]:offsets[1]]).hexdigest()==ROOT_SHA
+    elif start:assert hashlib.sha256(b[offsets[0]:offsets[1]-2]).hexdigest()==ROOT_PROGRAM_SHA[slot]
     tracks=[decode_track(b[offsets[i]:offsets[i+1]]) for i in range(start,start+25)]
     a=info['animations'][slot]['report']
     assert all(t.duration==a['duration_ticks'] and t.loop==a['loop'] for t in tracks)

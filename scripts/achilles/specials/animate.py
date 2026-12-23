@@ -1,9 +1,15 @@
-"""Replace the special actions only. Bake the A02 scene, reopen, then re-export everything."""
+"""Bake the selected action group on the previous scene, reopen and export all bindings."""
 from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from actions import *
-from setup_pass import OUT,PARENT,DEST
+ground='ground' in sys.argv
+if ground:
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'ground'))
+    from normals import *
+    from stage import OUT,PARENT,DEST,dash_root
+else:
+    from actions import *
+    from setup_pass import OUT,PARENT,DEST
 import export as rigging
 import bpy
 from mathutils import Matrix,Vector
@@ -27,10 +33,11 @@ def bake():
         if old:bpy.data.actions.remove(old)
         frames=[frame(slot,t) for t in range(n+1)]
         rigging.author(rig,slot,spec=(n,loop),frames=frames,markers=markers.items())
-    rig.animation_data.action=bpy.data.actions['ACHILLES_USP_GROUND']
+    focus='FSMASH' if ground else 'USP_GROUND'
+    rig.animation_data.action=bpy.data.actions['ACHILLES_'+focus]
     sc=bpy.context.scene
     sc.frame_start=0
-    sc.frame_end=38
+    sc.frame_end=META[focus][0]
     sc.frame_set(0)
     bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(path),compress=True)
@@ -52,6 +59,12 @@ def export():
         action=bpy.data.actions['ACHILLES_'+s]
         raw,report=export_action(rigging.profile,rig,action,loop=loop)
         packed,error=rigging.compact(raw,13200)
+        if s=='DASH_ATTACK':
+            from scripts.scorpion.dash_layout import native_clip
+            from scripts.scorpion.dash_decode import split_body
+            visible=packed
+            packed=native_clip(visible,dash_root())
+            assert split_body(packed,visible)[1]==dash_root()
         if s in rigging.ROOT_PROGRAM_SHA:
             old=(PARENT/'animations'/(s+'.bin')).read_bytes()
             span=old[104:int.from_bytes(old[6:8],'big')*4]

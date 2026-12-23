@@ -9,6 +9,12 @@ from test_achilles_signatures import AchillesCompiledTests,AchillesRom,O,FP,TOP,
 from scripts.build_bomberman_motion29 import inventory,digest
 from install import events
 
+# Also exercise the same special callbacks after newer ground actions are linked.
+if '--ground' in sys.argv:
+    OUT=check.OUT=OUT.parent/'ground'
+    check.WORK=OUT/'workspace'
+    DEST=check.DEST=check.WORK/'extra_characters/Achilles'
+    check.info=check.read(DEST/'source-manifest.json')
 folder=OUT/sys.argv[1]
 if 'verify' in sys.argv:check.verify(folder)
 receipt=check.read(folder/'build.json')

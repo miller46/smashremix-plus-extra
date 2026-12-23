@@ -147,7 +147,7 @@ def targets(slot,t):
     raise KeyError(slot)
 
 soles={h:coords[coords[:,0]==h+3,1:] for _,_,h in LIMBS}
-def build(slot,t,parameters=None):
+def build(slot,t,parameters=None,*,lead_knee=0):
     p=targets(slot,t) if parameters is None else parameters
     y,z,x,twist,lean,yaw,roll,look=p[:8]
     hip=rx(.04)@ry(twist)
@@ -174,7 +174,8 @@ def build(slot,t,parameters=None):
         child(h-1,hip)
         q,r,toe=feet[h]
         base=m[h-1,:,3]
-        mid,u,l=solve(base,q,ry(toe)@Z,158,158,True)
+        pole=ry(toe)@rx(-lead_knee)@Z if s>0 and lead_knee else ry(toe)@Z
+        mid,u,l=solve(base,q,pole,158,158,True)
         put(h,base,u)
         put(h+1,mid,l)
         put(h+2,q,l)

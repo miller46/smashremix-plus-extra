@@ -4,6 +4,8 @@
 
 **December 22 · [R43 — Boris, full roster](EXTRA29-20261222R43-BORIS-SRAM96.z64)** · [Motion and name comparison](../artifacts/boris-r43-dec22/view.html) · [Changes and checks](../docs/boris-r43.md)
 
+December 23 · R43 remains the daily pick. The new Achilles attacks are in a separate single-fighter test while two-player checks are open.
+
 On EverDrive-64 PRO use **SRAM96** and **Start Game / STD**. R43 keeps the [R42](EXTRA29-20261219R42-NINJAS-SRAM96.z64) save layout.
 
 Only Boris changed. His name now matches the roster lettering, his glasses are larger and he carries the gun higher. He has a longer idle, revised jumps and landings, and three downward slaps. **The torso twist and facing on character select remain open.**
@@ -29,7 +31,7 @@ The [four-player Tag Team loading and Hyrule Castle fixes](../docs/cu-fall-r38.m
 
 | Pass | Last checkpoint | Next stopping point |
 | --- | --- | --- |
-| Achilles | [A03 test ROM](../artifacts/achilles/redesign/specials/A03/ssb64asm_extra.z64) · [Watch the specials](../artifacts/achilles/redesign/specials/index.html). Achilles alone, **0x4D**, separate 32 KB save. R43 keeps the original. | [Test the three specials](../docs/achilles-specials.md) with a projectile user. Compare tap and hold B, reflect into a riposte, steer Up B and check rage with two Achilles. |
+| Achilles | [A04 test ROM](../artifacts/achilles/redesign/ground/A04/ssb64asm_extra.z64) · [Ground attacks](../artifacts/achilles/redesign/ground/index.html) · [Specials](../artifacts/achilles/redesign/specials/index.html). Achilles alone, **0x4D**, separate 32 KB save. R43 keeps the original. | [Try two quick taps](../docs/achilles-ground.md), dash into a shield, aim the forward kick and roll behind down smash. Watch dash braking and compare reach with two players. |
 | Boris | R43 updates the name, glasses and 15 animations. | Confirm the label and close jab against Kirby. The selection turn, throws, point-blank Up A and HUD emblem still need work. |
 | Scorpion | N56 extends the opening after a spear pull. | Delay the uppercut slightly, then try a second spear at close range. |
 | Sub-Zero | N55 added the two-handed ice ball, rising ice uppercut and a longer ground slide. | In N56, try Up B during a fall. Check the low slide from just outside the old range and try to punish a miss. |
