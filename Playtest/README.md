@@ -31,6 +31,7 @@ The [four-player Tag Team loading and Hyrule Castle fixes](../docs/cu-fall-r38.m
 
 | Pass | Last checkpoint | Next stopping point |
 | --- | --- | --- |
+| Dr. Mundo | [Plan and pose review](../docs/drmundo-plan.md). R43 **0x56** still has the duplicate, stiff cleaver. | First test will be Neutral B on the ground and in the air. Watch for an empty hand at release, a tumbling blade and a clean second throw. |
 | Achilles | [A08 test ROM](../artifacts/achilles/redesign/polish/A08/ssb64asm_extra.z64) · [Name and poses](../artifacts/achilles/redesign/polish/index.html) · [Taunt and wins](../artifacts/achilles/redesign/fury/index.html) · [Throws](../artifacts/achilles/redesign/throws/index.html) · [Aerials](../artifacts/achilles/redesign/air/index.html) · [Ground](../artifacts/achilles/redesign/ground/index.html) · [Specials](../artifacts/achilles/redesign/specials/index.html). Achilles alone, **0x4D**, separate 32 KB save. R43 keeps the original. | [Listen for Αχιλλέας](../docs/achilles-polish.md) on selection and a win. Check for a single clear name, inspect the stock icon, compare both results poses and play a second round. |
 | Boris | R43 updates the name, glasses and 15 animations. | Confirm the label and close jab against Kirby. The selection turn, throws, point-blank Up A and HUD emblem still need work. |
 | Scorpion | N56 extends the opening after a spear pull. | Delay the uppercut slightly, then try a second spear at close range. |

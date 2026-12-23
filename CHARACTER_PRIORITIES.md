@@ -282,6 +282,12 @@ minor movement/recovery refinements. Preserve what is working.
 
 ## Dr. Mundo
 
+**December 23 · [Mundo is the current focus](docs/drmundo-plan.md).** Keep
+the classic model. Jack reported the duplicate blade and stiff flight again.
+Make the whole throw convincing first, then the fire ring, recovery, movement,
+ground attacks, aerials, grabs, reactions and presentation. R43 is the comparison
+build. The exact build Jack remembers is unknown.
+
 - [ ] **Use classic, pre-rework Mundo as the main costume.** Follow the user's
   four supplied November 26 reference images, especially the older model in
   photos 2 (left) and 4: exaggerated purple muscles, spiky black hair, a large
@@ -324,15 +330,14 @@ minor movement/recovery refinements. Preserve what is working.
 - [ ] **Animate the airborne cleaver's spin.** The thrown cleaver travels but
   appears stationary in orientation, without rotating or spinning. Give its
   flight readable rotation and review it together with the hand release.
-- [ ] **Replace/rework the unclear Down B.** The user sees several seconds of
-  strange animation with no apparent effect. Proposed replacement: a circular
-  fire ring spinning around Mundo like a hula hoop, damaging nearby opponents
-  while also damaging Mundo, inspired by his League move. Preserve this as a
-  proposed direction; activation, duration, self-damage, damage ticks and
-  balance are not specified. Clarify those choices before implementing them.
-- [ ] **Check missing or ineffective Up B recovery.** The user recalls having
-  no Up B, but was uncertain. Verify availability, visible action and recovery
-  behavior before deciding what needs repair or replacement.
+- [ ] **Replace the quiet healing Down B with orbiting fire.** Jack wants
+  flames around Mundo that hurt him while active and burn nearby fighters.
+  Ring count, activation, duration, damage and knockback are open to tuning.
+  Keep the stronger curry-like push as an option.
+- [ ] **Give Up B a recognizable recovery.** Both ground and air moves are
+  wired in R43. Verify the input, launch and ledge reach. Try the chest thump
+  and heartbeat leap in the plan. Jack's recollection of a missing Up B
+  remains unconfirmed.
 - [ ] **Review general animation naturalness.** Mundo still looks unnatural;
   additional animation refinement may be needed. The cleaver and special-move
   issues above are the concrete concerns from this playtest.
