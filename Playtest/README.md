@@ -2,15 +2,17 @@
 
 [Two-player playtest card](../output/pdf/fighter-playtest-card.pdf) | [Fighter polish checklist](../docs/fighter-polish-checklist.md)
 
-**December 21 · Keep [R42 — full roster](EXTRA29-20261219R42-NINJAS-SRAM96.z64).** No need to recopy it. Only the separate ninja test has changed since R42 passed full-roster checks.
+**December 22 · [R43 — Boris, full roster](EXTRA29-20261222R43-BORIS-SRAM96.z64)** · [Motion and name comparison](../artifacts/boris-r43-dec22/view.html) · [Changes and checks](../docs/boris-r43.md)
 
-On EverDrive-64 PRO use **SRAM96** and **Start Game / STD**. R41 and R42 share a save layout. Keep older saves separate.
+On EverDrive-64 PRO use **SRAM96** and **Start Game / STD**. R43 keeps the [R42](EXTRA29-20261219R42-NINJAS-SRAM96.z64) save layout.
 
-R42 reshaped both ninjas’ waists and thighs and opened up their guards. Its SHA-256 still matches the [passing receipt](../artifacts/n42/candidate/qualification.json) for 81 roster tests and 22 focused checks offline. The hood gap and angular hip crease remain open.
+Only Boris changed. His name now matches the roster lettering, his glasses are larger and he carries the gun higher. He has a longer idle, revised jumps and landings, and three downward slaps. **The torso twist and facing on character select remain open.**
 
-**Quick match on Dream Land.** Pick **Scorpion 0x64** and **Sub-Zero 0x67**. Swap sides, take one step and jab. Watch how each fighter settles back into guard.
+**Quick match.** Compare Boris’s name with Blitz’s, then pick **Boris 0x50** against Kirby on Dream Land. Run, reverse, jump and tap A up close. Check whether the gun clears his knee and the slap reaches Kirby from both sides.
 
-[Before and after](../artifacts/n42/view/before-after.png) | [Rotate or hide the arms](../artifacts/n42/view/index.html) | [Check the hip profile](../artifacts/n42/view/profile.png) | [Notes and evidence](../docs/ninjas-r42.md)
+The ROM’s SHA-256 matches the [offline results](../artifacts/boris-r43-dec22/candidate/qualification.json). All 81 roster checks passed. The 155 Boris checks used both full and isolated builds. Project64 and N64 play are unverified.
+
+**Throw crash still open.** On December 11, Boris crashed the game when throwing after a grab. The build, platform and direction are unknown. R43 leaves throws unchanged.
 
 ## Optional ninja test · separate 32 KB SRAM save
 
@@ -27,6 +29,7 @@ The [four-player Tag Team loading and Hyrule Castle fixes](../docs/cu-fall-r38.m
 
 | Pass | Last checkpoint | Next stopping point |
 | --- | --- | --- |
+| Boris | R43 updates the name, glasses and 15 animations. | Confirm the label and close jab against Kirby. The selection turn, throws, point-blank Up A and HUD emblem still need work. |
 | Scorpion | N56 extends the opening after a spear pull. | Delay the uppercut slightly, then try a second spear at close range. |
 | Sub-Zero | N55 added the two-handed ice ball, rising ice uppercut and a longer ground slide. | In N56, try Up B during a fall. Check the low slide from just outside the old range and try to punish a miss. |
 | Bomberman | R29 expands all 15 normal attacks and grab, and adds a new stock icon. | Try running A, forward and back air, a close grab and a long grab against shield. Check both throws and the new icon after a KO. |
@@ -75,6 +78,7 @@ Earlier 32 KB comparisons · [Phase 2 ROM](../artifacts/n45/SCORPION-PHASE2-2026
 <details>
 <summary>Earlier full-roster builds and crash reports</summary>
 
+- [R42](EXTRA29-20261219R42-NINJAS-SRAM96.z64) changed both ninjas’ hips and guards. The hood gap and angular hip crease remain open. [Notes](../docs/ninjas-r42.md) · [Offline results](../artifacts/n42/candidate/qualification.json) · [Before and after](../artifacts/n42/view/before-after.png) · [Rotate or hide the arms](../artifacts/n42/view/index.html) · [Hip profile](../artifacts/n42/view/profile.png)
 - [R41](EXTRA29-20261219R41-NINJAS-SRAM96.z64) is the previous build for comparing idle silhouettes. [R41 notes](../docs/ninjas-r41.md)
 - [R40](EXTRA29-20261219R40-NINJAS-SRAM96.z64) is the previous ninja build for comparing arms and posture. [R40 notes](../docs/ninjas-r40.md)
 - [R39](EXTRA29-20261219R39-NINJAS-SRAM96.z64) establishes the ninja guards, forward knee guides and planted walk cycles. [R39 notes](../docs/ninjas-r39.md)
