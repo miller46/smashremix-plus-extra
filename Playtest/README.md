@@ -14,9 +14,9 @@ The [verified copy](../artifacts/throw-r44/candidate/qualification.json) passed 
 
 ## Base Human · separate 96 KB SRAM save
 
-[Play H03](../artifacts/base-human/H03/BaseHuman-H03-SRAM96.z64) · [Compare the three builds](../artifacts/base-human/H03/index.html) · [Short reel](../artifacts/base-human/H03/motion.gif) · [Results](../docs/base-human.md)
+[Play H04](../artifacts/base-human/H04-input/H04/BaseHuman-H04-SRAM96.z64) · [Compare H03 and H04](../artifacts/base-human/H04-input/H04/index.html) · [Full reel](../artifacts/base-human/H04-input/H04/complete.gif) · [Throw study](../artifacts/base-human/H04-input/H04/pairs.gif) · [Results](../docs/base-human.md)
 
-Use a fresh **SRAM96** save for this roster. Pick **Tall 0x4F** and **Stout 0x4E** on Dream Land. Compare taunts, reverse a run, fast-fall, jab twice and try a forward kick. Hold, throw each way and grab again. Swap in **Core 0x4D** for the rematch. Watch hand contact and recovery on both sides. The three share 53 motions. Tall has his own taunt. Offline checks passed and live play is open.
+Use a fresh **SRAM96** save for this roster. Pick **Tall 0x4F** and **Stout 0x4E** on Dream Land. Compare taunts, reverse a run, double jump backward and fast-fall. Try two jabs, a low kick, both hits of down smash and a down-air landing. Grab and hold, throw each way and grab again. Swap in **Core 0x4D** for the rematch. Watch hand contact and recovery on both sides. The three share 53 motions. Tall has his own taunt. Offline checks passed and live play is open.
 
 ## Kamek · separate 32 KB SRAM save
 

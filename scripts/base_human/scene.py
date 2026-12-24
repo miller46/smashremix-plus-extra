@@ -205,6 +205,38 @@ def library(out):
     save_json(out/'library.json',info)
 
 
+def compare_source(out):
+    """Measure the final reduced streams against the reopened, evaluated rig."""
+    import numpy as np
+    from refine import Human
+    from scripts.blitz_humanoid.animation import decode_tracks
+    from scripts.scorpion.audit_specials import worlds
+    rig = load(LIBRARY)
+    actor = Human(PROFILE,rig)
+    axis = Matrix(PROFILE['authoring_to_runtime']).to_4x4()
+    scene = bpy.context.scene
+    checks = {}
+    for name,entry in json.loads((out/'library.json').read_bytes()).items():
+        action = bpy.data.actions[name]
+        assert action_fingerprint(action)==entry['source']
+        tracks = decode_tracks((out/(name+'.body')).read_bytes(),26)
+        sample(rig,scene,action,0)
+        errors = []
+        for tick in range(entry['duration_ticks']+1):
+            scene.frame_set(tick)
+            evaluated = rig.evaluated_get(bpy.context.evaluated_depsgraph_get())
+            desired = [axis @ evaluated.pose.bones[j['name']].matrix @ actor.inverse[i] @ actor.rest[i]
+                       for i,j in enumerate(actor.joints[:25])]
+            actual = np.array(worlds(tracks,tick,PROFILE)[:25])
+            errors.append(np.linalg.norm((np.array(desired)-actual)[:,:3,3],axis=1))
+        worst = np.unravel_index(np.argmax(errors),np.shape(errors))
+        checks[name] = dict(samples=len(errors),max_joint_error=float(np.max(errors)),
+                            tick=int(worst[0]),joint=int(worst[1]))
+    save_json(out/'precision.json',checks)
+    print('Source comparison',len(checks),sum(v['samples'] for v in checks.values()),
+          max(v['max_joint_error'] for v in checks.values()))
+
+
 if __name__ == '__main__':
     if os.environ.get('BLITZ_HEAVY_LOCK_HELD') != '1':
         raise RuntimeError('Use scripts/heavy_resource.py')
@@ -221,7 +253,15 @@ if __name__ == '__main__':
     if mode=='plant':
         from refine import plant
         plant(PROFILE,LIBRARY,load,save,key_clip)
-    if mode in ('seed','library','refine','plant'):
+    if mode=='compare':
+        compare_source(Path(output))
+    elif mode=='polish':
+        from polish import bake
+        stage = Path(output).resolve()
+        bake(PROFILE,stage/'H03.blend',stage/'candidate.blend',load,save,key_clip)
+        LIBRARY = stage/'candidate.blend'
+        library(stage/'shared')
+    elif mode in ('seed','library','refine','plant'):
         library(Path(output))
     elif mode=='fit':
         from fit import fit

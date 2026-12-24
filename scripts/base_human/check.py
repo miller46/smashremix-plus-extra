@@ -38,7 +38,8 @@ def verify(out,version):
     people = json.loads((BASE/'people.json').read_bytes())
     if '--paired' in sys.argv:
         from throws import test_release
-        pairs = test_release(path,labels,table,people,json.loads((BASE/'profile.json').read_bytes()),paired=True)
+        pairs = test_release(path,labels,table,people,json.loads((BASE/'profile.json').read_bytes()),
+                             paired=True,preview=(out,dest))
         write(dest/'paired.json',pairs)
         print(len(pairs),'paired sequences',sum(v['ticks'] for v in pairs),'attachment samples')
         return

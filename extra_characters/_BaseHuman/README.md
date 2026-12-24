@@ -1,6 +1,6 @@
 # Base Human source
 
-[H03 playtest](../../docs/base-human.md) · [Design plan](../../docs/base-human-plan.md)
+[H04 playtest](../../docs/base-human.md) · [Design plan](../../docs/base-human-plan.md)
 
 Edit [people.json](people.json) for the three samples. Each row sets the visible build, waist, head, scale, hairstyle, palette, jacket and glasses. A named override selects an Action in [motions.blend](motions.blend). Tall uses `"overrides": {"TAUNT": "SALUTE"}`. The other two inherit the entire [binding list](bindings.json). Keep exactly three examples for the comparison viewer. Replace one row to test another person.
 
@@ -13,10 +13,14 @@ The [rules](rules) define the shared moves. The appender applies the model scale
 From the repository root with the locked Python environment, Blender 5.2 and Node available, use a fresh version.
 
 ```powershell
-./scripts/build-base-human.ps1 -Version H04
+./scripts/build-base-human.ps1 -Version H05
 ```
 
-The [wrapper](../../scripts/build-base-human.ps1) exports the shared library once, fits three bodies, generates the menu art and assembles in an isolated copy with banked saves. It checks the fresh ROM and writes the viewer. With the example version, the results go to `artifacts/base-human/H04-input/H04/`. Each heavy step takes the existing lease. Leave the normal appender and installed fighters alone. The underscore keeps these prototypes off the daily roster.
+The [wrapper](../../scripts/build-base-human.ps1) exports the shared library once, fits three bodies, generates the menu art and assembles in an isolated copy with banked saves. It checks the fresh ROM and writes the viewer. With the example version, the results go to `artifacts/base-human/H05-input/H05/`. Each heavy step takes the existing lease. Leave the normal appender and installed fighters alone. The underscore keeps these prototypes off the daily roster.
+
+The [H04 blocking pass](../../scripts/base_human/polish.py) is an optional authoring tool. To reproduce it, put a copy of the H03 library from `d9de4653` in a fresh staging directory as `H03.blend`. Run [scene.py](../../scripts/base_human/scene.py) in Blender with `-- polish <stage>` through the same lease and Blender flags as the wrapper. This writes `candidate.blend` and the corresponding `shared/` streams under that directory. Keep the saved library as the starting point for further edits. The wrapper does not reapply the blocking pass.
+
+The comparison switches to H03 when its archived viewer is present and its meshes, durations and bindings match. [Motion checks](../../scripts/base_human/motion_checks.py) measure visible joint origins and approximate torso clearance on the decoded samples. The paired preview uses the compiled capture and thrown poses with a fixture clock. The complete reel includes every move in place.
 
 ## Provenance
 

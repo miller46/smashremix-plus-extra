@@ -36,6 +36,21 @@ getElementById('wide').onclick();
 getElementById('taunt').onclick();
 getElementById('angle').value='90';getElementById('angle').onchange();
 assert.equal(getElementById('move').value,'TAUNT');
+const compare=getElementById('compare');
+if(!compare.hidden){
+    const saved=images[0],tick=getElementById('tick').value;
+    compare.onclick();
+    assert.equal(getElementById('tick').value,tick);
+    assert.notDeepEqual(saved,images[0]);
+    compare.onclick();
+    assert.deepEqual(saved,images[0]);
+}
+assert.deepEqual([...new Set(vm.runInContext('sequence.map(x=>x[0])',context))].sort(),options.filter(x=>x!=='REST').sort());
+getElementById('all').onclick();
+assert.equal(getElementById('move').value,'MENU_WAIT');
+vm.runInContext('advance(sequence[0][1]);update()',context);
+assert.equal(getElementById('move').value,'MENU_SELECTED');
+getElementById('all').onclick();
 const start=performance.now();
 for(let tick=1;tick<=61;tick++)callback(start+tick*1000/60);
 getElementById('play').onclick();getElementById('prev').onclick();getElementById('next').onclick();

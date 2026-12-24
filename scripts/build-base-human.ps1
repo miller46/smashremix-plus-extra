@@ -23,12 +23,15 @@ try {
     }
     $scene = @($blender,'-b','-t','2','--factory-startup','--disable-autoexec','--python-exit-code','1','--python','scripts/base_human/scene.py','--')
     Invoke-BaseHumanStep 'shared actions' ($scene + @('library',"$out/shared"))
+    Invoke-BaseHumanStep 'saved action fidelity' ($scene + @('compare',"$out/shared"))
     Invoke-BaseHumanStep 'fitted scenes' ($scene + @('fit',$out))
     Invoke-BaseHumanStep 'portraits' @($python,'scripts/base_human/review.py',$out)
     Invoke-BaseHumanStep 'build' @($python,'scripts/base_human/build.py',$out,$Version)
     Invoke-BaseHumanStep 'verify' @($python,'scripts/base_human/check.py',$out,$Version)
     Invoke-BaseHumanStep 'paired grips' @($python,'scripts/base_human/check.py',$out,$Version,'--paired')
     Invoke-BaseHumanStep 'viewer' @($python,'scripts/base_human/review.py',$out,$Version)
+    Invoke-BaseHumanStep 'joins and arm clearance' @($python,'scripts/base_human/motion_checks.py',$result)
+    Invoke-BaseHumanStep 'complete motion reel' @($python,'scripts/base_human/reel.py',$result)
     Invoke-BaseHumanStep 'viewer check' @($node,'scripts/base_human/test_viewer.cjs',"$result/index.html")
     Get-FileHash -LiteralPath "$result/BaseHuman-$Version-SRAM96.z64"
 } finally {

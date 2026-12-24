@@ -78,7 +78,16 @@ def motion(out,name,slot,entry):
         assert packed==body
     tracks = decode_tracks(body,26)
     assert all(t.duration==entry['duration_ticks'] and t.loop==entry['loop'] for t in tracks.values())
-    return np.array([worlds(tracks,t,PROFILE)[:25] for t in range(entry['duration_ticks']+1)])[:,:,:3,:]
+    frames = np.array([worlds(tracks,t,PROFILE)[:25] for t in range(entry['duration_ticks']+1)])
+    return with_parent(slot,frames)[:,:,:3,:]
+
+
+def with_parent(slot,frames):
+    if slot in ('JUMP_B','AIR_JUMP_B'):
+        from roots import root_values
+        parent = np.array([matrix(row) for row in root_values(slot,len(frames))])
+        return parent[:,None] @ frames
+    return frames
 
 
 def bind():
@@ -96,6 +105,12 @@ def render(meta,frames):
     w,h = meta['width'],meta['height']
     n = w*h*4
     assert len(raw)==n*len(frames)
+    # Dark trousers and hair get lost on the default navy, especially in profile.
+    if meta.get('studio',True):
+        px = np.frombuffer(raw,dtype=np.uint8).reshape(-1,4).copy()
+        mask = ((px[:,2]-px[:,0])==22)&((px[:,1]-px[:,0])==9)&(px[:,0]<=78)
+        px[mask,:3] += 49
+        raw = px.tobytes()
     return [Image.frombytes('RGBA',(w,h),raw[i:i+n]) for i in range(0,len(raw),n)]
 
 
@@ -111,7 +126,7 @@ def sheet(path,meta,rows,width=314,height=365,scale=.35):
 
 
 def portraits(out,meta):
-    sub = dict(meta,width=420,height=460,ground=440,scale=.47)
+    sub = dict(meta,studio=False,width=420,height=460,ground=440,scale=.47)
     items = render(sub,[(k,'MENU_WAIT',0,-12) for k in range(3)])
     for k,im in enumerate(items):
         actor = meta['actors'][k]

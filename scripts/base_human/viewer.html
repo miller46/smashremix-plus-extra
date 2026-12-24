@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Base Human • H03 motion review</title>
+<title>Base Human • /*version*/ motion review</title>
 <style>
 *{box-sizing:border-box}body{background:#0c131f;color:#f1f4fa;font:16px/1.5 system-ui,sans-serif;margin:0}
 main{margin:4vh auto 0;width:min(1180px,95vw)}header,nav,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -20,24 +20,30 @@ footer{color:#adbed1;border-top:1px solid #334359;padding:16px 0 28px;font-size:
 @media(max-width:610px){nav,footer{font-size:13px}code{display:block}select,button{padding:6px}}
 </style>
 <main>
-<header><div><small>H03 &nbsp; / &nbsp; 54 actions</small><h1>Base Human</h1></div>
-<p>Three builds of the same fighter</p></header>
+<header><div><small>/*version*/ &nbsp; / &nbsp; 54 actions</small><h1>Base Human</h1></div>
+<p>One shared rig · Three body types</p></header>
 <nav><select id="move" aria-label="Motion"></select>
 <select id="angle" aria-label="Camera"><option value="-90">Facing right</option><option value="90">Facing left</option><option value="-40">Three-quarter</option><option value="0">Front</option><option value="180">Back</option></select>
 <select id="speed" aria-label="Speed"><option value="1">Normal speed</option><option value=".5">Half speed</option><option value=".25">Quarter speed</option></select>
-<button id="taunt">Compare taunts</button><button id="wide">Zoom out</button></nav>
+<button id="taunt">Taunts</button><button id="compare"></button><button id="wide">Zoom out</button></nav>
 <div id="deck"></div>
-<div class="bar"><button id="play">Pause</button><button id="prev" aria-label="Previous tick">−1</button><button id="next" aria-label="Next tick">+1</button>
+<div class="bar"><button id="all">Play all</button><button id="play">Pause</button><button id="prev" aria-label="Previous tick">−1</button><button id="next" aria-label="Next tick">+1</button>
 <input id="tick" type="range" step="1" min="0" value="0" aria-label="Animation tick"><output id="time"></output></div>
-<footer><div><p id="note"></p><p>In-place models at 60 ticks per second. Stage travel, opponents, collisions and effects are omitted.</p></div>
-<div><a href="contact.png">Contact poses</a> &nbsp; <a href="fitted.png">Body fit</a></div></footer>
+<footer><div><p id="note"></p><p>In-place models at 60 ticks per second. Back jumps include their rotation. Stage travel, opponents and effects are omitted.</p></div>
+<div><a href="pairs.gif">Throw study</a> &nbsp; <a href="contact.png">Contacts</a> &nbsp; <a href="fitted.png">Body fit</a></div></footer>
 </main>
 <script>
 /*raster*/
 const p=/*bundle*/;
 const get=id=>document.getElementById(id), move=get('move'), tick=get('tick'), play=get('play');
+const slots=Object.keys(p.actors[0].clips),compare=get('compare'),all=get('all');
+let previous=false;
+compare.hidden=!Object.keys(p.before).length;
 const ctx=p.actors.map(actor=>{
-    for (const [k,v] of Object.entries(actor.clips)) actor.clips[k]={...p.bodies[v]};
+    for (const [k,v] of Object.entries(actor.clips)) {
+        actor.clips[k]={...p.bodies[v]};
+        if(!compare.hidden) actor.clips['old_'+k]={...p.before[v]};
+    }
     const f=document.createElement('figure'), caption=document.createElement('figcaption'), c=document.createElement('canvas');
     caption.textContent=actor.name+' ';
     const code=document.createElement('code');code.textContent=p.build.ids[actor.name];caption.append(code);
@@ -45,26 +51,71 @@ const ctx=p.actors.map(actor=>{
 });
 const draw=study(p),pixels=new ImageData(p.width,p.height);
 const order=['IDLE','WALK_SLOW','WALK_MEDIUM','WALK_FAST','DASH','RUN','RUN_BRAKE','TURN','RUN_TURN','CROUCH','CROUCH_IDLE','CROUCH_END','JUMP_SQUAT','JUMP_F','JUMP_B','AIR_JUMP_F','AIR_JUMP_B','FALL','FALL_AERIAL','LANDING_LIGHT','LANDING_HEAVY'];
-for(const k of new Set([...order,...Object.keys(p.actors[0].clips)])) move.add(new Option(k.replaceAll('_',' '),k));
-let t=0,active=true,last=performance.now();
+for(const k of new Set([...order,...slots])) move.add(new Option(k.replaceAll('_',' '),k));
+// Play complete slots, then sample connections at the actual launch, chain and catch ticks.
+const demo=[
+  'MENU_WAIT','MENU_SELECTED','ENTRY_START','ENTRY_END','IDLE','CROUCH','CROUCH_IDLE','CROUCH_END',
+  'WALK_SLOW','WALK_MEDIUM','WALK_FAST','TURN','DASH','RUN','RUN_TURN','RUN','RUN_BRAKE',
+  'DASH','RUN','DASH_ATTACK','JAB_1',['JAB_1',12],'JAB_2','FTILT_HIGH','FTILT','FTILT_LOW','UTILT','DTILT',
+  'FSMASH','USMASH','DSMASH','GRAB',['GRAB',7],'GRAB_PULL','THROW_F',['GRAB',7],'GRAB_PULL','THROW_B',
+  'JUMP_SQUAT',['JUMP_SQUAT',4],'JUMP_B','FALL','LANDING_LIGHT',
+  ['JUMP_SQUAT',4],'JUMP_F','AIR_JUMP_B','FALL_AERIAL','LANDING_HEAVY',
+  ...['NAIR','FAIR','BAIR','UAIR','DAIR'].flatMap(k=>[['JUMP_SQUAT',4],'JUMP_F','AIR_JUMP_F',k,'LANDING_'+k]),
+  'TAUNT','MENU_VICTORY_1','MENU_VICTORY_2','MENU_LOSE'
+];
+const sequence=demo.flatMap(x=>{
+  if(Array.isArray(x))return [x];
+  const v=p.actors[0].clips[x];
+  return [[x,(v.n-1)*(v.loop?2:1)]]
+});
+let t=0,active=true,last=performance.now(),index=-1,elapsed=0;
+function leave(){index=-1;all.textContent='Play all'}
+function advance(dt){
+ elapsed+=dt;
+ while(elapsed>=sequence[index][1]){
+   elapsed-=sequence[index][1];index=(index+1)%sequence.length;
+ }
+ move.value=sequence[index][0];
+ t=elapsed%(p.actors[0].clips[move.value].n-1)
+}
+all.onclick=()=>{
+ if(index!==-1){leave();return}
+ index=0;elapsed=0;advance(0);all.textContent='Loop move';start(true);update()
+};
+compare.onclick=()=>{previous=!previous;update()};
 function update(){
  const key=move.value,n=p.actors[0].clips[key].n-1;
  tick.max=n;tick.value=Math.floor(t);get('time').value=Math.floor(t)+' / '+n;
- get('note').textContent=key==='TAUNT'?'Tall raises a fist. Core and Stout use the standard challenge.':'All three use the same motion and timing.';
- ctx.forEach((c,i)=>{draw(i,key,Math.floor(t),Number(get('angle').value),pixels.data);c.putImageData(pixels,0,0)})
+ const label=previous?'H03':p.version;
+ compare.textContent=previous?'Show '+p.version:'Show H03';
+ get('note').textContent=label+'  /  '+(key==='TAUNT'?'Tall raises a fist. Core and Stout beckon.':key==='REST'?'Rig at rest.':'Shared motion and timing.');
+ ctx.forEach((c,i)=>{
+   const rgb=pixels.data;
+   draw(i,previous?'old_'+key:key,Math.floor(t),Number(get('angle').value),rgb);
+   for(let j=0;j<rgb.length;j+=4){
+      if(rgb[j]<=78 && rgb[j+2]-rgb[j]===22 && rgb[j+1]-rgb[j]===9){
+        rgb[j]+=49;rgb[j+1]+=49;rgb[j+2]+=49
+      }
+   }
+   c.putImageData(pixels,0,0)
+ })
 }
 function animate(now){
  const n=p.actors[0].clips[move.value].n-1;
- if(active&&n){t=(t+Math.min(120,now-last)*.06*Number(get('speed').value))%n;update()}
+ if(active&&n){
+    const dt=Math.max(0,Math.min(120,now-last))*.06*Number(get('speed').value);
+    if(index<0)t=(t+dt)%n;else advance(dt);
+    update()
+ }
  last=now;requestAnimationFrame(animate)
 }
 function start(v){active=v;play.textContent=v?'Pause':'Play'}
 play.onclick=()=>start(!active);
-function step(n){start(false);t=Math.min(+tick.max,Math.max(0,Math.floor(t)+n));update()}
+function step(n){leave();start(false);t=Math.min(+tick.max,Math.max(0,Math.floor(t)+n));update()}
 get('prev').onclick=()=>step(-1);get('next').onclick=()=>step(1);
-tick.oninput=()=>{start(false);t=+tick.value;update()};
-get('angle').onchange=update;move.onchange=()=>{t=0;update()};
-get('taunt').onclick=()=>{move.value='TAUNT';t=0;start(true);update()};
+tick.oninput=()=>{leave();start(false);t=+tick.value;update()};
+get('angle').onchange=update;move.onchange=()=>{leave();t=0;update()};
+get('taunt').onclick=()=>{leave();move.value='TAUNT';t=0;start(true);update()};
 get('wide').onclick=()=>{p.scale=p.scale===.415?.31:.415;get('wide').textContent=p.scale===.415?'Zoom out':'Zoom in';update()};
 update();requestAnimationFrame(animate);
 </script>

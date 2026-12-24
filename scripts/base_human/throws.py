@@ -95,9 +95,10 @@ def attach(case,people):
     return report
 
 
-def test_release(path,labels,table,people,profile,*,paired=False):
+def test_release(path,labels,table,people,profile,*,paired=False,preview=None):
     image = GrabImage(path)
     result = []
+    cases = []
     for name in people:
         case = HumanGrab()
         case.name = name
@@ -117,9 +118,13 @@ def test_release(path,labels,table,people,profile,*,paired=False):
             entry = image.word(image.word(base+0x64)+12*motion)
             case.tracks[slot] = grab.decode_tracks(bytes(table[entry].extract('data')),26)
         if paired:
+            cases.append(case)
             result.extend(attach(case,people))
             continue
         for facing in (1,-1):
             for back in (False,True):
                 result.append(exercise(case,facing,back))
+    if paired and preview:
+        from paired_view import pairs
+        pairs(cases,people,*preview)
     return result
