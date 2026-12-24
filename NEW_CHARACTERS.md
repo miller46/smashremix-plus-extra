@@ -46,7 +46,7 @@ Giant, with the long serpentine silhouette. Jack originally preferred Stadium as
 
 ### Dragonite
 
-[Giant Dragonite D6](docs/dragonite-stadium.md) uses Jack’s selected Nintendo 64 Pokémon Stadium model. A friendly wave turns into a heavyweight rush. Tap for five upright wingbeats, including backward flight. Neutral B breathes curling blue fire, Down B fires a thin laser and Up B rises, hangs briefly and drops belly-first. Favor spectacle and strength. The [earlier Wii U stage mesh](docs/dragonite-native-plan.md) remains a separate preserved study.
+[Giant Dragonite D7](docs/dragonite-stadium.md) uses Jack’s selected Nintendo 64 Pokémon Stadium model. He stands taller than Giga Bowser, scoops grounded fighters into Up Smash and leans low for both breath attacks. A friendly wave turns into a heavyweight rush. Tap for five upright wingbeats, including backward flight. Neutral B breathes curling blue fire, Down B fires a thin laser and Up B rises, hangs briefly and drops belly-first. Favor spectacle and strength. The [earlier Wii U stage mesh](docs/dragonite-native-plan.md) remains a separate preserved study.
 
 ### T. rex
 

@@ -86,9 +86,9 @@ def pose(s,t,n):
     if s.startswith(('BEAM','RAGE')):
         big=s.startswith('BEAM');a=27 if big else 14
         gather=f(0,a-6,a-5,a);breath=f(a-5,a,a+(13 if big else 3),n-9)
-        kick=arc(a,a+14);lean=5-20*gather+47*breath-5*kick
-        yaw=-6*(1-breath);nod=-14*gather+15*breath
-        lift-=gather*38+breath*117;reach+=54*breath-44*kick
+        kick=arc(a,a+14);lean=5-20*gather+79*breath-1.5*kick
+        yaw=-6*(1-breath);nod=-14*gather+33*breath+3*kick
+        lift-=gather*38+breath*128;reach+=54*breath-44*kick
         wing=9+56*gather-25*breath+25*kick;fan=22+48*breath
         tail=7+23*breath-5*gather
         arms=[[43-26*gather,49-61*breath],[44-25*gather,47-68*breath]]
@@ -128,12 +128,12 @@ def pose(s,t,n):
         if grab and s!='GRAB':load=0;strike=1
         up=1 if s.endswith('HIGH') else -1 if s.endswith('LOW') else 0
         if 'MID' in s:up*=.5
-        lean+=(29 if smash else 23)*strike-13*load
+        lean+=(23 if grab else 46 if smash else 39)*strike-13*load
         yaw+=(1 if lead==0 else -1)*(31*load-29*strike)
         if grab:yaw=0
         lift-=strike*(104-56*up);reach+=(138 if smash else 66)*strike
         wing+=32*load-10*strike;tail+=21*strike
-        arms[lead]=[48-(30+31*up)*strike,46-55*load+40*strike]
+        arms[lead]=[48-(2+31*up)*strike,46-55*load+47*strike]
         if grab:
             grip=strike if s=='GRAB' else 1
             arms=[[50-32*grip,53+29*grip],[55-38*grip,43+28*grip]]
@@ -153,15 +153,17 @@ def pose(s,t,n):
         a={'UTILT':9,'USMASH':13,'UAIR':7}[s];load=f(-1,a-4,a-3,a);hit=f(a-4,a,a+6,n-6)
         if s=='UTILT':
             # A reaching scoop with one paw. Load under the victim, then lift.
-            lean+=15*load+9*hit;lift+=23*hit-84*load;reach+=55*hit
+            load=f(0,6,9,13);hit=f(9,13,15,n-6)
+            lean+=42*load+9*hit;lift+=23*hit-102*load;reach+=60*load+55*hit
             yaw-=28*hit;nod-=33*hit;wing+=29*load+21*hit
             tail+=24*hit
-            arms=[[52-22*hit,48-51*hit],[48-102*hit,46+43*hit]]
+            arms=[[52-22*hit,48-51*hit],[48-102*hit,46+40*load+43*hit]]
         elif s=='USMASH':
-            # Big two-foot windup, rising horn and the wings snap down.
-            lean+=35*load-21*hit;lift+=91*hit-118*load
-            nod-=49*hit;wing+=52*load-58*hit;tail+=30*load
-            arms=[[47-53*load-18*hit,42-65*hit]]*2
+            # Stay low through first contact, then drive the horn upward.
+            load=f(0,9,13,17);hit=f(13,17,19,n-6)
+            lean+=48*load-15*hit;lift+=60*hit-119*load;reach+=70*load+40*hit
+            nod+=10*load-49*hit;wing+=52*load-58*hit;tail+=30*load
+            arms=[[47+15*load-18*hit,42+40*load-65*hit]]*2
         else:
             # Ball up, then open the wings and clap both paws overhead.
             lean+=17*load-11*hit;nod-=58*hit;wing+=54*hit

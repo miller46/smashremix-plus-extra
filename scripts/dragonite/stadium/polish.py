@@ -1,59 +1,75 @@
-"""At matching scale, compare packed poses, projectile cels and the jump prefix."""
+"""Compare the installed shapes, reach and acting at matched camera scales."""
 from prior import *
-from plasma import cel
 lease()
 folder=OUT/sys.argv[1]
-if folder.name=='draft':
-    prior=read(folder/'prior.json')
-else:
-    prior=previous(folder)
-old=prior['actors'][0]
-new=read(folder/'actor.json')
-spell=read(OUT/'spell.json')
-W,H,F=638,263,239
-js2=folder/'compare.cjs'
-js2.write_text(js.read_text().replace('W/2+scale*','p.center+scale*'))
-mainfont=ImageFont.truetype('segoeuib.ttf',17)
+prior=previous(folder)
+actors=[prior['actors'][0],read(folder/'actor.json')]
+roster=read(folder/'roster.json')
+baseline=OUT/'D6'
+contacts=[read(d/'contact.json')['routes'] for d in (baseline,folder)]
+big=ImageFont.truetype('segoeuib.ttf',18)
 small=ImageFont.truetype('segoeui.ttf',14)
-def draw(slot,step=2):
-    ranged=slot.startswith(('RAGE','BEAM'))
-    scale=.162 if ranged else .113 if slot=='AIR_JUMP_B' else .152
-    center=164 if ranged else 333
-    clips=[]
-    for a in [old,new]:
-        clips.append(dict(mesh=a['mesh'],clips={slot:a['clips'][slot]}))
-    cfg=dict(width=W,height=H,ground=182 if slot=='AIR_JUMP_B' else F,scale=scale,center=center,actors=clips)
-    frames=[(k,slot,t,-90) for t in range(0,new['clips'][slot]['n']-1,step) for k in (0,1)]
-    raw=subprocess.check_output(['node',js2],input=(json.dumps(cfg)+'\n'+json.dumps(frames)).encode())
+W,H,F=500,342,310
+script=folder/'compare.cjs'
+script.write_text(js.read_text().replace('W/2+scale*','p.center+scale*'))
+
+def draw(slot,title,ticks,angle=-90,scale=.133,center=242):
+    clips=[dict(mesh=a['mesh'],clips={slot:a['clips'][slot]}) for a in actors]
+    cfg=dict(width=W,height=H,ground=F,scale=scale,center=center,actors=clips)
+    frames=[(k,slot,t,angle) for t in ticks for k in (0,1)]
+    raw=subprocess.check_output(['node',script],input=(json.dumps(cfg)+'\n'+json.dumps(frames)).encode())
     arrays=np.frombuffer(raw,np.uint8).reshape(-1,H,W,4)
-    if slot=='RAGE_GROUND':
-        nozzle=decode(slot)[14,8]@np.r_[(tip-xyz[8])@R[8],1]
     result=[]
     for (k,s,t,view),pic in zip(frames,arrays):
-        im=Image.fromarray(pic[:,:,:3]);d=ImageDraw.Draw(im)
-        if slot=='RAGE_GROUND' and t>=14:
-            age=t-14
-            tip0=nozzle if k else prior['origins'][slot]
-            for face in (spell[cel(age)] if k else prior['spell']):
-                pts=np.array([p for p,c in face])
-                if not k:pts=pts@rz(-pi*age/22.5).T
-                d.polygon([(center+scale*(tip0[2]+54*age+x),F-scale*(tip0[1]+y)) for x,y,z in pts],fill=tuple(face[0][1][:3]))
-        d.text((15,9),folder.name if k else 'D4',fill='#86f6ff' if k else '#d7e0eb',font=mainfont)
-        title={'RAGE_GROUND':'Dragon Rage','BEAM_GROUND':'Hyper Beam','AIR_JUMP_B':'Backward flight','USP_GROUND':'Body Slam','LANDING_SPECIAL':'Landing'}[s]
-        d.text((88,9),title,font=mainfont,fill='#ffd27a')
-        d.text((W-17,13),'IN PLACE     /     '+str(t).zfill(2),font=small,fill='#abbfd4',anchor='ra')
+        im=Image.fromarray(pic[:,:,:3]);d=ImageDraw.Draw(im,'RGBA')
+        tag=folder.name if k else 'D6'
+        d.text((16,9),tag,fill='#86f6ff' if k else '#d7e0eb',font=big)
+        d.text((65,9),title,font=big,fill='#ffd27a')
+        d.text((W-17,13),'FRAME    '+str(t).zfill(2),font=small,fill='#abbfd4',anchor='ra')
+        if slot=='IDLE' and view==-90:
+            y=F-scale*roster['GBOWSER']['idle_height']
+            for x in range(18,W-15,13):d.line((x,y,x+6,y),fill=(150,235,255,165))
+            d.text((16,y-24),'Giga Bowser',font=small,fill='#ade1f4')
+            label='Idle height at the same camera scale'
+        elif slot=='IDLE':
+            label='Back and tail joint'
+        else:
+            def circle(z,y,r,col,opacity):
+                x=center+scale*z;y=F-scale*y;r*=scale
+                d.ellipse((x-r,y-r,x+r,y+r),fill=(*col,opacity),outline=(*col,224),width=2)
+            hits=dict(contacts[k][s]['hits']).get(t,[])
+            for z,y,r,_ in hits:
+                mult=1 if k else actors[0]['mesh']['scale']
+                circle(mult*z,mult*y,r,(255,149,71),22)
+            for x,y,z,r in roster['MARIO']['frames'][0]:
+                circle(450-z,y,r,(103,237,255),98)
+            label='Orange   /   attack        Cyan   /   standing Mario at 450'
+        d.rectangle((0,F+1,W,H),fill='#151f2e')
+        d.text((16,H-25),label,font=small,fill='#b8d0e0')
         if k:
-            frame=Image.new('RGB',(W,2*H+2),'#345776')
-            frame.paste(top,(0,0));frame.paste(im,(0,H+2));result.append(frame)
-        else:top=im
+            frame=Image.new('RGB',(2*W+2,H),'#345776')
+            frame.paste(left,(0,0));frame.paste(im,(W+2,0));result.append(frame)
+        else:left=im
     return result
-reel=[];still=[]
-for s,index in [('RAGE_GROUND',24),('BEAM_GROUND',32),('AIR_JUMP_B',18),('USP_GROUND',24),('LANDING_SPECIAL',2)]:
-    frames=draw(s)
-    if s=='RAGE_GROUND':
-        sheet([frames[i].crop((0,H+2,475,2*H+2)) for i in (6,7,8,9,10,11,12,13)],2,folder/'ignition.png')
-    still.append(frames[index//2])
-    reel+=frames*(2 if s=='AIR_JUMP_B' else 1)
-sheet(still[:4],2,folder/'changes.png')
-delay=([30,40,30]*(1+len(reel)//3))[:len(reel)]
+
+reel=[];still=[];delay=[]
+for name,title,ticks,angle,scale,center,key in [
+    ('IDLE','Rear',range(0,36,2),180,.15,250,0),
+    ('IDLE','Size',range(0,36,2),-90,.143,250,26),
+    ('USMASH','Up Smash',range(0,43),-90,.132,254,13),
+    ('JAB_1','Jab',range(0,25),-90,.134,250,5),
+    ('BEAM_GROUND','Hyper Beam',range(0,66),-90,.079,130,27)]:
+    frames=draw(name,title,ticks,angle,scale,center)
+    still.append(frames[ticks.index(key)])
+    reel.extend(frames)
+    delay.extend([350 if t==key else 40 for t in ticks])
+sheet(still,1,folder/'changes.png')
 reel[0].save(folder/'compare.gif',save_all=True,append_images=reel[1:],duration=delay,loop=0,optimize=False,disposal=1)
+
+# Normalize only this strip to inspect the actual colour change up close.
+actors[0]['mesh']['scale']=actors[1]['mesh']['scale']
+rows=[]
+for angle in [180,-142,-112]:
+    frames=raster(actors,[(i,'IDLE',0,angle) for i in [0,1]],510,.284,.95)
+    rows.extend([im.crop((99,245,411,480)) for im in frames])
+sheet(rows,2,folder/'hips.png',['D6',folder.name]*3)

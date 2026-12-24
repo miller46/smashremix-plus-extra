@@ -5,7 +5,7 @@ scope DragoniteGrabsData {
     Moveset.WAIT(8)
     Moveset.SFX(0x29)
     Moveset.WAIT(2)
-    Moveset.HITBOX(10,0,0,0,0,0,215,1,1,0,0,0,0,0,0,100,281,0,1)
+    Moveset.HITBOX(5,0,0,0,-150,210,300,1,1,0,0,0,0,0,0,100,281,0,1)
     Moveset.WAIT(4)
     Moveset.END_HITBOXES()
     Moveset.END()

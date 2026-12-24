@@ -17,7 +17,7 @@ for start,end in joins:
     for s,k in [(start,t-4),(start,t),(end,0),(end,4)]:
         frames.append((0,s,k,-90))
         labels.append(s+'  '+str(k))
-sheet(raster([new],frames,133,.078,.84),8,folder/'Transitions.png',labels)
+sheet(raster([new],frames,133,.078/new['mesh']['scale'],.84),8,folder/'Transitions.png',labels)
 # Compare all 25 visible joint transforms with the rig's source pose.
 worst={}
 for s,r in rows.items():

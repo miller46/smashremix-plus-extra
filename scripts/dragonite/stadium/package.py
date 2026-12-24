@@ -15,7 +15,7 @@ def resource():
     attr=profile['engine']['attribute_offset']
     # The appender currently transposes the names of these two fields.
     # Use native order from Size.adjust_camera_center_point_ and attributes_dump.
-    struct.pack_into('>ff',b,attr+0x8c,500.,3000.)
+    struct.pack_into('>ff',b,attr+0x8c,690.,4050.)
     for row in (*profile['visuals']['model_variants'],*profile['visuals']['electric_skeleton_displays']):
         i=row['field']+2;b[i:i+2]=src[i:i+2]
     g=read(OUT/'guard.json')
@@ -59,7 +59,7 @@ def rage():
     struct.pack_into('>hhhh',payload,0x1c,202,0,-213,228)
     save('fire_cells.asm','    OS.align(4)\n    fire_cells:\n    dw '+','.join(map(str,displays)))
     from scripts.drmundo.signature_data import HITBOX
-    h=dict(HITBOX,size=198,damage=16,angle=42,element=2,knockback_base=29,knockback_scale=94)
+    h=dict(HITBOX,size=320,damage=16,angle=42,element=2,knockback_base=29,knockback_scale=94)
     for i,fields in enumerate(LAYOUT):
         bits=32;word=0
         for name,width in fields:

@@ -26,12 +26,13 @@ try {
     Invoke-DragoniteJob flight $Version
     Invoke-DragoniteJob check $Version
     Invoke-DragoniteJob contact $Version
+    Invoke-DragoniteJob reach $Version
     Invoke-DragoniteJob release $Version
     if ($Preview) {
         Invoke-DragoniteJob preview $Version
         Invoke-DragoniteJob reel $Version
         Invoke-DragoniteJob transitions $Version
-        if (Test-Path -LiteralPath 'artifacts/dragonite/stadium/D4/index.html') {
+        if (Test-Path -LiteralPath 'artifacts/dragonite/stadium/D6/index.html') {
             Invoke-DragoniteJob polish $Version
         }
         & $python scripts/heavy_resource.py --timeout 1800 --task "Dragonite player $Version" -- node scripts/dragonite/stadium/player_test.cjs $Version

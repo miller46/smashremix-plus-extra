@@ -5,6 +5,8 @@ def preview(folder):
     rows=read(PKG/'animation_sources.json')['bindings']
     clips={s:decode(s,r) for s,r in rows.items()}
     parts=actor(clips=clips)
+    size_multi=read(folder/'size.json')['DRAGONITE']['scale']
+    parts['mesh']['scale']=size_multi
     spells=['RAGE_GROUND','RAGE_AIR','BEAM_GROUND','BEAM_AIR','USP_GROUND','USP_AIR','FALL_SPECIAL','LANDING_SPECIAL']
     menus=['MENU_SELECTED','TAUNT','MENU_VICTORY_1','MENU_VICTORY_2','MENU_LOSE','ENTRANCE_ARRIVE','ENTRANCE_SETTLE']
     air=[s for s in rows if s[-4:] in ('NAIR','FAIR','BAIR','UAIR','DAIR')]
@@ -16,7 +18,7 @@ def preview(folder):
     groups['Movement']=['IDLE']+sorted(remaining-{'IDLE'})
     assert sorted(sum(groups.values(),[]))==sorted(rows)
     tip_local=np.r_[(tip-xyz[8])@R[8],1]
-    muzzles={s:(clips[s][14,8]@tip_local).tolist() for s in spells[:2]}
+    muzzles={s:(clips[s][14,8]@tip_local*size_multi).tolist() for s in spells[:2]}
     actors=[parts]
     from prior import previous
     reference=previous(folder)
@@ -35,6 +37,7 @@ def preview(folder):
     MENU_LOSE MENU_SELECTED'''.split()
     assert set(sequence)==set(rows)
     cfg=dict(sequence=sequence,width=840,height=432,ground=358,scale=.237,actors=actors,groups=groups,
+             oldOrigins=reference['origins'] if reference else {},
              oldShot=reference['spell'] if reference else [],origins=muzzles,spell=read(OUT/'spell.json'),timing=power)
     # Keep the model and projection in the same coordinate system.
     rasterjs=js.read_text().split("if(typeof process")[0].replace('W/2+scale*','p.center+scale*')
@@ -55,7 +58,7 @@ def preview(folder):
                 frames.append((0,s,t,-23 if s.startswith('MENU_') else -90))
                 labels.append(s.replace('MENU_','')+' '+str(t))
         size,scale,floor=(182,.106,.82) if k=='Specials' else (132,.079,.82)
-        sheet(raster([parts],frames,size,scale,floor),7,folder/(k.split()[0]+'.png'),labels)
+        sheet(raster([parts],frames,size,scale/size_multi,floor),7,folder/(k.split()[0]+'.png'),labels)
     print('Preview',folder,len(rows),'clips and six sheets')
 if __name__=='__main__':
     lease();preview(OUT/sys.argv[1])

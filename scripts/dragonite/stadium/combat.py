@@ -28,16 +28,18 @@ def commands(s):
         # Cover the striking surface and the contact gap to the belly.
         dmg=pct+(2 if key.startswith('JAB') else 6 if smash else 4)
         def hit(j,offset,r,power=0):
-            box(j+4,np.array(offset)@R[j],r,dmg+power)
+            box(j+4,np.array(offset)@R[j],round(1.43*r),dmg+power)
         if key=='BAIR' or rear:
             hit(15,[230,-35,-440],237);hit(15,[412,65,-545],213)
             hit(15,[96,-44,-233],202);hit(1,[0,-120,-126],200,-3)
         elif key=='UTILT':
             hit(12,[0,28,5],202);hit(8,[0,100,103],192,-1)
-            hit(2,[0,267,184],210,-2);hit(2,[0,137,198],173,-3)
+            hit(2,[0,267,184],210,-2);hit(1,[0,-155,210],213,-3)
         elif key in ('UAIR','USMASH'):
             hit(8,[0,148,40],205);hit(8,[0,56,161],213,-1)
-            hit(2,[0,292,178],229,-3);hit(2,[0,227,-138],181,-3)
+            hit(2,[0,292,178],229,-3)
+            if key=='USMASH':hit(1,[0,-135,222],228,-2)
+            else:hit(2,[0,227,-138],181,-3)
         elif key in ('DAIR','NAIR'):
             hit(1,[0,-132,0],263);hit(19,[0,0,106],186);hit(24,[0,0,66],178)
             hit(1,[0,69,96],234,-3)
@@ -48,7 +50,7 @@ def commands(s):
             hand=6 if key in ('JAB_1','FTILT','FAIR') else 12
             hit(hand,[0,0,0],190 if smash else 159)
             hit(2,[0,95,222],212,-2)
-            hit(1,[0,-97,152],181,-2)
+            hit(1,[0,-155,190],206,-2)
             if key in ('DASH_ATTACK','FSMASH','FAIR'):hit(8,[0,77,128],194)
     if key=='DASH_ATTACK':event(0,'dw 0x50000000')
     event(0,'Moveset.END_HITBOXES()')

@@ -21,6 +21,10 @@ write(folder/'size.json',attrs)
 
 
 g,d=attrs['GBOWSER'],attrs['DRAGONITE']
-for key in ['center','closeup','base','ledgeY']:
-    assert g[key]==d[key],key
-assert d['upper']>=g['upper'] and d['width']==260 and d['ledgeX']==810
+for key in ['center','closeup','base','ledgeY','upper']:
+    assert d[key]>g[key],key
+assert d['scale']==1.5 and d['width']==350 and d['ledgeX']==980
+from roster import roster
+rows=roster(folder)
+for key in ('bind_height','idle_height'):
+    assert rows['DRAGONITE'][key] > 1.20*rows['GBOWSER'][key],key

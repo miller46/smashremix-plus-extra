@@ -4,6 +4,7 @@ from plasma import cel
 lease()
 folder=OUT/sys.argv[1]
 new=read(folder/'actor.json')
+size=new['mesh']['scale']
 W,H,F=640,344,286
 source=js.read_text().replace('W/2+scale*','p.center+scale*')
 script=folder/'render.cjs'
@@ -11,7 +12,7 @@ script.write_text(source)
 rows=[('MENU_SELECTED','Character select',-21),('RUN','Run',-62),('AIR_JUMP_B','Backward flight',-68),
       ('RAGE_GROUND','B    /    Dragon Rage',-90),('BEAM_GROUND','Down B    /    Hyper Beam',-90),
       ('USP_GROUND','Up B    /    Body Slam',-81),('LANDING_SPECIAL','Body Slam    /    Landing',-81),
-      ('DSMASH','Down Smash',-77),('MENU_VICTORY_2','Victory',-28)]
+      ('USMASH','Up Smash',-90),('DSMASH','Down Smash',-77),('MENU_VICTORY_2','Victory',-28)]
 a=ImageFont.truetype('segoeuib.ttf',20)
 b=ImageFont.truetype('segoeui.ttf',15)
 frames=[];example=[]
@@ -19,7 +20,7 @@ for s,label,angle in rows:
     spell=s.startswith(('RAGE','BEAM'))
     center=167 if spell else 332
     body=s in ('USP_GROUND','LANDING_SPECIAL')
-    scale=.121 if body else .162 if spell else .191
+    scale=(.131 if body else .162 if spell else .185)/size
     clip=new['clips'][s].copy()
     if s=='USP_GROUND':
         # Illustrate a same-level floor. Actual map contacts depend on the stage.
@@ -31,14 +32,14 @@ for s,label,angle in rows:
             if y<=0:
                 clip['n']=i+1
                 break
-            w[i,:,:,3]+=np.array([0.,y,0.])
+            w[i,:,:,3]+=np.array([0.,y/size,0.])
         clip['world']=b64(w)
     cfg=dict(width=W,height=H,ground=F,scale=scale,center=center,actors=[dict(mesh=new['mesh'],clips={s:clip})])
     clips=[(0,s,i,angle) for i in range(0,clip['n']-1,3)]
     raw=subprocess.check_output(['node',script],input=(json.dumps(cfg)+'\n'+json.dumps(clips)).encode())
     seq=np.frombuffer(raw,np.uint8).reshape(-1,H,W,4)
     if s=='RAGE_GROUND':
-        muzzle=decode(s)[14,8]@np.r_[(tip-xyz[8])@R[8],1]
+        muzzle=size*decode(s)[14,8]@np.r_[(tip-xyz[8])@R[8],1]
         fire=read(OUT/'spell.json')
     group=[]
     for (_,_,t,_),pic in zip(clips,seq):

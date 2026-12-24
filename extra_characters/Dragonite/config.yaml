@@ -24,6 +24,7 @@ results:
   name_x: 32
   wins_x: 174
 attributes:
+  size_multi: 1.50
   num_jumps: 6
   gravity: 2.45
   base_jump_height: 24.0
@@ -33,16 +34,16 @@ attributes:
   max_fall_speed: 60.0
   fast_fall_speed: 91.0
   weight: 0.72
-  shield_size: 492.0
-  shadow_size: 315.0
-  push_range_width: 205.0
-  ecb_upper_y: 905.0
-  ecb_center_y: 405.0
-  ecb_width: 260.0
+  shield_size: 695.0
+  shadow_size: 440.0
+  push_range_width: 288.0
+  ecb_upper_y: 1270.0
+  ecb_center_y: 580.0
+  ecb_width: 350.0
   # Camera center and close-up distance live at 0x8C and 0x90 in main.bin.
-  default_camera_zoom: 1000.0
-  ledge_grab_x: 810.0
-  ledge_grab_y: 1000.0
+  default_camera_zoom: 1350.0
+  ledge_grab_x: 980.0
+  ledge_grab_y: 1320.0
   run_speed: 51.0
   dash_speed: 57.0
   aerial_speed_max_x: 36.0

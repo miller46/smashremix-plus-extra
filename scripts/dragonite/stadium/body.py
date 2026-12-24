@@ -77,7 +77,14 @@ def mesh(fit=True):
                 q=[vertex(a,b),vertex(a+d,b),vertex(a+d,b+d),vertex(a,b+d)]
                 for idx in ((0,1,2),(0,2,3)):
                     if (m==0 and idx[1]==1) or (m==3 and idx[1]==2):continue
-                    yield j,np.array([q[t] for t in idx]),np.tile([.43,.6],(3,1)),mat,240-8*m
+                    # Keep the seams in the ochre range of the adjoining torso.
+                    # Sampling the limb highlight here painted a pale hip band.
+                    pts=np.array([q[t] for t in idx])
+                    normal=(pts.mean(axis=0)-c)/np.square(r)
+                    normal/=np.linalg.norm(normal)
+                    light=np.dot(normal,[-.17,.75,.35])
+                    shade=int(np.clip(round((224+light*21)/8)*8,200,240))
+                    yield j,pts,np.tile([.055,.89],(3,1)),mat,shade
     yield from shell(2,[0,755,10],[98,101,96],4)
     yield from shell(2,[0,264,-149],[157,141,134],4)
     for sign in [-1,1]:
