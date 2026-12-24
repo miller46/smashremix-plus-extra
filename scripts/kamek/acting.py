@@ -17,6 +17,11 @@ def direction(i,d):
     return np.eye(3)+K+K@K/(1+a@b)
 v=tip-xyz[12]
 upright=rx(-atan2(v[2],hypot(v[0],v[1])))@rz(atan2(v[0],v[1]))
+from functools import lru_cache
+@lru_cache(None)
+def sole(j):
+    return np.unique(np.vstack([v for k,v,*_ in mesh() if k==j]),axis=0)-xyz[j]
+
 def pose(slot,t,n):
     s=slot; u=t/n; phase=u*2*pi
     wave=sin(phase);pulse=sin(phase*2)
@@ -28,10 +33,18 @@ def pose(slot,t,n):
     wand=33.;twist=0
     step=kick=toe=spread=0.
     if s=='IDLE':
-        peer=f(59,76,86,111)
-        lean+=2*pulse+7*peer;lift=.10*pulse;nod+=2*wave+9*peer
-        look+=9*peer;cant+=5*wave;A[1]+=wave*.55;wand+=5*wave-13*peer
-        L+=peer*np.array([-.4,3.4,-1.1])
+        # Scowl over the frames, push them back up, then give the wand a flick.
+        peer=f(29,52,68,94);adjust=f(51,66,73,92);flick=f(83,94,96,113)
+        lean+=1.4*pulse+5*peer;lift=.09*pulse-.16*peer
+        nod+=1.8*wave+15*peer-9*adjust-6*flick
+        look+=19*peer-12*flick;cant+=3*wave+9*peer-11*adjust
+        yaw-=7*peer;roll+=4*peer-3*flick
+        L=mix(L,np.array([-.85,3.45,3.5]),adjust)
+        L[1]+=wave*.28
+        A+=np.array([-.4,-.5,-.15])*peer+np.array([-1.2,1.25,.4])*flick
+        A[1]+=.38*wave
+        wand+=4*wave+10*peer-33*flick+10*f(94,104,105,120)
+        twist-=29+8*flick;wand+=9-8*peer
     if s.startswith('WALK') or s in ('RUN','DASH','RUN_TURN','RUN_BRAKE'):
         run=not s.startswith('WALK')
         q=phase*(2 if s.startswith('WALK') or s=='DASH' else 1)
@@ -39,10 +52,18 @@ def pose(slot,t,n):
         stride=sin(q);rush=1 if run else .22
         if s in ('RUN_BRAKE','RUN_TURN'):
             rush=1-ease(0,13,t);stride=cos(phase)*rush
-            lean-=13*sin(pi*u);wand+=32*sin(pi*u);spread=sin(pi*u)
-            if s=='RUN_TURN':yaw-=42*sin(phase);look-=60*sin(phase)
-        step=1.85*speed*stride;kick=.77*speed*cos(q);toe=9*speed*stride
-        lift=.24*abs(cos(q))*speed+.38*rush;roll=3*stride;nod-=5*rush
+            lean-=4.5*sin(pi*u);wand+=32*sin(pi*u);spread=sin(pi*u)
+            nod-=5*sin(pi*u)
+            if s=='RUN_TURN':
+                # Pull the rear heel under the flared hem as his head leads the turn.
+                yaw-=33*sin(phase);look-=60*sin(phase)
+                lean+=3*sin(pi*u);spread*=.38
+        step=1.68*speed*stride;kick=.52*speed*cos(q);toe=6*speed*stride
+        settle=(rush if s in ('RUN_BRAKE','RUN_TURN') else 1.)
+        kick*=settle;toe*=settle
+        lift=(.26*cos(q)**2*speed+.30*rush)*settle;roll=3*stride;nod-=5*rush
+        cant+=3.5*stride;nod+=2.8*sin(2*q-.45)*settle
+        twist+=9*sin(q-.5)*settle;wand+=4*sin(q-.8)*settle
         lean+=12*rush;yaw+=10*stride;look+=5*stride;wand+=20*rush+14*stride
         A+=np.array([0,1,-2.4])*stride*speed;L[1]-=1.2*stride;L[2]+=1.8*stride
     if s=='TURN':
@@ -92,21 +113,32 @@ def pose(slot,t,n):
         wand+=-81*coil+56*cast+11*bounce;twist-=6*cast
         if s.endswith('AIR'):step=1.05;toe=10;kick=-.55;roll=8*coil
     if s.startswith('HEX'):
-        pinch=f(0,4,4,8);burst=f(4,8,11,n)
-        A+=np.array([1.,1.6,-.8])*pinch+np.array([-3,2,-6])*burst
-        L+=np.array([-.5,2.5,0])*pinch+np.array([3,2,0])*burst
-        wand+=37*pinch-91*burst;nod+=22*pinch-20*burst
-        roll+=11*burst;lean+=8*pinch-5*burst;lift+=.62*burst
+        # Wind both wrists in, spring open, then shake the sparks off.
+        pinch=f(0,4,4,8);burst=f(4,8,10,18);snap=f(10,14,14,21)
+        yaw+=14*pinch-32*burst+7*snap;look-=22*burst
+        A+=np.array([1.,1.6,-.8])*pinch+np.array([-2.3,3,-7.8])*burst
+        L+=np.array([-.5,2.5,0])*pinch+np.array([2,2.1,1])*burst
+        wand+=40*pinch-102*burst+15*snap;nod+=24*pinch-23*burst+9*snap
+        roll+=9*burst-8*snap;lean+=10*pinch-8*burst+5*snap
+        lift+=.81*burst-.32*pinch-.19*snap;twist+=32*burst
         spread=burst
-        if s.endswith('AIR'):toe=20;step=-1.3
+        if s.endswith('AIR'):toe=16*burst;step=-1.2*burst
     if s.startswith('USP'):
-        squat=f(0,4,5,9);fly=f(5,10,20,35);flail=ease(22,40,t)
-        A+=np.array([-.4,2,-1])*squat+np.array([1,6,-1])*fly+np.array([0,4.3,-7.4])*flail
-        L+=np.array([2,-.2,-6])*fly+np.array([2,5.2,-1])*flail
-        wand+=43*squat-24*fly-71*flail;lean+=16*squat-17*fly+5*flail
-        nod+=26*squat-30*fly+22*flail;roll+=12*flail+7*fly*wave
-        toe=-24*fly-25*flail;kick=-.75*fly;step=1.4*fly+.7*flail
-        lift+=-.4*squat+.45*(fly+flail)
+        # Crouch, spring into the saddle, surge up, then lose the ride.
+        squat=f(0,4,5,9);ride=f(3,9,27,37);surge=f(6,13,14,25)
+        brake=f(21,28,30,36);flail=ease(26,39,t)
+        lean+=17*squat+21*ride-6*surge-18*brake+6*flail
+        nod+=17*squat-19*ride-14*surge+16*brake+22*flail
+        yaw-=17*ride;look+=9*ride;roll-=8*ride-6*wave*ride-9*flail
+        lift+=-.32*squat+1.09*ride+.22*surge+.45*flail
+        reach+=.37*ride-.66*brake
+        A=mix(A,np.array([-2.4,3.1,-2.9]),ride)
+        A[1]+=1.1*surge;A=mix(A,np.array([-2.,2.8,-3.4]),flail)
+        L=mix(L,np.array([-1.8,-4.6,3.2]),ride)
+        L=mix(L,np.array([3.,3.7,3.]),flail)
+        wand+=38*squat-6*ride-15*surge-34*brake-71*flail
+        twist-=16*ride;toe=11*ride-25*flail;step=.67*ride+.7*flail
+        spread=.68*ride
     if s.startswith('JAB') or 'TILT' in s or 'SMASH' in s or s=='DASH_ATTACK' or s in ('NAIR','FAIR','BAIR','UAIR','DAIR'):
         family=s.split('_')[0] if s.startswith(('FTILT','FSMASH')) else s
         start,end,angle={'JAB_1':(5,8,65),'JAB_2':(8,12,84),'FTILT':(9,14,87),
@@ -158,6 +190,15 @@ def pose(slot,t,n):
             if family=='FAIR':wand+=hit*mix(-39,13,ease(start,end,t))
             if strong:reach+=1.1*hit-.4*wind;spread+=.55*(wind+hit)
             if family=='NAIR':yaw+=18*hit*sin(phase*2);wand+=27*hit*cos(phase*2)
+        # Follow through after contact. Preserve the original active ticks.
+        recover=f(end-1,end+5,end+6,n)
+        settle=f(end+4,min(n-2,end+10),min(n-2,end+10),n)
+        cant+=-6*wind+7*recover-3*settle
+        nod+=4*recover-3*settle
+        twist+=(-18 if rear else 18)*recover-9*settle
+        wand+=(10 if strong else 6)*(recover-settle)
+        look-=11*wind-6*recover
+        L[1]+=1.1*recover-.7*settle
         A=mix(A,a,hit);L=mix(L,l,hit)
         if rear:look-=92*hit
         if family=='DSMASH':
@@ -241,6 +282,10 @@ def pose(slot,t,n):
             L=np.array([-1.1-1.6*clap,-1.3,4.])
             nod+=4*clap;roll-=3*clap
         if s=='TAUNT':
+            # Two smug little snickers in the salute.
+            sneer=sin((t-23)*pi/6)*f(19,25,42,48)
+            nod+=8*sneer;cant-=5*sneer;lean+=4*sneer
+            lift+=.18*abs(sneer);A[1]+=.85*sneer;wand-=9*sneer
             fade=ease(45,n,t);look=mix(look,-24,fade);yaw=fade*5
     if s=='ENTRANCE_ARRIVE':
         # Settle from a spell, feet trailing behind the robe.
@@ -250,7 +295,11 @@ def pose(slot,t,n):
     if s=='ENTRANCE_SETTLE':
         bob=f(0,4,6,n);lean+=14*bob;nod+=15*bob;wand+=31*bob
         spread=.6*bob;lift-=.45*bob
-    # The cloth covers the ankle seam even during a full stride.
+    # Ease the wrist back into the idle guard.
+    if s!='IDLE' and not s.startswith(('WALK','FALL','MENU_','CROUCH','RUN','GRAB','ENTRANCE')) and s!='HOLD':
+        guard=1-ease(0,4,t) if not s.startswith(('LANDING','THROW')) else 0
+        if not s.startswith(('USP','AIR_JUMP','JUMP','DASH')):guard+=ease(n-6,n,t)
+        wand+=9*guard;twist-=29*guard
     rot=[np.eye(3) for _ in range(26)];p=xyz.copy()
     def child(j,m):
         r=parent[j];rot[j]=m;p[j]=p[r]+rot[r]@(xyz[j]-xyz[r])
@@ -261,12 +310,42 @@ def pose(slot,t,n):
     for j,d in ((3,L),(9,A)):
         child(j,chest);arm=direction(j+1,d);child(j+1,arm);child(j+2,arm)
         child(j+3,arm if j==3 else ry(twist*D)@rx(wand*D)@upright)
-    child(13,rot[12]);child(14,chest)
+    child(13,rot[12]);child(14,np.eye(3))
+    if s.startswith('USP'):
+        show=max(.001,f(2,7,30,36))
+        pitch=9+18*surge-10*brake
+        rot[14]=rx(-pitch*D)*show
+        seat=np.array([0.,75+20*ride+10*surge,reach*S-15])
+        grip=p[6]-rot[14]@np.array([0.,12.,187.])
+        p[14]=mix(seat,grip,f(4,7,29,34))
+    if s.startswith('HEX'):
+        show=max(.001,f(2,8,11,18)*(1+.12*f(7,11,12,16)))
+        rot[14]=rx((55-138*ease(2,18,t))*D)*show
+        p[14]=np.array([0.,256+46*burst,0])
     for j,sig in [(15,1),(20,-1)]:
         for k in range(j,j+5):child(k,np.eye(3))
-        foot=rx(sig*toe*D)@ry(sig*(8+spread*5)*D)
-        h=max(0,kick*sig)*.53+abs(sin(toe*D))*1.3
+        walking=s.startswith('WALK') or s in ('RUN','DASH','RUN_TURN','RUN_BRAKE')
+        swing=max(0,kick*sig)
+        airborne=s.startswith(('AIR_JUMP','FALL','GLYPH_AIR','USP_','HEX_AIR')) or s in (
+            'NAIR','FAIR','BAIR','DAIR','UAIR','JUMP_B','JUMP_F')
+        angle=sig*toe
+        if walking:angle*=min(1,swing*3.5)
+        if s.startswith('USP'):angle+=18*ride
+        foot=rx(angle*D)@ry(sig*(8+spread*4)*D)
+        h=-(sole(j+4)@foot[1]).min()-xyz[j+4,1]
+        if s in ('ENTRANCE_ARRIVE','MENU_VICTORY_2'):h+=S*max(0,lift)
+        elif airborne:h+=S*(.22*max(0,lift)+.23*swing)-abs(sin(angle*D))*55
+        elif walking:h+=S*.65*swing**2
+        if s.startswith('USP'):h+=ride*(27+9*sig)
+        stagger=.93 if not walking and not airborne else .08
+        if s in ('RUN_TURN','RUN_BRAKE'):stagger+=.85*(1-rush)
+        if s=='RUN_TURN':stagger-=.75*f(6,13,22,n)
+        stagger-=.78*crouch
+        width=spread*.51
+        if s in ('RUN_BRAKE','RUN_TURN'):width=spread*.14-.33*sin(pi*u)
+        if crouch:width-=.58*crouch
         for k in (j+3,j+4):
             rot[k]=foot
-            p[k]=xyz[k]+np.array([sig*spread,h+max(0,lift*(1 if s in ("ENTRANCE_ARRIVE","MENU_VICTORY_2") else .48)),sig*step])*S
+            trail=47*ride if s.startswith('USP') else 52*crouch
+            p[k]=xyz[k]+np.array([sig*width*S,h,sig*(step+stagger)*S-trail])
     return np.concatenate([np.stack(rot)@R,p[:,:,None]],axis=2)

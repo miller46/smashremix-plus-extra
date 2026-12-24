@@ -7,469 +7,469 @@
       "loop": false,
       "duration": 35,
       "hidden_prefix": true,
-      "sha256": "b69a340d359ccbefab3fcdb99fefbd1c229857b5ff9cfbff2870906a18a30500"
+      "sha256": "8c8ffed3212c0089ab5645f5cbee2dd71317f1d7331ea64f0705e0487ffeb195"
     },
     "AIR_JUMP_F": {
       "action": "KAMEK_AIR_JUMP_F",
       "loop": false,
       "duration": 50,
       "hidden_prefix": false,
-      "sha256": "096c52524b2740bf8c1055991b64fe35265d2f3a827e545b3f304c7bf44e4f1f"
+      "sha256": "c36d88788cc012a125d12999f5dd9e5094d102c64e5149c3b55d77255d515caa"
     },
     "BAIR": {
       "action": "KAMEK_BAIR",
       "loop": false,
       "duration": 44,
       "hidden_prefix": false,
-      "sha256": "4dc1c138a1e88bfb1d44de4d6f163b519b926ca8d408c1fa00a2f0489fe834a0"
+      "sha256": "24963edf1370846f841a733fdac1f2957aaa0e5e1f33f574ea3cc650af41f565"
     },
     "GLYPH_AIR": {
       "action": "KAMEK_GLYPH_AIR",
       "loop": false,
       "duration": 46,
       "hidden_prefix": false,
-      "sha256": "973530fe01979f3cf6dfd931ea53ceed595444ffd028b1d244e4a7ad2f41cc02"
+      "sha256": "8961b11a5644e70d423288316c3f69fdf51f36e5cd328496302868cf0698c54c"
     },
     "GLYPH_GROUND": {
       "action": "KAMEK_GLYPH_GROUND",
       "loop": false,
       "duration": 46,
       "hidden_prefix": false,
-      "sha256": "e1b3cb999ef69da59507df113641f5bfc1fd72e03e6aed815c2924a48b684992"
+      "sha256": "6fdd88d36d05ff6706c1b7b144ba7286c6e15d512fba8b014b13e0b1a7a9c21d"
     },
     "CROUCH": {
       "action": "KAMEK_CROUCH",
       "loop": false,
       "duration": 8,
       "hidden_prefix": false,
-      "sha256": "87c1c2b3e0e5329e2c82cc86b0e51e4bed0c4184e326e875862666b6be858eaa"
+      "sha256": "42d603f5595965e7a4d13fef7cf171e4436348db002569ac6c944dcf645caa51"
     },
     "CROUCH_END": {
       "action": "KAMEK_CROUCH_END",
       "loop": false,
       "duration": 10,
       "hidden_prefix": false,
-      "sha256": "c5c3e9614f4b280f4c41607ce6b812078d090671d87b25122bfcd3be4ddf2020"
+      "sha256": "478f48aa1a67d89beff1efbff10e337d60cbcec0866f3a44fbfe181eaf11e712"
     },
     "CROUCH_IDLE": {
       "action": "KAMEK_CROUCH_IDLE",
       "loop": true,
       "duration": 80,
       "hidden_prefix": false,
-      "sha256": "275a0d384f981ce4010ce2166a22eac4b1be1f83de5cab42b8c91ebb65427281"
+      "sha256": "ff658022d786b80938364ebef813b5972c309eba61e46f0d5ec0aeae11a241b8"
     },
     "DAIR": {
       "action": "KAMEK_DAIR",
       "loop": false,
       "duration": 48,
       "hidden_prefix": false,
-      "sha256": "68cce48da078ad7bd4d93f41970bc0464be40f34a809a86de2ac96a973342ef4"
+      "sha256": "e4718c569b33aaba1339cf420e3f7d9c7f6734c32dde088cc5c412f2bb696e6f"
     },
     "DASH": {
       "action": "KAMEK_DASH",
       "loop": false,
       "duration": 29,
       "hidden_prefix": false,
-      "sha256": "2f9b351640842e7cc0bf96ec4a408fa794ee6fddd493bebb74197f830280c11c"
+      "sha256": "3088a17fb9039a440c34bd066c01b23b1a8747afc34d3238618f7dcd06d0b77d"
     },
     "DASH_ATTACK": {
       "action": "KAMEK_DASH_ATTACK",
       "loop": false,
       "duration": 40,
       "hidden_prefix": true,
-      "sha256": "c0e5040aa144da258274bf891ddc2c04f33943a4c22a46b9e4fbf37050d7dd1f"
+      "sha256": "d75a257fd8020ef88189b611da660748a0d30e8dcee04aa9f0547766f434ecf7"
     },
     "HEX_AIR": {
       "action": "KAMEK_HEX_AIR",
       "loop": false,
       "duration": 22,
       "hidden_prefix": false,
-      "sha256": "9e10d400e06f67aca18c1c1694c7ac247e4c4c2745db2ce47bea95ee611ae604"
+      "sha256": "882efef7a71118f5392f39cb137e0c77b07e4063da4215b966dd4f04d260d850"
     },
     "HEX_GROUND": {
       "action": "KAMEK_HEX_GROUND",
       "loop": false,
       "duration": 22,
       "hidden_prefix": false,
-      "sha256": "4388b0002d2a36b9e7cb897b6cb52ebf1be5d138848a5574e1d363604f3dca98"
+      "sha256": "acb3313fe7d4061130e7daece3918e9cf37778ca2fb3e430b6e743fcd4df8263"
     },
     "DSMASH": {
       "action": "KAMEK_DSMASH",
       "loop": false,
       "duration": 54,
       "hidden_prefix": false,
-      "sha256": "f5936f35a20ace6c281b5e314b9b69d866983f793ea0d2ddaee1d25c0a89d271"
+      "sha256": "746f51e34a427c7047aaeed8d54014bba2ba0401c1de8b18c3e760696afd0bef"
     },
     "DTILT": {
       "action": "KAMEK_DTILT",
       "loop": false,
       "duration": 32,
       "hidden_prefix": false,
-      "sha256": "d12bf72f0321e50feddf38045ea9ff48b1d442d7546b3fd26143b8ca4b055d59"
+      "sha256": "e81e08cef57298e360729ba09e5c562b4add29fed49948105831b57e3304113a"
     },
     "ENTRANCE_ARRIVE": {
       "action": "KAMEK_ENTRANCE_ARRIVE",
       "loop": false,
       "duration": 90,
       "hidden_prefix": true,
-      "sha256": "2c6ac639c8c99a88b7fc7c18376a1d8ccadf521b0a86c30045693e6afcdc604b"
+      "sha256": "d4ee30ae30efd3381c427578af569f1083bb819bbb4ce1b6ea009cb25cc92cb9"
     },
     "ENTRANCE_SETTLE": {
       "action": "KAMEK_ENTRANCE_SETTLE",
       "loop": false,
       "duration": 30,
       "hidden_prefix": true,
-      "sha256": "65a1b05eabe36348f7b9512d8ac3e47ea4b124de358bb6896acefb8a7c672784"
+      "sha256": "3205a13f48f3ac323bea62d85ebcf6b70226651db15cb5da5115e39eca92f68f"
     },
     "FAIR": {
       "action": "KAMEK_FAIR",
       "loop": false,
       "duration": 44,
       "hidden_prefix": false,
-      "sha256": "b07a1b5904f5776c219dfa5e6ad459a50a54c221ac35e137c141479d683868a5"
+      "sha256": "87e90cefedd59c670a6217fe59c39aeb5080ebd09b752021e6210c56894d23d8"
     },
     "FALL": {
       "action": "KAMEK_FALL",
       "loop": true,
       "duration": 32,
       "hidden_prefix": false,
-      "sha256": "71570157b1fa56c3b36d0433518936cae2028f6976460c6cd800d8962a5feb24"
+      "sha256": "f19cd9efa7c9046edf73451173659faf8aa1fdee6f0643f4ed00c75864e032b1"
     },
     "FALL_AERIAL": {
       "action": "KAMEK_FALL_AERIAL",
       "loop": true,
       "duration": 32,
       "hidden_prefix": false,
-      "sha256": "5a9b87e8ee7c3f1ff9e25408b1bec8320f49594426e09d834400d9789fdb67c5"
+      "sha256": "96b8c7ee7dd799cf14f596692e8ca5ac7d28ccec391040e83b0428ed63963fe5"
     },
     "FALL_SPECIAL": {
       "action": "KAMEK_FALL_SPECIAL",
       "loop": true,
       "duration": 32,
       "hidden_prefix": false,
-      "sha256": "fb2e711e7364591a976b3a782d8c1a6d7ccdd28653433951a4bf3d52f5bf5975"
+      "sha256": "f042ca8267e812a28ab28b480dde30050c1042ee47641aeb49535e02a8f5a3b0"
     },
     "FSMASH": {
       "action": "KAMEK_FSMASH",
       "loop": false,
       "duration": 48,
       "hidden_prefix": false,
-      "sha256": "67c7992ed45b7dc3793baa79598aac7eb9b4e26d5dbbf84bd45cd157eee0db3a"
+      "sha256": "39f0ad70bcf99fd2312309766288db35a15e15ef1a66ddf820d0eb16e3a595de"
     },
     "FSMASH_HIGH": {
       "action": "KAMEK_FSMASH_HIGH",
       "loop": false,
       "duration": 48,
       "hidden_prefix": false,
-      "sha256": "4cc410882809db42652dd65e82e691b6e02669ee5234b6d07bb8d1856179ee0a"
+      "sha256": "758135b8a3946c8331f5c99044a2e08d06a29d67e94c5b3af4d40296eb80e7eb"
     },
     "FSMASH_LOW": {
       "action": "KAMEK_FSMASH_LOW",
       "loop": false,
       "duration": 48,
       "hidden_prefix": false,
-      "sha256": "9f7fcfb3bbf3c3e633a74b2ee2a4b25caba1343aca9432ce4d032ea520031036"
+      "sha256": "b2b14252204a595e3e76cce1904b479132bf414900d7a91ce981c537756bd18f"
     },
     "FSMASH_MID_HIGH": {
       "action": "KAMEK_FSMASH_MID_HIGH",
       "loop": false,
       "duration": 48,
       "hidden_prefix": false,
-      "sha256": "c50752983d8332e34593778e52d66e59e2307c83bb52c61b877763a5afc2cc1f"
+      "sha256": "21670d588cadd30d4f6f3cb8dcd211bf65a378eb53c5744ae28efac55d958576"
     },
     "FSMASH_MID_LOW": {
       "action": "KAMEK_FSMASH_MID_LOW",
       "loop": false,
       "duration": 48,
       "hidden_prefix": false,
-      "sha256": "a6429d6bf4810326c65f1a36acb4ee05d9cb3e3212c0d98eb0020c390a2a0707"
+      "sha256": "5fca7ea3c6b372b828ec775c33168b2ae40492cdfb5517ef1534e9f4ba483889"
     },
     "FTILT": {
       "action": "KAMEK_FTILT",
       "loop": false,
       "duration": 34,
       "hidden_prefix": false,
-      "sha256": "f5400ef810ee97a7f4f1f24e09a99376a0edc46a3407eb7cc9a7024f60f2ced5"
+      "sha256": "b0f1721982333a97bee8f61ba7de2afaf5ab80800de41ecfe765d315362ae7a8"
     },
     "FTILT_HIGH": {
       "action": "KAMEK_FTILT_HIGH",
       "loop": false,
       "duration": 34,
       "hidden_prefix": false,
-      "sha256": "7229cca0d6618c9edbcbaf74673c191d8e30a4796ccc23696bc680c18a94cb82"
+      "sha256": "1cdb88a46846b4f76faead7c609efd63e957b3d957536e64b5e3f458c0ee8227"
     },
     "FTILT_LOW": {
       "action": "KAMEK_FTILT_LOW",
       "loop": false,
       "duration": 34,
       "hidden_prefix": false,
-      "sha256": "6b77d97fe8f0c81419a6a0c4add66a60ae2f71d09f8af739682e4880903e9d87"
+      "sha256": "eab08e2de6e6b652db8b2e1c2378ef843c4b05eefee27ba72d021c05d38be896"
     },
     "FTILT_MID_HIGH": {
       "action": "KAMEK_FTILT_MID_HIGH",
       "loop": false,
       "duration": 34,
       "hidden_prefix": false,
-      "sha256": "0bf9d0719819fa358fedf8a4f50a18daef2681c911b18c766316834a3728eb21"
+      "sha256": "09d9ae377efb334764df295e82d3261abe44a507b576cc5f5ebcaa8cc3455a96"
     },
     "FTILT_MID_LOW": {
       "action": "KAMEK_FTILT_MID_LOW",
       "loop": false,
       "duration": 34,
       "hidden_prefix": false,
-      "sha256": "0e54393cc2bdcc45e2ec5c8117addd8ba9d46611827d68644d346f2218591532"
+      "sha256": "636591cdfbc3ba037c09677710cff7d085640960edce6807833172ef41e1935c"
     },
     "GRAB": {
       "action": "KAMEK_GRAB",
       "loop": false,
       "duration": 26,
       "hidden_prefix": false,
-      "sha256": "6fd3fabe5fbf07587644afbb300e28f5949ef8daa705fae12f24878523427d96"
+      "sha256": "5b3632e31e0a3c464accbbe410daa4b6fc2d6e72e138c23314e2b7d7adcac32e"
     },
     "GRAB_PULL": {
       "action": "KAMEK_GRAB_PULL",
       "loop": false,
       "duration": 18,
       "hidden_prefix": false,
-      "sha256": "b07bce617b7c444c6ecaadbf82c65fdd90b86cda3f6ae6361abcb374c02ce57d"
+      "sha256": "685d027f141560b2165327165bafcb98c07062973736ca392ccd0699e00fd44d"
     },
     "IDLE": {
       "action": "KAMEK_IDLE",
       "loop": true,
       "duration": 144,
       "hidden_prefix": false,
-      "sha256": "e602bc4452fc6926eaf9cc57c5f9015bb612bf94c99ac1db9a2e5131ea038624"
+      "sha256": "884e71736de80bfa90773e0ffbdb41a6b08c4734d261282236fc0b1484683ca9"
     },
     "JAB_1": {
       "action": "KAMEK_JAB_1",
       "loop": false,
       "duration": 24,
       "hidden_prefix": false,
-      "sha256": "8cbdc5d3746402368ceda3cabffcc2ffb054304f0775efe317a8c62455dd34a0"
+      "sha256": "50bdbec844bd1a8610ecc0db7916351d7b6868db655eda749053ac8bbf1baa93"
     },
     "JAB_2": {
       "action": "KAMEK_JAB_2",
       "loop": false,
       "duration": 32,
       "hidden_prefix": false,
-      "sha256": "875e5f110520edc4c71775e09efe442b11854d422d678feee6bab4cfb2e26c0a"
+      "sha256": "3a811e695744778d87a4f1acb3214193112eefcae87e5cd61ff91905a044ce46"
     },
     "JUMP_B": {
       "action": "KAMEK_JUMP_B",
       "loop": false,
       "duration": 40,
       "hidden_prefix": true,
-      "sha256": "720731eff97b55c76bea895cff2d3bf1d3182ef0422352c8f7dab8f1f23d614d"
+      "sha256": "22534b5fc7ca410190e14cba546f890c4a8576599368defc78d7fa5bbe3c2a59"
     },
     "JUMP_F": {
       "action": "KAMEK_JUMP_F",
       "loop": false,
       "duration": 35,
       "hidden_prefix": false,
-      "sha256": "0ade38f899afbd0a5ca488f5829a8e38d1833f078e7ab556fe10d00483d06b45"
+      "sha256": "d51a17aab1810d134ab3ea80870aaa34effd9b946ee4de9a852d4090b1017ae2"
     },
     "JUMP_SQUAT": {
       "action": "KAMEK_JUMP_SQUAT",
       "loop": false,
       "duration": 11,
       "hidden_prefix": false,
-      "sha256": "3c6709dfad9886907a67bba7fabf7b25d2b1bf31106eaab7a258bb403d4f4ddd"
+      "sha256": "bb0d6318ec79285a89b32600722aaa05703074c100108541f00f236dd45f25ef"
     },
     "LANDING_BAIR": {
       "action": "KAMEK_LANDING_BAIR",
       "loop": false,
       "duration": 16,
       "hidden_prefix": false,
-      "sha256": "546ea616928bec6d10d6d3803f0db216e4d57323fc35a58071eea4e321b9a341"
+      "sha256": "880062381b00af9945f01676cd62c246b3c586d96a65a7b3383ea077c03c374e"
     },
     "LANDING_DAIR": {
       "action": "KAMEK_LANDING_DAIR",
       "loop": false,
       "duration": 20,
       "hidden_prefix": false,
-      "sha256": "26440594398f65e5629fdd4e8607ed5cb9a1f8fb2a04f10a63499279ede98cac"
+      "sha256": "50f3fce614cb3fa29b5d8d16f07790814ac92705c4524612805af72e6d689835"
     },
     "LANDING_FAIR": {
       "action": "KAMEK_LANDING_FAIR",
       "loop": false,
       "duration": 16,
       "hidden_prefix": false,
-      "sha256": "818aa77accdde77fdb0596a27fcd61eaee24da581a1f697f5f3ae34cc20dcc10"
+      "sha256": "5ed1b53c9ad7a1376bc1684034a8aa6adc03c6675e9d24b3223e3c425a333de1"
     },
     "LANDING_HEAVY": {
       "action": "KAMEK_LANDING_HEAVY",
       "loop": false,
       "duration": 11,
       "hidden_prefix": false,
-      "sha256": "f7f7dc362cb5c592c0ec26dd289324a41783e66719568262f5454f17c2df979f"
+      "sha256": "1792aeeb8ea38b5fd7e8567de973964de2e66eb85f6daaebf3ebb8afc24391cb"
     },
     "LANDING_LIGHT": {
       "action": "KAMEK_LANDING_LIGHT",
       "loop": false,
       "duration": 11,
       "hidden_prefix": false,
-      "sha256": "e58edae0a167880d094180f41c4c2ca2b50cc1a38bb4329c83415f703ea17eb3"
+      "sha256": "fbedca13468d0d55b1843c6fb16f656fd3f4c388d9f3ac73b149c31d4844a761"
     },
     "LANDING_NAIR": {
       "action": "KAMEK_LANDING_NAIR",
       "loop": false,
       "duration": 12,
       "hidden_prefix": false,
-      "sha256": "31cf2bd9c730bd4c03743350d8693fb29502d0ba5b7f65f4125148d759c8196a"
+      "sha256": "d8477c84b079be35ae5c1616284bbb9b0fe9e1795d7bf06d242f82e876ad2d4f"
     },
     "LANDING_SPECIAL": {
       "action": "KAMEK_LANDING_SPECIAL",
       "loop": false,
       "duration": 22,
       "hidden_prefix": false,
-      "sha256": "cb8ce7711a353ff7d886dc64004a024ac149a4a0d08bf71d2fd1780a46e895be"
+      "sha256": "e9e1757dbf1ef70c388b1c67e12a3db81432b179c934c19715ee1c33b252779b"
     },
     "LANDING_UAIR": {
       "action": "KAMEK_LANDING_UAIR",
       "loop": false,
       "duration": 12,
       "hidden_prefix": false,
-      "sha256": "cfaa3b815a8a8398724158855ac0304e21690769d6143972b2f2d6e14ce36025"
+      "sha256": "ff05ea7a4cf8bdf3ea47c54761dec8bc26bc30d5451f259c47b600411bda0771"
     },
     "MENU_LOSE": {
       "action": "KAMEK_MENU_LOSE",
       "loop": true,
       "duration": 36,
       "hidden_prefix": false,
-      "sha256": "1a882acda369b92e42f1997e22ebc80d03141ab5d891f1b70addaad87f7ddad7"
+      "sha256": "34a73dafef6270080daa70cfdc919c8215f26156663603321b3542941988d032"
     },
     "MENU_SELECTED": {
       "action": "KAMEK_MENU_SELECTED",
       "loop": false,
       "duration": 120,
       "hidden_prefix": false,
-      "sha256": "0f4d08bebe3e7d6c277ec618f852ceb1b416e220c83cc81b35a986aded658fca"
+      "sha256": "9d75a019c219ea8d35c0be679ce18223f7551080ee1b1bc6a841241c411b5a49"
     },
     "MENU_VICTORY_1": {
       "action": "KAMEK_MENU_VICTORY_1",
       "loop": false,
       "duration": 120,
       "hidden_prefix": false,
-      "sha256": "cb869b4e83508f94ef3728cde21360453f437bdf46d867080403faa56c49c0f4"
+      "sha256": "526452d28e9288349a095c26941da91ad4a56252e0564f8d9a7aff6dad188da0"
     },
     "MENU_VICTORY_2": {
       "action": "KAMEK_MENU_VICTORY_2",
       "loop": false,
       "duration": 120,
       "hidden_prefix": false,
-      "sha256": "a387ecf617b6e1fec62a86f412f756fb293a473a1208ff6e8b4a65884eec5d99"
+      "sha256": "6a4bcd510121e334abc7bbf49b5f412f0e1dee01bdc6112de00269e4866b0f38"
     },
     "NAIR": {
       "action": "KAMEK_NAIR",
       "loop": false,
       "duration": 40,
       "hidden_prefix": false,
-      "sha256": "886bca3fd93ede2ea84b8b339779272397d2b7af420788ae5d3c5a0cfc048979"
+      "sha256": "6e4ce55554b6c3a0ea138b49c7fafc520b462bf57580c696e69030ff681cf46e"
     },
     "RUN": {
       "action": "KAMEK_RUN",
       "loop": true,
       "duration": 20,
       "hidden_prefix": false,
-      "sha256": "9d2b9f784de71f673f20cbd9a8cb18830cb6c381f83ae679577e679c2b5b8ba2"
+      "sha256": "5beddb29f6aab1adc13b1d3ea95a7254e20b8655ff51cd4b4c3edfe36d9ca26e"
     },
     "RUN_BRAKE": {
       "action": "KAMEK_RUN_BRAKE",
       "loop": false,
       "duration": 30,
       "hidden_prefix": false,
-      "sha256": "ba261983924738400483061d08bb176a9589954f9769899bc73bdf4266cbce80"
+      "sha256": "1f551b60cdf405504757db44514ef09e0d79f7bf79819a1e05aa0286aff59386"
     },
     "RUN_TURN": {
       "action": "KAMEK_RUN_TURN",
       "loop": false,
       "duration": 28,
       "hidden_prefix": true,
-      "sha256": "efbdfca5f441884e9372828324374584f7fd3522e0517feebdcedbb2ce8a8043"
+      "sha256": "da7888014503ffe7d7e9d050857796513dcbebf4a0e9049c7d332de8438383d7"
     },
     "TAUNT": {
       "action": "KAMEK_TAUNT",
       "loop": false,
       "duration": 60,
       "hidden_prefix": false,
-      "sha256": "07c29a10115ba47586369380e205f2c09071dbe40fd404e3924b9b11764ca8fd"
+      "sha256": "dc53fb4a75bc459c54bb29534dd8706c9e793d4ed57661c57254a2f121e7ad3a"
     },
     "THROW_B": {
       "action": "KAMEK_THROW_B",
       "loop": false,
       "duration": 48,
       "hidden_prefix": false,
-      "sha256": "e91d810aa6fbee14541900b329751ac53c9b693c3c645772cc86a17427901150"
+      "sha256": "88a3670d1ce04453855d5fbd9e0f8ffa9ea2e0048a46e75f31f28f2e89b2b031"
     },
     "THROW_F": {
       "action": "KAMEK_THROW_F",
       "loop": false,
       "duration": 44,
       "hidden_prefix": false,
-      "sha256": "e4346d71a8e35af91e99c00f7ba6f11602395486a2609ce4936d0b5559c961ad"
+      "sha256": "55e8023ab348ba5f2ef207d09eeaa30db9a6d586b916dee5a27585fd535a8a68"
     },
     "TURN": {
       "action": "KAMEK_TURN",
       "loop": false,
       "duration": 12,
       "hidden_prefix": false,
-      "sha256": "487236721ea0db726f98b96a3458ccb134bbacadb38ecd0a833be9dc34e1462b"
+      "sha256": "8dbb5af7e8e00ee04ad230cca1ccb3d9257433240bfa0d56799a68ecf4a672ff"
     },
     "UAIR": {
       "action": "KAMEK_UAIR",
       "loop": false,
       "duration": 38,
       "hidden_prefix": false,
-      "sha256": "ccb3e1d263379f4bb70e951841a9b08e1963ae4b0a68545efd0c5e9715102914"
+      "sha256": "1807c355697c438700cf37d6c7bff96da6dc109a7c03bda33448daba116bf66c"
     },
     "USMASH": {
       "action": "KAMEK_USMASH",
       "loop": false,
       "duration": 44,
       "hidden_prefix": false,
-      "sha256": "7be33fcc1dad3fd0e45129cb2e60e49ccf7144a4a94a469aed36742111333ec4"
+      "sha256": "690ff629381695bf875272459c13867521548fd11a7948dbd6a6ebd5b6d19809"
     },
     "USP_AIR": {
       "action": "KAMEK_USP_AIR",
       "loop": false,
       "duration": 40,
       "hidden_prefix": false,
-      "sha256": "640bfb11fc47d993c92db312d921e6714818c4e20a690ccbd94e3958a4924241"
+      "sha256": "b763079fcb8f6804f0dc289daa399837675f36a3194e707a600d358de512e4d8"
     },
     "USP_GROUND": {
       "action": "KAMEK_USP_GROUND",
       "loop": false,
       "duration": 40,
       "hidden_prefix": false,
-      "sha256": "640bfb11fc47d993c92db312d921e6714818c4e20a690ccbd94e3958a4924241"
+      "sha256": "b763079fcb8f6804f0dc289daa399837675f36a3194e707a600d358de512e4d8"
     },
     "UTILT": {
       "action": "KAMEK_UTILT",
       "loop": false,
       "duration": 36,
       "hidden_prefix": false,
-      "sha256": "d4e353621b0d7ec60a092ea0ad68e2f0776e911b45d21421fcfdb239062779df"
+      "sha256": "3d671a6a1f31c92b0e5539d5ca43b1fb72871b2e9c7399ea97ee4d9376ef50d2"
     },
     "WALK_FAST": {
       "action": "KAMEK_WALK_FAST",
       "loop": true,
       "duration": 64,
       "hidden_prefix": false,
-      "sha256": "38511a07f4de9819bdbaa928109ba70d51db0d0a0afa4deda0a69c4da2148cd1"
+      "sha256": "420d45e8b59905905cd2ae3e5f793b18298d5fb53495e8af9130ee19e5265304"
     },
     "WALK_MEDIUM": {
       "action": "KAMEK_WALK_MEDIUM",
       "loop": true,
       "duration": 95,
       "hidden_prefix": false,
-      "sha256": "0cc43d36016004904fe766eef926739be89a3165ad0ef537ac2cada7beb24f8e"
+      "sha256": "08efc7d6524cd37cefcda3e0c74e642f91a1a2e28cd5d825c2d66148d7320472"
     },
     "WALK_SLOW": {
       "action": "KAMEK_WALK_SLOW",
       "loop": true,
       "duration": 85,
       "hidden_prefix": false,
-      "sha256": "f786674c97f899582ceec224eff709c78a5e7563d5b288c0255897405560b9d1"
+      "sha256": "62f41de8216143ede0153062dbea15452316239a63bbeafe2eb2592e6289e98b"
     }
   },
   "hold": "KAMEK_HOLD"

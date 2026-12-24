@@ -17,8 +17,8 @@ def decode(name,record=None):
     for tick in range(row['duration']+1):
         w=[]
         for j,tr in enumerate(tracks):
-            x,y,z,a,b,c,*_=unpack_pose(tr.sample(tick))
-            local=np.eye(4);local[:3,:3]=rz(z)@ry(y)@rx(x);local[:3,3]=(a,b,c)
+            x,y,z,a,b,c,*scale=unpack_pose(tr.sample(tick))
+            local=np.eye(4);local[:3,:3]=(rz(z)@ry(y)@rx(x))*scale;local[:3,3]=(a,b,c)
             w.append(w[parent[j]]@local if j else local)
         out.append(np.stack(w)[:,:3,:])
     return np.array(out)

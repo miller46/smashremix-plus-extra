@@ -43,6 +43,8 @@ def generate():
                     fields[len(out)+4]=tiles[old] if raw[k]==0xfd else old
                 out.extend(raw[k:k+8])
         tables.append(displays)
+    import magic
+    prop=magic.append(out,fields)
     assert len(out)<SENTINEL
     links=sorted(fields)
     for i,k in enumerate(links):
@@ -50,6 +52,8 @@ def generate():
         struct.pack_into('>HH',out,k,(links[i+1] if i+1<len(fields) else SENTINEL)//4,fields[k]//4)
     assert chain(out,4)==sorted(fields)
     for k,v in fields.items():assert target(out,k)==v
+    for name,at in prop.items():assert list(magic.triangles(out,at))==list(magic.local_geometry(name))
+    write(OUT/'props.json',prop)
     src.write_bytes(out)
     write(OUT/'coats.json',tables)
     from PIL import Image
@@ -62,6 +66,9 @@ def generate():
                 if r<85:img.putpixel((x,y),(*dye((r,g,b),color),a))
         img.save(PKG/f'stock_icon_{i}.png')
     source='''scope KamekCoats {
+    constant BROOM('''+hex(prop['broom'])+''')
+    constant SIGIL('''+hex(prop['sigil'])+''')
+    constant EMPTY('''+hex(record['empty_display'])+''')
     OS.align(4)
     offsets:
 ''' + ''.join('    dw '+','.join(hex(t) for t in row)+'\n' for row in tables)+'''
@@ -74,6 +81,33 @@ def generate():
         lw t0,0(t0)
         beqz t0,_finish
         nop
+        // Select a display for this actor only. Any other status, including
+        // interruption, restores the original empty accessory display.
+        lw t3,4(a0)
+        beqz t3,_finish
+        nop
+        lw t4,0x930(a0)
+        beqz t4,_coat
+        nop
+        lw t5,4(t4)
+        bne t5,t3,_coat
+        nop
+        li t5,BROOM
+        lli t6,0xEB
+        beq a1,t6,_set
+        lli t6,0xEE
+        beq a1,t6,_set
+        nop
+        li t5,SIGIL
+        addiu t6,a1,-0xE6
+        sltiu t6,t6,2
+        bnez t6,_set
+        nop
+        li t5,EMPTY
+        _set:
+        addu t5,t5,t0
+        sw t5,0x50(t4)
+        _coat:
         lbu t1,0x10(a0)
         sltiu t2,t1,6
         beqz t2,_finish
@@ -83,9 +117,6 @@ def generate():
         addu t2,t2,t1
         li t1,offsets
         addu t1,t1,t2
-        lw t3,4(a0)
-        beqz t3,_finish
-        nop
 '''
     for i,j in enumerate(JOINTS):
         source+=f'''

@@ -36,7 +36,26 @@ def setup():
     return p,np.stack(rot)
 profile,R=setup()
 parent=[j['parent'] for j in profile['joints']]
-def mesh():
+def fit_shoes(j,points):
+    # The stock hem hides the heel and cuts across the top of the boot.
+    # Keep its original UV islands, ease the cap inward and flatten the tread.
+    v=points.copy()
+    if j in (19,24):
+        x,y,z=v.T
+        ankle=xyz[j]
+        upper=np.clip((y-48)/30,0,1)
+        x[:]=ankle[0]+(x-ankle[0])*(.88-.26*upper)
+        z[:]=10+(z-10)*(1.0-.48*upper)
+        y[:]=np.where(y<8,0,y*.83)
+    if j==2:
+        x,y,z=v.T
+        hem=np.clip((165-y)/95,0,1)
+        x*=1+.057*hem
+        y+=np.clip((105-z)/210,0,1)*hem*26
+        z*=1+.075*hem
+    return v
+
+def mesh(fit=True):
     # Resolve duplicate OBJ seam vertices before assigning rigid components.
     lines=(SRC/'kamek.obj').read_text().splitlines()
     v=np.array([s.split()[1:] for s in lines if s.startswith('v ')],float)
@@ -68,7 +87,7 @@ def mesh():
         st=1-abs(st%2-1)
         st[:,1]=1-st[:,1]
         shade=int(np.clip(225+np.dot(normal/np.linalg.norm(normal),[-13,30,18]),175,255))
-        yield j,pts*S,st,int(glass),shade
+        yield j,fit_shoes(j,pts*S) if fit else pts*S,st,int(glass),shade
     # Fill the two shoulder cavities behind the moving sleeves. No extra limbs.
     for center,rad in [((0,7.5,0),(3.65,2.2,2.45)),((-3.9,8.45,.18),(1.85,1.62,1.5)),((3.12,7.1,1.8),(1.46,1.58,1.66))]:
         def point(a,b):return (np.array(center)+np.array(rad)*[cos(a)*sin(b),cos(b),sin(a)*sin(b)])*S

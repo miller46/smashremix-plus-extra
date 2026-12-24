@@ -2,7 +2,7 @@
 
 [Two-player playtest card](../output/pdf/fighter-playtest-card.pdf) | [Fighter polish checklist](../docs/fighter-polish-checklist.md)
 
-**December 23 · [Play R44 — full roster, throw fix](EXTRA29-20261223R44-THROWS-SRAM96.z64)** · [What changed and what passed](../docs/throws-r44.md)
+**December 24 · [Play R44 — full roster, throw fix](EXTRA29-20261223R44-THROWS-SRAM96.z64)** · [What changed and what passed](../docs/throws-r44.md)
 
 R44 fixes the recursive throw request for **Scorpion 0x64**, **Sub-Zero 0x67**, **Achilles 0x4D** and **Dr. Mundo 0x56**. Four bytes changed from R43. The same animations, damage and save layout carry over. On EverDrive-64 PRO use **SRAM96** and **Start Game / STD**.
 
@@ -14,9 +14,9 @@ The [verified copy](../artifacts/throw-r44/candidate/qualification.json) passed 
 
 ## Kamek · separate 32 KB SRAM save
 
-[Play Kamek K6](../artifacts/kamek/K6/KAMEK-K6-SRAM32.z64) · [Move viewer](../artifacts/kamek/K6/index.html) · [Controls and checks](../docs/kamek.md)
+[Play Kamek K9](../artifacts/kamek/K9/KAMEK-K9-SRAM32.z64) · [Compare with K6](../artifacts/kamek/K9/index.html) · [Short reel](../artifacts/kamek/K9/motion.gif) · [Controls and checks](../docs/kamek.md)
 
-**Kamek 0x4D** is the only extra fighter in this build. Press B with the stick centered, then tilt up or down before the wand releases. Try a low shot from a jump, a sideways Up B back to stage and a close Down B. Live play is open.
+**Kamek 0x4D** is the only extra fighter in this build. Try the new broomstick Up B from offstage, then Down B at close range. Fire Neutral B from across the stage and tilt up or down during the windup. Check his heels in idle and the hem when reversing a run. The full roster stays on R44. Live checks are open.
 
 ## Optional throw tests · separate 32 KB SRAM saves
 

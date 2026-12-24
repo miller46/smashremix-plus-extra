@@ -13,19 +13,22 @@ section{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}p{mar
 </style>
 <header><div><h1>Kamek <span style="color:#ff5680">△</span><span style="color:#ffe340">□</span><span style="color:#34e6ff">○</span></h1>
 <small>VERSION &nbsp; / &nbsp; Offline motion study</small></div><select id="move" aria-label="Action"></select></header>
+<section style="margin-bottom:12px">
+<label id="pair"><input style="min-width:16px;width:18px;height:18px" type="checkbox" id="both">Compare with K6</label>
+<small>Quick picks &nbsp; <button data-id="IDLE">Idle</button> <button data-id="RUN">Run</button> <button data-id="USP_AIR">Up B</button> <button data-id="HEX_GROUND">Down B</button></small></section>
 <canvas id="view" width="840" height="432"></canvas>
 <div class="bar"><button id="play">Pause</button><input id="time" aria-label="Frame" type="range" min="0" value="0">
 <output id="tick"></output><select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option></select></div>
 <section><label>Angle <input type="range" min="-180" max="180" value="-90" id="angle"></label>
 <label id="aimwrap">Shot <select id="aim"><option value="80">High</option><option selected value="0">Level</option><option value="-80">Low</option></select></label>
-<label>Scale <select id="zoom"><option value=".15">Match</option><option selected value=".405">Close</option><option value=".26">Wide</option></select></label></section>
+<label>Scale <select id="zoom"><option value=".15">Match</option><option selected value=".39">Close</option><option value=".30">Wide</option></select></label></section>
 <p id="note"></p><small>Model and animation decoded from the fighter files. Motion plays in place. The spell path is projected from the wand at the side view. Stage movement, collisions, other effects and opponents are omitted.</small>
 <script>
 /*STUDY*/
 const cfg=/*DATA*/, draw=study(cfg), $=id=>document.getElementById(id);
 const ctx=$('view').getContext('2d'), im=ctx.createImageData(cfg.width,cfg.height);
 const menu=$('move'), time=$('time'), angle=$('angle'), zoom=$('zoom'), aim=$('aim');
-const captions={GLYPH_GROUND:'Neutral B · ground',GLYPH_AIR:'Neutral B · air',USP_AIR:'Up B · air',USP_GROUND:'Up B · ground',HEX_AIR:'Down B · air',HEX_GROUND:'Down B · ground',MENU_VICTORY_1:'Victory · court bow',MENU_VICTORY_2:'Victory · levitation',MENU_LOSE:'Defeat',MENU_SELECTED:'Character select'};
+const captions={GLYPH_GROUND:'Neutral B · ground',GLYPH_AIR:'Neutral B · air',USP_AIR:'Broom flight · air',USP_GROUND:'Broom flight · ground',HEX_AIR:'Spell circle · air',HEX_GROUND:'Spell circle · ground',MENU_VICTORY_1:'Victory · court bow',MENU_VICTORY_2:'Victory · levitation',MENU_LOSE:'Defeat',MENU_SELECTED:'Character select'};
 for(const [label,names] of Object.entries(cfg.groups)){
   const group=document.createElement('optgroup');group.label=label;menu.append(group);
   for(const id of names)group.append(new Option(captions[id]||id.replaceAll('_',' '),id));
@@ -33,11 +36,22 @@ for(const [label,names] of Object.entries(cfg.groups)){
 let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches, t=0,prev=0,shown=-1;
 function render(){
   const id=menu.value, k=Math.floor(t), muzzle=cfg.origins[id],side=muzzle&&+angle.value===-90;
-  cfg.center=side?220:420;cfg.scale=+zoom.value;
+  const compare=$('both').checked;
+  cfg.scale=+zoom.value;
+  if(compare){
+    cfg.center=210;
+    draw(1,id,k,+angle.value,im.data);
+    ctx.putImageData(im,0,0,0,0,420,432);
+  }
+  cfg.center=compare?630:side?220:420;
   draw(0,id,k,+angle.value,im.data);
-  for(let i=3;i<im.data.length;i+=4)im.data[i]=255;
-  ctx.putImageData(im,0,0);
-  if(side&&k>=14){
+  if(compare){
+    ctx.putImageData(im,0,0,420,0,420,432);
+    ctx.fillStyle='#3c5165';ctx.fillRect(419,0,2,432);
+    ctx.fillStyle='#a6b8cd';ctx.font='600 15px system-ui';ctx.fillText('K6',18,28);
+    ctx.fillStyle='#8ceaff';ctx.fillText('VERSION',438,28);
+  }else ctx.putImageData(im,0,0);
+  if(side&&!compare&&k>=14){
     const age=k-14,sc=cfg.scale;
     ctx.save();
     ctx.translate(cfg.center+sc*(muzzle[2]+54*age),cfg.ground-sc*(muzzle[1]+.375*aim.value*age));
@@ -54,10 +68,11 @@ function select(){
   const id=menu.value;
   time.max=cfg.actors[0].clips[id].n-1;t=0;
   angle.value=id.startsWith('MENU_')?-20:-90;
+  zoom.value=id.startsWith('USP_')||id.startsWith('ENTRANCE_')?'.30':'.39';
   const shot=!!cfg.origins[id];
-  $('aimwrap').style.display=shot?'flex':'none';
+  $('aimwrap').style.display=shot&&!$('both').checked?'flex':'none';
   const key=/^F(TILT|SMASH)/.test(id)?id.split('_')[0]:id, hit=cfg.timing[key];
-  $('note').innerHTML=shot?'<b>Neutral B</b> &nbsp; Start centered. Tilt up or down during the windup. The wand releases on frame 14.':id.startsWith('USP_')?'<b>Up B</b> &nbsp; Tilt left or right to set the direction of the vault.':id.startsWith('HEX_')?'<b>Down B</b> &nbsp; A close burst on either side of Kamek.':hit?'<b>Active</b> &nbsp; Frames '+hit[0]+'–'+(hit[1]-1)+(id==='DSMASH'?' and 31–36':'')+' · '+hit[2]+'% at the sweet spot.':'Use the slider to inspect a pose or rotate the view to follow the wand.';
+  $('note').innerHTML=shot?'<b>Neutral B</b> &nbsp; Start centered. Tilt up or down during the windup. Aim locks on frame 14. The shot can now cross the stage.':id.startsWith('USP_')?'<b>Up B</b> &nbsp; Tilt left or right during the windup to angle the broom. Let the stick center for a straight climb.':id.startsWith('HEX_')?'<b>Down B</b> &nbsp; The spell circle opens on both sides. The original hit still runs from frames 7 through 11.':hit?'<b>Active</b> &nbsp; Frames '+hit[0]+'–'+(hit[1]-1)+(id==='DSMASH'?' and 31–36':'')+' · '+hit[2]+'% at the sweet spot.':'Use the slider to inspect a pose or rotate the view to follow the wand.';
   render();
 }
 function toggle(on){playing=on;$('play').textContent=playing?'Pause':'Play'}
@@ -68,5 +83,9 @@ function animate(now){
 $('play').onclick=()=>toggle(!playing);menu.onchange=select;
 time.oninput=()=>{toggle(false);t=+time.value;render()};
 aim.onchange=()=>{angle.value=-90;t=playing?0:20;render()};
+if(cfg.actors.length<2)$('pair').style.display='none';
+$('both').onchange=()=>{$('aimwrap').style.display=cfg.origins[menu.value]&&!$('both').checked?'flex':'none';render()};
+for(const b of document.querySelectorAll('[data-id]'))b.onclick=()=>{menu.value=b.dataset.id;select()};
+menu.value='USP_AIR';
 angle.oninput=zoom.onchange=render;toggle(playing);select();requestAnimationFrame(animate);
 </script></html>

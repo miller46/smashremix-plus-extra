@@ -45,12 +45,17 @@ def cast(rom,L,fighter,action,facing,stick,fail=False):
     if fail:return
     vx,vy=c.float_at(P+0x20),c.float_at(P+0x24)
     assert vx==54*facing and vy==(0 if abs(stick)<=12 else .375*stick),(vx,vy)
-    assert c.read(P+0x268)==56
-    for n in range(1,57):
+    assert c.read(P+0x268)==1200
+    expected=np.float32(0);speed=np.float32(-facing*math.pi/22.5)
+    for n in range(1,1201):
         c.run(L['KamekSpecials.projectile_main_'],a0=W)
-        assert c.r[2]==int(n==56)
-        assert abs(c.float_at(D+0x38)+n*facing*math.pi/22.5)<.00006
+        assert c.r[2]==int(n==1200)
+        expected=np.float32(expected+speed)
+        assert abs(c.float_at(D+0x38)-expected)<.00006
         assert c.float_at(D+0x3c)==1
+    assert c.read(P+0x268)==0
+    c.run(L['KamekSpecials.remove_'],a0=W)
+    assert c.r[2]==1
     return [action,facing,stick,vx,vy]
 def exits(rom,L,kind,folder):
     traces=[]
@@ -84,7 +89,7 @@ def exits(rom,L,kind,folder):
                     tick(7)
                     assert c.read(F+0x148,1)==2 and c.read(F+0x14c)==1
                     vx=c.float_at(F+0x48);vy=c.float_at(F+0x4c)
-                    assert abs(vx-.46*max(-80,min(stick,80)))<.0001 and vy==86
+                    assert abs(vx-.66*max(-80,min(stick,80)))<.0001 and vy==90
                     c.float_at(F+0x4c,41)
                     tick(7);tick(39)
                     assert c.float_at(F+0x4c)==41 and not done
@@ -149,6 +154,48 @@ def presentation(image,rom,L,base,kind,folder):
     print('Costume pointers, CSS and results call passed.',hex(fgm))
     write(folder/'presentation.json',dict(name='Kamek',fgm=hex(fgm),sample=sample,
           bytes=n,costumes=rows,out_of_range_ignored=True))
+def accessories(rom,image,L,base,kind,folder):
+    import magic
+    from scripts.blitz_humanoid.profile import target
+    blob=(PKG/'character.bin').read_bytes()
+    at={k:int(x,16) for k,x in re.findall(r'constant (BROOM|SIGIL|EMPTY)\(0x([0-9a-f]+)\)',(PKG/'KamekCoats.asm').read_text())}
+    for name in ('broom','sigil'):
+        assert list(magic.triangles(blob,at[name.upper()]))==list(magic.local_geometry(name))
+    assert blob[at['EMPTY']:at['EMPTY']+8]==bytes.fromhex('df00000000000000')
+    d=profile['descriptor']
+    for lod in ('high_offset','low_offset'):
+        assert target(blob,d[lod]+14*d['stride_bytes']+4)==at['EMPTY']
+    # Switch between two actors that share the file but own different DObjs.
+    c=Mips(rom); c.map(O,bytes(0x10000))
+    bind=image.word(base+0x34);model=0x80700000
+    c.map(bind,struct.pack('>I',model))
+    for o,f,part in ((O,F,H),(W,P,D)):
+        c.write(o+0x84,f);c.write(f+4,o);c.write(f+8,kind)
+        c.write(f+0x930,part);c.write(part+4,o);c.write(part+0x50,model+at['EMPTY'])
+    trace=[]
+    for f,act,left,right in [(F,235,'BROOM','EMPTY'),(P,231,'BROOM','SIGIL'),
+          (F,73,'EMPTY','SIGIL'),(P,10,'EMPTY','EMPTY'),(F,230,'SIGIL','EMPTY'),
+          (P,238,'SIGIL','BROOM'),(F,228,'EMPTY','BROOM'),(P,73,'EMPTY','EMPTY')]:
+        c.r[5]=act
+        c.run(L['KamekCoats.changed_'],a0=f)
+        assert [c.read(obj+0x50) for obj in (H,D)]==[model+at[left],model+at[right]]
+        trace.append([act,left,right])
+    c.write(H+4,W);c.r[5]=235
+    c.run(L['KamekCoats.changed_'],a0=F)
+    assert c.read(H+0x50)==model+at['EMPTY']
+    stats={}
+    for s in ('USP_AIR','USP_GROUND','HEX_GROUND','HEX_AIR'):
+        w=decode(s)
+        size=np.linalg.norm(w[:,14,:3,0],axis=1)
+        assert size[0]<.01 and size[-1]<.01 and size[8]>.99
+        stats[s]=dict(peak=float(size.max()))
+        if s.startswith('USP'):
+            grip=w[7:30,14]@np.array([0,12,187,1])
+            delta=np.linalg.norm(grip-w[7:30,6,:,3],axis=1)
+            stats[s]['peak_grip_offset']=float(delta.max())
+            assert delta.max()<3,delta
+    write(folder/'props.json',dict(offsets=at,states=trace,actions=stats))
+    print('Native prop selection, interruption, mirror separation and broom grip passed.')
 def check(folder):
     info=read(folder/'build.json')
     r=next(folder.glob('*.z64'));s=folder/'logfile.log'
@@ -173,6 +220,7 @@ def check(folder):
     print('Compiled throw input and status exits passed.')
     exits(rom,L,kind,folder)
     presentation(image,rom,L,base,kind,folder)
+    accessories(rom,image,L,base,kind,folder)
     if '--cpu' in sys.argv:return
     table=compiled_file_table(image)
     files={k:int(v,16) for k,v in re.findall(r'constant (\w+)\(0x([a-fA-F0-9]+)\)',(folder/'File.asm').read_text())}

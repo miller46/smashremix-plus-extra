@@ -46,6 +46,31 @@ for i,(j,pts,st,m,l) in enumerate(geo):
         shade.data[k].color_srgb=(*([l/255]*3),1)
 ob.modifiers.new('Rigid joints','ARMATURE').object=rig
 for k in ('kamek.obj','kamek.mtl'):bpy.data.texts.new(k).write((SRC/k).read_text())
+# Both props ride the accessory joint. The scene's choice follows the same
+# action as the in-game display selector, including when scrubbing an Action.
+import magic
+rig['accessory']=0
+for index,name in enumerate(magic.MODELS,1):
+    faces=list(magic.local_geometry(name))
+    verts=[Ci@Vector(xyz[14]+R[14]@v) for tri,c in faces for v in tri]
+    meshdata=bpy.data.meshes.new(name)
+    meshdata.from_pydata(verts,[],[(i,i+1,i+2) for i in range(0,len(verts),3)])
+    meshdata.update()
+    part=bpy.data.objects.new(name,meshdata);scene.collection.objects.link(part)
+    group=part.vertex_groups.new(name=names[14]);group.add(list(range(len(verts))),1.,'REPLACE')
+    part.modifiers.new('Accessory','ARMATURE').object=rig
+    palette={}
+    for poly,(_,rgb) in zip(meshdata.polygons,faces):
+        if rgb not in palette:
+            mat=bpy.data.materials.new(name+' '+str(len(palette)))
+            mat.diffuse_color=tuple((v/255.)**2.2 for v in rgb)+(1.,)
+            palette[rgb]=len(palette);meshdata.materials.append(mat)
+        poly.material_index=palette[rgb]
+    for channel in ('hide_viewport','hide_render'):
+        driver=part.driver_add(channel).driver
+        variable=driver.variables.new();variable.name='chosen';variable.type='SINGLE_PROP'
+        variable.targets[0].id=rig;variable.targets[0].data_path='["accessory"]'
+        driver.expression='chosen != '+str(index)
 rig.animation_data_create()
 for bone in rig.pose.bones:bone.lock_location=(False,)*3
 mixed={'RUN_TURN','DASH_ATTACK','JUMP_B','AIR_JUMP_B','ENTRANCE_ARRIVE','ENTRANCE_SETTLE'}
@@ -70,6 +95,8 @@ def authored(slot,t,n):
 for slot,(n,loop,old) in mapping.items():
     act=bpy.data.actions.new('KAMEK_'+slot);act.use_fake_user=True
     rig.animation_data.action=act
+    rig['accessory']=1 if slot.startswith('USP_') else 2 if slot.startswith('HEX_') else 0
+    rig.keyframe_insert(data_path='["accessory"]',frame=0)
     prev={}
     for t in range(n+1):
         pose_world=authored(slot,0 if loop and t==n else t,n)
@@ -81,7 +108,10 @@ for slot,(n,loop,old) in mapping.items():
             b.rotation_euler=value.to_euler('XYZ',prev.get(j,Euler()))
             prev[j]=b.rotation_euler.copy()
             b.location=value.translation
-            if j in (1,2,4,6,7,8,10,12,18,19,23,24) or b.location.length>1e-4:
+            if j==14:
+                b.scale=value.to_scale()
+                b.keyframe_insert('scale',frame=t,group=name)
+            if j in (1,2,4,6,7,8,10,12,14,18,19,23,24) or b.location.length>1e-4:
                 b.keyframe_insert('rotation_euler',frame=t,group=name)
                 b.keyframe_insert('location',frame=t,group=name)
     for curve in _curves(act):
@@ -109,6 +139,9 @@ print('Reopened fitted mesh and',len(mapping),'actions',flush=True)
 bindings={}
 for slot,(n,loop,old) in mapping.items():
     act=bpy.data.actions['KAMEK_'+slot];rig.animation_data.action=act
+    scene.frame_set(0)
+    expected=1 if slot.startswith('USP_') else 2 if slot.startswith('HEX_') else 0
+    assert rig['accessory']==expected
     prev={};samples=[[] for _ in names]
     for t in range(n+1):
         scene.frame_set(t)
@@ -117,7 +150,8 @@ for slot,(n,loop,old) in mapping.items():
             m=w[parent[j]].inverted()@w[j] if j else w[j]
             rot=m.to_euler('XYZ',prev.get(j,Euler()))
             prev[j]=rot.copy()
-            samples[j].append(pack_pose((*rot,*m.translation,1,1,1)))
+            size=m.to_scale() if j==14 else (1,1,1)
+            samples[j].append(pack_pose((*rot,*m.translation,*size)))
     for seq in samples:
         if loop:seq[-1]=seq[0]
     if slot=='HOLD':
