@@ -2,33 +2,40 @@
 
 [Two-player playtest card](../output/pdf/fighter-playtest-card.pdf) | [Fighter polish checklist](../docs/fighter-polish-checklist.md)
 
-**December 22 · [R43 — Boris, full roster](EXTRA29-20261222R43-BORIS-SRAM96.z64)** · [Motion and name comparison](../artifacts/boris-r43-dec22/view.html) · [Changes and checks](../docs/boris-r43.md)
+**December 23 · Keep [R43 — full roster](EXTRA29-20261222R43-BORIS-SRAM96.z64).** No full-roster build with the throw fixes has passed qualification yet.
 
-December 23 · R43 remains the daily pick. Mundo M07b and Achilles A10 are separate single-fighter tests.
+**Avoid forward and back throws with Achilles, Dr. Mundo, Scorpion and Sub-Zero in R43.** Either direction can freeze the game. The [offline check](../docs/throw-audit.md) found the same issue in R42 and R6. The next full-roster checkpoint is a build that passes this check for all four fighters and the usual roster tests.
 
-**Avoid throws with Achilles, Dr. Mundo, Scorpion and Sub-Zero in R43.** Both directions can freeze the game. [The same bug](../docs/throw-audit.md) affects R42 and Mundo M06 and M07. Use [A10](../artifacts/achilles/redesign/throw-fix/A10/ssb64asm_extra.z64) for Achilles or [N56](../artifacts/n56/MK-COMBO-20261220-SRAM32.z64) for the ninjas to test throws with separate 32 KB saves.
+On EverDrive-64 PRO use **SRAM96** and **Start Game / STD**. R43 keeps the [R42](EXTRA29-20261219R42-NINJAS-SRAM96.z64) save layout. Its SHA-256 matches the [December 22 results](../artifacts/boris-r43-dec22/candidate/qualification.json). All 81 roster checks passed before the new throw check. Project64 and N64 play remain unverified.
 
-On EverDrive-64 PRO use **SRAM96** and **Start Game / STD**. R43 keeps the [R42](EXTRA29-20261219R42-NINJAS-SRAM96.z64) save layout.
+**Quick match.** Pick **Boris 0x50** against Kirby on Dream Land. Run, reverse, jump and tap A up close. Watch the raised gun clear his knee and check whether the downward slaps reach Kirby. R43 also changed his name lettering, glasses, idle and landings. [Compare with R42](../artifacts/boris-r43-dec22/view.html) · [Boris notes](../docs/boris-r43.md)
 
-Only Boris changed. His name now matches the roster lettering, his glasses are larger and he carries the gun higher. He has a longer idle, revised jumps and landings, and three downward slaps. **The torso twist and facing on character select remain open.**
+**Boris’s selection twist and December 11 throw crash remain open.** He passed the new check in all three builds. The original crash followed a grab and throw. Its build, platform and direction are unknown.
 
-**Quick match.** Compare Boris’s name with Blitz’s, then pick **Boris 0x50** against Kirby on Dream Land. Run, reverse, jump and tap A up close. Check whether the gun clears his knee and the slap reaches Kirby from both sides.
+## Optional throw tests · separate 32 KB SRAM saves
 
-The ROM’s SHA-256 matches the [offline results](../artifacts/boris-r43-dec22/candidate/qualification.json). All 81 roster checks passed. The 155 Boris checks used both full and isolated builds. Project64 and N64 play are unverified.
+These three builds passed the new check offline. Start fresh, throw backward, grab again and throw forward. Check that both players regain control.
 
-**Boris’s December 11 throw crash remains open.** Boris passed the check for this particular bug in R6, R42 and R43. The original build, platform and direction are unknown.
+- [Achilles A10](../artifacts/achilles/redesign/throw-fix/A10/ssb64asm_extra.z64) · A09 froze on a [back throw against Jigglypuff in Project64](../docs/achilles-throw-crash.md).
+- [Dr. Mundo M07b](../artifacts/drmundo/aerials/M07b/ssb64asm_extra.z64) · Avoid throws in M06 and the original M07.
+- [Scorpion and Sub-Zero N56](../artifacts/n56/MK-COMBO-20261220-SRAM32.z64) · Avoid throws in N52 and N53.
 
-## Dr. Mundo M07b · separate 32 KB SRAM save
+<details>
+<summary>Mundo aerials and Scorpion’s spear combo</summary>
+
+### Dr. Mundo M07b · separate 32 KB SRAM save
 
 [Play M07b](../artifacts/drmundo/aerials/M07b/ssb64asm_extra.z64) · [Compare with M06](../artifacts/drmundo/aerials/M07b/index.html) · [Half speed](../artifacts/drmundo/aerials/M07b/reel.gif) · [Air checks](../docs/drmundo-aerials.md) · [Ground attacks](../docs/drmundo-ground.md) · [Movement](../docs/drmundo-movement.md) · [Specials](../docs/drmundo-specials.md)
 
 Pick **Dr. Mundo 0x4D** against Kirby on Dream Land. Jump into neutral A, turn away for a backhand and catch Kirby above a platform with up air. Compare a late forward chop with a fast-fall spike. Repeat with Z just before landing. **Use M07b for throws.** Grab twice and throw in opposite directions. The recursion fix passed offline. Project64 and N64 checks are open.
 
-## Optional ninja test · separate 32 KB SRAM save
+### Optional ninja test · separate 32 KB SRAM save
 
 **December 20 · [Play N56 spear into uppercut](../artifacts/n56/MK-COMBO-20261220-SRAM32.z64)** · Scorpion **0x4D** vs. Sub-Zero **0x4E**. In [ten offline checks](../docs/mk-combo.md), P2 stayed stunned for 28 ticks after Scorpion could move again. As neutral B reels P2 in, flick up and tap A together. Have P2 mash jump. [Contact poses](../artifacts/n56/view/combo.png)
 
 **Scorpion throw retest.** N52 and N53 reproduce the Achilles bug offline. [N54](../docs/mk-ring.md) removed the faulty callbacks for both ninjas. N56 passes the same check. Try both directions and grab again after release. The exact ROM for the original crash is unknown.
+
+</details>
 
 ## Where work stands
 
@@ -41,7 +48,7 @@ The [four-player Tag Team loading and Hyrule Castle fixes](../docs/cu-fall-r38.m
 | --- | --- | --- |
 | Dr. Mundo | [M07b aerials and landings](../docs/drmundo-aerials.md) · [Next passes](../docs/drmundo-plan.md#the-rest-of-the-match). R43 **0x56** has the older version. | Check the spike, the first input after landing and both throws in M07b. |
 | Achilles | [A10 throw repair](../artifacts/achilles/redesign/throw-fix/A10/ssb64asm_extra.z64) · [Cue preview](../artifacts/achilles/redesign/voice/A09/index.html) · [Name and poses](../artifacts/achilles/redesign/polish/index.html) · [Taunt and wins](../artifacts/achilles/redesign/fury/index.html) · [Throws](../artifacts/achilles/redesign/throws/index.html) · [Aerials](../artifacts/achilles/redesign/air/index.html) · [Ground](../artifacts/achilles/redesign/ground/index.html) · [Specials](../artifacts/achilles/redesign/specials/index.html). Achilles alone, **0x4D**, separate 32 KB save. R43 keeps the original. | **[A09 crashed on back throw](../docs/achilles-throw-crash.md).** Fresh boot A10. In Training Mode at Hyrule Castle, face left, grab Jigglypuff, flick right. Try a forward throw and grab again. No confirmed live fallback yet. |
-| Boris | R43 updates the name, glasses and 15 animations. | Confirm the label and close jab against Kirby. The selection turn, throws, point-blank Up A and HUD emblem still need work. |
+| Boris | R43 updates the name, glasses and 15 animations. The 155 Boris checks used full and isolated builds. | Compare his name with Blitz’s and check the jab on both sides of Kirby. The selection twist and facing, throws, point-blank Up A and HUD emblem still need work. |
 | Scorpion | N56 extends the opening after a spear pull. | Delay the uppercut slightly, then try a second spear at close range. |
 | Sub-Zero | N55 added the two-handed ice ball, rising ice uppercut and a longer ground slide. | In N56, try Up B during a fall. Check the low slide from just outside the old range and try to punish a miss. |
 | Bomberman | R29 expands all 15 normal attacks and grab, and adds a new stock icon. | Try running A, forward and back air, a close grab and a long grab against shield. Check both throws and the new icon after a KO. |
@@ -61,7 +68,7 @@ The [four-player Tag Team loading and Hyrule Castle fixes](../docs/cu-fall-r38.m
 
 **December 20 · [N54 throws and introductions](../artifacts/n54/MK-RING-20261220-SRAM32.z64)** · Pick **Scorpion 0x4D** and **Sub-Zero 0x4E**. Use **32 KB SRAM** and a save separate from R42. Confirm each fighter and listen for the name. Start with Scorpion, grab and hold, then throw each way. Miss, taunt, swap fighters and repeat. [Compare](../artifacts/n54/view/index.html) · [Watch](../artifacts/n54/view/attacks.gif) · [Notes](../docs/mk-ring.md)
 
-**Crash reported after the N53 handoff.** Scorpion crashed during a throw. The exact file and platform are unconfirmed.
+**Avoid throws with either ninja in N52 and N53.** Scorpion crashed during a throw after the N53 handoff. The exact file and platform are unconfirmed.
 
 **December 19 · [N53 landings, falls and Sub-Zero’s run](../artifacts/n53/MK-FLOW-20261219-SRAM32.z64)** · Pick **Scorpion 0x4D** and **Sub-Zero 0x4E**. Use **32 KB SRAM** with a save separate from R42. Land with the Up Air boot still high, then repeat as it retracts. Try all five aerials on both fighters. Compare the run into a knee and the drop after Up B. [Watch](../artifacts/n53/view/attacks.gif) · [Compare with N52](../artifacts/n53/view/index.html) · [Notes](../docs/mk-flow.md)
 
@@ -90,7 +97,7 @@ Earlier 32 KB comparisons · [Phase 2 ROM](../artifacts/n45/SCORPION-PHASE2-2026
 <details>
 <summary>Earlier full-roster builds and crash reports</summary>
 
-- [R42](EXTRA29-20261219R42-NINJAS-SRAM96.z64) changed both ninjas’ hips and guards. The hood gap and angular hip crease remain open. [Notes](../docs/ninjas-r42.md) · [Offline results](../artifacts/n42/candidate/qualification.json) · [Before and after](../artifacts/n42/view/before-after.png) · [Rotate or hide the arms](../artifacts/n42/view/index.html) · [Hip profile](../artifacts/n42/view/profile.png)
+- [R42](EXTRA29-20261219R42-NINJAS-SRAM96.z64) shares the [four throw freezes](../docs/throw-audit.md) with R43. It changed both ninjas’ hips and guards. The hood gap and angular hip crease remain open. [Notes](../docs/ninjas-r42.md) · [Offline results](../artifacts/n42/candidate/qualification.json) · [Before and after](../artifacts/n42/view/before-after.png) · [Rotate or hide the arms](../artifacts/n42/view/index.html) · [Hip profile](../artifacts/n42/view/profile.png)
 - [R41](EXTRA29-20261219R41-NINJAS-SRAM96.z64) is the previous build for comparing idle silhouettes. [R41 notes](../docs/ninjas-r41.md)
 - [R40](EXTRA29-20261219R40-NINJAS-SRAM96.z64) is the previous ninja build for comparing arms and posture. [R40 notes](../docs/ninjas-r40.md)
 - [R39](EXTRA29-20261219R39-NINJAS-SRAM96.z64) establishes the ninja guards, forward knee guides and planted walk cycles. [R39 notes](../docs/ninjas-r39.md)
