@@ -1,0 +1,17 @@
+# Generated native donor baseline; model export may update offsets.
+offsets:
+  main: ["0164", "0000"]
+  character: ["0004", "A1A4"]
+definitions:
+  base_character: CAPTAIN
+name: "Humanoid"
+num_costumes: 6
+files: ["0x0", "0x15E", "0x14D", "0x0"]
+# Keep native kick/entry and punch resources resident through Tag Team swaps.
+tag_team_preloads: ["0x14D", "0x15E"]
+shield_pose: "0x14E"
+results:
+  name: "Humanoid"
+  name_scale: 0.8
+  name_x: 32
+  wins_x: 174

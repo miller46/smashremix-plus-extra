@@ -12,6 +12,12 @@ The [verified copy](../artifacts/throw-r44/candidate/qualification.json) passed 
 
 **Boris’s selection twist and December 11 throw crash remain open.** He passed the new check in all three builds. The original crash followed a grab and throw. Its build, platform and direction are unknown.
 
+## Base Human · separate 96 KB SRAM save
+
+[Play H03](../artifacts/base-human/H03/BaseHuman-H03-SRAM96.z64) · [Compare the three builds](../artifacts/base-human/H03/index.html) · [Short reel](../artifacts/base-human/H03/motion.gif) · [Results](../docs/base-human.md)
+
+Use a fresh **SRAM96** save for this roster. Pick **Tall 0x4F** and **Stout 0x4E** on Dream Land. Compare taunts, reverse a run, fast-fall, jab twice and try a forward kick. Hold, throw each way and grab again. Swap in **Core 0x4D** for the rematch. Watch hand contact and recovery on both sides. The three share 53 motions. Tall has his own taunt. Offline checks passed and live play is open.
+
 ## Kamek · separate 32 KB SRAM save
 
 [Play Kamek K9](../artifacts/kamek/K9/KAMEK-K9-SRAM32.z64) · [Compare with K6](../artifacts/kamek/K9/index.html) · [Short reel](../artifacts/kamek/K9/motion.gif) · [Controls and checks](../docs/kamek.md)
