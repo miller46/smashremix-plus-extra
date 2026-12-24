@@ -65,7 +65,7 @@ scope DragoniteGrabs {
         beqz v0,_fail
         nop
         lw t0,0x30(sp)
-        // Measured actual261face palm center in unscaled hand-local units.
+        // The palm joint origin is the grip point for the left claw.
         // The native joint point applies actor TopN/default/optional Size once.
         or t1,r0,r0
         sw t1,0x110(t0)

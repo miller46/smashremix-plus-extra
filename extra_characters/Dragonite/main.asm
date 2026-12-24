@@ -16,8 +16,8 @@ include "./taunt_data.asm"
 include "./menus_data.asm"
 include "./arrival_data.asm"
 Character.edit_action_parameters(DRAGONITE, Action.Idle, File.DRAGONITE_ANIM_IDLE, -1, 0x1)
-Character.edit_action_parameters(DRAGONITE, 0xE4, File.DRAGONITE_ANIM_RAGE_GROUND, DragoniteSpecials.empty_moveset, 0x1)
-Character.edit_action_parameters(DRAGONITE, 0xE5, File.DRAGONITE_ANIM_RAGE_AIR, DragoniteSpecials.empty_moveset, 0x1)
+Character.edit_action_parameters(DRAGONITE, 0xE4, File.DRAGONITE_ANIM_RAGE_GROUND, DragoniteSpecials.fire_moveset, 0x1)
+Character.edit_action_parameters(DRAGONITE, 0xE5, File.DRAGONITE_ANIM_RAGE_AIR, DragoniteSpecials.fire_moveset, 0x1)
 Character.edit_action_parameters(DRAGONITE, 0xE6, File.DRAGONITE_ANIM_BEAM_GROUND, DragoniteBeam.burst, 0x1)
 Character.edit_action_parameters(DRAGONITE, 0xE7, File.DRAGONITE_ANIM_BEAM_AIR, DragoniteBeam.burst, 0x1)
 Character.edit_action(DRAGONITE, 0xE4, 0x12, DragoniteSpecials.throw_main_, 0, DragoniteSpecials.physics_, DragoniteSpecials.collision_)

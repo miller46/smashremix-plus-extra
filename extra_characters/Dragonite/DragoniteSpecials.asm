@@ -7,7 +7,15 @@ scope DragoniteSpecials {
     constant STARTED(0x184)
     constant STATUS_CALLBACK(0xA0C)
     OS.align(4)
-    empty_moveset:; dw 0
+    fire_moveset:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(13)
+    // Protect the gap to the muzzle, including when touching a short defender.
+    Moveset.HITBOX(5,0,0,0,46,246,225,1,1,8,0,2,1,15,0,35,33,2,2)
+    Moveset.HITBOX(12,1,0,0,0,0,192,1,1,8,0,2,1,15,0,35,33,2,2)
+    Moveset.WAIT(7)
+    Moveset.END_HITBOXES()
+    Moveset.END()
 
     scope throw_ground_: {
         j initial_

@@ -13,6 +13,9 @@ def resource():
     b=bytearray((ABI/'main.bin').read_bytes())
     src=(OUT/'base.bin').read_bytes()
     attr=profile['engine']['attribute_offset']
+    # The appender currently transposes the names of these two fields.
+    # Use native order from Size.adjust_camera_center_point_ and attributes_dump.
+    struct.pack_into('>ff',b,attr+0x8c,500.,3000.)
     for row in (*profile['visuals']['model_variants'],*profile['visuals']['electric_skeleton_displays']):
         i=row['field']+2;b[i:i+2]=src[i:i+2]
     g=read(OUT/'guard.json')

@@ -1,12 +1,13 @@
 scope DragoniteCoats {
-    constant BEAM(0x2fdf8)
+    constant BREATH(0x30948)
+    constant BEAM(0x2fd88)
     constant EMPTY(0xc890)
     OS.align(4)
     offsets:
-    dw 0x13078,0x177f8,0x1ac58
-    dw 0x1eb10,0x21de0,0x23610
-    dw 0x24768,0x27a38,0x29268
-    dw 0x2a3c0,0x2d690,0x2eec0
+    dw 0x13028,0x177a0,0x1ac00
+    dw 0x1eab8,0x21d80,0x235b0
+    dw 0x24708,0x279d0,0x29200
+    dw 0x2a358,0x2d620,0x2ee50
 
     scope changed_: {
         lw t0,8(a0)
@@ -27,6 +28,11 @@ scope DragoniteCoats {
         nop
         lw t5,4(t4)
         bne t5,t3,_coat
+        nop
+        li t5,BREATH
+        addiu t6,a1,-0xE4
+        sltiu t6,t6,2
+        bnez t6,_set
         nop
         li t5,BEAM
         addiu t6,a1,-0xE6

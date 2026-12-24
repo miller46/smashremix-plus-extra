@@ -30,9 +30,12 @@ def commands(s):
         def hit(j,offset,r,power=0):
             box(j+4,np.array(offset)@R[j],r,dmg+power)
         if key=='BAIR' or rear:
-            hit(15,[230,-35,-440],213);hit(15,[400,65,-540],191)
+            hit(15,[230,-35,-440],237);hit(15,[412,65,-545],213)
             hit(15,[96,-44,-233],202);hit(1,[0,-120,-126],200,-3)
-        elif key in ('UAIR','USMASH','UTILT'):
+        elif key=='UTILT':
+            hit(12,[0,28,5],202);hit(8,[0,100,103],192,-1)
+            hit(2,[0,267,184],210,-2);hit(2,[0,137,198],173,-3)
+        elif key in ('UAIR','USMASH'):
             hit(8,[0,148,40],205);hit(8,[0,56,161],213,-1)
             hit(2,[0,292,178],229,-3);hit(2,[0,227,-138],181,-3)
         elif key in ('DAIR','NAIR'):

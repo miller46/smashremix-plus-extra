@@ -12,6 +12,12 @@ The [verified copy](../artifacts/throw-r44/candidate/qualification.json) passed 
 
 **Boris’s selection twist and December 11 throw crash remain open.** He passed the new check in all three builds. The original crash followed a grab and throw. Its build, platform and direction are unknown.
 
+## Giant Dragonite · separate 32 KB SRAM save
+
+[Play D4](../artifacts/dragonite/stadium/D4/DRAGONITE-D4-SRAM32.z64) · [Motion reel](../artifacts/dragonite/stadium/D4/motion.gif) · [Compare with D1](../artifacts/dragonite/stadium/D4/index.html) · [Controls and evidence](../docs/dragonite-stadium.md)
+
+Pick **Dragonite 0x4D** with a fresh **SRAM32** save. On Dream Land, take five wingbeats over the stage and steer Up B back onto the platform. Start Neutral B with the stick centered, then angle the blue fire down at a short opponent. Try Down B from across the platform. Interrupt it, grab both ways and rematch as two different colors. Live play is open. R44 remains the December 24 full-roster pick while Dragonite has a separate test build.
+
 ## Base Human · separate 96 KB SRAM save
 
 [Play H04](../artifacts/base-human/H04-input/H04/BaseHuman-H04-SRAM96.z64) · [Compare H03 and H04](../artifacts/base-human/H04-input/H04/index.html) · [Full reel](../artifacts/base-human/H04-input/H04/complete.gif) · [Throw study](../artifacts/base-human/H04-input/H04/pairs.gif) · [Results](../docs/base-human.md)

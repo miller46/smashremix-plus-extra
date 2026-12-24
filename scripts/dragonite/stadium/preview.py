@@ -18,11 +18,22 @@ def preview(folder):
     tip_local=np.r_[(tip-xyz[8])@R[8],1]
     muzzles={s:(clips[s][14,8]@tip_local).tolist() for s in spells[:2]}
     actors=[parts]
-    if folder.name!='D1':
+    if folder.name!='D1' and (OUT/'D1/actor.json').is_file():
         actors.append(read(OUT/'D1/actor.json'))
     write(folder/'actor.json',parts)
     power={k:[a,b,c+(2 if k.startswith('JAB') else 6 if 'SMASH' in k else 4),d] for k,(a,b,c,d) in times.items()}
-    cfg=dict(width=840,height=432,ground=358,scale=.237,actors=actors,groups=groups,
+    # In-place review order. No simulated stage movement or crossfading.
+    sequence='''MENU_SELECTED ENTRANCE_ARRIVE ENTRANCE_SETTLE IDLE WALK_SLOW WALK_MEDIUM WALK_FAST TURN
+    DASH RUN RUN RUN_TURN RUN RUN_BRAKE CROUCH CROUCH_IDLE CROUCH_END JUMP_SQUAT JUMP_F AIR_JUMP_F
+    AIR_JUMP_F AIR_JUMP_B FALL_AERIAL LANDING_LIGHT JUMP_B FALL LANDING_HEAVY JAB_1 JAB_2'''.split()
+    sequence+=[s for s in ground if s not in sequence]
+    for s in ('NAIR','FAIR','BAIR','UAIR','DAIR'):
+        sequence.extend([s,'LANDING_'+s])
+    sequence+='''GRAB GRAB_PULL THROW_F GRAB GRAB_PULL THROW_B RAGE_GROUND RAGE_AIR BEAM_AIR BEAM_GROUND
+    USP_GROUND LANDING_SPECIAL USP_AIR FALL_SPECIAL LANDING_SPECIAL TAUNT MENU_VICTORY_1 MENU_VICTORY_2
+    MENU_LOSE MENU_SELECTED'''.split()
+    assert set(sequence)==set(rows)
+    cfg=dict(sequence=sequence,width=840,height=432,ground=358,scale=.237,actors=actors,groups=groups,
              origins=muzzles,spell=read(OUT/'spell.json'),timing=power)
     # Keep the model and projection in the same coordinate system.
     rasterjs=js.read_text().split("if(typeof process")[0].replace('W/2+scale*','p.center+scale*')

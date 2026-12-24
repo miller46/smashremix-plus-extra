@@ -160,8 +160,8 @@ def accessories(rom,image,L,base,kind,folder):
     import magic
     from scripts.blitz_humanoid.profile import target
     blob=(PKG/'character.bin').read_bytes()
-    at={k:int(x,16) for k,x in re.findall(r'constant (BEAM|EMPTY)\(0x([0-9a-f]+)\)',(PKG/'DragoniteCoats.asm').read_text())}
-    for name in ('beam',):
+    at={k:int(x,16) for k,x in re.findall(r'constant (BEAM|BREATH|EMPTY)\(0x([0-9a-f]+)\)',(PKG/'DragoniteCoats.asm').read_text())}
+    for name in ('beam','breath'):
         assert list(magic.triangles(blob,at[name.upper()]))==list(magic.local_geometry(name))
     assert blob[at['EMPTY']:at['EMPTY']+8]==bytes.fromhex('df00000000000000')
     d=profile['descriptor']
@@ -177,7 +177,7 @@ def accessories(rom,image,L,base,kind,folder):
     trace=[]
     for f,act,left,right in [(F,235,'EMPTY','EMPTY'),(P,231,'EMPTY','BEAM'),
           (F,73,'EMPTY','BEAM'),(P,10,'EMPTY','EMPTY'),(F,230,'BEAM','EMPTY'),
-          (P,238,'BEAM','EMPTY'),(F,228,'EMPTY','EMPTY'),(P,73,'EMPTY','EMPTY')]:
+          (P,238,'BEAM','EMPTY'),(F,228,'BREATH','EMPTY'),(P,229,'BREATH','BREATH'),(F,73,'EMPTY','BREATH'),(P,73,'EMPTY','EMPTY')]:
         c.r[5]=act
         c.run(L['DragoniteCoats.changed_'],a0=f)
         assert [c.read(obj+0x50) for obj in (H,D)]==[model+at[left],model+at[right]]
@@ -186,10 +186,10 @@ def accessories(rom,image,L,base,kind,folder):
     c.run(L['DragoniteCoats.changed_'],a0=F)
     assert c.read(H+0x50)==model+at['EMPTY']
     stats={}
-    for s in ('BEAM_GROUND','BEAM_AIR'):
+    for s in ('BEAM_GROUND','BEAM_AIR','RAGE_GROUND','RAGE_AIR'):
         w=decode(s)
         size=np.linalg.norm(w[:,14,:3,0],axis=1)
-        assert size[0]<.01 and size[-1]<.01 and min(size[27:41])>.99
+        assert size[0]<.01 and size[-1]<.01 and min(size[27:41] if s.startswith('BEAM') else size[15:21])>.99
         mouth=w[:,8]@np.r_[(tip-xyz[8])@R[8],1]
         delta=np.linalg.norm(mouth-w[:,14,:,3],axis=1)
         assert delta.max()<4,delta.max()

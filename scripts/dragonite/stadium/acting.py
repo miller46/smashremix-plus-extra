@@ -29,6 +29,11 @@ def pose(s,t,n):
         strength={'WALK_SLOW':.48,'WALK_MEDIUM':.68,'WALK_FAST':.88,'TURN':.26}.get(s,1)
         stop=s in ('RUN_TURN','RUN_BRAKE')
         if stop:strength*=1-ease(1,16,t)
+        if s=='TURN':
+            pivot=arc(0,n);look-=57*pivot;tail+=16*pivot
+            roll-=8*pivot;wing+=24*pivot;sweep+=23*pivot
+        elif s=='RUN_TURN':
+            look-=36*arc(5,24);wing+=32*arc(4,25);sweep+=28*arc(0,n)
         stride*=strength
         lift=(15 if fast else 10)*strength*(1-cos(2*k))
         lean+=strength*(24 if fast else 9)
@@ -50,30 +55,36 @@ def pose(s,t,n):
         arms=[[27,28],[23,15]];lean=13;nod=4
     if s.startswith(('JUMP_','AIR_JUMP')):
         flap=s.startswith('AIR_');thrust=f(1,8,10,23);back=s.endswith('_B')
-        wing=65-106*thrust+12*sin(q);fan=36+35*thrust
+        wing=49-107*thrust+17*sin(2*q);fan=28+40*thrust
         lean+=(-27 if back else 14)*thrust;nod-=12*thrust
-        tail-=17*arc(0,17);sweep+=14*sin(q);tuck=1.25*arc(0,24)+.45
+        tail-=17*arc(0,17);sweep+=14*sin(q);tuck=.98*arc(0,24)+.36
         arms=[[32+26*thrust,21],[24+26*thrust,6]]
         if not flap:wing-=15*arc(12,n)
     if s.startswith('FALL'):
         tired=s=='FALL_SPECIAL'
-        lean+=17 if tired else 0;nod+=21 if tired else 7
+        lean+=-37 if tired else 0;nod+=61 if tired else 7
         fan+=10;wing=19+(9 if tired else 21)*sin(q)
-        tail+=12;tilt+=5*cos(q);tuck=.28+.19*sin(q)
+        tail+=12;tilt+=5*cos(q);tuck=(1.35 if tired else .28)+.19*sin(q)
         arms=[[65,32],[66,28]] if tired else [[-9+9*sin(q),17],[4-9*sin(q),28]]
     if s.startswith('LANDING'):
         heavy=s in ('LANDING_SPECIAL','LANDING_HEAVY','LANDING_DAIR')
         c=f(-3,3,4,n);lift-=c*(113 if heavy else 72)
         lean+=c*(24 if heavy else 14);tail+=26*c
+        if s=='LANDING_SPECIAL':
+            sink=1-ease(0,6,t)
+            lean-=41*sink;nod+=47*sink;tail+=41*sink
+            roll+=6*arc(3,16);wing+=31*arc(5,17)
+        if s=='LANDING_FAIR':lean+=26*(1-ease(0,6,t))
+        if s=='LANDING_BAIR':look-=47*(1-ease(0,8,t))
         nod+=15*arc(1,n);wing+=28*arc(2,n);fan+=29*c
         arms=[[50-30*c,45],[52-30*c,39]]
         yaw+=dict(LANDING_BAIR=-37,LANDING_FAIR=22,LANDING_UAIR=-12).get(s,0)*c
     if s.startswith(('BEAM','RAGE')):
         big=s.startswith('BEAM');a=27 if big else 14
         gather=f(0,a-6,a-5,a);breath=f(a-5,a,a+(13 if big else 3),n-9)
-        kick=arc(a,a+14);lean=5-20*gather+39*breath-6*kick
-        yaw=-6*(1-breath);nod=-14*gather+3*breath
-        lift-=gather*38+breath*80;reach+=102*breath-47*kick
+        kick=arc(a,a+14);lean=5-20*gather+47*breath-5*kick
+        yaw=-6*(1-breath);nod=-14*gather+15*breath
+        lift-=gather*38+breath*117;reach+=54*breath-44*kick
         wing=9+56*gather-25*breath+25*kick;fan=22+48*breath
         tail=7+23*breath-5*gather
         arms=[[43-26*gather,49-61*breath],[44-25*gather,47-68*breath]]
@@ -100,7 +111,8 @@ def pose(s,t,n):
         wing+=32*load-10*strike;tail+=21*strike
         arms[lead]=[48-(30+31*up)*strike,46-55*load+40*strike]
         if grab:
-            arms=[[18,82],[17,71]]
+            grip=strike if s=='GRAB' else 1
+            arms=[[50-32*grip,53+29*grip],[55-38*grip,43+28*grip]]
             if s=='GRAB_PULL':lean-=10*ease(0,n,t)
             if s=='HOLD':lean=18+2*sin(q);nod=18+5*sin(q);lift=-63;reach=58
             if s.startswith('THROW'):
@@ -110,12 +122,27 @@ def pose(s,t,n):
                 arms=[[18-(106 if back else 53)*cast,82]]*2
                 lift+=80*cast
                 release=ease(24,n,t);lean+=(5-lean)*release;reach*=1-release;lift*=1-release
+                nod-=13*release
+                arms=[[a+(50-a)*release,b+(48-b)*release] for a,b in arms]
         nod+=13*strike
     if s in ('UTILT','USMASH','UAIR'):
         a={'UTILT':9,'USMASH':13,'UAIR':7}[s];load=f(-1,a-4,a-3,a);hit=f(a-4,a,a+6,n-6)
-        lean+=23*load-16*hit;lift+=83*hit-78*load
-        nod-=48*hit;wing+=47*load-36*hit;tail+=19*load
-        arms=[[42-108*hit,49],[45-106*hit,41]]
+        if s=='UTILT':
+            # A reaching scoop with one paw. Load under the victim, then lift.
+            lean+=15*load+9*hit;lift+=23*hit-84*load;reach+=55*hit
+            yaw-=28*hit;nod-=33*hit;wing+=29*load+21*hit
+            tail+=24*hit
+            arms=[[52-22*hit,48-51*hit],[48-102*hit,46+43*hit]]
+        elif s=='USMASH':
+            # Big two-foot windup, rising horn and the wings snap down.
+            lean+=35*load-21*hit;lift+=91*hit-118*load
+            nod-=49*hit;wing+=52*load-58*hit;tail+=30*load
+            arms=[[47-53*load-18*hit,42-65*hit]]*2
+        else:
+            # Ball up, then open the wings and clap both paws overhead.
+            lean+=17*load-11*hit;nod-=58*hit;wing+=54*hit
+            fan-=44*hit;tuck+=1.1*hit;tail+=48*hit
+            arms=[[42-123*hit,49+40*hit],[45-124*hit,41+42*hit]]
     if s in ('DTILT','DSMASH','DASH_ATTACK'):
         dash=s=='DASH_ATTACK';spin=s=='DSMASH'
         a=15 if spin else 8;hit=f(0,a,a+8,n-3)
@@ -124,17 +151,17 @@ def pose(s,t,n):
         wing+=30*hit;tail+=38*hit;nod-=18*hit
         arms=[[49-18*hit,51+35*hit],[44-11*hit,45+29*hit]]
         if spin:
-            yaw+=360*ease(13,46,t);sweep+=39*hit
+            yaw+=360*ease(19,34,t);sweep+=18*hit-39*arc(27,40)
             tail-=17*hit
     if s in ('NAIR','FAIR','BAIR','DAIR'):
         h=f(1,9,20,n-7);wing+=45*arc(1,13)-30*h
         if s=='FAIR':lean+=49*h;arms=[[-31,83],[12,54]];nod-=15*h;reach+=58*h
         if s=='BAIR':look-=72*h;sweep+=40*h;tail-=27*h;lean+=29*h;reach-=70*h
         if s=='NAIR':lean-=29*h;tuck+=.68*h;arms=[[-23,23],[-16,32]];yaw+=23*sin(q)
-        if s=='DAIR':lean-=21*h;nod+=47*h;tuck=2.1*arc(0,11)-1.5*f(8,13,26,37)
+        if s=='DAIR':lean-=21*h;nod+=47*h;tuck=2.1*arc(0,11)-1.0*f(8,13,26,37)
         tail+=17*h if s!='BAIR' else 0
     if s.startswith('MENU') or s in ('TAUNT','ENTRANCE_ARRIVE','ENTRANCE_SETTLE'):
-        joy=s in ('TAUNT','MENU_SELECTED','MENU_VICTORY_1')
+        joy=s=='MENU_SELECTED'
         if joy:
             # Friendly two-paw wave, then delighted full-body bounce.
             c=f(0,n*.2,n*.66,n*.94)
@@ -143,28 +170,54 @@ def pose(s,t,n):
             arms[0]=[50-c*(114+23*sin(4*q)),43-28*c]
             arms[1]=[51-55*c,49+18*c]
             hop=66*c*abs(sin(2*q));lift+=hop
+        elif s=='TAUNT':
+            # Throw back the head, unfurl the wings, then settle with a shake.
+            up=f(7,23,34,56)
+            lean+=14*arc(0,14)-18*up;nod+=20*arc(0,14)-39*up
+            look-=28*up;tail+=24*up;wing+=up*(25+27*sin(q*3));fan+=51*up
+            arms=[[50-73*up,50-44*up],[52-72*up,50-33*up]]
+            lift+=27*up-44*arc(0,15);tilt+=11*arc(37,51)
+        elif s=='MENU_VICTORY_1':
+            # Two pleased belly pats, then a flight salute.
+            pat=f(3,13,49,63);salute=f(54,74,95,119)
+            lean-=11*pat;nod+=36*pat-27*salute;tilt+=11*salute
+            arms=[[51+3*pat-105*salute,47+pat*(46-21*cos(q*6))],[53-25*salute,52+31*pat]]
+            wing+=17*sin(q*2)+31*salute;tail+=21*salute
+            hop=110*arc(58,93);lift=hop-57*arc(91,110)
         elif s=='MENU_LOSE':
             lean+=18;nod+=23+6*sin(q);tail+=13;wing-=19
-            arms=[[20,68+14*sin(2*q)]]*2;lift-=51
+            arms=[[24,97+31*sin(2*q)]]*2;lift-=51
         elif s=='MENU_VICTORY_2':
             yaw+=360*ease(7,86,t);hop=165*arc(7,86);lift+=hop-77*arc(86,106)
             nod-=25*arc(7,81);wing+=53*sin(q*4);arms=[[-12,13]]*2
+            sweep+=360*ease(7,86,t)
         elif s=='ENTRANCE_ARRIVE':
             wing=14+49*sin(q*3);lean+=19*arc(0,n);fan+=34;tail+=22
             arms=[[9,26],[18,23]]
         else:
             bend=arc(0,n);lift-=86*bend;nod+=19*bend;wing+=39*bend;tail+=20*bend
+    if s=='USP_GROUND' and t<7:
+        airborne=False
+        step=23
+        lift*=1-ease(4,7,t)
+        hop=22*ease(4,7,t)
+    if not airborne:
+        # Keep the lowest belly vertex above the stage in deep lunges.
+        lift=max(lift,321*cos(lean*D)+146*abs(sin(lean*D))-398)
     p=xyz.copy();rot=[np.eye(3) for _ in range(26)]
     def child(j,m):
         a=parent[j];rot[j]=m;p[j]=p[a]+rot[a]@(xyz[j]-xyz[a])
     p[1]+=[0,lift,reach]
     chest=ry(yaw*D)@rx(lean*D)@rz(roll*D)
     child(2,chest);child(7,chest)
-    child(8,ry((look+.6*yaw)*D)@rx(nod*D)@rz(tilt*D))
+    head_yaw=yaw if s in ('DSMASH','MENU_VICTORY_2') else .6*yaw
+    child(8,ry((look+head_yaw)*D)@rx(nod*D)@rz(tilt*D))
     for i,(j,sign) in enumerate([(3,1),(9,-1)]):
         child(j,chest@ry(-sign*fan*D)@rx(wing*D))
         drop,forward=arms[i]
         arm=ry(-sign*forward*D)@rz(-sign*drop*D)
+        if s in ('DSMASH','MENU_VICTORY_2'):
+            arm=ry((yaw+7)*D)@arm
         child(j+1,arm);p[j+1]=p[2]+chest@(xyz[j+1]-xyz[2])
         child(j+2,arm);child(j+3,arm)
     child(13,rot[12])
@@ -173,16 +226,42 @@ def pose(s,t,n):
         scale=.001+.998*f(25,27,40,43)
         rot[14]=np.eye(3)*scale
         p[14]=p[8]+rot[8]@(tip-xyz[8])
+    if s=='DSMASH':
+        spin=360*ease(19,34,t)
+        # Sweep the tail behind the hips through both active windows.
+        sweep+=spin
+    if s.startswith('RAGE'):
+        scale=.001+.999*f(11,15,20,24)
+        rot[14]=rz(.29*t)*scale
+        p[14]=p[8]+rot[8]@(tip-xyz[8])
     child(15,ry(sweep*D)@rx(tail*D))
     p[15]=p[2]+chest@(xyz[15]-xyz[2])
     for j,h in [(16,1),(21,-1)]:
-        a=rx((-step*.19*h-9*tuck)*D)
-        child(j,a);p[j]=p[1]+xyz[j]-xyz[1]
-        child(j+1,a)
-        if j==21:p[20]=p[21]
+        # Solve from the planted ankle up. Rigid feet never outrun the shin.
+        ankle=j+3
+        leg=rx((-step*.31*h-12*tuck)*D)
         foot=rx((toe*h if not airborne else toe)*D)
-        child(j+2,foot);child(j+3,foot)
-        pos=xyz[j+3]+[0,hop+max(0,h*stride)*82,h*step]
-        if airborne:pos+=np.array([0,86*tuck-35,-72*tuck])
-        p[j+2]=p[j+3]=pos
+        if airborne:
+            leg=rx((19*tuck+h*7+toe*.32)*D)
+            anchor=p[1]+xyz[j]-xyz[1]+[0,24*tuck,0]
+            pos=anchor+leg@(xyz[ankle]-xyz[j])
+            if s=='DAIR':
+                slam=f(7,13,26,40)
+                pos[1]-=38*slam;foot=rx((20-28*slam)*D)
+        else:
+            heel=max(0,h*stride)
+            pos=xyz[ankle]+[0,hop+heel*83,h*step+.55*reach]
+            foot=rx((toe*h*heel)*D)
+            if lift<0:
+                pos[0]+=h*min(39,-lift*.28)
+                leg=rx((-step*.27*h-lift*.28)*D)
+        if s=='MENU_VICTORY_2':
+            twirl=ry((yaw+7)*D)
+            pos=twirl@pos
+            leg=twirl@leg;foot=twirl@foot
+        p[j]=pos-leg@(xyz[ankle]-xyz[j]);rot[j]=leg
+        child(j+1,leg)
+        if j==21:p[20]=p[21]
+        rot[j+2]=rot[ankle]=foot
+        p[j+2]=p[ankle]=pos
     return np.concatenate([np.stack(rot)@R,p[:,:,None]],axis=2)

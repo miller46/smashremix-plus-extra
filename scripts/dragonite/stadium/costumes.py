@@ -66,6 +66,7 @@ def generate():
                 if a:img.putpixel((x,y),(*dye((r,g,b),color),a))
         img.save(PKG/f'stock_icon_{i}.png')
     source='''scope DragoniteCoats {
+    constant BREATH('''+hex(prop['breath'])+''')
     constant BEAM('''+hex(prop['beam'])+''')
     constant EMPTY('''+hex(record['empty_display'])+''')
     OS.align(4)
@@ -90,6 +91,11 @@ def generate():
         nop
         lw t5,4(t4)
         bne t5,t3,_coat
+        nop
+        li t5,BREATH
+        addiu t6,a1,-0xE4
+        sltiu t6,t6,2
+        bnez t6,_set
         nop
         li t5,BEAM
         addiu t6,a1,-0xE6

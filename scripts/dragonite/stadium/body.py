@@ -78,11 +78,11 @@ def mesh(fit=True):
                 for idx in ((0,1,2),(0,2,3)):
                     if (m==0 and idx[1]==1) or (m==3 and idx[1]==2):continue
                     yield j,np.array([q[t] for t in idx]),np.tile([.43,.6],(3,1)),mat,240-8*m
-    yield from shell(2,[0,758,21],[107,112,104])
-    yield from shell(2,[0,250,-140],[139,149,129])
+    yield from shell(2,[0,755,10],[98,101,96],4)
+    yield from shell(2,[0,264,-149],[157,141,134],4)
     for sign in [-1,1]:
-        yield from shell(2,[sign*165,622,0],[89,94,86])
-        yield from shell(2,[sign*149,245,0],[121,129,138],4)
+        yield from shell(2,[sign*165,622,0],[84,88,79],4)
+        yield from shell(2,[sign*146,252,-10],[133,153,155],4)
         yield from shell(16 if sign==1 else 21,[sign*191,90,-25],[85,77,92],4)
 
 def pack():
@@ -112,5 +112,5 @@ if __name__=='__main__':
     write(OUT/'model.json',info)
     print(len(raw),info['triangles'],info['joints_with_geometry'])
     from view import actor,raster,sheet
-    pics=raster([actor(True),actor()],[(i,'rest',0,d) for i in (0,1) for d in (0,-90)],402,.221,.83)
+    pics=raster([actor(True),actor()],[(i,'rest',0,d) for i in (0,1) for d in (0,-90)],402,.174,.79)
     sheet(pics,2,OUT/'fit.png',['Stadium / front','Stadium / side','Fitted / front','Fitted / side'])

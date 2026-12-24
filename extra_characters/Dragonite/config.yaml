@@ -10,6 +10,7 @@ name: "Dragonite"
 num_costumes: 4
 sounds:
   "7F80": rage
+  "7F82": beam
   "7F81": announcer
 announcer_fgm: "7F81"
 sounds_special:
@@ -26,7 +27,7 @@ attributes:
   num_jumps: 6
   gravity: 2.45
   base_jump_height: 24.0
-  aerial_jump_height: 0.76
+  aerial_jump_height: 0.60
   aerial_jump_vel_x: 0.39
   aerial_acceleration: 0.053
   max_fall_speed: 60.0
@@ -37,8 +38,11 @@ attributes:
   push_range_width: 205.0
   ecb_upper_y: 905.0
   ecb_center_y: 405.0
-  ecb_width: 175.0
-  camera_y_offset: 465.0
+  ecb_width: 260.0
+  # Camera center and close-up distance live at 0x8C and 0x90 in main.bin.
+  default_camera_zoom: 1000.0
+  ledge_grab_x: 810.0
+  ledge_grab_y: 1000.0
   run_speed: 51.0
   dash_speed: 57.0
   aerial_speed_max_x: 36.0

@@ -22,11 +22,11 @@ def model(original=False):
         rows=[(t['joint'],t['vertices'],np.array(t['uv'])/32,mats[t['texture_sha256']],t['color'][:3]) for t in record['packed_triangles']]
     if not original and (OUT/'props.json').exists():
         import magic
-        at=read(OUT/'props.json')['beam']
-        if at<len(data):
-            atlas.append(np.full((1,1,3),255,dtype=np.uint8))
-            for v,c in magic.triangles(data,at):
-                rows.append((14,v,np.zeros((3,2)),len(atlas)-1,c))
+        for key,at in read(OUT/'props.json').items():
+            if at<len(data):
+                atlas.append(np.full((1,1,3),255,dtype=np.uint8))
+                for v,c in magic.triangles(data,at):
+                    rows.append((14 if key=='beam' else 13,v,np.zeros((3,2)),len(atlas)-1,c))
     for j,pts,st,k,rgb in rows:
         materials.append(k)
         for v,coord in zip(pts,st):
@@ -38,6 +38,9 @@ def actor(original=False,clips=None):
     if clips is None:clips={'rest':[np.concatenate([R,xyz[:,:,None]],axis=-1)[:25]]}
     def visible(s,v):
         w=np.array(v,copy=True)
+        # Slot 13 is invisible in the fighter. In the viewer it selects the
+        # other display of the same physical socket.
+        w[:,13]=w[:,14] if s.startswith('RAGE_') else 0
         if not s.startswith('BEAM_'):w[:,14]=0
         return dict(n=len(v),world=b64(w))
     return dict(mesh=model(original),clips={s:visible(s,v) for s,v in clips.items()})

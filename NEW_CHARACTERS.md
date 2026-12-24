@@ -46,7 +46,7 @@ Giant, with the long serpentine silhouette. Jack originally preferred Stadium as
 
 ### Dragonite
 
-Giant. Jack originally preferred Stadium assets if available and subsequently supplied the *Super Smash Bros. for Wii U* stage Dragonite. Preserve the original mesh and diffuse texture as the fitting reference. [Native fit and source notes](docs/dragonite-native-plan.md) · [Pokémon Snap source lead](https://models.spriters-resource.com/nintendo_64/pokemonsnap/asset/287730/)
+[Giant Dragonite D4](docs/dragonite-stadium.md) uses Jack’s selected Nintendo 64 Pokémon Stadium model. A friendly wave turns into a heavyweight rush. Tap jump again for each of five wingbeats. Neutral B fires blue Dragon Rage from his mouth, Down B commits to Hyper Beam and Up B launches into Body Slam. Favor spectacle and strength. The [earlier Wii U stage mesh](docs/dragonite-native-plan.md) remains a separate preserved study.
 
 ### T. rex
 

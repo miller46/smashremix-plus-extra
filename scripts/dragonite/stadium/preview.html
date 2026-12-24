@@ -17,22 +17,23 @@ section{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}p{mar
 <label id="pair"><input style="min-width:16px;width:18px;height:18px" type="checkbox" id="both">Compare with D1</label>
 <small>Quick picks &nbsp; <button data-id="IDLE">Idle</button> <button data-id="AIR_JUMP_F">Fly</button> <button data-id="RAGE_GROUND">Neutral B</button> <button data-id="USP_AIR">Up B</button> <button data-id="BEAM_GROUND">Down B</button></small></section>
 <canvas id="view" width="840" height="432"></canvas>
-<div class="bar"><button id="play">Pause</button><input id="time" aria-label="Frame" type="range" min="0" value="0">
+<div class="bar"><button id="play">Pause</button><label><input id="tour" style="min-width:16px;width:18px;height:18px" type="checkbox">Full kit</label><input id="time" aria-label="Frame" type="range" min="0" value="0">
 <output id="tick"></output><select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option></select></div>
 <section><label>Angle <input type="range" min="-180" max="180" value="-90" id="angle"></label>
 <label id="aimwrap">Shot <select id="aim"><option value="80">High</option><option selected value="0">Level</option><option value="-80">Low</option></select></label>
 <label>Scale <select id="zoom"><option value=".15">Match</option><option selected value=".26">Close</option><option value=".20">Wide</option></select></label></section>
-<p id="note"></p><small>Model and animation decoded from the fighter files. Motion plays in place. Dragon Rage is projected from the mouth at the side view. Stage movement, collisions, other effects and opponents are omitted.</small>
+<p id="note"></p><small>Model and animation decoded from the fighter files. Full kit steps through all 67 clips in place with direct cuts between them. Dragon Rage is projected from the mouth at the side view. Stage movement, collisions, other effects and opponents are omitted.</small>
 <script>
 /*STUDY*/
 const cfg=/*DATA*/, draw=study(cfg), $=id=>document.getElementById(id);
 const ctx=$('view').getContext('2d'), im=ctx.createImageData(cfg.width,cfg.height);
 const menu=$('move'), time=$('time'), angle=$('angle'), zoom=$('zoom'), aim=$('aim');
-const captions={RAGE_GROUND:'Dragon Rage · ground',RAGE_AIR:'Dragon Rage · air',USP_AIR:'Body Slam · air',USP_GROUND:'Body Slam · ground',BEAM_AIR:'Hyper Beam · air',BEAM_GROUND:'Hyper Beam · ground',MENU_VICTORY_1:'Victory · wave',MENU_VICTORY_2:'Victory · twirl',MENU_LOSE:'Defeat',MENU_SELECTED:'Character select'};
+const captions={RAGE_GROUND:'Dragon Rage · ground',RAGE_AIR:'Dragon Rage · air',USP_AIR:'Body Slam · air',USP_GROUND:'Body Slam · ground',BEAM_AIR:'Hyper Beam · air',BEAM_GROUND:'Hyper Beam · ground',MENU_VICTORY_1:'Victory · belly pat',MENU_VICTORY_2:'Victory · twirl',MENU_LOSE:'Defeat',MENU_SELECTED:'Character select'};
 for(const [label,names] of Object.entries(cfg.groups)){
   const group=document.createElement('optgroup');group.label=label;menu.append(group);
   for(const id of names)group.append(new Option(captions[id]||id.replaceAll('_',' '),id));
 }
+let step=0;
 let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches, t=0,prev=0,shown=-1;
 function render(){
   const id=menu.value, k=Math.floor(t), muzzle=cfg.origins[id],side=muzzle&&+angle.value===-90;
@@ -77,15 +78,28 @@ function select(){
 }
 function toggle(on){playing=on;$('play').textContent=playing?'Pause':'Play'}
 function animate(now){
-  if(prev&&playing){t=(t+Math.min(80,now-prev)*.06*$('speed').value)%(+time.max+1);if(Math.floor(t)!==shown)render()}
+  if(prev&&playing){
+    let next=t+Math.min(80,now-prev)*.06*$('speed').value;
+    if($('tour').checked && next>=+time.max){
+      next-=+time.max;
+      step=(step+1)%cfg.sequence.length;
+      menu.value=cfg.sequence[step];select();
+    }
+    t=next%(+time.max+1);
+    if(Math.floor(t)!==shown)render();
+  }
   prev=now;requestAnimationFrame(animate);
 }
-$('play').onclick=()=>toggle(!playing);menu.onchange=select;
+$('play').onclick=()=>toggle(!playing);menu.onchange=()=>{$('tour').checked=false;select()};
+$('tour').onchange=()=>{
+  if(!$('tour').checked)return;
+  step=0;menu.value=cfg.sequence[step];select();toggle(true);
+};
 time.oninput=()=>{toggle(false);t=+time.value;render()};
 aim.onchange=()=>{angle.value=-90;t=playing?0:20;render()};
 if(cfg.actors.length<2)$('pair').style.display='none';
 $('both').onchange=()=>{$('aimwrap').style.display=cfg.origins[menu.value]&&!$('both').checked?'flex':'none';render()};
-for(const b of document.querySelectorAll('[data-id]'))b.onclick=()=>{menu.value=b.dataset.id;select()};
+for(const b of document.querySelectorAll('[data-id]'))b.onclick=()=>{menu.value=b.dataset.id;menu.onchange()};
 menu.value='RAGE_GROUND';
 angle.oninput=zoom.onchange=render;toggle(playing);select();requestAnimationFrame(animate);
 </script></html>

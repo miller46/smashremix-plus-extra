@@ -24,7 +24,19 @@ def beam():
         for i in range(10):
             a=i*pi/5;b=a+pi/5
             yield from quad(ring(z,167,a),ring(z,167,b),ring(z+37,129,b),ring(z+37,129,a),(255,111,36))
-MODELS={'beam':beam}
+def breath():
+    # A blue core with alternating, swept flame tips. It winds around the
+    # muzzle axis, then shrinks as the free projectile leaves the flame.
+    def ring(z,r,a):return [r*cos(a),r*sin(a),z]
+    for i in range(12):
+        a=i*pi/6;b=a+pi/6
+        c=[(49,126,255),(121,243,255),(237,254,255),(42,190,255)][i%4]
+        yield from quad(ring(-28,41,a),ring(-28,41,b),ring(138,109,b+.3),ring(138,109,a+.3),c)
+        yield from quad(ring(138,109,a+.3),ring(138,109,b+.3),ring(292,88,b+.64),ring(292,88,a+.64),c)
+        yield triangle(ring(292,88,a+.64),ring(292,88,b+.64),ring(430+(i%3)*74,42,b+.88),c)
+        if not i%2:
+            yield triangle(ring(90,87,a),ring(166,103,b),ring(270,162,a+.47),(28,111,255))
+MODELS={'beam':beam,'breath':breath}
 def local_geometry(name):
     for v,col in MODELS[name]():
         pts=np.rint(v@R[14]).astype(int)
