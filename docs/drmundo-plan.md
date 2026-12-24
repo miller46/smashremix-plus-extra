@@ -1,7 +1,10 @@
 # Dr. Mundo · From the cleaver throw to the next round
 
+**December 23 · [M08b grabs and throws](drmundo-grabs.md)** includes a low catch, an inspection during the hold, a forward shove and an overhead back throw.
+[Compare M07b and M08b](../artifacts/drmundo/grapple/M08b/index.html) and test immediate throws, waiting and grabbing again. Reactions and escapes remain open.
+
 **December 23 · [M07b aerials and landings](drmundo-aerials.md)** keeps all previous attacks and fixes the recursive throw request in the single-fighter build.
-[Compare all five aerials](../artifacts/drmundo/aerials/M07b/index.html) and try different landing times. Next are grab and throw acting, reactions and escapes.
+[Compare all five aerials](../artifacts/drmundo/aerials/M07b/index.html) and try different landing times.
 
 **December 23 · [M06 ground attacks](drmundo-ground.md)** includes M05 movement and M04 specials.
 [Compare all 17 attacks](../artifacts/drmundo/ground/M06/index.html) with sound and contact circles.

@@ -21,7 +21,7 @@ m=runtime_world_matrices(profile)[12].inverted()@Matrix(profile['authoring_to_ru
 blade=[[[round(x) for x in m@obj.data.vertices[i].co] for i in p.vertices]
        for p in obj.data.polygons if mask.data[p.index].value]
 assert blade==meta['blade'] and len(blade)==104
-assert len(bpy.data.actions)==len(bindings)+1 and len(meta['actions'])==8
+assert len(bpy.data.actions)==len(bindings)+1+int('grapple' in manifest) and len(meta['actions'])==8
 checks=meta['actions'].copy()
 if 'movement' in manifest:
     from scripts.drmundo.movement.core import SLOTS,MIXED,evidence,packed
@@ -36,6 +36,16 @@ if 'aerials' in manifest:
     from scripts.drmundo.aerials.ward import SLOTS as air
     assert set(manifest['aerials']['actions'])==set(air)
     checks.update({s:manifest['animations'][s] for s in air})
+if 'grapple' in manifest:
+    from scripts.drmundo.grapple.carry import attach
+    from scripts.drmundo.grapple.clinic import SLOTS as grabs
+    checks.update({s:manifest['animations'][s] for s in grabs})
+    hold=manifest['grapple']['hold']
+    action=bpy.data.actions[hold['action']]
+    assert {e.name:e.frame for e in action.pose_markers}==hold['markers']
+    data,_=export_action(profile,rig,action,loop=False)
+    assert data.hex()==hold['data']
+    print('GRAB_HOLD saved inspection source matches',len(data))
 for slot,info in checks.items():
     binding=bindings[slot]
     action=bpy.data.actions[binding['action']]
@@ -47,5 +57,8 @@ for slot,info in checks.items():
     if slot=='DASH_ATTACK':
         assert data.hex()==manifest['dash_body_animation_hex']
         data=pack(data,manifest)
+    if 'grapple' in manifest and slot in manifest['grapple']['bodies']:
+        assert data.hex()==manifest['grapple']['bodies'][slot]
+        data=attach(slot,data)
     assert data==(pkg/'animations'/(slot+'.bin')).read_bytes(),slot
     print(slot,'saved source matches',len(data))

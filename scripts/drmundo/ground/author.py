@@ -1,9 +1,14 @@
-"""Bake ground or aerial attacks onto the same fitted classic rig."""
+"""Bake grounded attacks, aerials and grabs onto the same fitted classic rig."""
 from pathlib import Path
 import sys, bpy, math
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from casebook import *
-if '--aerials' in sys.argv:
+if '--grapple' in sys.argv:
+    from scripts.drmundo.grapple.clinic import SLOTS,SRC,PKG
+    from scripts.drmundo.grapple.acting import pose
+    SLOTS=(*SLOTS,'GRAB_HOLD')
+    AERIALS=()
+elif '--aerials' in sys.argv:
     from scripts.drmundo.aerials.ward import SLOTS,SRC,PKG,AERIALS
     from scripts.drmundo.aerials.acting import pose
 else:
@@ -19,6 +24,8 @@ from scripts.drmundo.native_recovery import triangles
 assert os.environ['BLITZ_HEAVY_LOCK_HELD']=='1' and Path(bpy.data.filepath)==SRC/'drmundo.blend'
 dest=Path(sys.argv[-1])
 source=read(SRC/"source-manifest.json")
+if '--grapple' in sys.argv:
+    source['animations']['GRAB_HOLD']=dict(markers=dict(END=60))
 profile=load_profile(SRC/'profile.json')
 scene=bpy.context.scene
 scene.render.fps=60
@@ -28,7 +35,7 @@ data=rig.data.bones
 retain_original_ids()
 original=snapshot(rig)
 old_names=set(a.name for a in bpy.data.actions)
-assert len(old_names)==len(source['animations'])+1
+assert len(old_names)==len(source['animations'])+1-int('--grapple' in sys.argv)
 names=[j['name'] for j in profile['joints']]
 animated=[i for i in range(26) if i not in profile['authoring']['immutable_joints']]
 rest=[data[name].matrix_local.to_3x3().normalized() for name in names]
@@ -76,7 +83,7 @@ def body(slot,t,n):
     # Preserve the small lift on the moving leg during the step itself.
     if slot!='DASH_ATTACK' and f('support'):
         span=head[16].x-head[21].x
-        roll=math.asin(max(-.54,min(.54,(bottom[0]-bottom[1])/span)))*f('support')
+        roll=math.asin(max(-.54,min(.54,(bottom[0]-bottom[1]-f('stride'))/span)))*f('support')
         angles[1]=hip@rot(0,roll)
         for index,(i,sign) in enumerate(((16,1),(21,-1))):
             correction=(angles[1]-hip)@(head[i]-head[1])
@@ -149,6 +156,11 @@ for s,(payload,report,markers) in clips.items():
     saved,_=export_action(profile,rig,bpy.data.actions['DRMUNDO_'+s],loop=False)
     data=pack(saved,source) if s=='DASH_ATTACK' else saved
     assert saved==payload and len(data)<51480
+    if s=='GRAB_HOLD':
+        del source['animations'][s]
+        source['grapple']=dict(hold=dict(action='DRMUNDO_GRAB_HOLD',report=report,
+            markers=markers,data=data.hex()))
+        continue
     if s=='DASH_ATTACK':source['dash_body_animation_hex']=saved.hex()
     out=PKG/'animations'/(s+'.bin')
     out.write_bytes(data)

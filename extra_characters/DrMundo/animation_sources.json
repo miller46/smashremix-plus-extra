@@ -9,7 +9,7 @@
       "Up B ground/air": "Code Purple. Chest thump, steerable launch on 7, rising hit 8 through 17, 32-tick scrambling fall and heavy landing.",
       "A jabs/tilts": "Left palm to cleaver on 14. Five aimed checks, overhead hook, low sweep back to crouch.",
       "smashes/aerials/landings": "Five butcher chops, rising heave, front and back slam. Optional charge. Five air strikes, five dedicated landings, retained aerial and Z-cancel timing.",
-      "Grab/Pull/ForwardThrow/BackThrow": "Original physical free-left-palm search/hold/shove/back toss; right cleaver preserved; native29 upright victim basis with measured unscaled left10 local point; native A8 sentinel retains terminal Pull; no pre-release damage/source-game motion claim",
+      "Grab/Pull/ForwardThrow/BackThrow": "Left-palm grab and pull. A8 retains the pull and plays the inspection on head and right arm. Forward shove and overhead sling use joint 29 for orientation and left 10 for the grip. Native timer, input, damage and release preserved.",
       "Dash Attack": "Shoulder and braced steel on 9 to 16. Original native carry and callbacks.",
       "Major ground movement": "Original walks, staggered run, turning and braking, three crouch actions. Keep native movement and events.",
       "Major air movement": "Shared jump squat, four jumps, two falling loops, light and heavy landing. Preserve hidden root programs.",

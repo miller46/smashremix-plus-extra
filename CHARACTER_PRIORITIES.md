@@ -282,6 +282,11 @@ minor movement/recovery refinements. Preserve what is working.
 
 ## Dr. Mundo
 
+**December 23 · [Mundo M08b](docs/drmundo-grabs.md)** covers the grab, miss,
+pull, animated hold and both throws. Check reach against small opponents,
+immediate back throw, automatic forward throw and both players’ next inputs.
+R44 stays the full-roster pick. Reactions and escapes remain open.
+
 **December 23 · [Mundo M07b](docs/drmundo-aerials.md)** covers all five aerials
 and their dedicated landings. The single-fighter build also fixes the recursive
 throw request. Check fast-fall down air, back air spacing, Z-cancels and both

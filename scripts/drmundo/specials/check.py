@@ -143,6 +143,9 @@ def check():
     if 'aerials' in json.loads((PKG/'source-manifest.json').read_bytes()):
         from scripts.drmundo.aerials.verify import verify_air
         verify_air(folder,PKG,image,L,files,kind,WORK/'build/extra_characters/DrMundo')
+    if 'grapple' in json.loads((PKG/'source-manifest.json').read_bytes()):
+        from scripts.drmundo.grapple.verify import verify_grabs
+        verify_grabs(folder,PKG,image,L,files)
     for slot in bindings:
         fid=files['DRMUNDO_ANIM_'+slot]
         assert bytes(table[fid].extract('data'))==(PKG/'animations'/(slot+'.bin')).read_bytes(),slot
