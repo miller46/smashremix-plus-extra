@@ -1,6 +1,6 @@
 ---
 name: develop-smash-remix-character
-description: Create, build, and refine Smash Remix +EXTRA characters in this repository. Use for new fighter packages, source model research/import, moves and animation work, motion-quality review, scoped builds, fighter-ID discovery, resource-list hangs, or runtime model triage.
+description: Build or finish a Smash Remix +EXTRA fighter in this repository. Use for a full pass from concept to playtest, resuming a fighter, focused model, move or animation work, motion review, scoped builds, fighter IDs, resource-list hangs and runtime model triage.
 ---
 
 # Develop a Smash Remix character
@@ -9,16 +9,26 @@ Treat a build as compilation evidence, not gameplay evidence. Keep package
 changes inside `extra_characters/<name>` unless the requested feature truly
 requires shared runtime support.
 
-## Choose the work
+## Choose the scope
 
-For a new fighter, read [the new-character checklist](references/new-character.md).
-Use `NEW_CHARACTERS.md` for the user's character ideas and current build pass;
-use `CHARACTER_PRIORITIES.md` for fixes to existing fighters. Start with source
-research and a functional first pass, then iterate on moves, animation, and
-presentation. A complete moveset design is not required before beginning.
+> $develop-smash-remix-character Full pass on [fighter]. [Optional brief or first priority.]
 
-Delegate independent work with disjoint file ownership, following repository
-coordination rules. Keep short checkpoints in `docs/agent-worklog.md`.
+- **Full pass** or an equivalent request to build or finish the whole fighter.
+  Follow [the full pass](references/full-pass.md) through successive playable
+  checkpoints. Keep going between them without waiting for another prompt.
+- **Resume [fighter]**. Recover the last agreed scope, matched source and next
+  test from the fighter's notes and [work log](../../../docs/agent-worklog.md).
+  If that assignment was a [full pass](references/full-pass.md), continue it.
+- **One group or fix**. Use the [same review loop](references/full-pass.md#one-pass)
+  for just that outcome and its regressions.
+- **Plan only**. Propose choices, sequence and the first playable test.
+  Leave the package and builds alone.
+
+Read the latest brief in [NEW_CHARACTERS.md](../../../NEW_CHARACTERS.md) and
+[playtest priorities](../../../CHARACTER_PRIORITIES.md) for this fighter.
+Follow Jack's latest direction. For a new fighter or rebuild, use the
+[source and baseline checklist](references/new-character.md). Keep one owner
+for the matched package under the [coordination rules](../../../docs/agent-coordination.md).
 
 ## Review motion quality
 

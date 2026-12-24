@@ -1,28 +1,28 @@
 # New character development
 
-Use this checklist for a character in [NEW_CHARACTERS.md](../../../../NEW_CHARACTERS.md). Follow
-`AGENTS.md`, preserve the user's concept, and record tentative ideas as tentative.
+Use this checklist for a character in [NEW_CHARACTERS.md](../../../../NEW_CHARACTERS.md)
+or a new brief from Jack. For an end-to-end request, run the [full pass](full-pass.md).
+Follow `AGENTS.md`, preserve the user's concept, and record tentative ideas as tentative.
 The goal is a recognizable functional candidate, repeated gameplay and animation
 refinement, then presentation polish and the user's fix priorities.
 
 ## Find and preserve source assets
 
-- [ ] Search the web for the named character and game first. Prefer
-  [The Models Resource](https://models.spriters-resource.com/) and relevant game
-  model archives; inspect the asset page and download contents before choosing.
-- [ ] Check available local source-game ROMs, asset kits, and established
-  extraction tools when an archive is missing or incomplete. Keep source-game
-  extraction separate from the native Smash donor used for runtime compatibility.
+- [ ] Locate the selected source in Jack's uploads or project first. Check the
+  actual files against the brief and manifest. Use the supplied meshes and
+  textures. For an original design, keep the editable model and its references.
+  Keep the visual source separate from the native donor for runtime compatibility.
+- [ ] Research missing design details when useful. Compare references for the
+  intended version at game scale and note which features should survive fitting.
 - [ ] Inventory mesh, UVs, textures, rig, motions, props, and available audio.
   Inspect what the archive actually contains rather than assuming a model
   download also supplies a usable rig or animations.
 - [ ] Record source URL or local input, game/platform/version, asset author or
   ripper, archive/file hashes, extraction method, and any missing pieces. Preserve
   originals separately from fitted assets and credit the actual source variant.
-- [ ] If the exact asset is unavailable, investigate another game appearance,
-  a simpler compatible model, direct extraction, or an authored replacement.
-  Keep missing optional audio/art on a follow-up list so baseline work continues.
-  Clarify a fallback that changes the user's intended character or gameplay.
+- [ ] Record a missing selected source as a blocker for dependent work. Identify
+  the exact missing file and continue independent work. Keep alternatives as
+  proposals until Jack chooses one. Track optional audio and art separately.
 
 ## Establish the functional baseline
 
@@ -35,7 +35,8 @@ refinement, then presentation polish and the user's fix priorities.
   humanoid workflow). Preserve required hidden and compatibility joints.
 - [ ] Fit the mesh, textures/skin, scale, orientation, attachment points, and
   native-compatible rig. Keep an editable, self-contained authored `.blend`.
-  Check geometry/texture budgets before investing in detailed animations.
+  Compare source and fitted front and side views. Check geometry and texture
+  budgets before investing in detailed animations.
 - [ ] Give the character its own bindings and export entry point. Adapt existing
   code deliberately: package paths, resource IDs, offsets, bone roles, costume
   counts, and gameplay defaults must belong to this character.
@@ -100,10 +101,9 @@ refinement, then presentation polish and the user's fix priorities.
 
 ## Checkpoint and hand off
 
-- [ ] Delegate independent work with disjoint ownership and at most two active
-  workers across the entire tree. Refill each free slot with the next actionable
-  task; do not end after one pair. The parent handles shared files, review,
-  heavy-job turns, and commits. Keep one writer per matched character source/export set.
+- [ ] Follow [coordination rules](../../../../docs/agent-coordination.md). Keep
+  one writer per matched character source/export set. The coordinator handles
+  shared files, review, heavy-job turns and commits.
   Serialize Blender/export/build/expensive tests through the existing resource
   helper without nested wrappers; all characters share generated build outputs.
 - [ ] Commit stable source checkpoints after useful passes. Keep ROMs, logs,

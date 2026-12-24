@@ -1,4 +1,4 @@
 interface:
   display_name: "Develop Smash Remix Character"
-  short_description: "Create and refine +EXTRA character packages"
-  default_prompt: "Use $develop-smash-remix-character to build a character through source research, functional setup, moves, animation refinement, presentation polish, and user-run gameplay checks."
+  short_description: "Build a whole +EXTRA fighter or refine one move family"
+  default_prompt: "Use $develop-smash-remix-character for a full pass on [fighter]. Keep their personality consistent across playable checkpoints and give me the best build to try."
