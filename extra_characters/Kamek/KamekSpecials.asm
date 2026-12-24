@@ -1,0 +1,302 @@
+scope KamekSpecials {
+    constant THROW_GROUND(0xE4)
+    constant THROW_AIR(0xE5)
+    constant HEX_GROUND(0xE6)
+    constant HEX_AIR(0xE7)
+    constant EVENT_COUNT(0x17C)
+    constant STARTED(0x184)
+    constant STATUS_CALLBACK(0xA0C)
+    OS.align(4)
+    empty_moveset:; dw 0
+
+    scope throw_ground_: {
+        j initial_
+        lli a1, THROW_GROUND
+    }
+    scope throw_air_: {
+        j initial_
+        lli a1, THROW_AIR
+    }
+    scope hex_ground_: {
+        j initial_
+        lli a1, HEX_GROUND
+    }
+    scope hex_air_: {
+        j initial_
+        lli a1, HEX_AIR
+    }
+    scope initial_: {
+        addiu sp, sp, -0x28
+        sw ra, 0x14(sp)
+        sw a0, 0x18(sp)
+        or a2, r0, r0
+        lui a3, 0x3F80
+        jal 0x800E6F24
+        sw r0, 0x10(sp)
+        lw a0, 0x18(sp)
+        lw t0, 0x84(a0)
+        sw r0, EVENT_COUNT(t0)
+        sw r0, STARTED(t0)
+        li t1, cleanup_
+        sw t1, STATUS_CALLBACK(t0)
+        lw ra, 0x14(sp)
+        jr ra
+        addiu sp, sp, 0x28
+    }
+    scope throw_main_: {
+        addiu sp, sp, -0x28
+        sw ra, 0x14(sp)
+        sw a0, 0x18(sp)
+        lw t0, 0x84(a0)
+        lw t1, 0x24(t0)
+        lli t2, THROW_GROUND
+        beq t1, t2, _active
+        lli t2, THROW_AIR
+        bne t1, t2, _end // a saved old callback must not fire after interruption
+        nop
+        _active:
+        lwc1 f4, 0x78(a0)
+        mtc1 r0, f6
+        c.le.s f4, f6
+        nop
+        bc1f _running
+        nop
+        lw t1, STARTED(t0)
+        bnez t1, _complete // after positive playback, zero is the native End sentinel
+        nop
+        c.lt.s f4, f6
+        nop
+        bc1t _complete // negative EOF is valid even if no positive frame was seen
+        nop
+        b _end // the first frame zero is a valid initial pose
+        nop
+        _running:
+        lli t1, 1
+        sw t1, STARTED(t0)
+        lw t1, EVENT_COUNT(t0)
+        bnez t1, _duration
+        nop
+        lli t1, KamekMovesData.RELEASE_FRAME
+        mtc1 t1, f6
+        cvt.s.w f6, f6
+        c.le.s f6, f4
+        nop
+        bc1f _duration
+        nop
+        lli t1, 1
+        sw t1, EVENT_COUNT(t0) // consume before allocation, including pool failure
+        jal fire_
+        nop
+        _duration:
+        lw a0, 0x18(sp)
+        lli t1, KamekMovesData.THROW_DURATION
+        mtc1 t1, f6
+        cvt.s.w f6, f6
+        lwc1 f4, 0x78(a0)
+        c.le.s f6, f4
+        nop
+        bc1f _end
+        nop
+        _complete:
+        jal 0x800DEE54
+        lw a0, 0x18(sp)
+        _end:
+        lw ra, 0x14(sp)
+        jr ra
+        addiu sp, sp, 0x28
+    }
+    scope hex_main_: {
+        addiu sp, sp, -0x28
+        sw ra, 0x14(sp)
+        sw a0, 0x18(sp)
+        lw t0, 0x84(a0)
+        lw t1, 0x24(t0)
+        lli t2, HEX_GROUND
+        beq t1, t2, _active
+        lli t2, HEX_AIR
+        bne t1, t2, _end // stale callbacks cannot ignite a later status
+        nop
+        _active:
+        lwc1 f4, 0x78(a0)
+        mtc1 r0, f6
+        c.le.s f4, f6
+        nop
+        bc1f _running
+        nop
+        lw t1, STARTED(t0)
+        bnez t1, _complete
+        nop
+        c.lt.s f4, f6
+        nop
+        bc1t _complete
+        nop
+        b _end
+        nop
+        _running:
+        lli t1, 1
+        sw t1, STARTED(t0)
+        lw t1, EVENT_COUNT(t0)
+        bnez t1, _duration
+        nop
+        lli t1, KamekMovesData.IGNITION
+        mtc1 t1, f6
+        cvt.s.w f6, f6
+        c.le.s f6, f4
+        nop
+        bc1f _duration
+        nop
+        lli t1, 1
+        sw t1, EVENT_COUNT(t0)
+        nop
+        lw a0, 0x18(sp)
+        _duration:
+        lli t1, KamekMovesData.HEX_DURATION
+        mtc1 t1, f6
+        cvt.s.w f6, f6
+        lw a0, 0x18(sp)
+        lwc1 f4, 0x78(a0)
+        c.le.s f6, f4
+        nop
+        bc1f _end
+        nop
+        _complete:
+        jal 0x800DEE54
+        lw a0, 0x18(sp)
+        _end:
+        lw ra, 0x14(sp)
+        jr ra
+        addiu sp, sp, 0x28
+    }
+    scope cleanup_: {
+        lw t0, 0x84(a0)
+        sw r0, EVENT_COUNT(t0)
+        sw r0, STARTED(t0)
+        jr ra
+        nop
+    }
+    scope physics_: {
+        lw t0, 0x84(a0)
+        lw t0, 0x14C(t0)
+        bnez t0, _air
+        nop
+        j 0x800D8BB4
+        nop
+        _air:
+        j 0x800D90E0 // normal gravity/drift, including airborne ignition
+        nop
+    }
+    scope collision_: {
+        lw t0, 0x84(a0)
+        lw t0, 0x14C(t0)
+        bnez t0, _air
+        nop
+        li a1, depart_
+        j 0x800DDDDC
+        nop
+        _air:
+        li a1, land_
+        j 0x800DE6E4
+        nop
+    }
+    scope depart_: {
+        lw a0, 0x84(a0)
+        j 0x800DEEC8
+        nop
+    }
+    scope land_: {
+        lw a0, 0x84(a0)
+        j 0x800DEE98
+        nop
+    }
+
+    OS.align(16)
+    projectile:
+    dw 0, 1, Character.KAMEK_file_6_ptr, 0, 0x1C000000
+    dw projectile_main_, 0x80167C04, remove_, remove_, remove_, remove_
+    dw 0x80168A14, remove_, 0, 0, 0
+
+    scope fire_: {
+        addiu sp, sp, -0x40
+        sw ra, 0x3C(sp)
+        sw a0, 0x18(sp)
+        sw s1, 0x30(sp)
+        li t0, 0xc34e4409
+        sw t0, 0x20(sp)
+        li t0, 0xc2b8368d
+        sw t0, 0x24(sp)
+        li t0, 0x40cb976f
+        sw t0, 0x28(sp)
+        lw t0, 0x84(a0)
+        lw a0, KamekMovesData.HAND_STRUCT_OFFSET(t0)
+        jal 0x800EDF24
+        addiu a1, sp, 0x20
+        sw r0, 0x28(sp)
+        lw a0, 0x18(sp)
+        lw s1, 0x84(a0)
+        li a1, projectile
+        addiu a2, sp, 0x20
+        jal 0x801655C8
+        lui a3, 0x8000
+        beqz v0, _end
+        nop
+        lw t0, 0x84(v0)
+        lli t1, KamekMovesData.PROJECTILE_LIFETIME
+        sw t1, 0x268(t0)
+        lw t1, 0x18(t0)
+        mtc1 t1, f4
+        cvt.s.w f4, f4
+        li t1, KamekMovesData.SPEED_BITS
+        mtc1 t1, f6
+        mul.s f4, f4, f6
+        swc1 f4, 0x20(t0)
+        // Sample the stick on the release tick, after the neutral input.
+        lb t2, 0x1C3(s1)
+        addiu t3,t2,12
+        sltiu t3,t3,25
+        beqz t3,_bend
+        nop
+        or t2,r0,r0
+        _bend:
+        mtc1 t2,f8
+        cvt.s.w f8,f8
+        lui t2,0x3EC0
+        mtc1 t2,f10
+        mul.s f8,f8,f10
+        swc1 f8,0x24(t0)
+        sw r0, 0x28(t0)
+        // DObj rotations live at +30, +34 and +38. Keep the scale untouched.
+        lw t1, 0x74(v0)
+        sw r0, 0x30(t1)
+        sw r0, 0x34(t1)
+        sw r0, 0x38(t1)
+        sw v0, 0x2C(sp)
+        jal FGM.play_
+        lli a0, KamekSounds.FGM.GLYPH
+        lw v0, 0x2C(sp)
+        _end:
+        lw s1, 0x30(sp)
+        lw ra, 0x3C(sp)
+        jr ra
+        addiu sp, sp, 0x40
+    }
+    scope projectile_main_: {
+        // Turn the three shapes in the screen plane. Reflectors own yaw.
+        lw t1, 0x74(a0)
+        lw a0, 0x84(a0)
+        lw t2, 0x18(a0)
+        li t3, 0x3E0EFA35
+        bltz t2, _turn
+        lui t4, 0x8000
+        or t3, t3, t4
+        _turn:
+        mtc1 t3, f4
+        lwc1 f6, 0x38(t1)
+        add.s f6, f6, f4
+        j 0x80167FE8
+        swc1 f6, 0x38(t1)
+    }
+    scope remove_: {
+        jr ra
+        lli v0, 1
+    }
+}

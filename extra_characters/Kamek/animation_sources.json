@@ -1,0 +1,476 @@
+{
+  "scene": "kamek.blend",
+  "rig": "HumanoidRig",
+  "bindings": {
+    "AIR_JUMP_B": {
+      "action": "KAMEK_AIR_JUMP_B",
+      "loop": false,
+      "duration": 35,
+      "hidden_prefix": true,
+      "sha256": "b69a340d359ccbefab3fcdb99fefbd1c229857b5ff9cfbff2870906a18a30500"
+    },
+    "AIR_JUMP_F": {
+      "action": "KAMEK_AIR_JUMP_F",
+      "loop": false,
+      "duration": 50,
+      "hidden_prefix": false,
+      "sha256": "096c52524b2740bf8c1055991b64fe35265d2f3a827e545b3f304c7bf44e4f1f"
+    },
+    "BAIR": {
+      "action": "KAMEK_BAIR",
+      "loop": false,
+      "duration": 44,
+      "hidden_prefix": false,
+      "sha256": "4dc1c138a1e88bfb1d44de4d6f163b519b926ca8d408c1fa00a2f0489fe834a0"
+    },
+    "GLYPH_AIR": {
+      "action": "KAMEK_GLYPH_AIR",
+      "loop": false,
+      "duration": 46,
+      "hidden_prefix": false,
+      "sha256": "973530fe01979f3cf6dfd931ea53ceed595444ffd028b1d244e4a7ad2f41cc02"
+    },
+    "GLYPH_GROUND": {
+      "action": "KAMEK_GLYPH_GROUND",
+      "loop": false,
+      "duration": 46,
+      "hidden_prefix": false,
+      "sha256": "e1b3cb999ef69da59507df113641f5bfc1fd72e03e6aed815c2924a48b684992"
+    },
+    "CROUCH": {
+      "action": "KAMEK_CROUCH",
+      "loop": false,
+      "duration": 8,
+      "hidden_prefix": false,
+      "sha256": "87c1c2b3e0e5329e2c82cc86b0e51e4bed0c4184e326e875862666b6be858eaa"
+    },
+    "CROUCH_END": {
+      "action": "KAMEK_CROUCH_END",
+      "loop": false,
+      "duration": 10,
+      "hidden_prefix": false,
+      "sha256": "c5c3e9614f4b280f4c41607ce6b812078d090671d87b25122bfcd3be4ddf2020"
+    },
+    "CROUCH_IDLE": {
+      "action": "KAMEK_CROUCH_IDLE",
+      "loop": true,
+      "duration": 80,
+      "hidden_prefix": false,
+      "sha256": "275a0d384f981ce4010ce2166a22eac4b1be1f83de5cab42b8c91ebb65427281"
+    },
+    "DAIR": {
+      "action": "KAMEK_DAIR",
+      "loop": false,
+      "duration": 48,
+      "hidden_prefix": false,
+      "sha256": "68cce48da078ad7bd4d93f41970bc0464be40f34a809a86de2ac96a973342ef4"
+    },
+    "DASH": {
+      "action": "KAMEK_DASH",
+      "loop": false,
+      "duration": 29,
+      "hidden_prefix": false,
+      "sha256": "2f9b351640842e7cc0bf96ec4a408fa794ee6fddd493bebb74197f830280c11c"
+    },
+    "DASH_ATTACK": {
+      "action": "KAMEK_DASH_ATTACK",
+      "loop": false,
+      "duration": 40,
+      "hidden_prefix": true,
+      "sha256": "c0e5040aa144da258274bf891ddc2c04f33943a4c22a46b9e4fbf37050d7dd1f"
+    },
+    "HEX_AIR": {
+      "action": "KAMEK_HEX_AIR",
+      "loop": false,
+      "duration": 22,
+      "hidden_prefix": false,
+      "sha256": "9e10d400e06f67aca18c1c1694c7ac247e4c4c2745db2ce47bea95ee611ae604"
+    },
+    "HEX_GROUND": {
+      "action": "KAMEK_HEX_GROUND",
+      "loop": false,
+      "duration": 22,
+      "hidden_prefix": false,
+      "sha256": "4388b0002d2a36b9e7cb897b6cb52ebf1be5d138848a5574e1d363604f3dca98"
+    },
+    "DSMASH": {
+      "action": "KAMEK_DSMASH",
+      "loop": false,
+      "duration": 54,
+      "hidden_prefix": false,
+      "sha256": "f5936f35a20ace6c281b5e314b9b69d866983f793ea0d2ddaee1d25c0a89d271"
+    },
+    "DTILT": {
+      "action": "KAMEK_DTILT",
+      "loop": false,
+      "duration": 32,
+      "hidden_prefix": false,
+      "sha256": "d12bf72f0321e50feddf38045ea9ff48b1d442d7546b3fd26143b8ca4b055d59"
+    },
+    "ENTRANCE_ARRIVE": {
+      "action": "KAMEK_ENTRANCE_ARRIVE",
+      "loop": false,
+      "duration": 90,
+      "hidden_prefix": true,
+      "sha256": "2c6ac639c8c99a88b7fc7c18376a1d8ccadf521b0a86c30045693e6afcdc604b"
+    },
+    "ENTRANCE_SETTLE": {
+      "action": "KAMEK_ENTRANCE_SETTLE",
+      "loop": false,
+      "duration": 30,
+      "hidden_prefix": true,
+      "sha256": "65a1b05eabe36348f7b9512d8ac3e47ea4b124de358bb6896acefb8a7c672784"
+    },
+    "FAIR": {
+      "action": "KAMEK_FAIR",
+      "loop": false,
+      "duration": 44,
+      "hidden_prefix": false,
+      "sha256": "b07a1b5904f5776c219dfa5e6ad459a50a54c221ac35e137c141479d683868a5"
+    },
+    "FALL": {
+      "action": "KAMEK_FALL",
+      "loop": true,
+      "duration": 32,
+      "hidden_prefix": false,
+      "sha256": "71570157b1fa56c3b36d0433518936cae2028f6976460c6cd800d8962a5feb24"
+    },
+    "FALL_AERIAL": {
+      "action": "KAMEK_FALL_AERIAL",
+      "loop": true,
+      "duration": 32,
+      "hidden_prefix": false,
+      "sha256": "5a9b87e8ee7c3f1ff9e25408b1bec8320f49594426e09d834400d9789fdb67c5"
+    },
+    "FALL_SPECIAL": {
+      "action": "KAMEK_FALL_SPECIAL",
+      "loop": true,
+      "duration": 32,
+      "hidden_prefix": false,
+      "sha256": "fb2e711e7364591a976b3a782d8c1a6d7ccdd28653433951a4bf3d52f5bf5975"
+    },
+    "FSMASH": {
+      "action": "KAMEK_FSMASH",
+      "loop": false,
+      "duration": 48,
+      "hidden_prefix": false,
+      "sha256": "67c7992ed45b7dc3793baa79598aac7eb9b4e26d5dbbf84bd45cd157eee0db3a"
+    },
+    "FSMASH_HIGH": {
+      "action": "KAMEK_FSMASH_HIGH",
+      "loop": false,
+      "duration": 48,
+      "hidden_prefix": false,
+      "sha256": "4cc410882809db42652dd65e82e691b6e02669ee5234b6d07bb8d1856179ee0a"
+    },
+    "FSMASH_LOW": {
+      "action": "KAMEK_FSMASH_LOW",
+      "loop": false,
+      "duration": 48,
+      "hidden_prefix": false,
+      "sha256": "9f7fcfb3bbf3c3e633a74b2ee2a4b25caba1343aca9432ce4d032ea520031036"
+    },
+    "FSMASH_MID_HIGH": {
+      "action": "KAMEK_FSMASH_MID_HIGH",
+      "loop": false,
+      "duration": 48,
+      "hidden_prefix": false,
+      "sha256": "c50752983d8332e34593778e52d66e59e2307c83bb52c61b877763a5afc2cc1f"
+    },
+    "FSMASH_MID_LOW": {
+      "action": "KAMEK_FSMASH_MID_LOW",
+      "loop": false,
+      "duration": 48,
+      "hidden_prefix": false,
+      "sha256": "a6429d6bf4810326c65f1a36acb4ee05d9cb3e3212c0d98eb0020c390a2a0707"
+    },
+    "FTILT": {
+      "action": "KAMEK_FTILT",
+      "loop": false,
+      "duration": 34,
+      "hidden_prefix": false,
+      "sha256": "f5400ef810ee97a7f4f1f24e09a99376a0edc46a3407eb7cc9a7024f60f2ced5"
+    },
+    "FTILT_HIGH": {
+      "action": "KAMEK_FTILT_HIGH",
+      "loop": false,
+      "duration": 34,
+      "hidden_prefix": false,
+      "sha256": "7229cca0d6618c9edbcbaf74673c191d8e30a4796ccc23696bc680c18a94cb82"
+    },
+    "FTILT_LOW": {
+      "action": "KAMEK_FTILT_LOW",
+      "loop": false,
+      "duration": 34,
+      "hidden_prefix": false,
+      "sha256": "6b77d97fe8f0c81419a6a0c4add66a60ae2f71d09f8af739682e4880903e9d87"
+    },
+    "FTILT_MID_HIGH": {
+      "action": "KAMEK_FTILT_MID_HIGH",
+      "loop": false,
+      "duration": 34,
+      "hidden_prefix": false,
+      "sha256": "0bf9d0719819fa358fedf8a4f50a18daef2681c911b18c766316834a3728eb21"
+    },
+    "FTILT_MID_LOW": {
+      "action": "KAMEK_FTILT_MID_LOW",
+      "loop": false,
+      "duration": 34,
+      "hidden_prefix": false,
+      "sha256": "0e54393cc2bdcc45e2ec5c8117addd8ba9d46611827d68644d346f2218591532"
+    },
+    "GRAB": {
+      "action": "KAMEK_GRAB",
+      "loop": false,
+      "duration": 26,
+      "hidden_prefix": false,
+      "sha256": "6fd3fabe5fbf07587644afbb300e28f5949ef8daa705fae12f24878523427d96"
+    },
+    "GRAB_PULL": {
+      "action": "KAMEK_GRAB_PULL",
+      "loop": false,
+      "duration": 18,
+      "hidden_prefix": false,
+      "sha256": "b07bce617b7c444c6ecaadbf82c65fdd90b86cda3f6ae6361abcb374c02ce57d"
+    },
+    "IDLE": {
+      "action": "KAMEK_IDLE",
+      "loop": true,
+      "duration": 144,
+      "hidden_prefix": false,
+      "sha256": "e602bc4452fc6926eaf9cc57c5f9015bb612bf94c99ac1db9a2e5131ea038624"
+    },
+    "JAB_1": {
+      "action": "KAMEK_JAB_1",
+      "loop": false,
+      "duration": 24,
+      "hidden_prefix": false,
+      "sha256": "8cbdc5d3746402368ceda3cabffcc2ffb054304f0775efe317a8c62455dd34a0"
+    },
+    "JAB_2": {
+      "action": "KAMEK_JAB_2",
+      "loop": false,
+      "duration": 32,
+      "hidden_prefix": false,
+      "sha256": "875e5f110520edc4c71775e09efe442b11854d422d678feee6bab4cfb2e26c0a"
+    },
+    "JUMP_B": {
+      "action": "KAMEK_JUMP_B",
+      "loop": false,
+      "duration": 40,
+      "hidden_prefix": true,
+      "sha256": "720731eff97b55c76bea895cff2d3bf1d3182ef0422352c8f7dab8f1f23d614d"
+    },
+    "JUMP_F": {
+      "action": "KAMEK_JUMP_F",
+      "loop": false,
+      "duration": 35,
+      "hidden_prefix": false,
+      "sha256": "0ade38f899afbd0a5ca488f5829a8e38d1833f078e7ab556fe10d00483d06b45"
+    },
+    "JUMP_SQUAT": {
+      "action": "KAMEK_JUMP_SQUAT",
+      "loop": false,
+      "duration": 11,
+      "hidden_prefix": false,
+      "sha256": "3c6709dfad9886907a67bba7fabf7b25d2b1bf31106eaab7a258bb403d4f4ddd"
+    },
+    "LANDING_BAIR": {
+      "action": "KAMEK_LANDING_BAIR",
+      "loop": false,
+      "duration": 16,
+      "hidden_prefix": false,
+      "sha256": "546ea616928bec6d10d6d3803f0db216e4d57323fc35a58071eea4e321b9a341"
+    },
+    "LANDING_DAIR": {
+      "action": "KAMEK_LANDING_DAIR",
+      "loop": false,
+      "duration": 20,
+      "hidden_prefix": false,
+      "sha256": "26440594398f65e5629fdd4e8607ed5cb9a1f8fb2a04f10a63499279ede98cac"
+    },
+    "LANDING_FAIR": {
+      "action": "KAMEK_LANDING_FAIR",
+      "loop": false,
+      "duration": 16,
+      "hidden_prefix": false,
+      "sha256": "818aa77accdde77fdb0596a27fcd61eaee24da581a1f697f5f3ae34cc20dcc10"
+    },
+    "LANDING_HEAVY": {
+      "action": "KAMEK_LANDING_HEAVY",
+      "loop": false,
+      "duration": 11,
+      "hidden_prefix": false,
+      "sha256": "f7f7dc362cb5c592c0ec26dd289324a41783e66719568262f5454f17c2df979f"
+    },
+    "LANDING_LIGHT": {
+      "action": "KAMEK_LANDING_LIGHT",
+      "loop": false,
+      "duration": 11,
+      "hidden_prefix": false,
+      "sha256": "e58edae0a167880d094180f41c4c2ca2b50cc1a38bb4329c83415f703ea17eb3"
+    },
+    "LANDING_NAIR": {
+      "action": "KAMEK_LANDING_NAIR",
+      "loop": false,
+      "duration": 12,
+      "hidden_prefix": false,
+      "sha256": "31cf2bd9c730bd4c03743350d8693fb29502d0ba5b7f65f4125148d759c8196a"
+    },
+    "LANDING_SPECIAL": {
+      "action": "KAMEK_LANDING_SPECIAL",
+      "loop": false,
+      "duration": 22,
+      "hidden_prefix": false,
+      "sha256": "cb8ce7711a353ff7d886dc64004a024ac149a4a0d08bf71d2fd1780a46e895be"
+    },
+    "LANDING_UAIR": {
+      "action": "KAMEK_LANDING_UAIR",
+      "loop": false,
+      "duration": 12,
+      "hidden_prefix": false,
+      "sha256": "cfaa3b815a8a8398724158855ac0304e21690769d6143972b2f2d6e14ce36025"
+    },
+    "MENU_LOSE": {
+      "action": "KAMEK_MENU_LOSE",
+      "loop": true,
+      "duration": 36,
+      "hidden_prefix": false,
+      "sha256": "1a882acda369b92e42f1997e22ebc80d03141ab5d891f1b70addaad87f7ddad7"
+    },
+    "MENU_SELECTED": {
+      "action": "KAMEK_MENU_SELECTED",
+      "loop": false,
+      "duration": 120,
+      "hidden_prefix": false,
+      "sha256": "0f4d08bebe3e7d6c277ec618f852ceb1b416e220c83cc81b35a986aded658fca"
+    },
+    "MENU_VICTORY_1": {
+      "action": "KAMEK_MENU_VICTORY_1",
+      "loop": false,
+      "duration": 120,
+      "hidden_prefix": false,
+      "sha256": "cb869b4e83508f94ef3728cde21360453f437bdf46d867080403faa56c49c0f4"
+    },
+    "MENU_VICTORY_2": {
+      "action": "KAMEK_MENU_VICTORY_2",
+      "loop": false,
+      "duration": 120,
+      "hidden_prefix": false,
+      "sha256": "a387ecf617b6e1fec62a86f412f756fb293a473a1208ff6e8b4a65884eec5d99"
+    },
+    "NAIR": {
+      "action": "KAMEK_NAIR",
+      "loop": false,
+      "duration": 40,
+      "hidden_prefix": false,
+      "sha256": "886bca3fd93ede2ea84b8b339779272397d2b7af420788ae5d3c5a0cfc048979"
+    },
+    "RUN": {
+      "action": "KAMEK_RUN",
+      "loop": true,
+      "duration": 20,
+      "hidden_prefix": false,
+      "sha256": "9d2b9f784de71f673f20cbd9a8cb18830cb6c381f83ae679577e679c2b5b8ba2"
+    },
+    "RUN_BRAKE": {
+      "action": "KAMEK_RUN_BRAKE",
+      "loop": false,
+      "duration": 30,
+      "hidden_prefix": false,
+      "sha256": "ba261983924738400483061d08bb176a9589954f9769899bc73bdf4266cbce80"
+    },
+    "RUN_TURN": {
+      "action": "KAMEK_RUN_TURN",
+      "loop": false,
+      "duration": 28,
+      "hidden_prefix": true,
+      "sha256": "efbdfca5f441884e9372828324374584f7fd3522e0517feebdcedbb2ce8a8043"
+    },
+    "TAUNT": {
+      "action": "KAMEK_TAUNT",
+      "loop": false,
+      "duration": 60,
+      "hidden_prefix": false,
+      "sha256": "07c29a10115ba47586369380e205f2c09071dbe40fd404e3924b9b11764ca8fd"
+    },
+    "THROW_B": {
+      "action": "KAMEK_THROW_B",
+      "loop": false,
+      "duration": 48,
+      "hidden_prefix": false,
+      "sha256": "e91d810aa6fbee14541900b329751ac53c9b693c3c645772cc86a17427901150"
+    },
+    "THROW_F": {
+      "action": "KAMEK_THROW_F",
+      "loop": false,
+      "duration": 44,
+      "hidden_prefix": false,
+      "sha256": "e4346d71a8e35af91e99c00f7ba6f11602395486a2609ce4936d0b5559c961ad"
+    },
+    "TURN": {
+      "action": "KAMEK_TURN",
+      "loop": false,
+      "duration": 12,
+      "hidden_prefix": false,
+      "sha256": "487236721ea0db726f98b96a3458ccb134bbacadb38ecd0a833be9dc34e1462b"
+    },
+    "UAIR": {
+      "action": "KAMEK_UAIR",
+      "loop": false,
+      "duration": 38,
+      "hidden_prefix": false,
+      "sha256": "ccb3e1d263379f4bb70e951841a9b08e1963ae4b0a68545efd0c5e9715102914"
+    },
+    "USMASH": {
+      "action": "KAMEK_USMASH",
+      "loop": false,
+      "duration": 44,
+      "hidden_prefix": false,
+      "sha256": "7be33fcc1dad3fd0e45129cb2e60e49ccf7144a4a94a469aed36742111333ec4"
+    },
+    "USP_AIR": {
+      "action": "KAMEK_USP_AIR",
+      "loop": false,
+      "duration": 40,
+      "hidden_prefix": false,
+      "sha256": "640bfb11fc47d993c92db312d921e6714818c4e20a690ccbd94e3958a4924241"
+    },
+    "USP_GROUND": {
+      "action": "KAMEK_USP_GROUND",
+      "loop": false,
+      "duration": 40,
+      "hidden_prefix": false,
+      "sha256": "640bfb11fc47d993c92db312d921e6714818c4e20a690ccbd94e3958a4924241"
+    },
+    "UTILT": {
+      "action": "KAMEK_UTILT",
+      "loop": false,
+      "duration": 36,
+      "hidden_prefix": false,
+      "sha256": "d4e353621b0d7ec60a092ea0ad68e2f0776e911b45d21421fcfdb239062779df"
+    },
+    "WALK_FAST": {
+      "action": "KAMEK_WALK_FAST",
+      "loop": true,
+      "duration": 64,
+      "hidden_prefix": false,
+      "sha256": "38511a07f4de9819bdbaa928109ba70d51db0d0a0afa4deda0a69c4da2148cd1"
+    },
+    "WALK_MEDIUM": {
+      "action": "KAMEK_WALK_MEDIUM",
+      "loop": true,
+      "duration": 95,
+      "hidden_prefix": false,
+      "sha256": "0cc43d36016004904fe766eef926739be89a3165ad0ef537ac2cada7beb24f8e"
+    },
+    "WALK_SLOW": {
+      "action": "KAMEK_WALK_SLOW",
+      "loop": true,
+      "duration": 85,
+      "hidden_prefix": false,
+      "sha256": "f786674c97f899582ceec224eff709c78a5e7563d5b288c0255897405560b9d1"
+    }
+  },
+  "hold": "KAMEK_HOLD"
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kamek · VERSION motion study</title>
+<style>
+*{box-sizing:border-box}body{background:#101622;color:#f4f6fe;max-width:910px;margin:auto;padding:22px 3vw;font:15px/1.45 system-ui}
+header,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin:3px 0 16px}h1{font-size:30px;margin:0;letter-spacing:-1px}small{color:#98b5cb;font-size:13px}
+select,button{font:600 15px system-ui;color:#fff;border:1px solid #48627c;background:#203148;border-radius:8px;padding:9px 12px;cursor:pointer}
+button{background:#83e6ff;color:#112030;border:0;min-width:84px}canvas{width:100%;aspect-ratio:840/432;display:block;border-radius:12px 12px 0 0;background:#151e2b}
+.bar{background:#1c293e;padding:14px 18px;border-radius:0 0 12px 12px;margin-bottom:16px}
+label{display:flex;gap:10px;align-items:center}input{accent-color:#74ddff;min-width:80px}#time{flex:1}output{font-variant-numeric:tabular-nums;min-width:86px}b{color:#ffd15f}
+section{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}p{margin:18px 0 8px}
+</style>
+<header><div><h1>Kamek <span style="color:#ff5680">△</span><span style="color:#ffe340">□</span><span style="color:#34e6ff">○</span></h1>
+<small>VERSION &nbsp; / &nbsp; Offline motion study</small></div><select id="move" aria-label="Action"></select></header>
+<canvas id="view" width="840" height="432"></canvas>
+<div class="bar"><button id="play">Pause</button><input id="time" aria-label="Frame" type="range" min="0" value="0">
+<output id="tick"></output><select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option></select></div>
+<section><label>Angle <input type="range" min="-180" max="180" value="-90" id="angle"></label>
+<label id="aimwrap">Shot <select id="aim"><option value="80">High</option><option selected value="0">Level</option><option value="-80">Low</option></select></label>
+<label>Scale <select id="zoom"><option value=".15">Match</option><option selected value=".405">Close</option><option value=".26">Wide</option></select></label></section>
+<p id="note"></p><small>Model and animation decoded from the fighter files. Motion plays in place. The spell path is projected from the wand at the side view. Stage movement, collisions, other effects and opponents are omitted.</small>
+<script>
+/*STUDY*/
+const cfg=/*DATA*/, draw=study(cfg), $=id=>document.getElementById(id);
+const ctx=$('view').getContext('2d'), im=ctx.createImageData(cfg.width,cfg.height);
+const menu=$('move'), time=$('time'), angle=$('angle'), zoom=$('zoom'), aim=$('aim');
+const captions={GLYPH_GROUND:'Neutral B · ground',GLYPH_AIR:'Neutral B · air',USP_AIR:'Up B · air',USP_GROUND:'Up B · ground',HEX_AIR:'Down B · air',HEX_GROUND:'Down B · ground',MENU_VICTORY_1:'Victory · court bow',MENU_VICTORY_2:'Victory · levitation',MENU_LOSE:'Defeat',MENU_SELECTED:'Character select'};
+for(const [label,names] of Object.entries(cfg.groups)){
+  const group=document.createElement('optgroup');group.label=label;menu.append(group);
+  for(const id of names)group.append(new Option(captions[id]||id.replaceAll('_',' '),id));
+}
+let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches, t=0,prev=0,shown=-1;
+function render(){
+  const id=menu.value, k=Math.floor(t), muzzle=cfg.origins[id],side=muzzle&&+angle.value===-90;
+  cfg.center=side?220:420;cfg.scale=+zoom.value;
+  draw(0,id,k,+angle.value,im.data);
+  for(let i=3;i<im.data.length;i+=4)im.data[i]=255;
+  ctx.putImageData(im,0,0);
+  if(side&&k>=14){
+    const age=k-14,sc=cfg.scale;
+    ctx.save();
+    ctx.translate(cfg.center+sc*(muzzle[2]+54*age),cfg.ground-sc*(muzzle[1]+.375*aim.value*age));
+    ctx.scale(sc,-sc);ctx.rotate(-Math.PI*age/22.5);
+    for(const tri of cfg.spell){
+      ctx.beginPath();for(const [v] of tri)ctx.lineTo(v[0],v[1]);ctx.closePath();
+      ctx.fillStyle='rgb('+tri[0][1].slice(0,3).join(',')+')';ctx.fill();
+    }
+    ctx.restore();
+  }
+  $('tick').value=k+' / '+time.max;time.value=k;shown=k;
+}
+function select(){
+  const id=menu.value;
+  time.max=cfg.actors[0].clips[id].n-1;t=0;
+  angle.value=id.startsWith('MENU_')?-20:-90;
+  const shot=!!cfg.origins[id];
+  $('aimwrap').style.display=shot?'flex':'none';
+  const key=/^F(TILT|SMASH)/.test(id)?id.split('_')[0]:id, hit=cfg.timing[key];
+  $('note').innerHTML=shot?'<b>Neutral B</b> &nbsp; Start centered. Tilt up or down during the windup. The wand releases on frame 14.':id.startsWith('USP_')?'<b>Up B</b> &nbsp; Tilt left or right to set the direction of the vault.':id.startsWith('HEX_')?'<b>Down B</b> &nbsp; A close burst on either side of Kamek.':hit?'<b>Active</b> &nbsp; Frames '+hit[0]+'–'+(hit[1]-1)+(id==='DSMASH'?' and 31–36':'')+' · '+hit[2]+'% at the sweet spot.':'Use the slider to inspect a pose or rotate the view to follow the wand.';
+  render();
+}
+function toggle(on){playing=on;$('play').textContent=playing?'Pause':'Play'}
+function animate(now){
+  if(prev&&playing){t=(t+Math.min(80,now-prev)*.06*$('speed').value)%(+time.max+1);if(Math.floor(t)!==shown)render()}
+  prev=now;requestAnimationFrame(animate);
+}
+$('play').onclick=()=>toggle(!playing);menu.onchange=select;
+time.oninput=()=>{toggle(false);t=+time.value;render()};
+aim.onchange=()=>{angle.value=-90;t=playing?0:20;render()};
+angle.oninput=zoom.onchange=render;toggle(playing);select();requestAnimationFrame(animate);
+</script></html>

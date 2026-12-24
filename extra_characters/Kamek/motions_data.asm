@@ -1,0 +1,11 @@
+Character.edit_action_parameters(KAMEK,0x0B,File.KAMEK_ANIM_WALK_SLOW,-1,0x00000001)
+Character.edit_action_parameters(KAMEK,0x0C,File.KAMEK_ANIM_WALK_MEDIUM,-1,0x00000001)
+Character.edit_action_parameters(KAMEK,0x0D,File.KAMEK_ANIM_WALK_FAST,-1,0x00000001)
+Character.edit_action_parameters(KAMEK,0x0F,File.KAMEK_ANIM_DASH,-1,0x00000001)
+Character.edit_action_parameters(KAMEK,0x10,File.KAMEK_ANIM_RUN,-1,0x00000001)
+Character.edit_action_parameters(KAMEK,0x11,File.KAMEK_ANIM_RUN_BRAKE,-1,0x00000001)
+Character.edit_action_parameters(KAMEK,0x12,File.KAMEK_ANIM_TURN,-1,0x00000001)
+
+Character.edit_action_parameters(KAMEK,0x1C,File.KAMEK_ANIM_CROUCH,-1,0x00000001)
+Character.edit_action_parameters(KAMEK,0x1D,File.KAMEK_ANIM_CROUCH_IDLE,-1,0x00000001)
+Character.edit_action_parameters(KAMEK,0x1E,File.KAMEK_ANIM_CROUCH_END,-1,0x00000001)

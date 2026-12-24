@@ -12,6 +12,12 @@ The [verified copy](../artifacts/throw-r44/candidate/qualification.json) passed 
 
 **Boris’s selection twist and December 11 throw crash remain open.** He passed the new check in all three builds. The original crash followed a grab and throw. Its build, platform and direction are unknown.
 
+## Kamek · separate 32 KB SRAM save
+
+[Play Kamek K6](../artifacts/kamek/K6/KAMEK-K6-SRAM32.z64) · [Move viewer](../artifacts/kamek/K6/index.html) · [Controls and checks](../docs/kamek.md)
+
+**Kamek 0x4D** is the only extra fighter in this build. Press B with the stick centered, then tilt up or down before the wand releases. Try a low shot from a jump, a sideways Up B back to stage and a close Down B. Live play is open.
+
 ## Optional throw tests · separate 32 KB SRAM saves
 
 These three builds passed the new check offline. Start fresh, throw backward, grab again and throw forward. Check that both players regain control.
