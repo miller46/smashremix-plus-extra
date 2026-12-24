@@ -1,0 +1,188 @@
+"""Giant Dragonite. A relaxed swimmer until the moment a hit commits."""
+from body import *
+D=pi/180
+def ease(a,b,t):
+    x=max(0,min(1,(t-a)/(b-a)))
+    return x*x*(3-2*x)
+def pose(s,t,n):
+    u=t/n;q=2*pi*u
+    def f(a,b,c,d):return ease(a,b,t)*(1-ease(c,d,t))
+    def arc(a,b):return sin(pi*max(0,min(1,(t-a)/(b-a))))
+    # Forward pitch, weight transfer, secondary head and tail motion.
+    lean=5.;yaw=-7.;roll=0;lift=reach=0
+    nod=1.;look=0;tilt=0
+    wing=13.;fan=28.;tail=4.;sweep=2.
+    arms=[[50.,53.],[55.,43.]]
+    step=26.;stride=0.;tuck=0.;hop=0.;toe=0.;spring=0
+    airborne=s.startswith(('AIR_JUMP','FALL','USP_')) or s.endswith('_AIR') or s in ('JUMP_F','JUMP_B','NAIR','FAIR','BAIR','UAIR','DAIR')
+    if s=='IDLE':
+        sniff=f(39,60,82,116)
+        lift=11*sin(2*q);lean+=2*sin(2*q-.55)-6*sniff
+        wing+=10*sin(2*q-.9)+13*sniff;fan+=8*sin(q)
+        tail+=7*sin(q-.3);sweep+=8*sin(q)
+        nod+=5*sin(2*q-1.5)-18*sniff+7*arc(67,82)
+        look-=25*sniff;tilt+=11*sniff
+        arms[0][0]-=10*sniff+3*sin(2*q)
+    if s.startswith('WALK') or s in ('DASH','RUN','RUN_TURN','RUN_BRAKE','TURN'):
+        fast=not s.startswith('WALK')
+        k=q*(2 if not fast else 1);stride=sin(k)
+        strength={'WALK_SLOW':.48,'WALK_MEDIUM':.68,'WALK_FAST':.88,'TURN':.26}.get(s,1)
+        stop=s in ('RUN_TURN','RUN_BRAKE')
+        if stop:strength*=1-ease(1,16,t)
+        stride*=strength
+        lift=(15 if fast else 10)*strength*(1-cos(2*k))
+        lean+=strength*(24 if fast else 9)
+        if stop:
+            lean-=16*arc(0,19);lift-=40*arc(0,20);look-=33*arc(1,21)
+        wing+=strength*(24+29*sin(k-.4));fan+=32*strength
+        yaw+=9*stride;roll+=4*stride;tail+=strength*(13-6*cos(k-.5))
+        sweep+=11*stride;nod+=5*cos(2*k-1)
+        for i,h in enumerate([1,-1]):
+            arms[i]=[45-18*strength,45-54*h*stride-24*strength]
+        step=19+99*stride;toe=18*stride
+    if s.startswith('CROUCH') or s=='JUMP_SQUAT':
+        crouch={'CROUCH_IDLE':1,'CROUCH_END':1-ease(0,n,t)}.get(s,ease(0,n,t))
+        lift-=crouch*(131+4*sin(q));lean+=32*crouch;nod-=12*crouch
+        tail+=crouch*21;wing+=crouch*24;fan-=14*crouch
+        if s=='JUMP_SQUAT':wing+=36*crouch
+    if airborne:
+        tuck=1;toe=20;tail=18+7*sin(q);wing=15+14*sin(q);fan=55
+        arms=[[27,28],[23,15]];lean=13;nod=4
+    if s.startswith(('JUMP_','AIR_JUMP')):
+        flap=s.startswith('AIR_');thrust=f(1,8,10,23);back=s.endswith('_B')
+        wing=65-106*thrust+12*sin(q);fan=36+35*thrust
+        lean+=(-27 if back else 14)*thrust;nod-=12*thrust
+        tail-=17*arc(0,17);sweep+=14*sin(q);tuck=1.25*arc(0,24)+.45
+        arms=[[32+26*thrust,21],[24+26*thrust,6]]
+        if not flap:wing-=15*arc(12,n)
+    if s.startswith('FALL'):
+        tired=s=='FALL_SPECIAL'
+        lean+=17 if tired else 0;nod+=21 if tired else 7
+        fan+=10;wing=19+(9 if tired else 21)*sin(q)
+        tail+=12;tilt+=5*cos(q);tuck=.28+.19*sin(q)
+        arms=[[65,32],[66,28]] if tired else [[-9+9*sin(q),17],[4-9*sin(q),28]]
+    if s.startswith('LANDING'):
+        heavy=s in ('LANDING_SPECIAL','LANDING_HEAVY','LANDING_DAIR')
+        c=f(-3,3,4,n);lift-=c*(113 if heavy else 72)
+        lean+=c*(24 if heavy else 14);tail+=26*c
+        nod+=15*arc(1,n);wing+=28*arc(2,n);fan+=29*c
+        arms=[[50-30*c,45],[52-30*c,39]]
+        yaw+=dict(LANDING_BAIR=-37,LANDING_FAIR=22,LANDING_UAIR=-12).get(s,0)*c
+    if s.startswith(('BEAM','RAGE')):
+        big=s.startswith('BEAM');a=27 if big else 14
+        gather=f(0,a-6,a-5,a);breath=f(a-5,a,a+(13 if big else 3),n-9)
+        kick=arc(a,a+14);lean=5-20*gather+39*breath-6*kick
+        yaw=-6*(1-breath);nod=-14*gather+3*breath
+        lift-=gather*38+breath*80;reach+=102*breath-47*kick
+        wing=9+56*gather-25*breath+25*kick;fan=22+48*breath
+        tail=7+23*breath-5*gather
+        arms=[[43-26*gather,49-61*breath],[44-25*gather,47-68*breath]]
+    if s.startswith('USP'):
+        load=f(-1,4,5,10);rise=f(5,10,15,22);dive=f(16,23,38,44)
+        lift=-108*load+25*rise;lean=5+21*load-29*rise-40*dive
+        wing=15+54*load-54*rise+26*dive;fan+=17*dive
+        nod=-26*rise+77*dive;tail=18-8*rise+37*dive
+        tuck=1.75*dive+.6*rise;toe=22-52*dive
+        arms=[[38-96*rise-49*dive,21+19*dive]]*2
+    if s.startswith(('JAB','FTILT','FSMASH')) or s in ('GRAB','GRAB_PULL','HOLD','THROW_B','THROW_F'):
+        grab=s in ('GRAB','GRAB_PULL','HOLD','THROW_B','THROW_F')
+        smash=s.startswith('FSMASH')
+        lead=0 if s in ('JAB_1','GRAB','GRAB_PULL','HOLD','THROW_F','THROW_B') or s.startswith('FTILT') else 1
+        a=17 if smash else 10 if grab else 5 if s=='JAB_1' else 9
+        load=f(0,a-4,a-3,a);strike=f(a-4,a,a+(7 if smash else 4),max(n-4,a+8))
+        if grab and s!='GRAB':load=0;strike=1
+        up=1 if s.endswith('HIGH') else -1 if s.endswith('LOW') else 0
+        if 'MID' in s:up*=.5
+        lean+=(29 if smash else 23)*strike-13*load
+        yaw+=(1 if lead==0 else -1)*(31*load-29*strike)
+        if grab:yaw=0
+        lift-=strike*(104-56*up);reach+=(138 if smash else 66)*strike
+        wing+=32*load-10*strike;tail+=21*strike
+        arms[lead]=[48-(30+31*up)*strike,46-55*load+40*strike]
+        if grab:
+            arms=[[18,82],[17,71]]
+            if s=='GRAB_PULL':lean-=10*ease(0,n,t)
+            if s=='HOLD':lean=18+2*sin(q);nod=18+5*sin(q);lift=-63;reach=58
+            if s.startswith('THROW'):
+                back=s=='THROW_B';cast=f(9,21 if back else 19,23,n-4)
+                lean+=9*arc(0,14)+(-61 if back else 17)*cast
+                yaw-=57*cast if back else 0;wing+=46*cast;tail+=7*cast
+                arms=[[18-(106 if back else 53)*cast,82]]*2
+                lift+=80*cast
+                release=ease(24,n,t);lean+=(5-lean)*release;reach*=1-release;lift*=1-release
+        nod+=13*strike
+    if s in ('UTILT','USMASH','UAIR'):
+        a={'UTILT':9,'USMASH':13,'UAIR':7}[s];load=f(-1,a-4,a-3,a);hit=f(a-4,a,a+6,n-6)
+        lean+=23*load-16*hit;lift+=83*hit-78*load
+        nod-=48*hit;wing+=47*load-36*hit;tail+=19*load
+        arms=[[42-108*hit,49],[45-106*hit,41]]
+    if s in ('DTILT','DSMASH','DASH_ATTACK'):
+        dash=s=='DASH_ATTACK';spin=s=='DSMASH'
+        a=15 if spin else 8;hit=f(0,a,a+8,n-3)
+        if spin:hit=f(0,13,37,52)
+        lean+=hit*(53 if dash else 43);lift-=126*hit;reach+=105*hit
+        wing+=30*hit;tail+=38*hit;nod-=18*hit
+        arms=[[49-18*hit,51+35*hit],[44-11*hit,45+29*hit]]
+        if spin:
+            yaw+=360*ease(13,46,t);sweep+=39*hit
+            tail-=17*hit
+    if s in ('NAIR','FAIR','BAIR','DAIR'):
+        h=f(1,9,20,n-7);wing+=45*arc(1,13)-30*h
+        if s=='FAIR':lean+=49*h;arms=[[-31,83],[12,54]];nod-=15*h;reach+=58*h
+        if s=='BAIR':look-=72*h;sweep+=40*h;tail-=27*h;lean+=29*h;reach-=70*h
+        if s=='NAIR':lean-=29*h;tuck+=.68*h;arms=[[-23,23],[-16,32]];yaw+=23*sin(q)
+        if s=='DAIR':lean-=21*h;nod+=47*h;tuck=2.1*arc(0,11)-1.5*f(8,13,26,37)
+        tail+=17*h if s!='BAIR' else 0
+    if s.startswith('MENU') or s in ('TAUNT','ENTRANCE_ARRIVE','ENTRANCE_SETTLE'):
+        joy=s in ('TAUNT','MENU_SELECTED','MENU_VICTORY_1')
+        if joy:
+            # Friendly two-paw wave, then delighted full-body bounce.
+            c=f(0,n*.2,n*.66,n*.94)
+            lean-=12*c;look+=12*c;roll+=9*c;tilt-=14*c
+            wing+=25*c*sin(3*q);fan+=29*c;tail+=16*c
+            arms[0]=[50-c*(114+23*sin(4*q)),43-28*c]
+            arms[1]=[51-55*c,49+18*c]
+            hop=66*c*abs(sin(2*q));lift+=hop
+        elif s=='MENU_LOSE':
+            lean+=18;nod+=23+6*sin(q);tail+=13;wing-=19
+            arms=[[20,68+14*sin(2*q)]]*2;lift-=51
+        elif s=='MENU_VICTORY_2':
+            yaw+=360*ease(7,86,t);hop=165*arc(7,86);lift+=hop-77*arc(86,106)
+            nod-=25*arc(7,81);wing+=53*sin(q*4);arms=[[-12,13]]*2
+        elif s=='ENTRANCE_ARRIVE':
+            wing=14+49*sin(q*3);lean+=19*arc(0,n);fan+=34;tail+=22
+            arms=[[9,26],[18,23]]
+        else:
+            bend=arc(0,n);lift-=86*bend;nod+=19*bend;wing+=39*bend;tail+=20*bend
+    p=xyz.copy();rot=[np.eye(3) for _ in range(26)]
+    def child(j,m):
+        a=parent[j];rot[j]=m;p[j]=p[a]+rot[a]@(xyz[j]-xyz[a])
+    p[1]+=[0,lift,reach]
+    chest=ry(yaw*D)@rx(lean*D)@rz(roll*D)
+    child(2,chest);child(7,chest)
+    child(8,ry((look+.6*yaw)*D)@rx(nod*D)@rz(tilt*D))
+    for i,(j,sign) in enumerate([(3,1),(9,-1)]):
+        child(j,chest@ry(-sign*fan*D)@rx(wing*D))
+        drop,forward=arms[i]
+        arm=ry(-sign*forward*D)@rz(-sign*drop*D)
+        child(j+1,arm);p[j+1]=p[2]+chest@(xyz[j+1]-xyz[2])
+        child(j+2,arm);child(j+3,arm)
+    child(13,rot[12])
+    child(14,np.eye(3))
+    if s.startswith('BEAM'):
+        scale=.001+.998*f(25,27,40,43)
+        rot[14]=np.eye(3)*scale
+        p[14]=p[8]+rot[8]@(tip-xyz[8])
+    child(15,ry(sweep*D)@rx(tail*D))
+    p[15]=p[2]+chest@(xyz[15]-xyz[2])
+    for j,h in [(16,1),(21,-1)]:
+        a=rx((-step*.19*h-9*tuck)*D)
+        child(j,a);p[j]=p[1]+xyz[j]-xyz[1]
+        child(j+1,a)
+        if j==21:p[20]=p[21]
+        foot=rx((toe*h if not airborne else toe)*D)
+        child(j+2,foot);child(j+3,foot)
+        pos=xyz[j+3]+[0,hop+max(0,h*stride)*82,h*step]
+        if airborne:pos+=np.array([0,86*tuck-35,-72*tuck])
+        p[j+2]=p[j+3]=pos
+    return np.concatenate([np.stack(rot)@R,p[:,:,None]],axis=2)

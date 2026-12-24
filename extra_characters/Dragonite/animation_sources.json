@@ -1,0 +1,476 @@
+{
+  "scene": "dragonite.blend",
+  "rig": "HumanoidRig",
+  "bindings": {
+    "AIR_JUMP_B": {
+      "action": "DRAGONITE_AIR_JUMP_B",
+      "loop": false,
+      "duration": 35,
+      "hidden_prefix": true,
+      "sha256": "0c6f7432a193aa96575199296a881d9629e141eaaed82940fbf573cc9efd57b7"
+    },
+    "AIR_JUMP_F": {
+      "action": "DRAGONITE_AIR_JUMP_F",
+      "loop": false,
+      "duration": 50,
+      "hidden_prefix": false,
+      "sha256": "3c7ef2c78c9e5d66e509ccfaa5100c2ea034ceb5da96a19f782a98c3bd0fc7d7"
+    },
+    "BAIR": {
+      "action": "DRAGONITE_BAIR",
+      "loop": false,
+      "duration": 44,
+      "hidden_prefix": false,
+      "sha256": "383a1296d0dd1e71859ea366aac9cffd5d673d8f1af4dcfeee0ee7b1351a7ed8"
+    },
+    "RAGE_AIR": {
+      "action": "DRAGONITE_RAGE_AIR",
+      "loop": false,
+      "duration": 46,
+      "hidden_prefix": false,
+      "sha256": "c55ca80865b6719f20e95135aea8b038a67da0c43e7f94685b885a0b105d92ef"
+    },
+    "RAGE_GROUND": {
+      "action": "DRAGONITE_RAGE_GROUND",
+      "loop": false,
+      "duration": 46,
+      "hidden_prefix": false,
+      "sha256": "075f4c18dd120c58e7949d477661526d617b56b41e0aacb90c94e1fe776e20c8"
+    },
+    "CROUCH": {
+      "action": "DRAGONITE_CROUCH",
+      "loop": false,
+      "duration": 8,
+      "hidden_prefix": false,
+      "sha256": "3ef1bdfd170b5af8ce844077179eafdc3f0062fc140739e60a3f2d4ea53e20fd"
+    },
+    "CROUCH_END": {
+      "action": "DRAGONITE_CROUCH_END",
+      "loop": false,
+      "duration": 10,
+      "hidden_prefix": false,
+      "sha256": "2a543f32dd6d99ad09c4f381f5222d1676f69b307d332fa88320a6407777dd3c"
+    },
+    "CROUCH_IDLE": {
+      "action": "DRAGONITE_CROUCH_IDLE",
+      "loop": true,
+      "duration": 80,
+      "hidden_prefix": false,
+      "sha256": "c0f490abfab9cc7f8d48d0d6ec1037d20a478658ea130af4d884519b71b64df3"
+    },
+    "DAIR": {
+      "action": "DRAGONITE_DAIR",
+      "loop": false,
+      "duration": 48,
+      "hidden_prefix": false,
+      "sha256": "f39fe627c089d493021768403dacabf5379a74b4a6eb496d493d4ff5267d7f83"
+    },
+    "DASH": {
+      "action": "DRAGONITE_DASH",
+      "loop": false,
+      "duration": 29,
+      "hidden_prefix": false,
+      "sha256": "d664fac6f262802557ed05b28b7de58c6e31a73e45a63c8a1e2a4d97d4ae44e4"
+    },
+    "DASH_ATTACK": {
+      "action": "DRAGONITE_DASH_ATTACK",
+      "loop": false,
+      "duration": 40,
+      "hidden_prefix": true,
+      "sha256": "c8118c7a5f5dabc09643827516a8c08b8e1dea1f7f2c4d0ad6ac8478be087986"
+    },
+    "BEAM_AIR": {
+      "action": "DRAGONITE_BEAM_AIR",
+      "loop": false,
+      "duration": 66,
+      "hidden_prefix": false,
+      "sha256": "7216ca2fc262020760e4d418848de477cdea5fe49b3344ac518ceca1d872a92f"
+    },
+    "BEAM_GROUND": {
+      "action": "DRAGONITE_BEAM_GROUND",
+      "loop": false,
+      "duration": 66,
+      "hidden_prefix": false,
+      "sha256": "feb767ede8ddd1a8fd02e4cf8ba168b6baf0117addd370e53370d90ff6def92f"
+    },
+    "DSMASH": {
+      "action": "DRAGONITE_DSMASH",
+      "loop": false,
+      "duration": 54,
+      "hidden_prefix": false,
+      "sha256": "c71a8691ac388fd188a080c91295e3562e015f93a73f38f2e254330b36d5dd66"
+    },
+    "DTILT": {
+      "action": "DRAGONITE_DTILT",
+      "loop": false,
+      "duration": 32,
+      "hidden_prefix": false,
+      "sha256": "b1e45a670b2b87ebf99af6f4134d2b89655f33fe9790ca76dc41eb2566e24ee2"
+    },
+    "ENTRANCE_ARRIVE": {
+      "action": "DRAGONITE_ENTRANCE_ARRIVE",
+      "loop": false,
+      "duration": 90,
+      "hidden_prefix": true,
+      "sha256": "b4ff672417caba886449d1ab57d115b8425541fe615889f62c793d149a4bb69a"
+    },
+    "ENTRANCE_SETTLE": {
+      "action": "DRAGONITE_ENTRANCE_SETTLE",
+      "loop": false,
+      "duration": 30,
+      "hidden_prefix": true,
+      "sha256": "1b109cdb2fc7ff7024e928f5b406ee084d654ce6270a5e5cd884f8eb12496df2"
+    },
+    "FAIR": {
+      "action": "DRAGONITE_FAIR",
+      "loop": false,
+      "duration": 44,
+      "hidden_prefix": false,
+      "sha256": "11eb89a58bb50b5b7ec1d49c449123616afc31d294c594f8607456ff1081598e"
+    },
+    "FALL": {
+      "action": "DRAGONITE_FALL",
+      "loop": true,
+      "duration": 32,
+      "hidden_prefix": false,
+      "sha256": "b4818343e1676d478f5d60f9ce6a95128623412e59e1b3100443b8f261f8288f"
+    },
+    "FALL_AERIAL": {
+      "action": "DRAGONITE_FALL_AERIAL",
+      "loop": true,
+      "duration": 32,
+      "hidden_prefix": false,
+      "sha256": "b4818343e1676d478f5d60f9ce6a95128623412e59e1b3100443b8f261f8288f"
+    },
+    "FALL_SPECIAL": {
+      "action": "DRAGONITE_FALL_SPECIAL",
+      "loop": true,
+      "duration": 32,
+      "hidden_prefix": false,
+      "sha256": "c3cda85348ccf87b8db2d944af8acf3468da3b8e180e373817fd518e1a552dc7"
+    },
+    "FSMASH": {
+      "action": "DRAGONITE_FSMASH",
+      "loop": false,
+      "duration": 48,
+      "hidden_prefix": false,
+      "sha256": "9627a0800d50757fcc9aa8596e6acfd6211b28c1d54e35500ae90601413cdb3b"
+    },
+    "FSMASH_HIGH": {
+      "action": "DRAGONITE_FSMASH_HIGH",
+      "loop": false,
+      "duration": 48,
+      "hidden_prefix": false,
+      "sha256": "dca6149c4b1795ec90e5d2f2f992925613702348038fbaa3511bf16b2b59ea82"
+    },
+    "FSMASH_LOW": {
+      "action": "DRAGONITE_FSMASH_LOW",
+      "loop": false,
+      "duration": 48,
+      "hidden_prefix": false,
+      "sha256": "54b5a95c10bc4a3572b3c43e64714742d915f16d81241d5aabb614f793cbfc55"
+    },
+    "FSMASH_MID_HIGH": {
+      "action": "DRAGONITE_FSMASH_MID_HIGH",
+      "loop": false,
+      "duration": 48,
+      "hidden_prefix": false,
+      "sha256": "2bf5186e2b5f3ed8a9e3b90049670713ceb11d7b7ecbcb7b807cd7a363ad2130"
+    },
+    "FSMASH_MID_LOW": {
+      "action": "DRAGONITE_FSMASH_MID_LOW",
+      "loop": false,
+      "duration": 48,
+      "hidden_prefix": false,
+      "sha256": "0f654e9aae06599215a316841af8234624c72d8b45a60d8b0850dd9de27996ad"
+    },
+    "FTILT": {
+      "action": "DRAGONITE_FTILT",
+      "loop": false,
+      "duration": 34,
+      "hidden_prefix": false,
+      "sha256": "e89d2a7ba1d7d8d68a9b742b139ad057f1b3277bd6082edbaed2f5eca4569c93"
+    },
+    "FTILT_HIGH": {
+      "action": "DRAGONITE_FTILT_HIGH",
+      "loop": false,
+      "duration": 34,
+      "hidden_prefix": false,
+      "sha256": "c98f102e4263979e4fa6b52771ea1e2bbc331c35ceb7da242e4667978acd90ab"
+    },
+    "FTILT_LOW": {
+      "action": "DRAGONITE_FTILT_LOW",
+      "loop": false,
+      "duration": 34,
+      "hidden_prefix": false,
+      "sha256": "c3d8ae4c88b7dbc5a94601fb635d1a2c9203071c2b9e09535da27b60f131bc42"
+    },
+    "FTILT_MID_HIGH": {
+      "action": "DRAGONITE_FTILT_MID_HIGH",
+      "loop": false,
+      "duration": 34,
+      "hidden_prefix": false,
+      "sha256": "4dea4c8065ae5b2a813ceb967ec6a700350d2ecfc59baed4ce61d6dd2ab2692a"
+    },
+    "FTILT_MID_LOW": {
+      "action": "DRAGONITE_FTILT_MID_LOW",
+      "loop": false,
+      "duration": 34,
+      "hidden_prefix": false,
+      "sha256": "89e013855e5d774d9c069ed98ac7965816d53bf3b8e87febf863852b23d2c25d"
+    },
+    "GRAB": {
+      "action": "DRAGONITE_GRAB",
+      "loop": false,
+      "duration": 26,
+      "hidden_prefix": false,
+      "sha256": "59302bfd524ed110648b9bce9a460dedeb3ae34e744c5b269c48637b932e91e4"
+    },
+    "GRAB_PULL": {
+      "action": "DRAGONITE_GRAB_PULL",
+      "loop": false,
+      "duration": 18,
+      "hidden_prefix": false,
+      "sha256": "cfafa74f0aaec9efdb31e5a44fa209382a1753f97b74cb4d3bbfa1c201303c73"
+    },
+    "IDLE": {
+      "action": "DRAGONITE_IDLE",
+      "loop": true,
+      "duration": 144,
+      "hidden_prefix": false,
+      "sha256": "2bbe3a87b268fd0ae75d9a4ed614b72c4ed406fd16cf0ff83f0e9ddeed8a0ba5"
+    },
+    "JAB_1": {
+      "action": "DRAGONITE_JAB_1",
+      "loop": false,
+      "duration": 24,
+      "hidden_prefix": false,
+      "sha256": "5f7e5d8d44829b688c2e40346adae0ee23457e58442411c0e3546683c3aac1ec"
+    },
+    "JAB_2": {
+      "action": "DRAGONITE_JAB_2",
+      "loop": false,
+      "duration": 32,
+      "hidden_prefix": false,
+      "sha256": "0cd22faae1e8cc019b2853f331fdec0121540d2819d23314b18692cbe04e6a83"
+    },
+    "JUMP_B": {
+      "action": "DRAGONITE_JUMP_B",
+      "loop": false,
+      "duration": 40,
+      "hidden_prefix": true,
+      "sha256": "a5215c82ea86defd019b9e870571edf27648f62abfba5ea4ce50da8e5e7f30cc"
+    },
+    "JUMP_F": {
+      "action": "DRAGONITE_JUMP_F",
+      "loop": false,
+      "duration": 35,
+      "hidden_prefix": false,
+      "sha256": "e3ab4ffd966c8efda6ec8a475510519517c95a9a3f7e5d9cc22569e940a3949b"
+    },
+    "JUMP_SQUAT": {
+      "action": "DRAGONITE_JUMP_SQUAT",
+      "loop": false,
+      "duration": 11,
+      "hidden_prefix": false,
+      "sha256": "432fa8794e62fe298096d1d3e181fff46f9e78ff60cc24b453306bac14cb7ada"
+    },
+    "LANDING_BAIR": {
+      "action": "DRAGONITE_LANDING_BAIR",
+      "loop": false,
+      "duration": 16,
+      "hidden_prefix": false,
+      "sha256": "c12b0fe7741618dd226d8a4e29e1b5c46ad0a805a51fccb2499f687c731f556b"
+    },
+    "LANDING_DAIR": {
+      "action": "DRAGONITE_LANDING_DAIR",
+      "loop": false,
+      "duration": 20,
+      "hidden_prefix": false,
+      "sha256": "02f7d26ac21189c7a8b0b2bebd60f8523834966fa594850cf62f46376e61c707"
+    },
+    "LANDING_FAIR": {
+      "action": "DRAGONITE_LANDING_FAIR",
+      "loop": false,
+      "duration": 16,
+      "hidden_prefix": false,
+      "sha256": "ebff76ec4f3ff494e5526d46ca50d60638058c044d39febd5a3c383084106aee"
+    },
+    "LANDING_HEAVY": {
+      "action": "DRAGONITE_LANDING_HEAVY",
+      "loop": false,
+      "duration": 11,
+      "hidden_prefix": false,
+      "sha256": "72268b846a9e03375e9f7641b3e45990b7843c0499640d1e715e8521d0a137d6"
+    },
+    "LANDING_LIGHT": {
+      "action": "DRAGONITE_LANDING_LIGHT",
+      "loop": false,
+      "duration": 11,
+      "hidden_prefix": false,
+      "sha256": "12f6e607209d82498a4311276f201f09df3dea4d2c5249eb91aa558f0ab7daae"
+    },
+    "LANDING_NAIR": {
+      "action": "DRAGONITE_LANDING_NAIR",
+      "loop": false,
+      "duration": 12,
+      "hidden_prefix": false,
+      "sha256": "9961cd03ca92e39c10010062c05e52490e4f113dea08aa8efafba3c1f3f4ad65"
+    },
+    "LANDING_SPECIAL": {
+      "action": "DRAGONITE_LANDING_SPECIAL",
+      "loop": false,
+      "duration": 22,
+      "hidden_prefix": false,
+      "sha256": "240d08320d084bf9e7fdf46987ad313f0ff4524fa05d103f4ba6266ec7cc4177"
+    },
+    "LANDING_UAIR": {
+      "action": "DRAGONITE_LANDING_UAIR",
+      "loop": false,
+      "duration": 12,
+      "hidden_prefix": false,
+      "sha256": "516bce17fdd5864b8cc676aa6d9941afdbc8b25295ec6330343b9edf890281da"
+    },
+    "MENU_LOSE": {
+      "action": "DRAGONITE_MENU_LOSE",
+      "loop": true,
+      "duration": 36,
+      "hidden_prefix": false,
+      "sha256": "5d53d18635c78eec7eecf37aba89570f48d39937c4d03d6a7c2f36ce216d7fa8"
+    },
+    "MENU_SELECTED": {
+      "action": "DRAGONITE_MENU_SELECTED",
+      "loop": false,
+      "duration": 120,
+      "hidden_prefix": false,
+      "sha256": "a1fb8534b2daae3f5307707e784a44d4eb0df32a42b254bf558a2438640be978"
+    },
+    "MENU_VICTORY_1": {
+      "action": "DRAGONITE_MENU_VICTORY_1",
+      "loop": false,
+      "duration": 120,
+      "hidden_prefix": false,
+      "sha256": "a1fb8534b2daae3f5307707e784a44d4eb0df32a42b254bf558a2438640be978"
+    },
+    "MENU_VICTORY_2": {
+      "action": "DRAGONITE_MENU_VICTORY_2",
+      "loop": false,
+      "duration": 120,
+      "hidden_prefix": false,
+      "sha256": "1670679345953ca2c9dc437fe7bbd4e4a938c4aa6cecbad86d8f7aacb56c2c93"
+    },
+    "NAIR": {
+      "action": "DRAGONITE_NAIR",
+      "loop": false,
+      "duration": 40,
+      "hidden_prefix": false,
+      "sha256": "c75748c15a93614b9dcd081b7316174e2af9f5ff766535314eedb0bcaa7ea0f0"
+    },
+    "RUN": {
+      "action": "DRAGONITE_RUN",
+      "loop": true,
+      "duration": 20,
+      "hidden_prefix": false,
+      "sha256": "c3911756c401c63c7719f4e4f2d5f00ae0877d0d4f9b3bd21634496729a49076"
+    },
+    "RUN_BRAKE": {
+      "action": "DRAGONITE_RUN_BRAKE",
+      "loop": false,
+      "duration": 30,
+      "hidden_prefix": false,
+      "sha256": "5ce68fd261663b45a8c0574000d49bc2edb45dde79359cac3658979f8882f8e1"
+    },
+    "RUN_TURN": {
+      "action": "DRAGONITE_RUN_TURN",
+      "loop": false,
+      "duration": 28,
+      "hidden_prefix": true,
+      "sha256": "aea11f4aee0f1dc793027566dc118746690a74d26ee9bc93d5511e779449c046"
+    },
+    "TAUNT": {
+      "action": "DRAGONITE_TAUNT",
+      "loop": false,
+      "duration": 60,
+      "hidden_prefix": false,
+      "sha256": "50cf37b7b85a4017ae1eb0a62a863afd72ce81cd4b0ae7301b410a675bf7cf56"
+    },
+    "THROW_B": {
+      "action": "DRAGONITE_THROW_B",
+      "loop": false,
+      "duration": 48,
+      "hidden_prefix": false,
+      "sha256": "3356e3895e0c7db6efa72afab26770d8a6ae03691663e8160b7fa920621c8e28"
+    },
+    "THROW_F": {
+      "action": "DRAGONITE_THROW_F",
+      "loop": false,
+      "duration": 44,
+      "hidden_prefix": false,
+      "sha256": "35f1db3bd84ca869d20e865e889b8e5ca08f0045fbf716cdd3b86944135e6a04"
+    },
+    "TURN": {
+      "action": "DRAGONITE_TURN",
+      "loop": false,
+      "duration": 12,
+      "hidden_prefix": false,
+      "sha256": "3bbcf312f61cb6db5e117add99d6a5fdeec3254993a2a6d37b09291e3dbbfe8d"
+    },
+    "UAIR": {
+      "action": "DRAGONITE_UAIR",
+      "loop": false,
+      "duration": 38,
+      "hidden_prefix": false,
+      "sha256": "ec1bebd25e846cc4ccfbad9a13e4458ef94f79b9f5fc95a138d8a1825128900a"
+    },
+    "USMASH": {
+      "action": "DRAGONITE_USMASH",
+      "loop": false,
+      "duration": 44,
+      "hidden_prefix": false,
+      "sha256": "c26704c73fca71eb6e5c94a45d9447758f8f1c7875e74351354dcd13b5d7187d"
+    },
+    "USP_AIR": {
+      "action": "DRAGONITE_USP_AIR",
+      "loop": false,
+      "duration": 40,
+      "hidden_prefix": false,
+      "sha256": "cfbe64a34fa471c593db26d05d7b48d394376228357893263f70adbba3d278e7"
+    },
+    "USP_GROUND": {
+      "action": "DRAGONITE_USP_GROUND",
+      "loop": false,
+      "duration": 40,
+      "hidden_prefix": false,
+      "sha256": "cfbe64a34fa471c593db26d05d7b48d394376228357893263f70adbba3d278e7"
+    },
+    "UTILT": {
+      "action": "DRAGONITE_UTILT",
+      "loop": false,
+      "duration": 36,
+      "hidden_prefix": false,
+      "sha256": "5dfd84e1218a24e6854b56ce2ca042717b3b7e0f91c8028db165a7089a19ff1f"
+    },
+    "WALK_FAST": {
+      "action": "DRAGONITE_WALK_FAST",
+      "loop": true,
+      "duration": 64,
+      "hidden_prefix": false,
+      "sha256": "2417f1faf13d69cd844cc1c62ac897ac6440c4f848917daea2b5833d1294de64"
+    },
+    "WALK_MEDIUM": {
+      "action": "DRAGONITE_WALK_MEDIUM",
+      "loop": true,
+      "duration": 95,
+      "hidden_prefix": false,
+      "sha256": "93fd4cc0ba1e23ca08385c8f8647c85a6306001c6f24738bf78fc7a1d6f41eee"
+    },
+    "WALK_SLOW": {
+      "action": "DRAGONITE_WALK_SLOW",
+      "loop": true,
+      "duration": 85,
+      "hidden_prefix": false,
+      "sha256": "a65a275d6ec81a8c7c5052a729399ba2f7a1be221c490b1076a21779feb04592"
+    }
+  },
+  "hold": "DRAGONITE_HOLD"
+}

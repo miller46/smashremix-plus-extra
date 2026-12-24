@@ -1,0 +1,52 @@
+offsets:
+  main: ["0164", "0000"]
+  character: ["0004", "A1A4"]
+definitions:
+  base_character: CAPTAIN
+  series_logo_css: POKEMON
+  series_logo_model: POKEMON
+  select_pose: 4
+name: "Dragonite"
+num_costumes: 4
+sounds:
+  "7F80": rage
+  "7F81": announcer
+announcer_fgm: "7F81"
+sounds_special:
+  "7F81": {sample_rate: 16000, fgm_type: VOICE, reverb: 0, length: -1, loop: false}
+files: [["rage", "0000", "3FFFC"], "0x15E", "0x14D", "0x0"]
+tag_team_preloads: ["rage", "0x14D", "0x15E"]
+shield_pose: ["04D4", "3FFFC"]
+results:
+  name: "Dragonite"
+  name_scale: 0.8
+  name_x: 32
+  wins_x: 174
+attributes:
+  num_jumps: 6
+  gravity: 2.45
+  base_jump_height: 24.0
+  aerial_jump_height: 0.76
+  aerial_jump_vel_x: 0.39
+  aerial_acceleration: 0.053
+  max_fall_speed: 60.0
+  fast_fall_speed: 91.0
+  weight: 0.72
+  shield_size: 492.0
+  shadow_size: 315.0
+  push_range_width: 205.0
+  ecb_upper_y: 905.0
+  ecb_center_y: 405.0
+  ecb_width: 175.0
+  camera_y_offset: 465.0
+  run_speed: 51.0
+  dash_speed: 57.0
+  aerial_speed_max_x: 36.0
+  death_fgm: "02B7"
+  death_fgm_2: "02B7"
+  star_ko_fgm: "02B7"
+  damaged_fgm: "02B7"
+  attack_sfx_1: "02B7"
+  attack_sfx_2: "02B7"
+  attack_sfx_3: "02B7"
+  heavy_lift_fgm: "02B7"

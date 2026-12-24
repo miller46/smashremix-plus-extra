@@ -1,0 +1,53 @@
+scope DragoniteRecoveryData {
+    usp_ground:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(7)
+    Moveset.SFX(0x29)
+    Moveset.HITBOX(12,0,0,0,0,0,202,1,1,10,0,0,1,32,0,76,80,0,2)
+    Moveset.HITBOX(6,1,0,0,0,0,252,1,1,10,0,0,1,32,0,76,80,0,2)
+    Moveset.WAIT(10)
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(3)
+    Moveset.SFX(0x29)
+    Moveset.HITBOX(5,0,0,0,0,0,318,1,1,23,0,0,1,45,0,102,270,0,2)
+    Moveset.HITBOX(23,1,0,0,0,0,197,1,1,21,0,0,1,45,0,91,270,0,2)
+    Moveset.HITBOX(28,2,0,0,0,0,197,1,1,21,0,0,1,45,0,91,270,0,2)
+    Moveset.WAIT(19)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    usp_air:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(7)
+    Moveset.SFX(0x29)
+    Moveset.HITBOX(12,0,0,0,0,0,202,1,1,10,0,0,1,32,0,76,80,0,2)
+    Moveset.HITBOX(6,1,0,0,0,0,252,1,1,10,0,0,1,32,0,76,80,0,2)
+    Moveset.WAIT(10)
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(3)
+    Moveset.SFX(0x29)
+    Moveset.HITBOX(5,0,0,0,0,0,318,1,1,23,0,0,1,45,0,102,270,0,2)
+    Moveset.HITBOX(23,1,0,0,0,0,197,1,1,21,0,0,1,45,0,91,270,0,2)
+    Moveset.HITBOX(28,2,0,0,0,0,197,1,1,21,0,0,1,45,0,91,270,0,2)
+    Moveset.WAIT(19)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    fall_special:
+    Moveset.END_HITBOXES()
+    Moveset.HITBOX(5,0,0,0,0,0,292,1,1,16,0,0,1,36,0,92,270,0,2)
+    Moveset.END()
+    landing_special:
+    Moveset.END_HITBOXES()
+    Moveset.SFX(0x29)
+    Moveset.CREATE_GFX(0,18,0,12,96,16,0,22)
+    Moveset.HITBOX(0,0,0,0,90,245,283,1,1,15,0,0,1,41,0,94,53,0,2)
+    Moveset.HITBOX(0,1,0,0,90,-245,283,1,1,15,0,0,1,41,0,94,53,0,2)
+    Moveset.WAIT(5)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    rise_velocity:
+    float32 0.70,89.0
+    fall_drift:
+    float32 0.76
+    landing_speed:
+    float32 1.0
+}
