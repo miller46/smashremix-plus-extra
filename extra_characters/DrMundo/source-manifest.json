@@ -135226,12 +135226,24 @@
       ]
     ],
     "provenance": "Current bindings and file hashes supersede the R43 historical authoring and geometry reports.",
-    "base_manifest": "8ca35d81f65c77cfc25ef849484b5ab30b8d2abdb6182a1d88d915e7155f3640"
+    "base_manifest": "8ca35d81f65c77cfc25ef849484b5ab30b8d2abdb6182a1d88d915e7155f3640",
+    "effects": {
+      "version": "M09",
+      "turn_ticks": 18,
+      "release_degrees": -3,
+      "tilt_degrees": 9,
+      "orbit_ticks": 36,
+      "duration": 180,
+      "cost_interval": 20,
+      "cost_total": 9,
+      "opponent_interval": 30,
+      "art": "scripts/drmundo/specials/embers.py"
+    }
   },
   "files": {
     "additions/falcon_runtime.yaml": "98ff11dde35480233aaf133711d9daa955b0a4b1c6643f217cea285d2631e955",
     "air_motions_data.asm": "cf539f10c178fdc1d1978d4534e77f10cbc4bb5e1ea9ad5a4873ccb74c12a57b",
-    "animation_sources.json": "626e2f542641ab6d61921e03ce44f72e544318f744fbfb8a71052d6b52270b4e",
+    "animation_sources.json": "da7390b18384592233fa1c887ef5b7a91ec9b3ee6da1ca83dbd65e34300513bb",
     "animations/AIR_JUMP_B.bin": "f48b89a750d215204cd77b8428abcf403b5437b7f56afb7f5910d980d1039eb7",
     "animations/AIR_JUMP_F.bin": "4cd1535e8c3e6c9c14a2d8535805dd9612ddad40c6727cac33b694bfb0d813dd",
     "animations/BAIR.bin": "370d57fb493ad62e0ac15067020554595b5894db812ed5240294841225c60b29",
@@ -135463,7 +135475,7 @@
     "attacks_data.asm": "7c1bbc78502758e17c05702a8eb64a0e747bd86cccc5d9605cef55ac1d7185c9",
     "body-coverage.json": "133b5f1c4ce1f591d413aba7ae1bd82e386785ad66c8d1039c8d0d548bcf04a4",
     "bonesaw.bin": "be3dd17ad064ac3cdf285d21505160c382cbb4f4a6be44ee469970e74ba24e2e",
-    "burn_data.asm": "4eb1fdad723c31f3c1b569788594291bf9809ffaa29d7c5b4a4e3e760e7ad97c",
+    "burn_data.asm": "940b884fa666f0b206a5f53e973df4741ebe145e24a7643ff85dccf892661868",
     "character.bin": "12327838544069e94eeb374d08bbb411ad8f4b35f0b25dba3da341d5a825d4ac",
     "character_reqlist.txt": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7",
     "classic-integration.json": "24b4aaf4579e396eff0d40d24ccfb53f116acd37552f18e1ff963832d3fcf45c",
@@ -135478,7 +135490,7 @@
     "DrMundoCombat.asm": "3b21afbcb76cb809c32dba0ff2dd3ca0eb718ed68e19fdd8c298b31783509c83",
     "DrMundoGrabs.asm": "f0d30092f0494de570a5a75658796fa19a996bb841267a1f480b7f17c18c1d01",
     "DrMundoRecovery.asm": "9462aafe2039c8cbf5d13fb850cab0765db0aafc54b86301c42c40f06daf3971",
-    "DrMundoSpecials.asm": "145179427259c7cf9f6bb8497623708a324f6e402438f722aebee040b0a30c06",
+    "DrMundoSpecials.asm": "19185d3605d97c32d8c47c6c9b05e4d5db9832bdcf828e2f118ca5b9df659f27",
     "falcon_runtime.asm": "a3e68a90fde9e753a28e213f44ee272eadf6cead478c3cd16e323a9b6652ce58",
     "grabs_data.asm": "2577f877e2a172804c94a68a0b456904908573ace59a359b439b106abc7d32f1",
     "hud-source.json": "d29cbc848032b4d7940bfffe49616750f9ebded178dfed61fd1a9718aac9efb7",
@@ -135493,7 +135505,7 @@
     "model_sources.json": "9bf5af003792a571f8974e49f36ff286903984c44bcd81afed7fb82b05dcc16e",
     "motions_data.asm": "5818b461e5dbed7e0ad3212fed9672cdfdf441bf1fdc266c2c2e864884666ab8",
     "moves_data.asm": "36d90a08436895ead4ec856ab767ea34d711b9552410634168643eea4aa56647",
-    "MundoFire.asm": "90bd471ecc548e2756a332f8c58fd7c392033dcf0a9e18e7ca8789eff7f95b00",
+    "MundoFire.asm": "ef4b8b5d713b599d7ff48759bb66cc34b07ca04b670404b9c9b4644caddf1aca",
     "MundoHand.asm": "3385273a6311d069ed4a7193377999287f077efa1ef8999ed758b0eb012eb71a",
     "MundoPulse.asm": "efce3e07028edb94d15fd7772934b61919d7cfed312755a2ba1422382ff596f4",
     "native-bank-report.json": "3c81c44180ce44c72adb2965c21195e37cc040536f35f600139aa74887c3e347",

@@ -4,7 +4,7 @@
 include "./burn_data.asm"
 scope MundoFire {
     constant LIFE(0x268)
-    constant COST(0x29C)
+    constant COST(0x29C) // self only, 1% at ignition then every 20 ticks
     constant PHASE(0x2A0)
     OS.align(16)
     projectile:
@@ -107,7 +107,7 @@ scope MundoFire {
         lw t0, 0x84(v0)
         lli t1, 180
         sw t1, LIFE(t0)
-        lli t1, 30
+        lli t1, 20
         sw t1, COST(t0)
         sw r0, PHASE(t0)
         sw r0, 0x20(t0)
@@ -170,7 +170,7 @@ scope MundoFire {
         addiu t1, t1, -1
         bnez t1, _move
         sw t1, COST(t0)
-        lli t1, 30
+        lli t1, 20
         sw t1, COST(t0)
         or a0, v0, r0
         jal Character.add_percent_

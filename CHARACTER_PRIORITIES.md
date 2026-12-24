@@ -282,6 +282,11 @@ minor movement/recovery refinements. Preserve what is working.
 
 ## Dr. Mundo
 
+**December 23 · [Mundo M09](docs/drmundo-embers.md)** addresses Jack’s reports
+of a frozen cleaver and an entire fire ring in front of Mundo. The blade rolls
+and tilts, the rear flames fade behind him and the three-second cost is 9%.
+Jack will check these in play. Keep further work focused on his feedback.
+
 **December 23 · [Mundo M08b](docs/drmundo-grabs.md)** covers the grab, miss,
 pull, animated hold and both throws. Check reach against small opponents,
 immediate back throw, automatic forward throw and both players’ next inputs.

@@ -253,20 +253,20 @@ scope DrMundoSpecials {
         swc1 f4, 0x20(t0)
         sw r0, 0x24(t0)
         sw r0, 0x28(t0)
-        // wpManagerMakeWeapon copies lr but does not rotate its DObj.
-        // Match native blaster/reflector world-plane orientation for this
-        // asymmetric actual blade, including a left-facing initial throw.
+        // TRS kind 28 reads Euler radians at +30/+34/+38. +3C belongs
+        // to scale. Mirror the mesh in Y, then roll in the screen plane.
+        // -3 degrees matches the fitted weapon at release on frame 14.
         lw t1, 0x74(v0)
+        sw r0, 0x30(t1)
         lw t2, 0x18(t0)
-        bgez t2, _visual_right
-        nop
-        li t2, 0x40490FDB // float32 pi
-        b _released
-        sw t2, 0x38(t1)
-        _visual_right:
-        sw r0, 0x38(t1)
+        li t3, 0xBD567750
+        bgez t2, _released
+        sw r0, 0x34(t1)
+        li t2, 0x40490FDB
+        sw t2, 0x34(t1)
+        li t3, 0x3D567750
         _released:
-        sw r0, 0x3C(t1)
+        sw t3, 0x38(t1)
         sw v0, 0x2C(sp)
         jal MundoHand.release_
         lw a0, 0x18(sp)
@@ -279,21 +279,36 @@ scope DrMundoSpecials {
         jr ra
         addiu sp, sp, 0x40
     }
+    // Nine degrees of cross-axis tilt. A 16-tick cycle against an
+    // 18-tick revolution makes successive passes show a different edge.
+    tilt:
+    dw 0x00000000, 0x3D7637C3, 0x3DE379C1, 0x3E149B09
+    dw 0x3E20D97C, 0x3E149B09, 0x3DE379C1, 0x3D7637C3
+    dw 0x00000000, 0xBD7637C3, 0xBDE379C1, 0xBE149B09
+    dw 0xBE20D97C, 0xBE149B09, 0xBDE379C1, 0xBD7637C3
     scope projectile_main_: {
-        // Turn about the screen normal. The native reflector owns yaw.
         lw t1, 0x74(a0)
         lw a0, 0x84(a0)
+        lw t2, 0x268(a0)
+        lli t3, DrMundoMovesData.PROJECTILE_LIFETIME + 1
+        subu t2, t3, t2
+        andi t2, t2, 15
+        sll t2, t2, 2
+        li t3, tilt
+        addu t3, t3, t2
+        lw t4, 0(t3)
+        sw t4, 0x30(t1)
         lw t2, 0x18(a0)
-        li t3, 0x3F060A92 // pi/6
+        li t3, 0x3EB2B8C2
         bltz t2, _turn
         lui t4, 0x8000
         or t3, t3, t4
         _turn:
         mtc1 t3, f4
-        lwc1 f6, 0x3C(t1)
+        lwc1 f6, 0x38(t1)
         add.s f6, f6, f4
         j 0x80167FE8
-        swc1 f6, 0x3C(t1)
+        swc1 f6, 0x38(t1)
     }
     scope remove_: {
         jr ra

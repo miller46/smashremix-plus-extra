@@ -17,17 +17,17 @@ The [verified copy](../artifacts/throw-r44/candidate/qualification.json) passed 
 These three builds passed the new check offline. Start fresh, throw backward, grab again and throw forward. Check that both players regain control.
 
 - [Achilles A10](../artifacts/achilles/redesign/throw-fix/A10/ssb64asm_extra.z64) · A09 froze on a [back throw against Jigglypuff in Project64](../docs/achilles-throw-crash.md).
-- [Dr. Mundo M08b](../artifacts/drmundo/grapple/M08b/ssb64asm_extra.z64) · New grab, hold and throws. Avoid throws in M06 and the original M07.
+- [Dr. Mundo M09](../artifacts/drmundo/embers/M09/ssb64asm_extra.z64) · Spinning cleaver, new fire and M08b’s throws. Avoid throws in M06 and the original M07.
 - [Scorpion and Sub-Zero N56](../artifacts/n56/MK-COMBO-20261220-SRAM32.z64) · Avoid throws in N52 and N53.
 
 <details>
-<summary>Mundo’s grabs and throws · Scorpion’s spear combo</summary>
+<summary>Mundo’s cleaver and fire · Scorpion’s spear combo</summary>
 
-### Dr. Mundo M08b · separate 32 KB SRAM save
+### Dr. Mundo M09 · separate 32 KB SRAM save
 
-[Play M08b](../artifacts/drmundo/grapple/M08b/ssb64asm_extra.z64) · [Compare with M07b](../artifacts/drmundo/grapple/M08b/index.html) · [Half speed](../artifacts/drmundo/grapple/M08b/reel.gif) · [Grab checks](../docs/drmundo-grabs.md) · [Aerials](../docs/drmundo-aerials.md) · [Ground attacks](../docs/drmundo-ground.md) · [Movement](../docs/drmundo-movement.md) · [Specials](../docs/drmundo-specials.md)
+[Play M09](../artifacts/drmundo/embers/M09/ssb64asm_extra.z64) · [Compare](../artifacts/drmundo/embers/M09/index.html) · [Half speed](../artifacts/drmundo/embers/M09/reel.gif) · [Cleaver and fire](../docs/drmundo-embers.md) · [Grabs](../docs/drmundo-grabs.md) · [Aerials](../docs/drmundo-aerials.md) · [Ground attacks](../docs/drmundo-ground.md) · [Movement](../docs/drmundo-movement.md) · [Specials](../docs/drmundo-specials.md)
 
-Pick **Dr. Mundo 0x4D** on Dream Land. Grab, wait for him to check his cleaver and flick back. Grab again and let the timer choose forward. Swap sides and throw immediately. Try jumping with each controller after release. The recursion fix passed offline. Project64 and N64 checks are open.
+Pick **Dr. Mundo 0x4D**. Watch the handle turn over as the cleaver travels. Down B should wrap around his waist, then cost 9% if left on for three seconds. In-game appearance and feel are open for Jack.
 
 ### Optional ninja test · separate 32 KB SRAM save
 
@@ -46,7 +46,7 @@ The [four-player Tag Team loading and Hyrule Castle fixes](../docs/cu-fall-r38.m
 
 | Pass | Last checkpoint | Next stopping point |
 | --- | --- | --- |
-| Dr. Mundo | R44 **0x56** keeps R43’s moves with corrected throws. [M08b](../docs/drmundo-grabs.md) adds new grabs and throws to M07b’s aerials in a separate build. | Try both throws in R44. Check reach, the overhead release and both players’ next inputs in M08b. |
+| Dr. Mundo | R44 **0x56** keeps R43’s moves with corrected throws. [M09](../docs/drmundo-embers.md) includes M08b’s grabs with new Neutral B and Down B effects. | Check cleaver rotation and the rear fire arc in M09. |
 | Achilles | [A10 throw repair](../artifacts/achilles/redesign/throw-fix/A10/ssb64asm_extra.z64) · [Cue preview](../artifacts/achilles/redesign/voice/A09/index.html) · [Name and poses](../artifacts/achilles/redesign/polish/index.html) · [Taunt and wins](../artifacts/achilles/redesign/fury/index.html) · [Throws](../artifacts/achilles/redesign/throws/index.html) · [Aerials](../artifacts/achilles/redesign/air/index.html) · [Ground](../artifacts/achilles/redesign/ground/index.html) · [Specials](../artifacts/achilles/redesign/specials/index.html). Achilles alone, **0x4D**, separate 32 KB save. R44 uses the original moves with the throw fix. | **[A09 crashed on back throw](../docs/achilles-throw-crash.md).** Fresh boot A10. In Training Mode at Hyrule Castle, face left, grab Jigglypuff, flick right. Try a forward throw and grab again. No confirmed live fallback yet. |
 | Boris | R43 updates the name, glasses and 15 animations. The 155 Boris checks used full and isolated builds. | Compare his name with Blitz’s and check the jab on both sides of Kirby. The selection twist and facing, throws, point-blank Up A and HUD emblem still need work. |
 | Scorpion | R44 fixes the throw freeze. N56 separately extends the opening after a spear pull. | Try both throws in R44. Compare a grab on standing Jigglypuff with one as she jumps. |

@@ -29,6 +29,11 @@ def constructor(ctx,role,art):
 def test_fire(ctx):
     L,O,F,W,P,D,TOP=(ctx[k] for k in ('L','O','F','W','P','D','TOP'))
     update=L['MundoFire.update_']
+    import json
+    effects=json.loads((ctx['PKG']/'source-manifest.json').read_bytes())['specials'].get('effects')
+    interval=effects['cost_interval'] if effects else 30
+    if effects:assert interval==20 and effects['cost_total']==9
+    payments=range(0,180,interval)
     c=constructor(ctx,'MundoFire','MundoFireArt')
     assert c.read(P+0x104)==3 and c.read(P+0x10c)==1 and c.float_at(P+0x128)==336
     assert c.read(P+0x149,1)&128 and not c.read(P+0x148,1)&0x86
@@ -64,11 +69,11 @@ def test_fire(ctx):
             c.run(0x801661E0,a0=W)
             assert bool(c.read(P+0x214))==(i<30),i
             assert bool(c.read(P+0x21c))==(5<=i<34),i
-        assert charges==[(t,F,1) for t in range(0,180,30)]
+        assert charges==[(t,F,1) for t in payments]
         c.write(P+0x268,100)
         c.run(L['MundoFire.toggle_'],a0=O)
         assert not c.read(P+0x100) and not c.read(P+0x268)
-        assert len(charges)==6 and len(spawns)==1
+        assert len(charges)==len(payments) and len(spawns)==1
         for act in (0,1,0x25,0x3a,0x98,0xa8,0xeb,0xee):
             c.write(P+0x268,60);c.write(F+0x24,act)
             c.run(update,a0=W);assert c.r[2]==1
@@ -80,7 +85,7 @@ def test_fire(ctx):
         c.write(0x80046704,0)
         c.traps[0x801655C8]=lambda cpu:cpu.r.__setitem__(2,0)
         c.run(L['MundoFire.toggle_'],a0=O)
-        assert len(charges)==6 and len(sound)==1
+        assert len(charges)==len(payments) and len(sound)==1
     # Two owners in the same native lists. Only P2 switches their ring off.
     c=ctx['fixture']()
     delta=0x8000
@@ -101,4 +106,4 @@ def test_fire(ctx):
     c.run(L['MundoFire.toggle_'],a0=O+delta)
     assert c.read(P+0x268)==99 and c.read(P+0x100)==1
     assert not c.read(P+delta+0x268) and not c.read(P+delta+0x100)
-    print('Fire WP constructor, 360 ticks, following, real per-target hurt/shield timers, six costs, off, interruptions and two-player owner isolation passed.')
+    print('Fire WP constructor, 360 ticks, following, real per-target hurt/shield timers, self costs, off, interruptions and two-player owner isolation passed.')

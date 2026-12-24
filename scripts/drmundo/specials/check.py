@@ -10,6 +10,9 @@ import math,struct
 O,F,W,P,H,D,TOP,ATTR= [0x81000000+i*0x1000 for i in range(8)]
 MODEL=0x80700000
 def test_grip():
+    fitted='effects' in json.loads((PKG/'source-manifest.json').read_bytes())['specials']
+    assert fitted==('DrMundoSpecials.tilt' in L)
+    samples={}
     info=json.loads((PKG/'source-manifest.json').read_bytes())['specials']['hand']
     generated=(WORK/'build/extra_characters/DrMundo/main.asm').read_text()
     swish=int(re.search(r'constant CLEAVER\(0x([0-9A-Fa-f]+)\)',generated)[1],16)
@@ -21,6 +24,7 @@ def test_grip():
             c.write(H+0x50,armed)
             c.write(F+0x24,action)
             c.write(P+0x18,facing)
+            c.write(D+0x3c,0x8100ff00) # scale XObj marker, never a rotation
             c.write(F+0x44,facing)
             c.write(P+0x278,L['DrMundoSpecials.projectile_main_'])
             def muzzle(cpu):
@@ -55,10 +59,26 @@ def test_grip():
             c.write(0x80046704,W)
             c.run(L['MundoHand.release_'],a0=O)
             assert c.float_at(P+0x20)==65*facing and c.read(P+0x268)==70
+            def rotation(n):
+                xyz=[c.float_at(D+k) for k in (0x30,0x34,0x38)]
+                if fitted:
+                    assert c.read(D+0x3c)==0x8100ff00
+                    assert abs(xyz[0]-math.sin(n*math.pi/8)*math.pi/20)<1e-6
+                    assert abs(xyz[1]-(math.pi if facing<0 else 0))<1e-6
+                    assert abs(xyz[2]+facing*math.radians(3+20*n))<.00006
+                else:
+                    # Historical M04–M08b: the attempted turn is outside
+                    # the Euler vector and the visible roll stays constant.
+                    assert abs(xyz[2]-(math.pi if facing<0 else 0))<1e-6
+                    assert abs(c.float_at(D+0x3c)+n*facing*math.pi/6)<.00005
+                return xyz
+            turns=[rotation(0)]
             for n in range(1,71):
                 c.run(L['DrMundoSpecials.projectile_main_'],a0=W)
-                assert abs(c.float_at(D+0x3c)+n*facing*math.pi/6)<.00005
+                turns.append(rotation(n))
                 assert c.r[2]==int(n==70)
+            side='left' if facing<0 else 'right'
+            assert samples.setdefault(side,turns)==turns
             c.run(L['MundoHand.tick_'],a0=O)
             assert c.read(H+0x50)==empty
             # Two simultaneous projectiles. Removal, reflection and player reuse.
@@ -82,7 +102,9 @@ def test_grip():
             c.traps[0x8001863C]=lambda cpu:cpu.f.__setitem__(0,float_word(math.atan2(c.float_at(P+0x24),c.float_at(P+0x20))))
             c.run(0x80168A14,a0=W)
             assert c.float_at(P+0x20)==-65*facing
-    print('Cleaver release, failure, overlap, rearm, 280 rotation ticks, expiry and reflection passed.')
+    if fitted:
+        (OUT/sys.argv[1]/'rotation.json').write_text(json.dumps(samples,indent=2))
+    print('Cleaver release, failure, overlap, rearm, 280 transform samples, expiry and reflection passed.')
 
 def fixture():
     c=Mips(rom)
@@ -185,8 +207,8 @@ def check():
     (folder/'heap.json').write_text(json.dumps(mem,indent=2))
     print('Offline boot and allocation checks passed',mem['complete_motion_heap_bytes'])
     (folder/'checks.json').write_text(json.dumps(dict(sha256=digest(r),compiled=True,routes=6,clips=len(bindings),movement_routes=len(motion),
-        hand=dict(triangles_removed=104,triangles_preserved=213,release=14,turn_ticks=12,rotation_ticks=280,swish='once per spawn'),
-        fire=dict(lifetime=180,cost_ticks=[0,30,60,90,120,150],rehit=30,damage=3,distinct_owners=2),
+        hand=dict(triangles_removed=104,triangles_preserved=213,release=14,turn_ticks=18 if 'DrMundoSpecials.tilt' in L else None,rotation_ticks=280,swish='once per spawn'),
+        fire=dict(lifetime=180,cost_ticks=list(range(0,180,20 if 'DrMundoSpecials.tilt' in L else 30)),rehit=30,damage=3,distinct_owners=2),
         recovery=dict(launch_cases=20,launch=7,active=[8,17],damage=[11,9,7],helpless=40),
         boundaries='Native CPU fixtures. Spawn, world contacts, match, graphics and hardware remain manual.'),indent=2))
 if __name__=='__main__':

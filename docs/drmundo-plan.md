@@ -1,5 +1,8 @@
 # Dr. Mundo · From the cleaver throw to the next round
 
+**December 23 · [M09 cleaver and fire](drmundo-embers.md)** corrects the cleaver’s visible rotation and wraps three translucent flames around Mundo. A full burn costs 9%.
+[Compare M08b and M09](../artifacts/drmundo/embers/M09/reel.gif) at half speed. Jack handles gameplay checks.
+
 **December 23 · [M08b grabs and throws](drmundo-grabs.md)** includes a low catch, an inspection during the hold, a forward shove and an overhead back throw.
 [Compare M07b and M08b](../artifacts/drmundo/grapple/M08b/index.html) and test immediate throws, waiting and grabbing again. Reactions and escapes remain open.
 
