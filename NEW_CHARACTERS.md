@@ -56,6 +56,20 @@ Giant. Jack originally preferred Stadium assets if available and subsequently su
 
 Use the supplied *Bomberman Hero* N64 mesh and faces. Keep the motion spare and intentional, especially the run and jump. The wide eyes and spiral eyes are possible reaction poses. Neutral B lobs a bomb that explodes on contact with the ground or an opponent. Down B drops a timed bomb that can be kicked along the ground. Use the Hero-style round fireball. Up B uses Bomber Jet. Use punches and kicks for A. [Source and motion references](docs/bomberman-animation-research.md) · [Package and previews](docs/bomberman-validation.md)
 
+### Base Human · first seven
+
+[W01 clothing samples, sources and roster notes](docs/base-human-wardrobe.md) · [Batch plan](docs/base-human-batch-plan.md)
+
+1. **Bob Ross** — Jack wants the hair and “happy little trees.”
+2. **Abraham Lincoln**
+3. **Winston Churchill**
+4. **Mike Ditka**
+5. **Al Capone**
+6. **Mr. Rogers**
+7. **Rodney Dangerfield** — Jack suggested a Hawaiian shirt.
+
+Research clothing independently and reuse compatible cuts. The other wardrobe choices are proposals. All seven are queued pending uploaded likeness references for animated versions. W01 contains standalone clothing and props only.
+
 ## Continuing development
 
 Follow the [character workflow](.codex/skills/develop-smash-remix-character/references/new-character.md) and check [current ownership](docs/agent-worklog.md) before taking a fighter. Earlier per-build measurements and dated handoffs are preserved in Git (`git show 57271649:NEW_CHARACTERS.md`).
