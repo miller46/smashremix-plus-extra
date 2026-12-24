@@ -2,13 +2,13 @@
 
 [Two-player playtest card](../output/pdf/fighter-playtest-card.pdf) | [Fighter polish checklist](../docs/fighter-polish-checklist.md)
 
-**December 23 · Keep [R43 — full roster](EXTRA29-20261222R43-BORIS-SRAM96.z64).** No full-roster build with the throw fixes has passed qualification yet.
+**December 23 · [Play R44 — full roster, throw fix](EXTRA29-20261223R44-THROWS-SRAM96.z64)** · [What changed and what passed](../docs/throws-r44.md)
 
-**Avoid forward and back throws with Achilles, Dr. Mundo, Scorpion and Sub-Zero in R43.** Either direction can freeze the game. The [offline check](../docs/throw-audit.md) found the same issue in R42 and R6. The next full-roster checkpoint is a build that passes this check for all four fighters and the usual roster tests.
+R44 fixes the recursive throw request for **Scorpion 0x64**, **Sub-Zero 0x67**, **Achilles 0x4D** and **Dr. Mundo 0x56**. Four bytes changed from R43. The same animations, damage and save layout carry over. On EverDrive-64 PRO use **SRAM96** and **Start Game / STD**.
 
-On EverDrive-64 PRO use **SRAM96** and **Start Game / STD**. R43 keeps the [R42](EXTRA29-20261219R42-NINJAS-SRAM96.z64) save layout. Its SHA-256 matches the [December 22 results](../artifacts/boris-r43-dec22/candidate/qualification.json). All 81 roster checks passed before the new throw check. Project64 and N64 play remain unverified.
+**Quick match.** Boot R44 fresh. On Dream Land, grab Sub-Zero with Scorpion, hold briefly, throw backward, then grab again and throw forward. Check that both players can jump after release. Switch sides and swap roles. In Training Mode at Hyrule Castle, retry Achilles facing left against Jigglypuff and flick right for the back throw.
 
-**Quick match.** Pick **Boris 0x50** against Kirby on Dream Land. Run, reverse, jump and tap A up close. Watch the raised gun clear his knee and check whether the downward slaps reach Kirby. R43 also changed his name lettering, glasses, idle and landings. [Compare with R42](../artifacts/boris-r43-dec22/view.html) · [Boris notes](../docs/boris-r43.md)
+The [verified copy](../artifacts/throw-r44/candidate/qualification.json) passed 504 throw selections, 16 release and repeat-grab checks and 81 roster tests offline. Project64 and N64 checks are open. **Avoid throws with these four on [R43](EXTRA29-20261222R43-BORIS-SRAM96.z64), R42 and R6.** [Earlier failures](../docs/throw-audit.md) · [R43 Boris changes](../docs/boris-r43.md)
 
 **Boris’s selection twist and December 11 throw crash remain open.** He passed the new check in all three builds. The original crash followed a grab and throw. Its build, platform and direction are unknown.
 
@@ -46,11 +46,11 @@ The [four-player Tag Team loading and Hyrule Castle fixes](../docs/cu-fall-r38.m
 
 | Pass | Last checkpoint | Next stopping point |
 | --- | --- | --- |
-| Dr. Mundo | [M07b aerials and landings](../docs/drmundo-aerials.md) · [Next passes](../docs/drmundo-plan.md#the-rest-of-the-match). R43 **0x56** has the older version. | Check the spike, the first input after landing and both throws in M07b. |
-| Achilles | [A10 throw repair](../artifacts/achilles/redesign/throw-fix/A10/ssb64asm_extra.z64) · [Cue preview](../artifacts/achilles/redesign/voice/A09/index.html) · [Name and poses](../artifacts/achilles/redesign/polish/index.html) · [Taunt and wins](../artifacts/achilles/redesign/fury/index.html) · [Throws](../artifacts/achilles/redesign/throws/index.html) · [Aerials](../artifacts/achilles/redesign/air/index.html) · [Ground](../artifacts/achilles/redesign/ground/index.html) · [Specials](../artifacts/achilles/redesign/specials/index.html). Achilles alone, **0x4D**, separate 32 KB save. R43 keeps the original. | **[A09 crashed on back throw](../docs/achilles-throw-crash.md).** Fresh boot A10. In Training Mode at Hyrule Castle, face left, grab Jigglypuff, flick right. Try a forward throw and grab again. No confirmed live fallback yet. |
+| Dr. Mundo | R44 **0x56** keeps R43’s moves with corrected throws. [M07b aerials and landings](../docs/drmundo-aerials.md) remain separate. | Try both throws in R44. Check the spike and first input after landing in M07b. |
+| Achilles | [A10 throw repair](../artifacts/achilles/redesign/throw-fix/A10/ssb64asm_extra.z64) · [Cue preview](../artifacts/achilles/redesign/voice/A09/index.html) · [Name and poses](../artifacts/achilles/redesign/polish/index.html) · [Taunt and wins](../artifacts/achilles/redesign/fury/index.html) · [Throws](../artifacts/achilles/redesign/throws/index.html) · [Aerials](../artifacts/achilles/redesign/air/index.html) · [Ground](../artifacts/achilles/redesign/ground/index.html) · [Specials](../artifacts/achilles/redesign/specials/index.html). Achilles alone, **0x4D**, separate 32 KB save. R44 uses the original moves with the throw fix. | **[A09 crashed on back throw](../docs/achilles-throw-crash.md).** Fresh boot A10. In Training Mode at Hyrule Castle, face left, grab Jigglypuff, flick right. Try a forward throw and grab again. No confirmed live fallback yet. |
 | Boris | R43 updates the name, glasses and 15 animations. The 155 Boris checks used full and isolated builds. | Compare his name with Blitz’s and check the jab on both sides of Kirby. The selection twist and facing, throws, point-blank Up A and HUD emblem still need work. |
-| Scorpion | N56 extends the opening after a spear pull. | Delay the uppercut slightly, then try a second spear at close range. |
-| Sub-Zero | N55 added the two-handed ice ball, rising ice uppercut and a longer ground slide. | In N56, try Up B during a fall. Check the low slide from just outside the old range and try to punish a miss. |
+| Scorpion | R44 fixes the throw freeze. N56 separately extends the opening after a spear pull. | Try both throws in R44. Compare a grab on standing Jigglypuff with one as she jumps. |
+| Sub-Zero | R44 fixes the throw freeze. N55 separately added the two-handed ice ball, rising ice uppercut and longer ground slide. | Swap sides with Scorpion and repeat the throws. In N56, try Up B during a fall. |
 | Bomberman | R29 expands all 15 normal attacks and grab, and adds a new stock icon. | Try running A, forward and back air, a close grab and a long grab against shield. Check both throws and the new icon after a KO. |
 | Cú Chulainn | R38 adds a descending guard and a distinct Up B fall and landing. | Check both descents and the first step after landing. R37 rapid A and up tilt feedback is still welcome. |
 | Jack Skellington | R34 revises 19 movement clips, including both falls and the running turn. | Check a quick reversal, abrupt stop, long fall, air Up B and both landings. R33 eye and interruption checks remain open. [Notes](../docs/skellington-r34.md) |

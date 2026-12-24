@@ -1,5 +1,7 @@
 # Throw crashes across the roster · December 23
 
+**Update · [R44 fixes all four full-roster cases](throws-r44.md).** Use the [R44 SRAM96 build](../Playtest/EXTRA29-20261223R44-THROWS-SRAM96.z64) for the match retest. The findings below describe the earlier builds.
+
 **Scorpion has the same bug as [Achilles A09](achilles-throw-crash.md) in N52 and N53.** The timing fits Jack’s report after the N53 handoff. We don’t have the exact ROM or a trace from that match. Both ninjas switched to the engine’s capture logic in [N54](mk-ring.md). Try [N56](../artifacts/n56/MK-COMBO-20261220-SRAM32.z64) with a separate 32 KB save. Grab, throw backward, grab again, then throw forward. Repeat facing the other way.
 
 | Builds checked | Recursive throw request before release |
@@ -12,7 +14,7 @@
 | Achilles A09 | Achilles 0x4D |
 | [Achilles A10](../artifacts/achilles/redesign/throw-fix/A10/ssb64asm_extra.z64) | None |
 
-Boris passed in all three full rosters, including R6 from the day of the December 11 report. His throw crash remains open. No gameplay files or ROMs changed in this audit. No full-roster fallback for these four throws was verified.
+Boris passed in all three full rosters, including R6 from the day of the December 11 report. His throw crash remains open. The initial audit left the original ROMs untouched.
 
 ## What the engine did
 
