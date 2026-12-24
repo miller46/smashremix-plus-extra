@@ -26,6 +26,14 @@ for(const action of slots){
 }
 menu.value='RAGE_GROUND';select();
 for(const height of [-80,0,80]){aim.value=height;aim.onchange()}
+if(cfg.actors.length>1){
+    $('both').checked=true;
+    for(const n of [14,16,18,20,22,24,26,28]){
+        time.value=n;time.oninput();
+    }
+    $('both').checked=false;
+    time.value=20;time.oninput();
+}
 toggle(true);animate(50);animate(100);
 assert.equal(time.value,23);
 $('tour').checked=true;$('tour').onchange();

@@ -30,6 +30,10 @@ try {
     if ($Preview) {
         Invoke-DragoniteJob preview $Version
         Invoke-DragoniteJob reel $Version
+        Invoke-DragoniteJob transitions $Version
+        if (Test-Path -LiteralPath 'artifacts/dragonite/stadium/D4/index.html') {
+            Invoke-DragoniteJob polish $Version
+        }
         & $python scripts/heavy_resource.py --timeout 1800 --task "Dragonite player $Version" -- node scripts/dragonite/stadium/player_test.cjs $Version
         if ($LASTEXITCODE -ne 0) { throw "Dragonite player $Version failed" }
     }

@@ -14,15 +14,15 @@ section{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}p{mar
 <header><div><h1>Giant Dragonite</h1>
 <small>VERSION &nbsp; / &nbsp; Offline motion study</small></div><select id="move" aria-label="Action"></select></header>
 <section style="margin-bottom:12px">
-<label id="pair"><input style="min-width:16px;width:18px;height:18px" type="checkbox" id="both">Compare with D1</label>
-<small>Quick picks &nbsp; <button data-id="IDLE">Idle</button> <button data-id="AIR_JUMP_F">Fly</button> <button data-id="RAGE_GROUND">Neutral B</button> <button data-id="USP_AIR">Up B</button> <button data-id="BEAM_GROUND">Down B</button></small></section>
+<label id="pair"><input style="min-width:16px;width:18px;height:18px" type="checkbox" id="both">Compare with D4</label>
+<small>Quick picks &nbsp; <button data-id="IDLE">Idle</button> <button data-id="AIR_JUMP_B">Fly back</button> <button data-id="RAGE_GROUND">Neutral B</button> <button data-id="USP_AIR">Up B</button> <button data-id="BEAM_GROUND">Down B</button></small></section>
 <canvas id="view" width="840" height="432"></canvas>
 <div class="bar"><button id="play">Pause</button><label><input id="tour" style="min-width:16px;width:18px;height:18px" type="checkbox">Full kit</label><input id="time" aria-label="Frame" type="range" min="0" value="0">
 <output id="tick"></output><select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option></select></div>
 <section><label>Angle <input type="range" min="-180" max="180" value="-90" id="angle"></label>
 <label id="aimwrap">Shot <select id="aim"><option value="80">High</option><option selected value="0">Level</option><option value="-80">Low</option></select></label>
 <label>Scale <select id="zoom"><option value=".15">Match</option><option selected value=".26">Close</option><option value=".20">Wide</option></select></label></section>
-<p id="note"></p><small>Model and animation decoded from the fighter files. Full kit steps through all 67 clips in place with direct cuts between them. Dragon Rage is projected from the mouth at the side view. Stage movement, collisions, other effects and opponents are omitted.</small>
+<p id="note"></p><small>Model and animation decoded from the fighter files. Full kit steps through all 67 clips in place with direct cuts between them. The earlier backward jump is centered at the hips to keep its rotation visible. Dragon Rage is projected from the mouth at the side view. Stage movement, collisions, other effects and opponents are omitted.</small>
 <script>
 /*STUDY*/
 const cfg=/*DATA*/, draw=study(cfg), $=id=>document.getElementById(id);
@@ -38,30 +38,33 @@ let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches, t=0,prev=0,
 function render(){
   const id=menu.value, k=Math.floor(t), muzzle=cfg.origins[id],side=muzzle&&+angle.value===-90;
   const compare=$('both').checked;
-  cfg.scale=+zoom.value;
+  cfg.scale=compare?Math.min(+zoom.value,(side||id.startsWith('BEAM')) ? .108 : .19):+zoom.value;
+  const shift=side||id.startsWith('BEAM')?104:210;
   if(compare){
-    cfg.center=210;
+    cfg.center=shift;
     draw(1,id,k,+angle.value,im.data);
     ctx.putImageData(im,0,0,0,0,420,432);
   }
-  cfg.center=compare?630:side||id.startsWith('BEAM')?211:420;
+  cfg.center=compare?420+shift:side||id.startsWith('BEAM')?199:420;
   draw(0,id,k,+angle.value,im.data);
   if(compare){
     ctx.putImageData(im,0,0,420,0,420,432);
     ctx.fillStyle='#3c5165';ctx.fillRect(419,0,2,432);
-    ctx.fillStyle='#a6b8cd';ctx.font='600 15px system-ui';ctx.fillText('D1',18,28);
+    ctx.fillStyle='#a6b8cd';ctx.font='600 15px system-ui';ctx.fillText('D4',18,28);
     ctx.fillStyle='#8ceaff';ctx.fillText('VERSION',438,28);
   }else ctx.putImageData(im,0,0);
-  if(side&&!compare&&k>=14){
+  if(side&&k>=14){
     const age=k-14,sc=cfg.scale;
-    ctx.save();
-    ctx.translate(cfg.center+sc*(muzzle[2]+54*age),cfg.ground-sc*(muzzle[1]+.375*aim.value*age));
-    ctx.scale(sc,-sc);ctx.rotate(-Math.PI*age/22.5);
-    for(const tri of cfg.spell){
+    for(const earlier of (compare?[true,false]:[false])){
+      ctx.save();
+    ctx.translate((earlier?shift:cfg.center)+sc*(muzzle[2]+54*age),cfg.ground-sc*(muzzle[1]+.375*aim.value*age));
+    ctx.scale(sc,-sc);ctx.rotate(earlier?-Math.PI*age/22.5:.017*.375*aim.value);
+    for(const tri of (earlier?cfg.oldShot:cfg.spell[(age<8?0:4)+Math.floor(age/2)%4])){
       ctx.beginPath();for(const [v] of tri)ctx.lineTo(v[0],v[1]);ctx.closePath();
       ctx.fillStyle='rgb('+tri[0][1].slice(0,3).join(',')+')';ctx.fill();
     }
     ctx.restore();
+    }
   }
   $('tick').value=k+' / '+time.max;time.value=k;shown=k;
 }
@@ -69,11 +72,11 @@ function select(){
   const id=menu.value;
   time.max=cfg.actors[0].clips[id].n-1;t=0;
   angle.value=id.startsWith('MENU_')?-20:-90;
-  zoom.value=id.startsWith('BEAM')||id.startsWith('ENTRANCE_')||cfg.origins[id]?'.20':'.26';
+  zoom.value=id.startsWith('BEAM')?'.15':id.startsWith('ENTRANCE_')||cfg.origins[id]?'.20':'.26';
   const shot=!!cfg.origins[id];
   $('aimwrap').style.display=shot&&!$('both').checked?'flex':'none';
   const key=/^F(TILT|SMASH)/.test(id)?id.split('_')[0]:id, hit=cfg.timing[key];
-  $('note').innerHTML=shot?'<b>Neutral B</b> &nbsp; Start centered. Tilt up or down during the windup. Aim locks on frame 14. The shot can now cross the stage.':id.startsWith('USP_')?'<b>Up B</b> &nbsp; Aim the leap left or right. Dragonite dives on frame 20.':id.startsWith('BEAM_')?'<b>Down B</b> &nbsp; Frame 27 to 39. Long recovery after the blast.':hit?'<b>Active</b> &nbsp; Frames '+hit[0]+'–'+(hit[1]-1)+(id==='DSMASH'?' and 31–36':'')+' · '+hit[2]+'% at the sweet spot.':'Use the slider to inspect a pose or rotate the view to follow the wings and tail.';
+  $('note').innerHTML=shot?'<b>Neutral B</b> &nbsp; Start centered. Tilt up or down during the windup. Aim locks on frame 14. The shot can now cross the stage.':id.startsWith('USP_')?'<b>Up B</b> &nbsp; Aim the leap left or right. He hangs briefly, then flops belly-first on frame 20.':id.startsWith('BEAM_')?'<b>Down B</b> &nbsp; Frame 27 to 39. Long recovery after the blast.':hit?'<b>Active</b> &nbsp; Frames '+hit[0]+'–'+(hit[1]-1)+(id==='DSMASH'?' and 31–36':'')+' · '+hit[2]+'% at the sweet spot.':id==='AIR_JUMP_B'?'<b>Backward flight</b> &nbsp; Hold back and tap jump. Compare with D4 to see the old rotation.':'Use the slider to inspect a pose or rotate the view to follow the wings and tail.';
   render();
 }
 function toggle(on){playing=on;$('play').textContent=playing?'Pause':'Play'}

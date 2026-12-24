@@ -14,9 +14,9 @@ The [verified copy](../artifacts/throw-r44/candidate/qualification.json) passed 
 
 ## Giant Dragonite · separate 32 KB SRAM save
 
-[Play D4](../artifacts/dragonite/stadium/D4/DRAGONITE-D4-SRAM32.z64) · [Motion reel](../artifacts/dragonite/stadium/D4/motion.gif) · [Compare with D1](../artifacts/dragonite/stadium/D4/index.html) · [Controls and evidence](../docs/dragonite-stadium.md)
+[Play D6](../artifacts/dragonite/stadium/D6/DRAGONITE-D6-SRAM32.z64) · [D4 vs D6](../artifacts/dragonite/stadium/D6/compare.gif) · [Body Slam arc](../artifacts/dragonite/stadium/D6/body-slam.gif) · [Motion viewer](../artifacts/dragonite/stadium/D6/index.html) · [Notes](../docs/dragonite-stadium.md)
 
-Pick **Dragonite 0x4D** with a fresh **SRAM32** save. On Dream Land, take five wingbeats over the stage and steer Up B back onto the platform. Start Neutral B with the stick centered, then angle the blue fire down at a short opponent. Try Down B from across the platform. Interrupt it, grab both ways and rematch as two different colors. Live play is open. R44 remains the December 24 full-roster pick while Dragonite has a separate test build.
+Pick **Dragonite 0x4D** with a separate **SRAM32** save. On Dream Land, face P2, jump and tap five times while holding back. Dragonite should flap upright. Steer Up B toward the platform and watch the hang, belly flop and landing. Face the other way and aim Neutral B low, then high. Interrupt the thin Down B laser in a mirror match. Project64 and hardware results remain open. R44 remains the December 24 full-roster pick while Dragonite has a separate test build.
 
 ## Base Human · separate 96 KB SRAM save
 

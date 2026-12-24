@@ -35,3 +35,22 @@ for used in range(1,7):
             assert (row[-1]>0)==accept,row
             results.append(row)
 write(d/'flight.json',results)
+
+# Native jump flags select the parent tree at runtime. A correct-looking
+# body alone cannot detect an inherited somersault above the pelvis.
+image=CssRom(next(d.glob('*.z64')))
+files=compiled_file_table(image)
+meta=read(PKG/'animation_sources.json')['bindings']
+review={}
+for action,slot in enumerate(('JUMP_F','JUMP_B','AIR_JUMP_F','AIR_JUMP_B'),22):
+    motion=image.word(0x80128DD8+action*20)>>22
+    param=image.word(base+0x64)+motion*12
+    flag=image.word(param+8)
+    assert flag==1 and not meta[slot]['hidden_prefix'],(slot,flag)
+    assert bytes(files[image.word(param)].extract('data'))==(PKG/'animations'/(slot+'.bin')).read_bytes()
+    w=decode(slot)
+    height=w[:,8,1,3]-w[:,1,1,3]
+    assert min(height)>290
+    review[slot]=dict(flags=flag,samples=len(w),least_head_clearance=float(min(height)))
+write(d/'orientation.json',review)
+print('Four unprefixed upright jump bindings passed',sum(r['samples'] for r in review.values()),'frames')

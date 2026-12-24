@@ -91,7 +91,22 @@ for name in ('AIR_JUMP_F','AIR_JUMP_B'):
     for j in (3,9):
         tip=w[:,j]@np.r_[np.array([0,105,-300])@R[j],1]
         assert np.ptp(tip[:,1])>200
-for name in ('DAIR','RUN','RAGE_GROUND','AIR_JUMP_F','USP_GROUND'):
+# Inspect the belly's actual geometry during the active falling frames.
+belly=np.array([v+[1] for tri in tris if tri['joint']==2 for v in tri['vertices']])
+for name in ('USP_AIR','USP_GROUND'):
+    world=decode(name)
+    for t,hits in report[name]['hits']:
+        if t<20:continue
+        pts=belly@world[t,2].T
+        _,y,z=pts[pts[:,1].argmin()]
+        assert any((hx-z)**2+(hy-y)**2<=r**2 for hx,hy,r,_ in hits),t
+        assert world[t,8,2,3]-world[t,2,2,3]>360,t
+landing=decode('LANDING_SPECIAL')
+for j in (2,19,24):
+    points=np.array([v+[1] for tri in tris if tri['joint']==j for v in tri['vertices']])
+    heights=landing[:,j,1,:]@points.T
+    assert heights.min()>=-3 and heights.min()<9,(j,heights.min())
+for name in ('DAIR','RUN','RAGE_GROUND','AIR_JUMP_F','USP_GROUND','LANDING_SPECIAL'):
     w=decode(name)
     for j in (16,21):
         ankle=w[:,j]@np.r_[(xyz[j+3]-xyz[j])@R[j],1]

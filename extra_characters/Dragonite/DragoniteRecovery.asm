@@ -203,7 +203,7 @@ scope DragoniteRecovery {
         nop
         bc1f _end
         nop
-        lui t0,0xC2C0
+        lui t0,0xC2E0
         sw t0,0x4C(v0)
         b _end
         nop
@@ -292,8 +292,57 @@ scope DragoniteRecovery {
         j 0x800D8BB4
         nop
         _air:
-        j 0x800D90E0
+        // Retain native lateral steering. Set Y after common fall-speed clamping.
+        addiu sp,sp,-0x20
+        sw ra,0x1C(sp)
+        sw a0,0x18(sp)
+        sw v0,0x14(sp)
+        jal 0x800D90E0
         nop
+        lw a0,0x18(sp)
+        jal active_
+        nop
+        lw ra,0x1C(sp)
+        lw t1,0x14(sp)
+        lw a0,0x18(sp)
+        addiu sp,sp,0x20
+        bne v0,t1,_return
+        nop
+        lw t0,STATE(v0)
+        andi t0,t0,2
+        beqz t0,_hang
+        nop
+        lwc1 f4,0x78(a0)
+        lui t0,0x4180 // 16
+        mtc1 t0,f6
+        c.lt.s f4,f6
+        nop
+        bc1t _return
+        nop
+        lui t0,0x41A0 // 20
+        mtc1 t0,f6
+        c.lt.s f4,f6
+        nop
+        bc1f _plunge
+        nop
+        lui t0,0x4190 // 18
+        mtc1 t0,f6
+        c.lt.s f4,f6
+        nop
+        bc1f _hang
+        nop
+        sub.s f6,f6,f4
+        lui t0,0x4190
+        mtc1 t0,f8
+        mul.s f6,f6,f8
+        jr ra
+        swc1 f6,0x4C(v0) // 36, 18
+        _hang:
+        jr ra
+        sw r0,0x4C(v0)
+        _plunge:
+        lui t0,0xC2E0
+        sw t0,0x4C(v0) // -112
         _return:
         jr ra
         nop

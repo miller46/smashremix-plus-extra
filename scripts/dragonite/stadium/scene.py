@@ -48,7 +48,7 @@ ob.modifiers.new('Rigid joints','ARMATURE').object=rig
 bpy.data.texts.new('stadium.json').write((PKG/'stadium.json').read_text())
 rig.animation_data_create()
 for bone in rig.pose.bones:bone.lock_location=(False,)*3
-mixed={'RUN_TURN','DASH_ATTACK','JUMP_B','AIR_JUMP_B','ENTRANCE_ARRIVE','ENTRANCE_SETTLE'}
+mixed={'RUN_TURN','DASH_ATTACK','ENTRANCE_ARRIVE','ENTRANCE_SETTLE'}
 def tracks(path):
     raw=path.read_bytes()
     a=[(v&65535)*4 for v in struct.unpack_from('>26I',raw)]+[len(raw)]

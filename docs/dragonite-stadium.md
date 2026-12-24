@@ -1,4 +1,32 @@
-# Giant Dragonite · D4
+# Giant Dragonite · D6
+
+[Play D6](../artifacts/dragonite/stadium/D6/DRAGONITE-D6-SRAM32.z64) · [D4 and D6 at matching scale](../artifacts/dragonite/stadium/D6/compare.gif) · [Body Slam](../artifacts/dragonite/stadium/D6/body-slam.gif) · [Short reel](../artifacts/dragonite/stadium/D6/motion.gif) · [Scrub all 67 actions](../artifacts/dragonite/stadium/D6/index.html)
+
+Use **Dragonite 0x4D**, a separate **SRAM32** save and the scoped build above. Keep the R44 full-roster save separate. The [build receipt](../artifacts/dragonite/stadium/D6/build.json) identifies the exact package.
+
+### December 24 playtest
+
+| Input | What changed since D4 | Check in a match |
+| --- | --- | --- |
+| Fly backward | I removed both inherited backward jump parents. The old air parent rotated the entire character through a somersault. The old preview skipped that parent. | Face P2, jump and tap five times while holding back. Watch the wings, head and tail when switching directions. |
+| Neutral B | A blue flame with a white center and loose sparks now curls away from the mouth. D5’s full trail appeared too early and crossed the face. D6 grows the trail for eight ticks before repeating the four free-flight shapes. | [Inspect ignition](../artifacts/dragonite/stadium/D6/ignition.png). Start centered, tilt up or down before frame 14 and try both facings. Check the gap to a short fighter. |
+| Down B | A narrow white laser with gold edges, streaks and a star flash replaces the thick rings. Damage and active frames are unchanged. | From across a platform, check the reach of the tip. Interrupt one Dragonite while another keeps firing. |
+| Up B | An upright launch on frame 7 slows near the apex. The body tips forward, hangs on frames 18–19 and plunges on frame 20. The spike covers the belly. He lands flat, then pushes up to standing. | Start on the ground, then repeat from the air over a platform. Check drift, both sides of the landing shock and missing the platform. It still spends the remaining jumps. |
+
+### Evidence and limits
+
+The [comparison](../artifacts/dragonite/stadium/D6/changes.png) uses the installed poses and the same scale per move. The D4 backward jump is decoded from the D4 ROM with its hidden rotation restored and hips centered so the flip stays in view. The Body Slam GIF estimates height over a flat floor from the launch speed, gravity and dive. Stage contacts, hitstop, a victim and native blending are absent.
+
+D6 SHA-256 `f65ef3ad40d6f6541d77899852c14840824ba023f7008e50125af6e3c2f5639d`
+
+- [Flight](../artifacts/dragonite/stadium/D6/orientation.json) and [input checks](../artifacts/dragonite/stadium/D6/flight.json) cover all 164 samples of the four normal and aerial jumps. Each uses a plain body track with the head above the pelvis. All 24 fresh, held and exhausted inputs passed.
+- [Dragon Rage](../artifacts/dragonite/stadium/D6/flames.json) has eight verified displays. The callback switched the display on the projectile itself, kept its size and followed its aim across [28 trajectories](../artifacts/dragonite/stadium/D6/cast.json). [Mouth and interruption checks](../artifacts/dragonite/stadium/D6/props.json) covered both breath attacks on the ground and in the air.
+- [Body Slam](../artifacts/dragonite/stadium/D6/exits.json) passed the vertical speed, landing and helpless exit checks. The simulated common physics service imposed a fall speed of 60. The actual fighter callback set downward speed to 112 on the dive. The [contact study](../artifacts/dragonite/stadium/D6/contact.json) checked the lowest belly point against all 19 active dive ticks in each version and floor clearance during landing.
+- [Boot prerequisites](../artifacts/dragonite/stadium/D6/boot.json), [allocation](../artifacts/dragonite/stadium/D6/allocation.json), 28 attack routes, [four throws and the next grab](../artifacts/dragonite/stadium/D6/release.json) passed offline. The fixture substitutes engine services and cannot establish controller feel, actual contacts, hardware rendering or multiplayer frame rate.
+
+The motion review focuses on ten changed streams, covering backward takeoff and flight, ground and air versions of all three specials, special fall and special landing. The [18 transition samples](../artifacts/dragonite/stadium/D6/Transitions.png) include the repeated forward flap and the two joins into and out of special fall. **Acceptable offline at the sampled frames.** Fire now clears the face, the narrow laser reads clearly, the backward jump stays upright, and the horizontal body line continues into the landing. The remaining visual question is how the laser’s reach feels against its slimmer silhouette. Other acting and reactions retain the D4 review below. Live Project64 and N64 play remain open.
+
+## D4 baseline · retained for comparison
 
 [Play D4](../artifacts/dragonite/stadium/D4/DRAGONITE-D4-SRAM32.z64) · [Short motion reel](../artifacts/dragonite/stadium/D4/motion.gif) · [Full kit and D1 comparison](../artifacts/dragonite/stadium/D4/index.html) · [Source and fitted views](../artifacts/dragonite/stadium/fit.png)
 
@@ -51,6 +79,6 @@ The tests execute selected compiled instructions with stand-ins for engine servi
 
 The matched [character package](../extra_characters/Dragonite) includes the fitted Blender scene, rig, profile, 67 animation bindings, a hold action exported as a table, the retargeted guard and 159 inherited animation resources. The [source record](../extra_characters/Dragonite/stadium.json) identifies the supplied USA Rev 2 Stadium model, species 149. All 679 source triangles and the 12 original maps feed the fitted character. The added rigid joint covers close gaps. The earlier Wii U study is separate.
 
-From this checkout use `./scripts/build-dragonite.ps1 -Version D5 -Preview` with an unused version. Add `-Refresh` when shared inputs change. The wrapper uses the locked environment, a private build tree and a single heavy lease per job. Keep the local model records in `artifacts/dragonite/stadium` for contact and render checks.
+From this checkout use `./scripts/build-dragonite.ps1 -Version D7 -Preview` with an unused version. Add `-Refresh` when shared inputs change. The wrapper uses the locked environment, a private build tree and a single heavy lease per job. Keep the local model records in `artifacts/dragonite/stadium` for contact and render checks.
 
-For a new fit, [authoring scripts](../scripts/dragonite/stadium) run in order under the same lease. Run `import_stadium.py` with the supplied GLB, then `body.py` and `compat.py` with the existing classic native inventory. Run Blender 5.2 in background mode with two threads and `scene.py`. It saves and reopens the scene before encoding. Run `package.py` for the matching body, hit commands, mouth origins, stock icons and costumes. Keep the checked-in audio unless recutting from the supplied calls and the local Sound takes. Run the wrapper again, then `reactions.py`, `transitions.py` and `compare.py D2 D5` under the lease with the matching version. Preserve the old inputs, reports and playtest builds.
+For a new fit, [authoring scripts](../scripts/dragonite/stadium) run in order under the same lease. Run `import_stadium.py` with the supplied GLB, then `body.py` and `compat.py` with the existing classic native inventory. Run Blender 5.2 in background mode with two threads and `scene.py`. It saves and reopens the scene before encoding. Run `package.py` for the matching body, hit commands, mouth origins, stock icons and costumes. Keep the checked-in audio unless recutting from the supplied calls and the local Sound takes. Run the wrapper again with `-Preview`. It checks transitions and includes the side-by-side GIF when D4 is available. For additional native review run `reactions.py D7` under the lease with the matching version. Preserve the old inputs, reports and playtest builds.

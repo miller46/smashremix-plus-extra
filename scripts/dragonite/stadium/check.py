@@ -16,6 +16,8 @@ def cast(rom,L,fighter,action,facing,stick,fail=False):
       (F+0x44,facing),(F+0x918,H),(F+0x8e8,TOP),(F+0x9c8,ATTR),(H+4,O),(W,1012),
       (W+0x84,P),(W+0x74,D),(P+4,W),(P+8,O),(P+0x14,55),(P+0x18,facing),(F+0x24,action)]:
         c.write(addr,value)
+    base_fx=0x80710000
+    c.map(rom.word(L['DragoniteSpecials.projectile']+8),struct.pack('>I',base_fx))
     def muzzle(cpu):
         assert cpu.r[4]==H
         val=cpu.r[5]
@@ -46,12 +48,16 @@ def cast(rom,L,fighter,action,facing,stick,fail=False):
     vx,vy=c.float_at(P+0x20),c.float_at(P+0x24)
     assert vx==54*facing and vy==(0 if abs(stick)<=12 else .375*stick),(vx,vy)
     assert c.read(P+0x268)==55
-    expected=np.float32(0);speed=np.float32(-facing*math.pi/22.5)
+    from plasma import cel
+    cells=[rom.word(L['DragoniteSpecials.fire_cells']+i*4) for i in range(8)]
+    assert len(set(cells))==8
+    assert c.read(D+0x50)==base_fx+cells[0]
     for n in range(1,56):
         c.run(L['DragoniteSpecials.projectile_main_'],a0=W)
         assert c.r[2]==int(n==55)
-        expected=np.float32(expected+speed)
-        assert abs(c.float_at(D+0x38)-expected)<.00006
+        assert c.read(D+0x50)==base_fx+cells[cel(n-1)]
+        assert abs(c.float_at(D+0x38)-(vy*.017 if facing>0 else math.pi-vy*.017))<.0001
+        assert c.float_at(D+0x34)==0
         assert c.float_at(D+0x3c)==1
     assert c.read(P+0x268)==0
     c.run(L['DragoniteSpecials.remove_'],a0=W)
@@ -91,13 +97,31 @@ def exits(rom,L,kind,folder):
                     vx=c.float_at(F+0x48);vy=c.float_at(F+0x4c)
                     assert abs(vx-.70*max(-80,min(stick,80)))<.0001 and vy==89
                     c.float_at(F+0x4c,41)
-                    tick(7);tick(19)
+                    tick(7);tick(15)
                     assert c.float_at(F+0x4c)==41 and not done
-                    tick(20);tick(39)
-                    assert c.float_at(F+0x4c)==-96
-                    tick(40)
-                    assert done==[('helpless',O)]
-                    traces.append([cmd,air,stick,vx,vy])
+                    # Simulate a common terminal-velocity clamp. The actual
+                    # compiled aerial callback must still own the vertical arc.
+                    c.traps[0x800D90E0]=lambda cpu:cpu.float_at(F+0x4c,-60)
+                    for frame,speed_y in [(16,36),(17,18),(18,0),(19,0),(20,-112),(26,-112),(39,-112)]:
+                        tick(frame)
+                        c.run(L['DragoniteRecovery.physics_'],a0=O)
+                        assert c.float_at(F+0x4c)==speed_y,(frame,c.float_at(F+0x4c))
+                    if stick==0:
+                        def ground(cpu):
+                            assert cpu.r[4]==F
+                            cpu.write(F+0x14c,0)
+                        def land(cpu):
+                            assert cpu.r[4]==O and cpu.r[5]==0 and cpu.r[6]==0x3f800000
+                            assert not cpu.read(F+0x14c)
+                            done.append(('landing',O))
+                        c.traps[0x800DEE98]=ground
+                        c.traps[0x80142E3C]=land
+                        c.run(L['DragoniteRecovery.land_'],a0=O)
+                        assert done==[('landing',O)]
+                    else:
+                        tick(40)
+                        assert done==[('helpless',O)]
+                    traces.append([cmd,air,stick,vx,vy,done[0][0]])
                 elif cmd=='beam':
                     assert c.read(F+0x17c)==0
                     tick(27);tick(65)
@@ -232,6 +256,21 @@ def check(folder):
         assert image.word(menu+12*i+8)==1
     for fn,off in [('main.bin',0),('character.bin',12),('rage.bin',20)]:
         assert bytes(table[image.word(base+off)].extract('data'))==(OUT/'workspace/build/extra_characters/Dragonite'/fn).read_bytes(),fn
+    # Check the eight linked display lists as extracted from this ROM.
+    import magic,plasma
+    from scripts.blitz_humanoid.profile import chain,target
+    raw=bytes(table[image.word(base+20)].extract('data'))
+    linkpoints=chain(raw,0)
+    counts=[]
+    for i in range(8):
+        offset=rom.word(L['DragoniteSpecials.fire_cells']+4*i)
+        if i==0:assert target(raw,0)==offset
+        actual=list(magic.triangles(raw,offset))
+        expected=[([v for v,c in tri],tuple(tri[0][1][:3])) for tri in plasma.frame(i)]
+        assert actual==expected,(i,len(actual))
+        counts.append(len(actual))
+    assert len(linkpoints)==1+sum(counts)
+    write(folder/'flames.json',dict(triangles=counts,relocations=len(linkpoints)))
     for f in (PKG/'animations').glob('*.bin'):
         assert bytes(table[files['DRAGONITE_ANIM_'+f.stem]].extract('data'))==f.read_bytes(),f.name
     actions=read(PKG/'animation_sources.json')['bindings']
@@ -239,6 +278,11 @@ def check(folder):
     for a,n in [(228,'RAGE_GROUND'),(229,'RAGE_AIR'),(230,'BEAM_GROUND'),(231,'BEAM_AIR'),(235,'USP_GROUND'),(238,'USP_AIR')]:
         idx=image.word(L['Character.DRAGONITE_action_array']+(a-220)*20)>>22
         assert image.word(image.word(base+0x64)+12*idx)==files['DRAGONITE_ANIM_'+n]
+    for act,name in [(58,'FALL_SPECIAL'),(59,'LANDING_SPECIAL')]:
+        idx=image.word(0x80128DD8+act*20)>>22
+        param=image.word(base+0x64)+idx*12
+        assert image.word(param)==files['DRAGONITE_ANIM_'+name]
+        assert image.word(param+4)==L['DragoniteRecoveryData.'+name.lower()]
     print('Model, flame, 67 actions and 159 inherited resources matched.')
     write(folder/'boot.json',audit(r,s))
     # The shared allocation test identifies its subject by a single symbol.

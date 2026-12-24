@@ -6,8 +6,8 @@
       "action": "DRAGONITE_AIR_JUMP_B",
       "loop": false,
       "duration": 35,
-      "hidden_prefix": true,
-      "sha256": "288b2d2d9eff295bc10d97a0f141b2f9f570ab99414f0f5994061d6ee8c5c06c"
+      "hidden_prefix": false,
+      "sha256": "2bfd088720b44c1b7ae329e24832ff0766518e2f167e14daf0e49d43dd8536ce"
     },
     "AIR_JUMP_F": {
       "action": "DRAGONITE_AIR_JUMP_F",
@@ -28,14 +28,14 @@
       "loop": false,
       "duration": 46,
       "hidden_prefix": false,
-      "sha256": "c8fc7cb4f2bde59edc16359de29f89f3df243db2b7d1f01a2230d7e22fd81c5a"
+      "sha256": "1d3dd67670b4bbc23459082092cb9e77723e5fd253d6cc215c3de7a11ee99d1b"
     },
     "RAGE_GROUND": {
       "action": "DRAGONITE_RAGE_GROUND",
       "loop": false,
       "duration": 46,
       "hidden_prefix": false,
-      "sha256": "bcda33d5f712fc9b9a13bcc034a2c1c3de18b42b5aa948caf142639c44c4b91e"
+      "sha256": "b2394bcbe216fc1296c74273dc06d1b40db22116855f1b890f1df70f5b17d6e0"
     },
     "CROUCH": {
       "action": "DRAGONITE_CROUCH",
@@ -84,14 +84,14 @@
       "loop": false,
       "duration": 66,
       "hidden_prefix": false,
-      "sha256": "d312166027f9ce2bc8000ea676f1c48bfdf10a3b2a4f560c099aabfd5ca2fc7a"
+      "sha256": "21075e7d704cbf19e6fa0bf197a273fb44f80d6d8881cf0aa86c39e5301f66a6"
     },
     "BEAM_GROUND": {
       "action": "DRAGONITE_BEAM_GROUND",
       "loop": false,
       "duration": 66,
       "hidden_prefix": false,
-      "sha256": "e02a85a6b85d3dced572e07b0846aaf0e552f7a5ce670337acdb8f5dd1cc0ec7"
+      "sha256": "9f1c3e3f1aa8107eff54875c0c45f2cfd3fc1dd4e229a5afbc8f2371150f986f"
     },
     "DSMASH": {
       "action": "DRAGONITE_DSMASH",
@@ -147,7 +147,7 @@
       "loop": true,
       "duration": 32,
       "hidden_prefix": false,
-      "sha256": "038788506b07de701c7766679de85204fa3867aa2f35bc92b6cd6f93bc859ddf"
+      "sha256": "b599df34520a2760e51c39dfbdef25f552e2214a463b68c4479f7fde2e1367c2"
     },
     "FSMASH": {
       "action": "DRAGONITE_FSMASH",
@@ -258,8 +258,8 @@
       "action": "DRAGONITE_JUMP_B",
       "loop": false,
       "duration": 40,
-      "hidden_prefix": true,
-      "sha256": "0feca78de1e3bc1e8bb25e824fe0a75110716633164b5cc071cd4d2ba856c2e7"
+      "hidden_prefix": false,
+      "sha256": "6f94f98ff3aeccf6afc719ed36b6c92ec7cb79da6c46221f23781ff130c4788d"
     },
     "JUMP_F": {
       "action": "DRAGONITE_JUMP_F",
@@ -322,7 +322,7 @@
       "loop": false,
       "duration": 22,
       "hidden_prefix": false,
-      "sha256": "11dda3734322ab4057fd9a31a13df903b9df3dbc93a1544d5a0a9cdc9b8673f8"
+      "sha256": "67b9740e9b7a59c40082904d9d0c887e8795bad3f3701001d8babc12be177a66"
     },
     "LANDING_UAIR": {
       "action": "DRAGONITE_LANDING_UAIR",
@@ -434,14 +434,14 @@
       "loop": false,
       "duration": 40,
       "hidden_prefix": false,
-      "sha256": "01343ff67b184041af5294b53d4d6cfbb11222342ac269d1677bc6c848cb3d12"
+      "sha256": "ba47d406b68f5317d50296100397e0773a713c5e2257e1bcf998530377ec4276"
     },
     "USP_GROUND": {
       "action": "DRAGONITE_USP_GROUND",
       "loop": false,
       "duration": 40,
       "hidden_prefix": false,
-      "sha256": "6994cbf5c7c4c7a6ac8d2f1ecf0d680e67ee36b453ffd67b0b4143a19c485595"
+      "sha256": "e67e88657ce8344a7f668235a473abd14e617b0259af0ec5d3533d92cdef9cac"
     },
     "UTILT": {
       "action": "DRAGONITE_UTILT",

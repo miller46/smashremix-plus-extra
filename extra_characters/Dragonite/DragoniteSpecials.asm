@@ -6,6 +6,7 @@ scope DragoniteSpecials {
     constant EVENT_COUNT(0x17C)
     constant STARTED(0x184)
     constant STATUS_CALLBACK(0xA0C)
+    include "./fire_cells.asm"
     OS.align(4)
     fire_moveset:
     Moveset.END_HITBOXES()
@@ -272,12 +273,9 @@ scope DragoniteSpecials {
         mul.s f8,f8,f10
         swc1 f8,0x24(t0)
         sw r0, 0x28(t0)
-        // DObj rotations live at +30, +34 and +38. Keep the scale untouched.
-        lw t1, 0x74(v0)
-        sw r0, 0x30(t1)
-        sw r0, 0x34(t1)
-        sw r0, 0x38(t1)
         sw v0, 0x2C(sp)
+        jal draw_flame_
+        or a0,v0,r0
         jal FGM.play_
         lli a0, DragoniteSounds.FGM.RAGE
         lw v0, 0x2C(sp)
@@ -287,21 +285,59 @@ scope DragoniteSpecials {
         jr ra
         addiu sp, sp, 0x40
     }
+    scope draw_flame_: {
+        // This projectile alone owns its display pointer. The relocated
+        // file is shared, immutable and already loaded by the weapon.
+        lw t1,0x74(a0)
+        lw t0,0x84(a0)
+        lw t2,0x268(t0)
+        lli t3,DragoniteMovesData.PROJECTILE_LIFETIME
+        subu t3,t3,t2
+        srl t3,t3,1
+        sltiu t4,t3,4
+        bnez t4,_cell
+        andi t3,t3,3
+        addiu t3,t3,4
+        _cell:
+        sll t3,t3,2
+        li t4,fire_cells
+        addu t3,t3,t4
+        lw t3,0(t3)
+        li t4,Character.DRAGONITE_file_6_ptr
+        lw t4,0(t4)
+        beqz t4,_end
+        nop
+        addu t3,t3,t4
+        sw t3,0x50(t1)
+        // Point into the velocity, including when facing the opposite way.
+        sw r0,0x30(t1)
+        lw t2,0x20(t0)
+        lwc1 f4,0x24(t0)
+        li t3,0x3C8B4396 // 0.017 radians per vertical speed unit
+        mtc1 t3,f6
+        mul.s f4,f4,f6
+        bgez t2,_pitch
+        sw r0,0x34(t1)
+        li t3,0x40490FDB
+        // Keep the hot center on the camera side of the blue outer layers.
+        // Turn in the XY plane even when a reflector sends fire back.
+        mtc1 t3,f6
+        sub.s f4,f6,f4
+        _pitch:
+        swc1 f4,0x38(t1)
+        _end:
+        jr ra
+        nop
+    }
     scope projectile_main_: {
-        // Spin the blue flame core. Reflectors own yaw.
-        lw t1, 0x74(a0)
-        lw a0, 0x84(a0)
-        lw t2, 0x18(a0)
-        li t3, 0x3E0EFA35
-        bltz t2, _turn
-        lui t4, 0x8000
-        or t3, t3, t4
-        _turn:
-        mtc1 t3, f4
-        lwc1 f6, 0x38(t1)
-        add.s f6, f6, f4
+        addiu sp,sp,-0x18
+        sw ra,0x14(sp)
+        jal draw_flame_
+        nop
+        lw a0,0x84(a0)
+        lw ra,0x14(sp)
         j 0x80167FE8
-        swc1 f6, 0x38(t1)
+        addiu sp,sp,0x18
     }
     scope remove_: {
         jr ra

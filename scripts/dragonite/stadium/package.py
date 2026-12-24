@@ -36,17 +36,28 @@ def resource():
         assert len(chain(data,desc['resource_head']))==len((PKG/(name+'_reqlist.txt')).read_text().splitlines())-1
         assert all(target(data,i)<len(data) for i in chain(data,desc['table_head']))
 def rage():
-    # A white, cyan and cobalt fireball with asymmetric rotating tongues.
-    tris=[]
-    for i in range(18):
-        a=i*pi/9;b=a+pi/9
-        def pt(t,r,z):return (round(cos(t)*r),round(sin(t)*r),z)
-        for r1,r2,z,color in [(0,71,45,(232,255,255)),(71,114,32,(55,210,255)),(114,147,19,(31,96,255))]:
-            q=[pt(a,r1,z),pt(b,r1,z),pt(b,r2,z),pt(a,r2,z)]
-            for ids in ((0,1,2),(0,2,3)):
-                if r1 or ids[1]==2:tris.append([(q[k],(*color,255)) for k in ids])
-        if i%2==0:tris.append([(pt(t,r,12),(50,142,255,255)) for t,r in [(a,117),(b+.38,122),(b+.47,194+i*2)]])
-    payload=bytearray(projectile_bytes(dict(triangles=tris)))
+    import plasma
+    # One loaded file with eight display lists. Rebase the internal vertex
+    # pointers and keep the first native projectile header and its map bounds.
+    frames=[plasma.frame(i) for i in range(8)]
+    payload=bytearray()
+    displays=[];links={}
+    for tris in frames:
+        local=projectile_bytes(dict(triangles=tris))
+        shift=len(payload)
+        displays.append(target(local,0)+shift)
+        for field in chain(local,0):
+            if not shift or field:links[field+shift]=target(local,field)+shift
+        payload.extend(local)
+    offsets=sorted(links)
+    for i,field in enumerate(offsets):
+        after=offsets[i+1] if i+1<len(offsets) else 0x3fffc
+        struct.pack_into('>HH',payload,field,after//4,links[field]//4)
+    assert chain(payload,0)==offsets
+    assert all(target(payload,k)==v for k,v in links.items())
+    # Only the fire's leading head contacts terrain. Preserve D4's footprint.
+    struct.pack_into('>hhhh',payload,0x1c,202,0,-213,228)
+    save('fire_cells.asm','    OS.align(4)\n    fire_cells:\n    dw '+','.join(map(str,displays)))
     from scripts.drmundo.signature_data import HITBOX
     h=dict(HITBOX,size=198,damage=16,angle=42,element=2,knockback_base=29,knockback_scale=94)
     for i,fields in enumerate(LAYOUT):
@@ -55,7 +66,7 @@ def rage():
             bits-=width;word|=h[name]<<bits
         struct.pack_into('>I',payload,0x24+4*i,word)
     (PKG/'rage.bin').write_bytes(payload)
-    write(OUT/'spell.json',tris)
+    write(OUT/'spell.json',frames)
 def dispatch():
     # Dragonite owns his assembly, including the projectile stack frame and native callbacks.
     # Refresh only the generated hold keyframes between these labels.

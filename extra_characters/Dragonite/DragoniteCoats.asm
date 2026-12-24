@@ -1,6 +1,6 @@
 scope DragoniteCoats {
-    constant BREATH(0x30948)
-    constant BEAM(0x2fd88)
+    constant BREATH(0x316a0)
+    constant BEAM(0x30008)
     constant EMPTY(0xc890)
     OS.align(4)
     offsets:
