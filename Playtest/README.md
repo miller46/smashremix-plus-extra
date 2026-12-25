@@ -4,7 +4,7 @@
 
 **December 25 · [Play R48 — full roster](EXTRA34-20261224R48-LANDING-SRAM96.z64)** · [Project64 match log](../docs/project64-stress-r46.md) · [Offline checks](../artifacts/landing-r48/candidate/qualification.json) · [Project64 profile](../artifacts/landing-r48/candidate/Project64.rdb)
 
-December 25 carries forward the verified December 24 ROM. The Rodman test below is separate while the new stance and first steps await a match.
+December 25 carries forward the verified December 24 ROM. Rodman’s new dunk and rebound remain a separate test while they await a match.
 
 R48 fixes a crash when Sub-Zero lands during airborne Down-B. It also keeps Bomberman’s gloves and helmet ball from covering the arena. The R46 roster and save layout carry over. R47 was an intermediate test build.
 
@@ -14,9 +14,9 @@ R48 fixes a crash when Sub-Zero lands during airborne Down-B. It also keeps Bomb
 
 [Archived R46](EXTRA34-20261224R46-STABILITY-SRAM96.z64) · [Earlier stability fixes](../docs/stability-r46.md) · Avoid Sub-Zero and Bomberman on R46.
 
-**Separate fighter test · [Rodman P3](../artifacts/rodman/foundation/P3/RODMAN-P3-SRAM32.z64)** · [Watch the comparison](../artifacts/rodman/foundation/P3/index.html) · [Phase 1 checks](../docs/rodman-foundation.md)
+**Separate fighter test · [Rodman P5](../artifacts/rodman/foundation/P5/RODMAN-P5-SRAM32.z64)** · [Compare the releases](../artifacts/rodman/foundation/P5/index.html) · [Phase 2 checks](../docs/rodman-rebound.md) · [Earlier P3](../artifacts/rodman/foundation/P3/RODMAN-P3-SRAM32.z64)
 
-Cold boot with 8 MB and fresh **SRAM32**. Have P2 pick the green-haired portrait, the only bonus fighter (**0x4D**), against DK on Dream Land. Walk one step, release the stick, reverse, then hold down and rise. Look for a sliding shoe or a snap back into the guard. Try three taps of A and each special. Offline selection passed in both orders. Live play is open.
+Cold boot with 8 MB and fresh **SRAM32**. Pick Rodman (**0x4D**) against Fox on Dream Land. Try Neutral B at point-blank range. Land Up B, then miss it on purpose. Watch for one weaker bounce and try shielding or swatting it. Check the first step after landing. All 19 basketball checks passed offline. Live play is open.
 
 **Separate fighter test · [Blitz B04](../artifacts/blitz/finish/B04/BLITZ-B04-SRAM32.z64)** · [Compare R46 and B04](../artifacts/blitz/finish/B04/index.html) · [Plan and checks](../docs/blitz-finish.md)
 

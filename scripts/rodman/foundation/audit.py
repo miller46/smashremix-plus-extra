@@ -30,6 +30,28 @@ def joins(dest):
     edges=[('IDLE','CROUCH'),('CROUCH','CROUCH_IDLE'),('CROUCH_IDLE','CROUCH_END'),
            ('CROUCH_END','IDLE'),('IDLE','TURN'),('TURN','IDLE'),
            ('MENU_WAIT','MENU_SELECTED'),('MENU_SELECTED','MENU_WAIT')]
+    if (dest/'Rodman/rebound.asm').exists():
+        edges.extend([('IDLE','PASS_GROUND'),('PASS_GROUND','IDLE'),('IDLE','DUNK_GROUND'),
+                      ('DUNK_GROUND','FALL_SPECIAL'),('DUNK_AIR','FALL_SPECIAL'),
+                      ('LANDING_SPECIAL','IDLE')])
+        for k in ('PASS_GROUND','LANDING_SPECIAL'):
+            assert max(abs(x) for x in checks[k]['ground'])<1
+        grip=np.array([-5,-35,-11,1])
+        contact={}
+        for k in ['DUNK_GROUND','DUNK_AIR','PASS_GROUND','PASS_AIR']:
+            m=clips[k]
+            hand=m[:,12]@grip
+            other=np.linalg.norm(m[:,6,:,3]-hand,axis=1)
+            if k.startswith('DUNK'):
+                peak=int(hand[:20,1].argmax())
+                assert peak in (16,17,18) and hand[peak,1]-hand[20,1]>140
+                assert hand[20,2]-hand[peak,2]>180 and hand[19,1]>hand[20,1]
+                contact[k]=dict(peak=peak,release=20,drop=float(hand[peak,1]-hand[20,1]))
+            else:
+                assert np.all((other[5:12]>32)&(other[5:12]<41))
+                assert abs(hand[12,0])<6 and hand[12,2]-hand[8,2]>120
+                contact[k]=dict(support_distance=other[5:12].tolist(),release=12)
+        write(dest/'grip.json',contact)
     for k in sorted(names):
         if checks[k]['loop']:edges.append((k,k))
         assert max(abs(x) for x in checks[k]['ground'])<1 and checks[k]['max_step']<40,k
@@ -108,17 +130,31 @@ def check(v):
     print('Selection order and slot fit',selections)
     slots=read(pkg/'animation_sources.json')['bindings']
     kept=[]
+    shooting=(pkg/'rebound.asm').exists()
+    control=ROOT/'extra_characters/_RodmanFoundation/Rodman' if shooting else BASE
+    changed={'DUNK_GROUND','DUNK_AIR','PASS_GROUND','PASS_AIR','LANDING_SPECIAL'} if shooting else {'IDLE'}
     for slot in slots:
         rel='animations/'+slot+'.bin'
         b=(pkg/rel).read_bytes()
         raw=binary(files['RODMAN_ANIM_'+slot])
         assert raw[:len(b)]==b and len(raw)-len(b)<16,slot
-        if slot!='IDLE' and (BASE/rel).exists():
-            assert b==(BASE/rel).read_bytes()
+        if slot in changed:
+            assert b!=(control/rel).read_bytes(),slot
+        elif (control/rel).exists():
+            assert b==(control/rel).read_bytes()
             kept.append(slot)
-    assert len(kept)==11 and len(slots)==21
-    for f in ['basketball.bin','RodmanBasketball.asm','RodmanKit.asm','kit_data.asm','config.yaml','profile.json']:
-        assert sha(pkg/f)==sha(BASE/f),f
+    assert len(kept)==(16 if shooting else 11) and len(slots)==21
+    same=['basketball.bin','RodmanKit.asm','kit_data.asm','config.yaml','profile.json']
+    if shooting:
+        same+=['character.bin','main.bin','main.asm','moves_data.asm','portrait.png']
+        code=(pkg/'RodmanBasketball.asm').read_text()
+        assert code.count('dw ball_main_,dunk_map_,')==1
+        clean=code.replace('dw ball_main_,dunk_map_,','dw ball_main_,0x80167C04,')
+        assert clean.replace('    include "./rebound.asm"\n','')==(control/'RodmanBasketball.asm').read_text()
+    else:
+        same.append('RodmanBasketball.asm')
+    for f in same:
+        assert sha(pkg/f)==sha(control/f),f
     common=constants(dest/'Action.asm')
     routes=[]
     pat=r'Character.edit_(menu_)?action_parameters\(RODMAN,\s*([\w.]+),\s*File\.RODMAN_ANIM_(\w+),\s*([^,]+),\s*(0x\w+)\)'

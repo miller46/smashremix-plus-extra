@@ -49,10 +49,17 @@ def run(dest):
             cls.max_jumps=struct.unpack_from('>I',cls.attributes,0x64)[0]
             cls.manifest={'basketball':{'held_display':read(pkg/'foundation.json')['held_display']}}
 
-    suite=unittest.defaultTestLoader.loadTestsFromTestCase(FoundationBall)
+    subject=FoundationBall
+    if (pkg/'rebound.asm').exists():
+        from scripts.rodman.foundation.possession import Rebound
+        class CourtBall(Rebound,FoundationBall):
+            capture_dir=dest
+        subject=CourtBall
+    suite=unittest.defaultTestLoader.loadTestsFromTestCase(subject)
     with (dest/'basketball.log').open('w') as f:
         result=unittest.TextTestRunner(stream=f,verbosity=2).run(suite)
     print((dest/'basketball.log').read_text()[-1550:])
-    assert result.wasSuccessful() and not result.skipped and result.testsRun>=13
+    expected=13 if subject is FoundationBall else 19
+    assert result.wasSuccessful() and not result.skipped and result.testsRun>=expected
 
 if __name__=='__main__':run(ROOT/'artifacts/rodman/foundation'/sys.argv[1])

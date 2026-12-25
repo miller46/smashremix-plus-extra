@@ -1,5 +1,7 @@
 # Dennis Rodman • Keep the basketball, rebuild the stance
 
+**Phase 2** · [Rodman P5](rodman-rebound.md) · [Compare the pass and dunk](../artifacts/rodman/foundation/P5/index.html). Try the one-bounce rule in a match before adopting it.
+
 **December 25 update** · [Phase 1 build and findings](rodman-foundation.md) · [Play P3](../artifacts/rodman/foundation/P3/RODMAN-P3-SRAM32.z64) · [Compare with R48 and the earlier guard](../artifacts/rodman/foundation/P3/index.html). The assessment below records the starting point.
 
 [Compare the saved poses](../artifacts/rodman/plan-r46/index.html) · [R46 baseline](../Playtest/EXTRA34-20261224R46-STABILITY-SRAM96.z64) · [Source art](../artifacts/rodman/source-visual-20261127/decoded/hangtime-visual-reference.png)

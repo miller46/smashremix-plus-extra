@@ -91,7 +91,8 @@ def board(out,actors,shots,n=4,w=280,h=315,scale=.425):
         x,y=i%n*w,i//n*h
         sheet.paste(im,(x,y))
         a,k,t,ang=shot
-        draw.text((x+8,y+5),f'{"R48" if a%2==0 else out.parent.name}    {k}   {t}    {ang}°',fill='#ceefbc')
+        base='P3' if (out.parent/'Rodman/rebound.asm').exists() else 'R48'
+        draw.text((x+8,y+5),f'{base if a%2==0 else out.parent.name}    {k}   {t}    {ang}°',fill='#ceefbc')
     sheet.save(out)
 
 def portrait(a,out,pkg):
@@ -110,8 +111,10 @@ def run(out):
     assert os.environ['BLITZ_HEAVY_LOCK_HELD']=='1'
     pkg=out/'Rodman'
     actors=[]
+    ball=(pkg/'rebound.asm').exists()
+    control=ROOT/'extra_characters/_RodmanFoundation/Rodman' if ball else OLD
     for held in [False,True]:
-        for package in (OLD,pkg):
+        for package in (control,pkg):
             actor,checks=avatar(package,held)
             actors.append(actor)
             if not held and package==pkg:
@@ -123,9 +126,21 @@ def run(out):
     board(out/'defense.png',actors,[(1,k,t,angle) for k,t in [('MENU_WAIT',0),('MENU_SELECTED',20),('CROUCH_IDLE',9),('TURN',5)] for angle in (0,-54,-90)])
     board(out/'stride.png',actors,[(1,k,t,-78) for k,step in [('WALK_FAST',3),('WALK_SLOW',5)] for t in range(0,8*step,step)],4,205,248,.33)
     board(out/'contact.png',actors,[(i,k,t,ang) for k,t in [('PASS_GROUND',10),('DUNK_GROUND',14),('BOXOUT_GROUND',12)] for i in (2,3) for ang in (-36,-90)],4,232,302,.31)
+    if ball:
+        shots(out,actors)
     portrait(actors[1],out,pkg)
     data=dict(actors=actors,width=400,height=366,scale=.478,ground=334)
     (out/'actors.json').write_text(json.dumps(data,separators=(',',':')))
     if (pkg/'foundation.json').exists():
         assert len(base64.b64decode(actors[3]['mesh']['material']))==read(pkg/'foundation.json')['triangles']
+def shots(out,actors):
+    for move,ticks,release in [('DUNK',[2,5,7,10,13,16,17,18,19,20,21,23,26,31,38,42],20),
+                               ('PASS',[2,4,6,8,10,11,12,13,16,20,26,34],12)]:
+        for state,angle in [('GROUND',-86),('AIR',-34)]:
+            k=move+'_'+state
+            board(out/(k+'.png'),actors,[(3 if t<release else 1,k,t,angle) for t in ticks],4,223,247,.274)
+    board(out/'release.png',actors,[(i+(2 if t<r else 0),k,t,-62)
+        for k,ticks,r in [('PASS_GROUND',(6,10,11,13),12),('DUNK_GROUND',(15,17,19,21),20)]
+        for i in (0,1) for t in ticks],4,228,262,.288)
+
 if __name__=='__main__':run(D/sys.argv[1])

@@ -1,5 +1,7 @@
 # Dennis Rodman • Phase 1
 
+[Continue to Phase 2](rodman-rebound.md) for the revised basketball actions and missed-dunk test. P3 remains the control.
+
 **December 25 · P3** · [Play the 62.5 MiB ROM](../artifacts/rodman/foundation/P3/RODMAN-P3-SRAM32.z64) · [Watch all ten actions](../artifacts/rodman/foundation/P3/index.html) · [Compare the stances](../artifacts/rodman/foundation/P3/compare.png)
 
 **Keep this body for the next test.** In profile the old idle collapses into a single vertical line. The older V7 study bends the knees, but the feet overlap. P3 keeps daylight between the legs, shifts weight across planted shoes and reaches toward the opponent. The guard still reads in [silhouette](../artifacts/rodman/foundation/P3/shadow.png). The next decision depends on how it feels to move one step and stop.

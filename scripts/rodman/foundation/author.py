@@ -41,12 +41,23 @@ def run(dst,mode):
     assert os.environ['BLITZ_HEAVY_LOCK_HELD']=='1'
     package=dst/'Rodman'
     source=package/'rodman.blend'
-    original=BASE/'rodman.blend'
-    assert sha(original)=='d2a5df5f5b392289a87a533c503fc4dbc09f28c2a78150684c97359367fd1443'
+    ball=(package/'rebound.asm').exists()
+    before=ROOT/'extra_characters/_RodmanFoundation/Rodman' if ball else BASE
+    original=before/'rodman.blend'
+    assert sha(original)==('2ee5b43181216ee7160e3741924ff77c359ed05daa059205eb6e78eb11ef92f9'
+                           if ball else 'd2a5df5f5b392289a87a533c503fc4dbc09f28c2a78150684c97359367fd1443')
     rig=reopen(original)
     original_bones=rig_record(rig)
     actions={a.name for a in bpy.data.actions}
-    if mode=='author':
+    if ball:
+        from scripts.rodman.foundation import shooting
+    if mode=='author' and ball:
+        bindings=read(before/'animation_sources.json')['bindings']
+        shooting.revise(rig,bindings)
+        apply_action(rig,'COURT_IDLE',0)
+        bpy.context.preferences.filepaths.save_version=0
+        bpy.ops.wm.save_as_mainfile(filepath=str(source),compress=True)
+    elif mode=='author':
         apply_action(rig,'RODMAN_IDLE_GROUNDED_V1',0)
         fit.fit(rig)
         bindings=read(BASE/'animation_sources.json')['bindings']
@@ -75,8 +86,8 @@ def run(dst,mode):
         data,detail=export_action(profile,rig,action,loop=b['loop'])
         print(slot,len(data),flush=True)
         rel='animations/'+slot+'.bin'
-        if slot not in stance.CLIPS:
-            assert data==(BASE/rel).read_bytes(),slot
+        if slot not in (shooting.REVISED if ball else stance.CLIPS):
+            assert data==(before/rel).read_bytes(),slot
         outputs[rel]=data
         clips[slot]=dict(action=action.name,report=detail,markers=[(m.name,m.frame) for m in action.pose_markers])
         if slot in KIT:
@@ -84,6 +95,9 @@ def run(dst,mode):
             for marker,tick in KIT[slot]['markers'].items():
                 assert dict(clips[slot]['markers'])[marker]==tick
     outputs['moves_data.asm']=move_data(clips,report)
+    if ball:
+        for f in ['main.bin','character.bin','moves_data.asm','basketball.bin','main_reqlist.txt']:
+            assert outputs[f]==(before/f).read_bytes(),f
     assert outputs['basketball.bin']==(BASE/'basketball.bin').read_bytes()
     for rel,data in outputs.items():
         path=package/rel

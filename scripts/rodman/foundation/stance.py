@@ -128,8 +128,8 @@ def posture(rest,k,t,duration):
         q[hand]=q[fore]@pitch((.19 if not wait else .03)+.10*drop)
     return shift,q
 
-def bake(rig,k):
-    duration,loop=CLIPS[k]
+def bake(rig,k,*,timing=None,pose=posture):
+    duration,loop=timing or CLIPS[k]
     current = rig.animation_data
     current.action=None
     for b in rig.pose.bones:b.matrix_basis=Matrix.Identity(4)
@@ -139,7 +139,7 @@ def bake(rig,k):
     previous={}
     rest={b.name:b.head_local.copy() for b in rig.data.bones}
     for t in range(duration+1):
-        shift,world=posture(rest,k,0 if loop and t==duration else t,duration)
+        shift,world=pose(rest,k,0 if loop and t==duration else t,duration)
         # Parent-relative rotations in the original local bone axes.
         absolute={}
         for b in rig.pose.bones:

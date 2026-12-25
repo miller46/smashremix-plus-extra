@@ -1,0 +1,572 @@
+{
+  "source_sha256": "3778eb8a1e9696b8834d679e26506484fe3fc9e072ab5dff18163a834e6a56c0",
+  "model_sha256": "d14e98338328d02668acc958d8e787f6f8284726a711336a79d842716f153f83",
+  "body_bytes": 174752,
+  "held_display": 174568,
+  "triangles": 3536,
+  "total_actions": 36,
+  "clips": {
+    "IDLE": {
+      "action": "COURT_IDLE",
+      "report": {
+        "action": "COURT_IDLE",
+        "source_start": 0.0,
+        "source_end": 96.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 96,
+        "source_duration_ticks": 96.0,
+        "retimed": false,
+        "samples": 97,
+        "loop": true,
+        "pointer_count": 26,
+        "bytes": 9320,
+        "sha256": "6699cd74735e42562bc7530e17567e65706875f0d4f3e4b12f729ed1e337052d",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": []
+    },
+    "PASS_GROUND": {
+      "action": "COURT_PASS_GROUND",
+      "report": {
+        "action": "COURT_PASS_GROUND",
+        "source_start": 0.0,
+        "source_end": 34.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 34,
+        "source_duration_ticks": 34.0,
+        "retimed": false,
+        "samples": 35,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 6080,
+        "sha256": "c95b414ef14de07ac9a94a19c63e743f61329c526cd5032074ea76441b6b0234",
+        "maximum_local_rotation_error_radians": 0.001953125,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "BALL_SHOW",
+          2
+        ],
+        [
+          "BALL_RELEASE",
+          12
+        ]
+      ]
+    },
+    "PASS_AIR": {
+      "action": "COURT_PASS_AIR",
+      "report": {
+        "action": "COURT_PASS_AIR",
+        "source_start": 0.0,
+        "source_end": 34.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 34,
+        "source_duration_ticks": 34.0,
+        "retimed": false,
+        "samples": 35,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 6348,
+        "sha256": "0f5b4ae81ef6a883ba8ff04be6d594e1a2479c028b361472c6f6b3289f79fe3c",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "BALL_SHOW",
+          2
+        ],
+        [
+          "BALL_RELEASE",
+          12
+        ]
+      ]
+    },
+    "DUNK_GROUND": {
+      "action": "COURT_DUNK_GROUND",
+      "report": {
+        "action": "COURT_DUNK_GROUND",
+        "source_start": 0.0,
+        "source_end": 42.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 42,
+        "source_duration_ticks": 42.0,
+        "retimed": false,
+        "samples": 43,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 7600,
+        "sha256": "31b3f965bd2b375f836a546901d2f500d787d7a26541d46aa5cc6ead67f7ad70",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "BALL_SHOW",
+          2
+        ],
+        [
+          "LAUNCH",
+          7
+        ],
+        [
+          "BALL_RELEASE",
+          20
+        ]
+      ]
+    },
+    "DUNK_AIR": {
+      "action": "COURT_DUNK_AIR",
+      "report": {
+        "action": "COURT_DUNK_AIR",
+        "source_start": 0.0,
+        "source_end": 42.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 42,
+        "source_duration_ticks": 42.0,
+        "retimed": false,
+        "samples": 43,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 7548,
+        "sha256": "55f2cf63e07ed6326675fec6f99c15866e081cc02514a95f8dc2761a74f1d215",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": [
+        [
+          "BALL_SHOW",
+          2
+        ],
+        [
+          "LAUNCH",
+          7
+        ],
+        [
+          "BALL_RELEASE",
+          20
+        ]
+      ]
+    },
+    "FALL_SPECIAL": {
+      "action": "RODMAN_FALL_SPECIAL",
+      "report": {
+        "action": "RODMAN_FALL_SPECIAL",
+        "source_start": 0.0,
+        "source_end": 24.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 24,
+        "source_duration_ticks": 24.0,
+        "retimed": false,
+        "samples": 25,
+        "loop": true,
+        "pointer_count": 26,
+        "bytes": 3636,
+        "sha256": "ae2e2d5f5bf9cdcefdd9f20870b9a1be0b9b51455fb0df1948be6e30066ff0bf",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": []
+    },
+    "LANDING_SPECIAL": {
+      "action": "COURT_LANDING_SPECIAL",
+      "report": {
+        "action": "COURT_LANDING_SPECIAL",
+        "source_start": 0.0,
+        "source_end": 12.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 12,
+        "source_duration_ticks": 12.0,
+        "retimed": false,
+        "samples": 13,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2492,
+        "sha256": "20794d94459ea4464a77dce66a028e31e18bc05dc719bf54c398d5c34d8b3d94",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": []
+    },
+    "BOXOUT_GROUND": {
+      "action": "RODMAN_BOXOUT_GROUND",
+      "report": {
+        "action": "RODMAN_BOXOUT_GROUND",
+        "source_start": 0.0,
+        "source_end": 44.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 44,
+        "source_duration_ticks": 44.0,
+        "retimed": false,
+        "samples": 45,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2780,
+        "sha256": "b260589412a38d36e3b18fd44a1d9ed44093e8a9c5cf94f4f71eac0af737beb2",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "BALL_SHOW",
+          2
+        ],
+        [
+          "HIT_ON",
+          11
+        ],
+        [
+          "HIT_OFF",
+          16
+        ],
+        [
+          "BALL_HIDE",
+          30
+        ]
+      ]
+    },
+    "BOXOUT_AIR": {
+      "action": "RODMAN_BOXOUT_AIR",
+      "report": {
+        "action": "RODMAN_BOXOUT_AIR",
+        "source_start": 0.0,
+        "source_end": 44.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 44,
+        "source_duration_ticks": 44.0,
+        "retimed": false,
+        "samples": 45,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2780,
+        "sha256": "b260589412a38d36e3b18fd44a1d9ed44093e8a9c5cf94f4f71eac0af737beb2",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "BALL_SHOW",
+          2
+        ],
+        [
+          "HIT_ON",
+          11
+        ],
+        [
+          "HIT_OFF",
+          16
+        ],
+        [
+          "BALL_HIDE",
+          30
+        ]
+      ]
+    },
+    "JAB_1": {
+      "action": "RODMAN_JAB_1",
+      "report": {
+        "action": "RODMAN_JAB_1",
+        "source_start": 0.0,
+        "source_end": 18.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 18,
+        "source_duration_ticks": 18.0,
+        "retimed": false,
+        "samples": 19,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 1648,
+        "sha256": "510af9e6c9d726ca15e4825e982b38ef94cae253f5a399a2d5fb961556ed8d38",
+        "maximum_local_rotation_error_radians": 0.0013810679083690047,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "HIT_ON",
+          6
+        ],
+        [
+          "HIT_OFF",
+          9
+        ],
+        [
+          "CHAIN_OPEN",
+          9
+        ],
+        [
+          "CHAIN_CLOSE",
+          17
+        ]
+      ]
+    },
+    "JAB_2": {
+      "action": "RODMAN_JAB_2",
+      "report": {
+        "action": "RODMAN_JAB_2",
+        "source_start": 0.0,
+        "source_end": 22.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 22,
+        "source_duration_ticks": 22.0,
+        "retimed": false,
+        "samples": 23,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 1844,
+        "sha256": "c1275eb5a3b09cfc203c3b0c767ad46a2cd855fd310023f1c189fdb2a95f4e9f",
+        "maximum_local_rotation_error_radians": 0.0015440809074789286,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "HIT_ON",
+          7
+        ],
+        [
+          "HIT_OFF",
+          11
+        ],
+        [
+          "CHAIN_OPEN",
+          11
+        ],
+        [
+          "CHAIN_CLOSE",
+          21
+        ]
+      ]
+    },
+    "JAB_3": {
+      "action": "RODMAN_JAB_3",
+      "report": {
+        "action": "RODMAN_JAB_3",
+        "source_start": 0.0,
+        "source_end": 30.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 30,
+        "source_duration_ticks": 30.0,
+        "retimed": false,
+        "samples": 31,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2192,
+        "sha256": "3e3fbd4319b0a245a47428428b2bfdcc8469f532261b94ba5b20d6f9e5078a75",
+        "maximum_local_rotation_error_radians": 0.0015440809074789286,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": [
+        [
+          "HIT_ON",
+          10
+        ],
+        [
+          "HIT_OFF",
+          14
+        ]
+      ]
+    },
+    "MENU_WAIT": {
+      "action": "COURT_MENU_WAIT",
+      "report": {
+        "action": "COURT_MENU_WAIT",
+        "source_start": 0.0,
+        "source_end": 52.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 52,
+        "source_duration_ticks": 52.0,
+        "retimed": false,
+        "samples": 53,
+        "loop": true,
+        "pointer_count": 26,
+        "bytes": 3140,
+        "sha256": "446c49e14b100103c19861927a6237bd750f6051566d795ab398369793b9c0fa",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.124969482421875
+      },
+      "markers": []
+    },
+    "MENU_SELECTED": {
+      "action": "COURT_MENU_SELECTED",
+      "report": {
+        "action": "COURT_MENU_SELECTED",
+        "source_start": 0.0,
+        "source_end": 48.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 48,
+        "source_duration_ticks": 48.0,
+        "retimed": false,
+        "samples": 49,
+        "loop": true,
+        "pointer_count": 26,
+        "bytes": 6136,
+        "sha256": "4978400ecca43fa1eccf753f8f1d5466dfc3a2f0609359b7a7cd58ca1f250ac7",
+        "maximum_local_rotation_error_radians": 0.0015440809074789286,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": []
+    },
+    "CROUCH": {
+      "action": "COURT_CROUCH",
+      "report": {
+        "action": "COURT_CROUCH",
+        "source_start": 0.0,
+        "source_end": 9.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 9,
+        "source_duration_ticks": 9.0,
+        "retimed": false,
+        "samples": 10,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2196,
+        "sha256": "9f708aff9c7bbb34ef6754fe6f4cb13b1da74406cb9536b06a30d41cd22aba6e",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": []
+    },
+    "CROUCH_IDLE": {
+      "action": "COURT_CROUCH_IDLE",
+      "report": {
+        "action": "COURT_CROUCH_IDLE",
+        "source_start": 0.0,
+        "source_end": 44.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 44,
+        "source_duration_ticks": 44.0,
+        "retimed": false,
+        "samples": 45,
+        "loop": true,
+        "pointer_count": 26,
+        "bytes": 3132,
+        "sha256": "b88fc367b5ac5b0ebff7345266eb548243acd407f70ad5dbed20522dd3cfdd40",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": []
+    },
+    "CROUCH_END": {
+      "action": "COURT_CROUCH_END",
+      "report": {
+        "action": "COURT_CROUCH_END",
+        "source_start": 0.0,
+        "source_end": 11.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 11,
+        "source_duration_ticks": 11.0,
+        "retimed": false,
+        "samples": 12,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2548,
+        "sha256": "b55c1474d0514fe1127604609b0292fe8b4a905d45fbd1ab281617fbb886a120",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": []
+    },
+    "WALK_SLOW": {
+      "action": "COURT_WALK_SLOW",
+      "report": {
+        "action": "COURT_WALK_SLOW",
+        "source_start": 0.0,
+        "source_end": 38.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 38,
+        "source_duration_ticks": 38.0,
+        "retimed": false,
+        "samples": 39,
+        "loop": true,
+        "pointer_count": 26,
+        "bytes": 6084,
+        "sha256": "d9fa18ae3d73f63bab0b3b94224f241a7bbb7ead92208c28775af72940ed936e",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": []
+    },
+    "WALK_MEDIUM": {
+      "action": "COURT_WALK_MEDIUM",
+      "report": {
+        "action": "COURT_WALK_MEDIUM",
+        "source_start": 0.0,
+        "source_end": 30.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 30,
+        "source_duration_ticks": 30.0,
+        "retimed": false,
+        "samples": 31,
+        "loop": true,
+        "pointer_count": 26,
+        "bytes": 4932,
+        "sha256": "18d88c6c3f3100ae867ccaf43f8c7b7cc6f056dd74475be4a9f3664528bad840",
+        "maximum_local_rotation_error_radians": 0.0018269811989739537,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": []
+    },
+    "WALK_FAST": {
+      "action": "COURT_WALK_FAST",
+      "report": {
+        "action": "COURT_WALK_FAST",
+        "source_start": 0.0,
+        "source_end": 24.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 24,
+        "source_duration_ticks": 24.0,
+        "retimed": false,
+        "samples": 25,
+        "loop": true,
+        "pointer_count": 26,
+        "bytes": 4200,
+        "sha256": "d9b849153d9d97a5088b7021466f9be7a7fadd8673fa2f5ab271e545dc826057",
+        "maximum_local_rotation_error_radians": 0.0018269811989739537,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": []
+    },
+    "TURN": {
+      "action": "COURT_TURN",
+      "report": {
+        "action": "COURT_TURN",
+        "source_start": 0.0,
+        "source_end": 11.0,
+        "source_fps": 60.0,
+        "game_fps": 60,
+        "duration_ticks": 11,
+        "source_duration_ticks": 11.0,
+        "retimed": false,
+        "samples": 12,
+        "loop": false,
+        "pointer_count": 26,
+        "bytes": 2264,
+        "sha256": "6baa4ffe2ceafc5a1f14064a14ed0a849b49c8f8f7d4b4709e855ca67641c343",
+        "maximum_local_rotation_error_radians": 0.001691455952823162,
+        "maximum_local_translation_error_runtime_units": 0.125
+      },
+      "markers": []
+    }
+  }
+}

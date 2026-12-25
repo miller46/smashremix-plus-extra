@@ -13,6 +13,10 @@ def publish(out):
     assert os.environ['BLITZ_HEAVY_LOCK_HELD']=='1'
     data=read(out/'actors.json')
     actors=data['actors']
+    if (out/'Rodman/rebound.asm').exists():
+        data['arc']=read(out/'arc.json')
+        template(out,data)
+        return
     lines=[('R48    /    MATCH IDLE',0,'IDLE',0)]
     if STUDY.is_dir():
         for f in ['character.bin','main.bin']:
@@ -41,6 +45,9 @@ def publish(out):
             board.paste(im,(212+j*w,i*h))
         pen.line([(0,i*h),(board.width,i*h)],fill='#344056')
     board.save(out/'compare.png')
+    template(out,data)
+
+def template(out,data):
     html=(HERE/'viewer.html').read_text(encoding='utf8')
     for tag,value in [('VERSION',out.name),('RASTER',RASTER.read_text(encoding='utf8')),
                       ('SOURCE',json.dumps(data,separators=(',',':'))),

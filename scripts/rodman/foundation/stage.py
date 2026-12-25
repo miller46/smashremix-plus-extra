@@ -20,13 +20,23 @@ def run(out,name,cmd,cwd=ROOT):
         print(path.read_text(errors='replace')[-1850:])
         raise RuntimeError(name)
 
-def author(out,frozen):
+def author(out,frozen,rebound=False):
     out.mkdir(parents=True)
     pkg=out/'Rodman'
-    if frozen:
-        shutil.copytree(FROZEN,pkg)
-        hashes=json.loads((FROZEN.parent/'package.json').read_bytes())
+    if frozen or rebound:
+        src=ROOT/'extra_characters/_RodmanRebound/Rodman' if frozen and rebound else FROZEN
+        shutil.copytree(src,pkg)
+        hashes=json.loads((src.parent/'package.json').read_bytes())
         assert {p.relative_to(pkg).as_posix():sha(p) for p in pkg.rglob('*') if p.is_file()}==hashes
+        if rebound and not frozen:
+            shutil.copyfile(HERE/'rebound.asm',pkg/'rebound.asm')
+            asm=pkg/'RodmanBasketball.asm'
+            old=asm.read_text()
+            assert old.count('dw ball_main_,0x80167C04,')==2
+            at=old.index('    dunk_projectile:')
+            text=old[:at]+old[at:].replace('dw ball_main_,0x80167C04,','dw ball_main_,dunk_map_,',1)
+            text=text.replace('    scope fire_: {','    include "./rebound.asm"\n    scope fire_: {')
+            asm.write_text(text,newline='\n')
     else:
         shutil.copytree(BASE,pkg,ignore=shutil.ignore_patterns('rodman.blend','animations',
             'source-manifest.json','kit-source.json','visual-source.json','animation_sources.json','README.md'))
@@ -95,6 +105,7 @@ if __name__=='__main__':
     op,v=sys.argv[1:]
     assert os.environ['BLITZ_HEAVY_LOCK_HELD']=='1' and re.fullmatch('P[0-9]+[a-z]?',v)
     out=HOME/v
-    if op in ('author','verify'):author(out,op=='verify')
+    if op in ('author','verify','author-ball','verify-ball'):
+        author(out,op.startswith('verify'),op.endswith('-ball'))
     elif op=='build':compile_rom(out)
     else:raise ValueError(op)

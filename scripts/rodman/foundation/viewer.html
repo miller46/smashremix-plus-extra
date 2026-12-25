@@ -19,7 +19,7 @@ canvas{width:100%;display:block;image-rendering:pixelated}#scrub{min-width:70px;
 </style>
 <main>
 <header><img src="data:image/png;base64,@@PORTRAIT@@" alt="In-game portrait">
-<div><small>PHASE 01 &nbsp; / &nbsp; @@VERSION@@</small><h1>Dennis Rodman</h1></div>
+<div><small id="phase">PHASE 01 &nbsp; / &nbsp; @@VERSION@@</small><h1>Dennis Rodman</h1></div>
 <nav><a href="compare.png">Stance sheet</a><a href="RODMAN-@@VERSION@@-SRAM32.z64">Play @@VERSION@@ · SRAM32</a></nav></header>
 <div class="line"><select id="clip" aria-label="Action"></select><span class="gap"></span>
 <select aria-label="Camera" id="angle"><option value="-47">Three-quarter</option><option value="-90">Facing right</option><option value="90">Facing left</option><option value="0">Front</option><option value="180">Back</option></select>
@@ -34,7 +34,7 @@ canvas{width:100%;display:block;image-rendering:pixelated}#scrub{min-width:70px;
 </main>
 <script>
 @@RASTER@@
-const pack=@@SOURCE@@, draw=study(pack), el=id=>document.getElementById(id);
+const pack=@@SOURCE@@, draw=study(pack), el=id=>document.getElementById(id), phase2=!!pack.arc;
 const contexts=Array.from(document.querySelectorAll('canvas'),c=>c.getContext('2d'));
 const buffers=contexts.map(c=>c.createImageData(pack.width,pack.height));
 const choices={IDLE:'Match idle',MENU_WAIT:'Select · waiting',MENU_SELECTED:'Select · picked',
@@ -44,8 +44,20 @@ JAB_1:'Jab 1',JAB_2:'Jab 2',JAB_3:'Jab 3',PASS_GROUND:'Chest pass',PASS_AIR:'Air
 DUNK_GROUND:'Rising dunk',DUNK_AIR:'Air dunk',BOXOUT_GROUND:'Box-out',BOXOUT_AIR:'Air box-out',
 FALL_SPECIAL:'Helpless fall',LANDING_SPECIAL:'Special landing'};
 const picker=el('clip'),scrub=el('scrub');
-for(const [name,title] of Object.entries(choices))picker.add(new Option(title,name));
-picker.add(new Option('Phase 1 · play all','REEL'),1);
+if(phase2){
+  el('phase').textContent='PHASE 02   /   @@VERSION@@   ·   BASKETBALL';
+  const link=document.querySelector('nav a');
+  link.href='release.png';link.textContent='Release sheet';
+  document.querySelector('footer').textContent='Decoded poses at the same scale. The camera stays fixed. The ball leaves the pose view at release. Choose “Missed dunk” for the separate flat-floor test. Fighter travel and live stage collisions require a match.';
+  el('speed').value='.5';
+  const featured=['DUNK_GROUND','PASS_GROUND','ARC','DUNK_AIR','PASS_AIR','FALL_SPECIAL','LANDING_SPECIAL'];
+  for(const k of [...featured,...Object.keys(choices).filter(k=>!featured.includes(k))]){
+    picker.add(new Option(k==='ARC'?'Missed dunk · ball flight':choices[k],k));
+  }
+}else{
+  for(const [name,title] of Object.entries(choices))picker.add(new Option(title,name));
+  picker.add(new Option('Phase 1 · play all','REEL'),1);
+}
 const reel=[];
 for(const [name,count] of [['MENU_WAIT',2],['MENU_SELECTED',1],['MENU_WAIT',1],['IDLE',2],
     ['WALK_SLOW',2],['WALK_MEDIUM',2],['WALK_FAST',3],['IDLE',1],['TURN',1],['IDLE',1],
@@ -55,7 +67,41 @@ for(const [name,count] of [['MENU_WAIT',2],['MENU_SELECTED',1],['MENU_WAIT',1],[
     for(let f=0;f<clip.n-1;f++)reel.push([name,f]);
 }
 let key,reference,oldKey,length,t=0,last=0,time=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function flight(c,i){
+  const {points,touches}=pack.arc;
+  const last=touches[i],at=Math.min(t,last);
+  const project=([x,y])=>[135+.2*x,333-.2*y];
+  c.save();
+  c.fillStyle='#151e2b';c.fillRect(0,0,400,366);
+  c.strokeStyle='#72849c';c.beginPath();c.moveTo(20,333);c.lineTo(380,333);c.stroke();
+  c.lineWidth=2;c.setLineDash([3,5]);
+  c.beginPath();
+  for(let n=0;n<=last;n++)c.lineTo(...project(points[n]));
+  c.strokeStyle='#495970';c.stroke();
+  c.setLineDash([]);c.lineWidth=3;c.lineCap='round';
+  for(let n=1;n<=at;n++){
+    c.beginPath();c.moveTo(...project(points[n-1]));c.lineTo(...project(points[n]));
+    c.strokeStyle=n<=touches[0]?'#eb914d':'#bcf073';c.stroke();
+  }
+  const [x,y]=project(points[at]);
+  if(t<last){
+    c.save();c.translate(x,y);c.rotate(.16*t);c.beginPath();c.arc(0,0,8,0,Math.PI*2);
+    c.fillStyle='#ff803c';c.fill();c.lineWidth=1.4;c.strokeStyle='#301d13';c.stroke();
+    c.beginPath();c.moveTo(-8,0);c.lineTo(8,0);c.moveTo(0,-8);c.lineTo(0,8);c.stroke();c.restore();
+  }
+  c.font='bold 14px Segoe UI, sans-serif';c.fillStyle='#fbfaf6';c.fillText('After release',204,65);
+  c.font='bold 24px Segoe UI, sans-serif';c.fillStyle=t>=last?'#b3c3d8':points[at][2]===4?'#bcf073':'#eb914d';
+  c.fillText(t>=last?'Cleared':points[at][2]+'% base',204,96);
+  c.font='14px Segoe UI, sans-serif';c.fillStyle='#a2b2c7';
+  c.fillText(t>=last?'Floor contact':at>=touches[0]?'One rebound':'Descending',204,120);
+  c.restore();
+}
 function show(){
+  if(key==='ARC'){
+    contexts.forEach(flight);
+    scrub.value=t;el('frame').textContent=t+' / '+(length-1);
+    return;
+  }
   let tick=t;
   if(picker.value==='REEL'){
     [key,tick]=reel[t];
@@ -64,6 +110,9 @@ function show(){
   pack.scale=el('small').checked ? .125 : /^DUNK|_AIR|^FALL/.test(key) ? .36 : .457;
   pack.silhouette=el('gray').checked;
   const release=key.startsWith('DUNK')?20:key.startsWith('PASS')?12:key.startsWith('BOXOUT')?30:0;
+  if(phase2&&release&&release!==30){
+    el('new').textContent=choices[key]+' · '+(tick===release?'Release':tick>release?'Follow-through':tick<2?'Set':tick<7?'Gather':release===12?'Push':tick<16?'Rise':tick<18?'Reach':'Slam');
+  }
   for(let i=0;i<2;i++){
     const k=i?key:oldKey, id=i?1:reference;
     const frame=i?tick:picker.value==='REEL'?0:k===key?Math.round(tick*(pack.actors[id].clips[k].n-1)/(pack.actors[1].clips[key].n-1)):0;
@@ -76,7 +125,14 @@ function change(){
   key=picker.value;t=0;time=0;
   const v7=!!pack.actors[4]?.clips[key],same=!!pack.actors[0].clips[key];
   reference=v7?4:0;oldKey=v7||same?key:'IDLE';
-  el('baseline').textContent=v7?'V7 STUDY':'R48';
+  el('baseline').textContent=phase2?'P3':v7?'V7 STUDY':'R48';
+  for(const id of ['gray','small','angle'])el(id).disabled=key==='ARC';
+  if(key==='ARC'){
+    el('old').textContent='First contact ends flight';
+    el('new').textContent='One low rebound';
+    el('detail').textContent='Same test drop from 1,450 units above a flat floor. The compiled ball callbacks run against simulated ground. One bounce at tick 19, then removal at tick 68.';
+    length=pack.arc.points.length+14;scrub.max=length-1;show();return;
+  }
   el('old').textContent=v7?'Earlier guard · matched phase':same?choices[key]:'Idle held for scale';
   el('new').textContent=choices[key];
   el('detail').textContent=key==='REEL'?'All ten new actions, played in sequence. These are direct cuts between clips. Check the actual start, stop and change of direction in a match.':
@@ -85,6 +141,10 @@ function change(){
       same?'Both fighters use the same move timing. Compare the shoulder line, ball grip and feet.':
       'The left side holds the old idle as a size reference. Only the new action plays on the right.';
   const c=pack.actors[1].clips[key];
+  if(phase2)el('detail').textContent=key.startsWith('DUNK')?'Up B launches at tick 7. Watch the high reach at 16–17 and the downward release at 20. Scrub through the wrist snap.':
+    key.startsWith('PASS')?'Neutral B gathers between both hands. The ball leaves at tick 12. Watch the arms extend and separate.':
+    key==='LANDING_SPECIAL'?'A low two-foot landing leads back into the same defensive guard as idle.':
+    'Both builds use the same clip here. Check the stance and the hand position against the revised pass and dunk.';
   length=key==='REEL'?reel.length:c.n-(c.loop?1:0);scrub.max=length-1;show();
 }
 function state(active){playing=active;el('play').textContent=active?'Pause':'Play';time=0}
@@ -97,5 +157,5 @@ function loop(now){
     if(time>=1){t=(t+Math.floor(time))%length;time%=1;show()}}
   last=now;requestAnimationFrame(loop)
 }
-change();state(playing);requestAnimationFrame(loop);
+change();if(phase2){t=16;show()}state(playing);requestAnimationFrame(loop);
 </script></html>
