@@ -42,6 +42,8 @@ Giant, like Giga Bowser. Use the supplied *Godzilla Unleashed: Double Smash* mod
 
 ### Gyarados
 
+[Giant Gyarados plan](docs/gyarados-stadium-plan.md) · The N64 Stadium source is now available. The proposal uses Dragonite D7 as the size reference, with a coiled stance, two midair swimming strokes, Hydro Pump, Waterfall and Whirlpool.
+
 Giant, with the long serpentine silhouette. Jack originally preferred Stadium assets if available and subsequently supplied the *Pokémon X/Y* models and normal/shiny textures. Use the ordinary form as the working guide. The archive also contains Mega geometry. [Source inventory and previews](docs/giant-fighter-source-scout.md) · [Alternative model lead](https://models.spriters-resource.com/3ds/pokedex3dpro/asset/337715/)
 
 ### Dragonite
