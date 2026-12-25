@@ -2,6 +2,16 @@
 
 [Two-player playtest card](../output/pdf/fighter-playtest-card.pdf) | [Fighter polish checklist](../docs/fighter-polish-checklist.md)
 
+**December 24 · [Play R46 — full roster stability](EXTRA34-20261224R46-STABILITY-SRAM96.z64)** · [What changed](../docs/stability-r46.md) · [Offline results](../artifacts/stability-r46/candidate/qualification.json)
+
+R46 keeps R45’s roster. It fixes a freeze when the game runs out of room for another object. Snake’s Up Smash and six pickups can skip an unavailable projectile or effect. It also fixes Stopwatch cleanup and guards Tag Team swaps against stale stock counts.
+
+**Start with Project64**, 8 MB RDRAM and a separate **SRAM96** save. Cold boot without an old state. Keep R45 and its save as a fallback. All 22 offline checks passed. Project64 and N64 play remain unverified. The 88.4 MiB ROM exceeds the builder’s 64 MiB console warning. The intended EverDrive-64 PRO settings are **SRAM96** and **Start Game / STD**.
+
+**First match** · Snake (bonus 34) vs. Giant Dragonite (20) on Dream Land with items on. Try Up Smash against Dragon Rage, take a KO and rematch. If it freezes, a photo and the last move or pickup would help narrow it down.
+
+## Previous full roster · R45
+
 **December 24 · [Play R45 — combined roster](EXTRA34-20261224R45-ROSTER-SRAM96.z64)** · [Fighter list and checks](../docs/roster-r45.md) · [Build receipt](../artifacts/roster-r45/candidate/qualification.json)
 
 **Pick Giant Dragonite at bonus position 20**, between Dr. Mundo and Gengar. R45 adds Dragonite D7, Kamek K9 and the H04 trio of Core, Stout and Tall. Achilles A10, Dr. Mundo M09 and both N56 ninjas replace their R44 versions.

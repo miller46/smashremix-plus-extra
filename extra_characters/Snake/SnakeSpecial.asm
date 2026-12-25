@@ -372,7 +372,7 @@ scope SnakeSpecial {
 
         scope main: {
             OS.routine_begin(0x20)
-
+            sw s0, 0x18(sp)
             sw a0, 0x4(sp)
             lw s0, 0x84(a0) // s0 = player struct
 
@@ -425,6 +425,7 @@ scope SnakeSpecial {
                         jal 0x801655C8 // GObj* wpManagerMakeWeapon(GObj *parent_gobj, WPDesc *wp_desc, Vec3f *spawn_pos, u32 flags)
                         nop
 
+                        beqz v0, _no_shell
                         sw v0, 0x8(sp) // save projectile object
 
                         lw t0, 0x0074(v0) // v1 = item first joint struct
@@ -509,6 +510,8 @@ scope SnakeSpecial {
 
                         jal 0x80168428 // wpMainReflectorRotateWeaponModel(GObj *weapon_gobj)
                         lw a0, 0x8(sp) // restore v0 = projectile object
+                        _no_shell:
+                        nop
                     }
                     addiu sp, sp, 0x20
                 }
@@ -521,6 +524,7 @@ scope SnakeSpecial {
             jal 0x800D94C4 // ftAnimEndSetWait(GObj *fighter_gobj)
             nop
 
+            lw s0, 0x18(sp)
             OS.routine_end(0x20)
         }
     }

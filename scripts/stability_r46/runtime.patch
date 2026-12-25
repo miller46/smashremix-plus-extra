@@ -1,0 +1,284 @@
+--- a/build/extra_characters/Snake/SnakeSpecial.asm
++++ b/build/extra_characters/Snake/SnakeSpecial.asm
+@@ -375 +375 @@
+-
++            sw s0, 0x18(sp)
+@@ -427,0 +428 @@
++                        beqz v0, _no_shell
+@@ -511,0 +513,2 @@
++                        _no_shell:
++                        nop
+@@ -523,0 +527 @@
++            lw s0, 0x18(sp)
+--- a/src/CharacterDataScreen.asm
++++ b/src/CharacterDataScreen.asm
+@@ -750,3 +750,4 @@
+-        lb      t0, 0x0001(at)              // t0 = previous char_id
+-
+-        bltz    t0, _make_fighter           // if hasn't been set yet, skip
++        lbu     t0, 0x0001(at)              // t0 = previous char_id
++
++        sltiu   t1, t0, Character.NUM_CHARACTERS
++        beqz    t1, _make_fighter           // if hasn't been set yet, skip
+--- a/src/items/CloakingDevice.asm
++++ b/src/items/CloakingDevice.asm
+@@ -66,0 +67,2 @@
++    beqz    v0, _pickup_done
++    nop
+@@ -74,0 +77 @@
++    _pickup_done:
+--- a/src/items/FranklinBadge.asm
++++ b/src/items/FranklinBadge.asm
+@@ -71,0 +72,6 @@
++    Render.register_routine(handle_active_franklin_badge_)    // register routine that handles the countdown
++    // v0 = routine handler
++    beqz    v0, _skip_pickup
++    lw      a0, 0x0010(sp)
++    lbu     t2, 0x000D(a0)
++    sll     t2, t2, 2
+@@ -79,2 +84,0 @@
+-    Render.register_routine(handle_active_franklin_badge_)    // register routine that handles the countdown
+-    // v0 = routine handler
+@@ -104,0 +109 @@
++    _skip_pickup:
+--- a/src/items/Lightning.asm
++++ b/src/items/Lightning.asm
+@@ -62,0 +63,2 @@
++    beqz    v0, _restore_registers
++    nop
+@@ -134,0 +137,16 @@
++    li      at, lightning_routine_   // at = current lightning routine
++    lw      at, 0x0000(at)
++    bnez    at, _skip_routine_registration // skip if lightning routine already registered
++    nop
++    OS.save_registers()
++    Render.register_routine(shrink_timer_)
++    nop
++    li      at, lightning_routine_  // at = ptr to lightning routine
++    sw      v0, 0x0000(at)          // save routine to our hard coded spot
++    OS.restore_registers()
++
++    _skip_routine_registration:
++    li      at, lightning_routine_
++    lw      at, 0(at)
++    beqz    at, _continue
++    nop
+@@ -142,12 +159,0 @@
+-    li      at, lightning_routine_   // at = current lightning routine
+-    lw      at, 0x0000(at)
+-    bnez    at, _skip_routine_registration // skip if lightning routine already registered
+-    nop
+-    OS.save_registers()
+-    Render.register_routine(shrink_timer_)
+-    nop
+-    li      at, lightning_routine_  // at = ptr to lightning routine
+-    sw      v0, 0x0000(at)          // save routine to our hard coded spot
+-    OS.restore_registers()
+-
+-    _skip_routine_registration:
+@@ -236,0 +243,2 @@
++    beqz    t0, _no_players
++    nop
+@@ -363,0 +372 @@
++    _no_players:
+--- a/src/items/Pwing.asm
++++ b/src/items/Pwing.asm
+@@ -74,0 +75,6 @@
++    Render.register_routine(handle_active_pwing_)    // register routine that handles the countdown
++    // v0 = routine handler
++    beqz    v0, _skip_pickup
++    lw      a0, 0x0010(sp)
++    lbu     t2, 0x000D(a0)
++    sll     t2, t2, 2
+@@ -80,2 +85,0 @@
+-    Render.register_routine(handle_active_pwing_)    // register routine that handles the countdown
+-    // v0 = routine handler
+@@ -99,0 +104 @@
++    _skip_pickup:
+--- a/src/items/Stopwatch.asm
++++ b/src/items/Stopwatch.asm
+@@ -70,0 +71,20 @@
++    _reserve_timer:
++    // check if any player already has activated a Stopwatch
++    li      t0, watch_routine_
++    lw      t3, 0x0000(t0)              // get current value
++    bnez    t3, _roll   // skip watch setup if there is already an active watch
++    sw      t0, 0x0020(sp)              // save address of players watch
++
++    // setup Stopwatch
++    Render.register_routine(handle_active_stopwatch_)
++    beqz    v0, _end_restore
++    nop
++    // v0 = routine handler
++    lw      a0, 0x0010(sp)              // a0 = player struct
++    lw      a2, 0x0018(sp)              // a2 = item object
++    lw      t0, 0x0020(sp)              // t0 = watch_routine_ address
++    sw      a0, 0x0040(v0)              // save player struct in handler object
++    sw      a2, 0x0044(v0)              // save item struct in handler object
++    sw      t0, 0x0048(v0)              // save address of players Watch
++    sw      v0, 0x0000(t0)              // save routine handler
++    _roll:
+@@ -101,0 +122,4 @@
++    jal     Stability.can_draw_
++    nop
++    beqz    t8, _cancel_flash
++    nop
+@@ -160,22 +183,0 @@
+-    // check if any player already has activated a Stopwatch
+-    li      t0, watch_routine_
+-    lw      t3, 0x0000(t0)              // get current value
+-    bnez    t3, _watch_for_duplicates   // skip watch setup if there is already an active watch
+-    sw      t0, 0x0020(sp)              // save address of players watch
+-
+-    // setup Stopwatch
+-    Render.register_routine(handle_active_stopwatch_)    // register routine that handles the countdown
+-    // v0 = routine handler
+-    lw      a0, 0x0010(sp)              // a0 = player struct
+-    lw      a2, 0x0018(sp)              // a2 = item object
+-    lw      t0, 0x0020(sp)              // t0 = watch_routine_ address
+-    sw      a0, 0x0040(v0)              // save player struct in handler object
+-    sw      a2, 0x0044(v0)              // save item struct in handler object
+-    sw      t0, 0x0048(v0)              // save address of players Watch
+-    sw      v0, 0x0000(t0)              // save routine handler
+-    b       _end
+-    nop
+-
+-    _watch_for_duplicates:
+-    // anything to do here?
+-
+@@ -193,0 +196,5 @@
++    b       _end_restore
++    nop
++    _cancel_flash:
++    li      t0, player_affected
++    sb      r0, 0(t0)
+@@ -214,0 +222,2 @@
++    beqz    t0, _empty_list
++    nop
+@@ -400,0 +410,3 @@
++    _empty_list:
++    j       pickup_stopwatch._end_restore
++    addiu   sp, sp, 0x30
+@@ -425,0 +438,2 @@
++    beqz    at, _subtract_timer_2
++    nop
+@@ -626,20 +640,9 @@
+-    _play_destroy_sfx:
+-    addiu   sp, sp, -0x0020
+-    sw      a0, 0x0010(sp)
+-    // jal     FGM.play_
+-    // lli     a0, FGM.announcer.fight.TIME_UP
+-    lw      a0, 0x0010(sp)
+-    addiu   sp, sp, 0x0020
+-    lw      at, 0x0048(a0)              // at = pointer to players index in array
+-    sw      r0, 0x0000(at)              // remove player from array
+-
+-    li      t0, clocked_out_players_
+-    sw      r0, 0x0000(t8)              // clear table
+-    sw      r0, 0x0004(t8)              // ~
+-    sw      r0, 0x0008(t8)              // ~
+-    sw      r0, 0x000C(t8)              // ~
+-    sw      r0, 0x0010(t8)              // ~
+-    sw      r0, 0x0014(t8)              // ~
+-    sw      r0, 0x0018(t8)              // ~
+-    sw      r0, 0x001C(t8)              // ~
+-
++    li      t8, clocked_out_players_
++    sw      r0, 0x0000(t8)
++    sw      r0, 0x0004(t8)
++    sw      r0, 0x0008(t8)
++    sw      r0, 0x000C(t8)
++    sw      r0, 0x0010(t8)
++    sw      r0, 0x0014(t8)
++    sw      r0, 0x0018(t8)
++    sw      r0, 0x001C(t8)
+@@ -650 +653,3 @@
+-    lw      a0, 0x0000(t3)             // a0 = rectangle to destroy
++    lw      a0, 0x0000(t3)
++    beqz    a0, _end
++    nop
+--- a/src/items/SuperMushroom.asm
++++ b/src/items/SuperMushroom.asm
+@@ -204,0 +205,2 @@
++    beqz    v0, _continue
++    nop
+--- a/src/Stages.asm
++++ b/src/Stages.asm
+@@ -1251,22 +1251,2 @@
+-        OS.read_word(CharacterSelect.expansion_expansion_ram + 4, at) // at = expansion expansion RAM end address
+-        bnez    at, _include_expansion_expansion_ram // if we've extended to expansion RAM, include expansion expansion RAM
+-        lui     t8, 0x8080                  // t8 = 0x80800000 = end of expansion RAM
+-        beq     t6, t8, _end                // if we've already extended the heap, then continue normally
+-        subu    t8, t6, t7                  // original line 4 - t8 = remaining heap space
+-
+-        // if we're here, add all of expansion RAM to t8
+-        lui     at, 0x0400                  // at = 0x00400000 = size of expansion RAM
+-        addu    t8, t8, at                  // t8 = actual remaining size
+-
+-        _end:
+-        jr      ra
+-        nop
+-
+-        _include_expansion_expansion_ram:
+-        bne     t6, t8, _end                // if we've already extended the heap twice, then continue normally
+-        subu    t8, t6, t7                  // original line 4 - t8 = remaining heap space
+-
+-        OS.read_word(CharacterSelect.expansion_expansion_ram, t7) // t7 = expansion expansion RAM start address
+-        subu    at, at, t7                  // at = expansion expansion RAM size
+-        jr      ra
+-        addu    t8, t8, at                  // t8 = actual remaining size
++        j       Stability.remaining_
++        nop
+--- a/src/TagTeam.asm
++++ b/src/TagTeam.asm
+@@ -928,0 +929,24 @@
++        // At match start reject orphaned IDs before looking up preloads
++        // or sizing the queue. Zero is the default fighter and costume.
++        bnez    s0, _queues_ready
++        or      t0, t4, r0
++        li      t5, character_queues + 24 * MATCH_HEAP_COUNT
++        _check_queue:
++        lbu     t9, 0(t0)
++        lli     t4, Character.id.PLACEHOLDER
++        bne     t9, t4, _check_kind
++        nop
++        lbu     t9, 3(t0)
++        beq     t9, t4, _fallback
++        nop
++        _check_kind:
++        sltiu   t4, t9, Character.NUM_CHARACTERS
++        bnez    t4, _valid_kind
++        nop
++        _fallback:
++        sw      r0, 0(t0)
++        _valid_kind:
++        addiu   t0, t0, 4
++        bne     t0, t5, _check_queue
++        nop
++        _queues_ready:
+@@ -942,0 +967,3 @@
++        sltiu   t0, t9, 6
++        beqz    t0, _set_values
++        nop
+@@ -1035,0 +1063,3 @@
++        sltiu   t4, t0, Character.NUM_CHARACTERS
++        beqz    t4, _preload_next
++        nop
+@@ -1451 +1481,4 @@
+-        lbu     t0, 0x000D(a1)              // t0 = port_id
++        lbu     t0, 0x000D(a1)
++        sltiu   t1, t0, MATCH_HEAP_COUNT
++        beqz    t1, _heap_unavailable
++        nop
+@@ -1493,0 +1527,3 @@
++        sltiu   t1, at, 6
++        beqz    t1, _heap_unavailable
++        nop
+@@ -1497,0 +1534,7 @@
++        li      t1, character_queues
++        subu    t1, t8, t1
++        sltiu   t2, t1, 24 * MATCH_HEAP_COUNT
++        beqz    t2, _heap_unavailable
++        andi    t2, t1, 3
++        bnez    t2, _heap_unavailable
++        nop

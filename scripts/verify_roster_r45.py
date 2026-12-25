@@ -243,8 +243,9 @@ def skellington():
     child('skellington',['scripts/check_throw_pair.py',OUT,'Skellington'])
     assert read(OUT/'Skellington-throws.json')['passed']
 
-def publish():
+def publish(version='R45', additional=()):
     gates='boot preview payloads portraits castle dispatch dragon kamek mundo humans tests heap tag release unit spear scorpion skellington ring matchup'.split()
+    gates.extend(additional)
     assert all((OUT/(test+'.ok')).read_text()==sha for test in gates)
     assert read(OUT/'boot.json')['rom_sha256']==sha
     assert read(OUT/'sram-layout.json')['identity_SHA256']!=read(BASE/'candidate/sram-layout.json')['identity_SHA256']
@@ -272,7 +273,7 @@ def publish():
     for n,(p,_) in pinned.items():
         assert inventory(p)==original[n],n
     delay()
-    result=dict(passed=True,rom=sha,version='R45',release=RELEASE,
+    result=dict(passed=True,rom=sha,version=version,release=RELEASE,
                 fighter_slots=131,extras={n:ids[n.upper()] for n in original},gates=gates,
                 save_layout=read(OUT/'sram-layout.json')['identity_SHA256'],
                 tag_team=len(read(OUT/'tag.json')['rows']),dispatch_cases=4*len(dispatch_report['slots']),
