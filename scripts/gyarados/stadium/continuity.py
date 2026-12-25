@@ -7,11 +7,11 @@ import magic
 
 lease()
 folder=OUT/sys.argv[1]
-receipt=read(folder/'build.json')
-assert sha(next(folder.glob('*.z64')))==receipt['sha256']
-verified=read(folder/'water.json')
+receipt=read(folder/'build.json') if folder.name!='study' else dict(sha256=None)
+if receipt['sha256']:assert sha(next(folder.glob('*.z64')))==receipt['sha256']
+verified=read(folder/'water.json') if receipt['sha256'] else None
 frames=read(OUT/'spell.json')
-assert list(map(len,frames))==verified['triangles']
+if verified:assert list(map(len,frames))==verified['triangles']
 cells=[np.array([[v[:2] for v,c in tri] for tri in frame]) for frame in frames]
 # The compiled check already reads back every vertex and display pointer.
 blob=(PKG/'character.bin').read_bytes()
@@ -31,19 +31,19 @@ def intervals(tris):
 def continuity(slot,vy):
     pose=decode(slot)
     mouths=pose[:,6,[2,1],3]*1.5
-    theta=.017*vy
+    theta=vy*(.009232-.000000218*vy*vy)
     basis=np.array([[cos(theta),-sin(theta)],[sin(theta),cos(theta)]])
     rows=[]
-    for tick in range(14,39):
+    for tick in range(10,35):
         origin=mouths[tick]
         # Include the actual cone attached to this jaw at this tick.
         collar=spray@pose[tick,14].T*1.5
         pieces=[(collar[:,:,[2,1]]-origin)@basis]
-        for release in (14,20,26):
+        for release in (10,16,22):
             age=tick-release
             if age<0:continue
-            point=(mouths[release]-origin+[54*age,vy*age])@basis
-            if release==14:front=point[0]
+            point=(mouths[release]-origin+[108*age,vy*age])@basis
+            if release==10:front=point[0]
             pieces.append(cells[cel(age)]+point)
         end=0.;maxgap=0.
         for l,r in intervals(np.vstack(pieces)):
@@ -54,7 +54,7 @@ def continuity(slot,vy):
         rows.append(dict(frame=tick,gap=round(float(gap),3),extent=round(float(front),2)))
     print(slot,vy,'largest break',max(r['gap'] for r in rows))
     return rows
-jets={s+str(vy):continuity(s,vy) for s in ('RAGE_GROUND','RAGE_AIR') for vy in (-30,0,30)}
+jets={s+str(vy):continuity(s,vy) for s in ('RAGE_GROUND','RAGE_AIR') for vy in (-60,-30,0,30,60)}
 motion={}
 for s in ('IDLE','WALK_SLOW','WALK_MEDIUM','WALK_FAST','DASH','RUN','AIR_JUMP_F','AIR_JUMP_B','FALL','FALL_AERIAL','FALL_SPECIAL'):
     w=decode(s)
@@ -65,5 +65,5 @@ for s in ('IDLE','WALK_SLOW','WALK_MEDIUM','WALK_FAST','DASH','RUN','AIR_JUMP_F'
     if read(PKG/'animation_sources.json')['bindings'][s]['loop']:
         assert np.array_equal(w[0],w[-1])
 write(folder/'continuity.json',dict(sha256=receipt['sha256'],jets=jets,excursions=motion,
-      scope='Stationary release in side projection through frame 38. No collision, terrain, reflection or actor travel.'))
+      scope='Stationary release in side projection through frame 34. No collision, terrain, reflection or actor travel.'))
 assert all(row['gap']<.01 for rows in jets.values() for row in rows)

@@ -15,7 +15,7 @@ include "./air_motions_data.asm"
 include "./taunt_data.asm"
 include "./menus_data.asm"
 include "./arrival_data.asm"
-Character.edit_action_parameters(GYARADOS, Action.Idle, File.GYARADOS_ANIM_IDLE, -1, 0x1)
+Character.edit_action_parameters(GYARADOS, Action.Idle, File.GYARADOS_ANIM_IDLE, GyaradosMenuData.quiet, 0x1)
 Character.edit_action_parameters(GYARADOS, 0xE4, File.GYARADOS_ANIM_RAGE_GROUND, GyaradosSpecials.fire_moveset, 0x1)
 Character.edit_action_parameters(GYARADOS, 0xE5, File.GYARADOS_ANIM_RAGE_AIR, GyaradosSpecials.fire_moveset, 0x1)
 Character.edit_action_parameters(GYARADOS, 0xE6, File.GYARADOS_ANIM_BEAM_GROUND, GyaradosBeam.burst, 0x1)

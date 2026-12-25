@@ -13,8 +13,10 @@ ROM=ROOT/'smashremix/roms/original.z64'
 # Side camera looks down X. Rebase the first ventral plate on the stage.
 def fitted(v):return (np.array(v)-[0,541,110])*.785
 src=fitted(json.loads((PKG/'stadium.json').read_bytes())['bind'])
-xyz=src[[1,1,3,4,8,8,8,5,8,6,11,16,8,8,1,38,39,40,41,43,44,46,47,48,48,0]].copy()
+xyz=src[[1,1,3,4,8,8,8,5,8,6,11,16,8,8,1,38,39,40,41,43,44,44,46,47,48,0]].copy()
 xyz[0]=[0,400,0];xyz[25]=0
+# 20 is the invisible branch root. The four visible rings on this branch
+# hinge at their own Stadium sockets, including the fan at 48.
 xyz[4]=src[34]  # Stadium lower jaw hinge
 xyz[5]=xyz[6]=xyz[12]=xyz[13]=tip=fitted([0,1140,965])
 def rx(t):return np.array([[1,0,0],[0,cos(t),-sin(t)],[0,sin(t),cos(t)]])
@@ -61,7 +63,7 @@ def mesh(fit=True):
     if not fit:return
     # Recessed scale collars behind rigid cross-joint strips.
     for j,r in [(2,110),(3,109),(7,111),(9,116),(8,135),(15,95),(16,89),
-                (17,83),(18,78),(19,70),(21,63),(22,55),(23,44),(24,35)]:
+                (17,83),(18,78),(19,66),(21,58),(22,47),(23,39),(24,28)]:
         def edge(i,b):
             a=i*pi/4
             return xyz[j]+r*np.array([sin(b)*cos(a),cos(b),sin(b)*sin(a)])

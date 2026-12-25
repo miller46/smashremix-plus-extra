@@ -35,30 +35,32 @@ def cast(rom,L,fighter,action,facing,stick,fail=False):
         c.float_at(O+0x78,n)
         c.run(L['GyaradosSpecials.throw_main_'],a0=O)
     c.float_at(D+0x3c,1)
-    for n in (0,1,8,13):tick(n)
+    for n in (0,1,8,9):tick(n)
     assert not launches
     c.write(F+0x1c3,stick&255,1)
-    tick(14)
+    tick(10)
     c.write(F+0x1c3,0,1)
-    for n in (14,15,19,20,21,25,26,27,45):tick(n)
+    for n in (10,11,15,16,17,21,22,23,45):tick(n)
     exit_requests=[]
     c.traps[0x800DEE54]=lambda cpu:exit_requests.append(cpu.r[4])
     tick(46)
     assert exit_requests==[O]
-    assert launches==[14,20,26] and len(sounds)==int(not fail)
+    assert launches==[10,16,22] and len(sounds)==int(not fail)
     if fail:return
     vx,vy=c.float_at(P+0x20),c.float_at(P+0x24)
-    assert vx==54*facing and vy==(0 if abs(stick)<=12 else .375*stick),(vx,vy)
-    assert c.read(P+0x268)==55
+    assert vx==108*facing and vy==(0 if abs(stick)<=12 else .75*stick),(vx,vy)
+    assert c.read(P+0x268)==29
     from plasma import cel,CELLS
     cells=[rom.word(L['GyaradosSpecials.fire_cells']+i*4) for i in range(CELLS)]
     assert len(set(cells))==CELLS
     assert c.read(D+0x50)==base_fx+cells[0]
-    for n in range(1,56):
+    for n in range(1,30):
         c.run(L['GyaradosSpecials.projectile_main_'],a0=W)
-        assert c.r[2]==int(n==55)
+        assert c.r[2]==int(n==29)
         assert c.read(D+0x50)==base_fx+cells[cel(n-1)]
-        assert abs(c.float_at(D+0x38)-(vy*.017 if facing>0 else math.pi-vy*.017))<.0001
+        pitch=vy*(.009232-.000000218*vy*vy)
+        assert abs(pitch-math.atan(vy/108))<.002
+        assert abs(c.float_at(D+0x38)-(pitch if facing>0 else math.pi-pitch))<.0001
         assert c.float_at(D+0x34)==0
         assert c.float_at(D+0x3c)==1
     assert c.read(P+0x268)==0
@@ -146,7 +148,7 @@ def exits(rom,L,kind,folder):
                     traces.append([cmd,air,'exit'])
                 else:
                     c.write(F+0x24,10)
-                    tick(14);tick(46)
+                    tick(10);tick(46)
                     assert not done and not c.read(F+0x17c)
                     traces.append([cmd,air,'interrupted'])
     write(folder/'exits.json',traces)
@@ -219,6 +221,24 @@ def accessories(rom,image,L,base,kind,folder):
     for o,f,part in ((O,F,H),(W,P,D)):
         c.write(o+0x84,f);c.write(f+4,o);c.write(f+8,kind)
         c.write(f+0x930,part);c.write(part+4,o);c.write(part+0x50,model+at['EMPTY'])
+    from costumes import JOINTS
+    # Reselect idle after moving. Every visible joint needs a live display
+    # in both detail tables and after each player's costume callback.
+    tables=read(OUT/'coats.json')
+    for i,j in enumerate(JOINTS):
+        for lod in ('high_offset','low_offset'):
+            assert target(blob,d[lod]+j*d['stride_bytes']+4)==tables[0][i]
+        ptr=0x81008000+256*j
+        c.write(F+0x8f8+4*j,ptr);c.write(ptr+4,O)
+    for coat in range(4):
+        c.write(F+0x10,coat,1)
+        for status in (0x10,0xA):
+            c.r[5]=status
+            c.run(L['GyaradosCoats.changed_'],a0=F)
+            for i,j in enumerate(JOINTS):
+                ptr=c.read(F+0x8f8+4*j)
+                assert c.read(ptr+0x50)==model+tables[coat][i]
+                assert tables[coat][i]!=at['EMPTY']
     trace=[]
     for f,act,left,right in [(F,235,'SURGE','EMPTY'),(P,231,'SURGE','BEAM'),
           (F,73,'EMPTY','BEAM'),(P,10,'EMPTY','EMPTY'),(F,230,'BEAM','EMPTY'),
@@ -315,6 +335,10 @@ def check(folder):
     for a,n in [(228,'RAGE_GROUND'),(229,'RAGE_AIR'),(230,'BEAM_GROUND'),(231,'BEAM_AIR'),(235,'USP_GROUND'),(238,'USP_AIR')]:
         idx=image.word(L['Character.GYARADOS_action_array']+(a-220)*20)>>22
         assert image.word(image.word(base+0x64)+12*idx)==files['GYARADOS_ANIM_'+n]
+    idle=image.word(base+0x64)+4*12
+    assert image.word(idle)==files['GYARADOS_ANIM_IDLE']
+    assert image.word(idle+4)==L['GyaradosMenuData.quiet']
+    assert image.word(L['GyaradosMenuData.quiet'])==0
     for act,name in [(58,'FALL_SPECIAL'),(59,'LANDING_SPECIAL')]:
         idx=image.word(0x80128DD8+act*20)>>22
         param=image.word(base+0x64)+idx*12

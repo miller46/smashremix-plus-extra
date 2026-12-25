@@ -14,11 +14,11 @@ scope GyaradosSpecials {
     OS.align(4)
     fire_moveset:
     Moveset.END_HITBOXES()
-    Moveset.WAIT(13)
+    Moveset.WAIT(9)
     // Protect the gap to the muzzle, including when touching a short defender.
-    Moveset.HITBOX(5,0,0,0,47,245,339,1,1,6,0,0,1,15,0,35,33,2,2)
-    Moveset.HITBOX(10,1,0,0,0,0,312,1,1,6,0,0,1,15,0,35,33,2,2)
-    Moveset.HITBOX(5,2,0,0,82,468,310,1,1,6,0,0,1,15,0,35,33,2,2)
+    Moveset.HITBOX(5,0,0,0,47,245,556,1,1,6,0,0,1,15,0,35,33,2,2)
+    Moveset.HITBOX(10,1,0,0,0,0,512,1,1,6,0,0,1,15,0,35,33,2,2)
+    Moveset.HITBOX(5,2,0,0,82,468,508,1,1,6,0,0,1,15,0,35,33,2,2)
     Moveset.WAIT(14)
     Moveset.END_HITBOXES()
     Moveset.END()
@@ -313,7 +313,7 @@ scope GyaradosSpecials {
         _bend:
         mtc1 t2,f8
         cvt.s.w f8,f8
-        lui t2,0x3EC0
+        lui t2,0x3F40
         mtc1 t2,f10
         mul.s f8,f8,f10
         swc1 f8,0x24(t0)
@@ -364,8 +364,15 @@ scope GyaradosSpecials {
         sw r0,0x30(t1)
         lw t2,0x20(t0)
         lwc1 f4,0x24(t0)
-        li t3,0x3C8B4396 // 0.017 radians per vertical speed unit
+        // Approximate atan(vy/108) through full stick travel. Over a long
+        // ribbon a linear pitch sends the leading foam off the shot axis.
+        mul.s f8,f4,f4
+        li t3,0x346A1362
         mtc1 t3,f6
+        mul.s f8,f8,f6
+        li t3,0x3C1741D1
+        mtc1 t3,f6
+        sub.s f6,f6,f8
         mul.s f4,f4,f6
         bgez t2,_pitch
         sw r0,0x34(t1)

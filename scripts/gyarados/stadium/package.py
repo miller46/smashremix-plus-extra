@@ -59,7 +59,7 @@ def rage():
     struct.pack_into('>hhhh',payload,0x1c,129,0,-129,150)
     save('fire_cells.asm','    OS.align(4)\n    fire_cells:\n    dw '+','.join(map(str,displays)))
     from scripts.drmundo.signature_data import HITBOX
-    h=dict(HITBOX,size=382,damage=7,angle=34,element=0,knockback_base=20,knockback_scale=79)
+    h=dict(HITBOX,size=580,damage=7,angle=34,element=0,knockback_base=20,knockback_scale=79)
     for i,fields in enumerate(LAYOUT):
         bits=32;word=0
         for name,width in fields:

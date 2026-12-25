@@ -13,15 +13,20 @@ for n in read(PKG/'animation_sources.json')['bindings']:
     if n.endswith('AIR'):continue
     if key in times:t=times[key][0];src=commands(n)
     elif n in ('RAGE_GROUND','BEAM_GROUND','USP_GROUND','GRAB'):
-        t,fn={'RAGE_GROUND':(13,'GyaradosSpecials'),'BEAM_GROUND':(11,'beam'),'USP_GROUND':(7,'recovery_data'),'GRAB':(10,'grabs_data')}[n]
+        t,fn={'RAGE_GROUND':(9,'GyaradosSpecials'),'BEAM_GROUND':(11,'beam'),'USP_GROUND':(7,'recovery_data'),'GRAB':(10,'grabs_data')}[n]
         src=(PKG/(fn+'.asm')).read_text()
     else:continue
-    hit=[]
     w=decode(n)
-    for line in re.findall(r'HITBOX\((.*?)\)',src.split('HITBOX(',1)[0]+'HITBOX('+src.split('HITBOX(',1)[1].split('END_HITBOXES',1)[0]):
-        j,_,_,x,y,z,r,*_=map(int,line.split(','))
-        hit.append([*((w[t,j-4]@np.array([x,y,z,1]))*1.5),r])
-    routes[n]=dict(volumes={str(t):hit})
-    if n=='BEAM_GROUND':routes[n]['volumes'].update({'19':hit,'27':hit})
-print('Pulses',np.round(decode('RAGE_GROUND')[[14,20,26],6,:,3]*1.5))
-coverage(routes,roster)
+    routes[n]=dict(volumes={})
+    chunks=src.split('Moveset.END_HITBOXES()')[1:]
+    for tick,part in zip((11,19,27) if n=='BEAM_GROUND' else (t,),chunks):
+        hit=[]
+        for line in re.findall(r'HITBOX\((.*?)\)',part):
+            j,_,_,x,y,z,r,*_=map(int,line.split(','))
+            # Moveset.HITBOX writes size << 1. The source already uses radius.
+            hit.append([*((w[tick,j-4]@np.array([x,y,z,1]))*1.5),r])
+        assert hit,n
+        routes[n]['volumes'][str(tick)]=hit
+print('Pulses',np.round(decode('RAGE_GROUND')[[10,16,22],6,:,3]*1.5))
+results=coverage(routes,roster)
+assert all(not k['misses'] for k in results.values())

@@ -28,13 +28,13 @@ def commands(s):
         # Cover the striking surface and the contact gap to the belly.
         dmg=pct+(2 if key.startswith('JAB') else 6 if smash else 4)
         def hit(j,offset,r,power=0):
-            box(j+4,np.array(offset)@R[j],round(1.43*r),dmg+power)
+            box(j+4,np.array(offset)@R[j],round(2.21*r),dmg+power)
         # Slot 6 is a socket on the lips. Slot 1 stays over the ground marker.
         if key in ('BAIR','DTILT') or rear:
             # Split the fan on its broad axis, in the tip joint's local basis.
             # Catch both corners without filling the space over the sweep.
-            box(28,[-64,291,111],378,dmg)
-            box(28,[-62,290,-88],378,dmg)
+            box(28,[-64,291,111],564,dmg)
+            box(28,[-62,290,-88],564,dmg)
         if key=='BAIR' or rear:
             hit(18,[0,0,0],190,-2);hit(1,[0,38,-202],212,-3)
         elif key=='DTILT':

@@ -20,9 +20,9 @@ b=ImageFont.truetype('segoeui.ttf',14)
 frames=[];example=[];key=[]
 for s,label,angle in rows:
     pump=s=='RAGE_GROUND';rise=s in ('USP_GROUND','FALL_SPECIAL','LANDING_SPECIAL')
-    center=193 if pump else 337
+    center=163 if pump else 337
     F=253 if rise else 300
-    scale=.074 if rise else .113 if pump else .124
+    scale=.074 if rise else .101 if pump else .124
     clip=new['clips'][s].copy()
     if s=='USP_GROUND':y=0.;vy=0.
     if rise and s!='LANDING_SPECIAL':
@@ -46,12 +46,12 @@ for s,label,angle in rows:
     for (_,_,t,_),pic in zip(clips,seq):
         im=Image.fromarray(pic[:,:,:3]);draw=ImageDraw.Draw(im)
         if pump:
-            for release in [14,20,26]:
+            for release in [10,16,22]:
                 age=t-release
-                if age<0:continue
+                if age<0 or age>=29:continue
                 muzzle=muzzles[release]
                 for face in splash[cel(age)]:
-                    draw.polygon([(center+scale*(muzzle[2]+54*age+x),F-scale*(muzzle[1]+y)) for (x,y,z),c in face],fill=tuple(face[0][1][:3]))
+                    draw.polygon([(center+scale*(muzzle[2]+108*age+x),F-scale*(muzzle[1]+y)) for (x,y,z),c in face],fill=tuple(face[0][1][:3]))
         draw.text((22,12),'GIANT GYARADOS',fill='#76e8ff',font=a)
         draw.text((W-22,15),folder.name+'    /    MOTION STUDY',fill='#a2bed0',font=b,anchor='ra')
         draw.text((22,312),label,font=a,fill='#f5f9ff')
@@ -63,7 +63,7 @@ for s,label,angle in rows:
         sequence=frames[start:]
         sequence[0].save(folder/'waterfall.gif',save_all=True,append_images=sequence[1:],duration=50,loop=0,disposal=1)
     if s in ['MENU_SELECTED','USMASH','RAGE_GROUND','BEAM_GROUND','USP_GROUND','MENU_VICTORY_2']:
-        example.append(group[{'MENU_SELECTED':9,'USMASH':5,'RAGE_GROUND':12,'BEAM_GROUND':7,'USP_GROUND':5,'MENU_VICTORY_2':21}[s]])
+        example.append(group[{'MENU_SELECTED':9,'USMASH':5,'RAGE_GROUND':9,'BEAM_GROUND':7,'USP_GROUND':5,'MENU_VICTORY_2':21}[s]])
 sheet(example,2,folder/'highlights.png')
 frames[0].save(folder/'motion.gif',save_all=True,append_images=frames[1:],duration=50,loop=0,optimize=False,disposal=1)
 # Frame-ordered strips for inspecting the full reel where GIF viewers

@@ -18,7 +18,7 @@ def preview(folder):
     groups['Movement']=['IDLE']+sorted(remaining-{'IDLE'})
     assert sorted(sum(groups.values(),[]))==sorted(rows)
     tip_local=np.r_[(tip-xyz[8])@R[8],1]
-    muzzles={s:(clips[s][14,8]@tip_local*size_multi).tolist() for s in spells[:2]}
+    muzzles={s:(clips[s][10,8]@tip_local*size_multi).tolist() for s in spells[:2]}
     actors=[parts]
     write(folder/'actor.json',parts)
     power={k:[a,b,c+(2 if k.startswith('JAB') else 6 if 'SMASH' in k else 4),d] for k,(a,b,c,d) in times.items()}
@@ -33,7 +33,7 @@ def preview(folder):
     USP_GROUND LANDING_SPECIAL USP_AIR FALL_SPECIAL LANDING_SPECIAL TAUNT MENU_VICTORY_1 MENU_VICTORY_2
     MENU_LOSE MENU_SELECTED'''.split()
     assert set(sequence)==set(rows)
-    pulses={s:{t:(clips[s][t,8]@tip_local*size_multi).tolist() for t in (14,20,26)} for s in spells[:2]}
+    pulses={s:{t:(clips[s][t,8]@tip_local*size_multi).tolist() for t in (10,16,22)} for s in spells[:2]}
     cfg=dict(mario=read(folder/'roster.json')['MARIO']['frames'][0],pulses=pulses,sequence=sequence,width=840,height=432,ground=302,scale=.143,actors=actors,groups=groups,
              hitboxes=read(folder/'contact.json')['routes'],origins=muzzles,spell=read(OUT/'spell.json'),timing=power)
     # Keep the model and projection in the same coordinate system.
@@ -48,7 +48,7 @@ def preview(folder):
             n=rows[s]['duration']
             key=s.split('_')[0] if s.startswith(('FTILT','FSMASH')) else s
             a,b=times.get(key,(int(.3*n),int(.59*n)))[:2]
-            if s in spells[:2]:a,b=14,18
+            if s in spells[:2]:a,b=10,22
             if s.startswith('BEAM_'):a,b=27,38
             if s=='DSMASH':b=33
             for t in (0,a//2,a,(a+b)//2,b,(b+n)//2,n):
@@ -59,7 +59,7 @@ def preview(folder):
             size,scale,floor=176,.094,.68
         if k=='Specials':
             size,scale,floor=222,.089,.561
-        width=304 if k=='Air and landing' else 246 if k=='Specials' else 204
+        width=304 if k=='Air and landing' else 314 if k=='Specials' else 204
         tiles=raster([parts],frames,width,scale/size_multi,floor*size/width)
         sheet([im.crop((0,0,width,size)) for im in tiles],7,folder/(k.split()[0]+'.png'),labels)
     print('Preview',folder,len(rows),'clips and six sheets')

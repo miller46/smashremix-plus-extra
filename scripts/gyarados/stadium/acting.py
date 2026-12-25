@@ -88,8 +88,8 @@ def pose(s,t,n):
         if s=='UAIR':rear=1.16*h;tilt-=62*h;whip=h;low-=.26*h;jaw+=13*h
         if s=='DAIR':low+=.95*k;tilt+=51*k;coil=.92*k;lift-=244*k;bank=16*k;bite=.51*k
     if s.startswith('RAGE'):
-        gather=f(0,8,9,14);blast=f(9,14,37,46)
-        recoil=sum(arc(i,i+6) for i in (14,20,26,32))
+        gather=f(0,5,6,10);blast=f(5,10,34,45)
+        recoil=sum(arc(i,i+6) for i in (10,16,22,28))
         low=1.035*blast;rear=.94*gather;tilt=-5*blast+2.3*recoil-20*gather
         strike=.41*blast-.095*recoil;coil=.4*gather;whip=.35*blast+.18*recoil
         jaw=6*blast;bite=.56*gather;bank=4*gather
@@ -98,6 +98,13 @@ def pose(s,t,n):
         coil=1.48*wind+.5*burst;rear=burst;low=.61*wind
         look=-48*wind;bank=21*wind;tilt=-31*burst;wave=q*3;sway=22*wind+3
         sweep=64*wind-30*burst;jaw=11*burst
+        # Twist into each pull, throw the crest through on the breaking wave.
+        pull=arc(7,15)-arc(15,23)
+        throw=arc(22,36)
+        look+=47*pull+66*throw;bank+=23*pull-32*throw
+        tilt+=15*pull-16*throw;low+=.38*pull
+        lift+=42*abs(pull)+92*throw;whip+=.6*pull+1.05*throw
+        sweep+=61*pull+87*throw;coil-=.45*throw
     if s.startswith('USP'):
         wind=f(0,4,5,9);rise=f(4,10,18,34);peak=arc(13,34)
         low=.92*wind+.4*ease(21,40,t);rear=1.1*rise;lift=12*rise
@@ -270,13 +277,24 @@ def pose(s,t,n):
         m=ry(D*spin)
         for j in range(1,25):p[j]=m@p[j];rot[j]=m@rot[j]
     if s.startswith('RAGE'):
-        p[14]=p[6];rot[14]=rz(.39*t)*(.001+.998*f(11,14,38,42))
+        # Brace the jaw while the body and fins absorb each pressure pulse.
+        # Keep the launch points aligned without stopping the neck or yaw.
+        brace=f(6,10,34,41)
+        correct=brace*np.array([0,.77*((258 if air else 209)-p[6,1]),.58*(839-p[6,2])])
+        for j in (4,5,6,8,10,11,12,13):p[j]+=correct
+        p[9]+=.7*correct
+        p[7]+=.32*correct
+        p[14]=p[6];rot[14]=rz(.59*t)*(.001+.998*f(8,10,34,37))
     elif s.startswith('BEAM'):
         p[14]=p[1]
-        height=.75+.39*arc(9,18)+.55*arc(17,26)+1.22*arc(24,36)
-        rot[14]=ry(.37*t)@np.diag([1,height,1])*(.001+.998*f(6,11,32,41))
+        # Each crest spreads to a wider radius. Keep moving as the foam drains.
+        swell=arc(7,16)+arc(15,24)
+        radius=1.32+.24*swell+.19*ease(15,22,t)+.44*arc(22,36)
+        height=.84+.62*swell+1.19*arc(23,36)
+        rot[14]=ry(.36*t+.85*sin(.39*t))@np.diag([radius,height,radius])*(.001+.998*f(4,10,33,45))
     elif s.startswith('USP'):
         p[14]=p[1]
-        height=.44+.66*ease(5,14,t)+.14*arc(13,23)
-        rot[14]=ry(.224*t)@np.diag([1,height,1])*(.001+.998*f(3,7,20,30))
+        height=.52+.54*ease(4,12,t)+.13*arc(12,23)
+        radius=1.02+.4*arc(3,13)+.49*arc(11,25)+.36*arc(21,31)
+        rot[14]=ry(.262*t+.32*sin(.57*t))@np.diag([radius,height,radius])*(.001+.998*f(2,7,22,32))
     return np.concatenate([np.stack(rot)@R,p[:,:,None]],axis=2)

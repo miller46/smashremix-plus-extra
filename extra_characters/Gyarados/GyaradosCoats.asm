@@ -1,7 +1,7 @@
 scope GyaradosCoats {
-    constant BREATH(0x390f0)
-    constant SURGE(0x3b980)
-    constant BEAM(0x37c88)
+    constant BREATH(0x3a5c0)
+    constant SURGE(0x3e618)
+    constant BEAM(0x38c78)
     constant EMPTY(0xc890)
     OS.align(4)
     offsets:

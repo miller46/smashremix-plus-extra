@@ -100,4 +100,18 @@ for name in ('RAGE_GROUND','RAGE_AIR','GRAB','GRAB_PULL','THROW_B','THROW_F'):
     w=decode(name)
     lips=w[:,8]@np.r_[(tip-xyz[8])@R[8],1]
     assert np.max(np.linalg.norm(w[:,6,:,3]-lips,axis=1))<5
+baseline=read(OUT/'G4/contact.json')['routes']
+gains={}
+for s,row in report.items():
+    before=baseline[s]['hits']
+    assert len(before)==len(row['hits'])
+    changes=[]
+    for (tick,boxes),(tick0,previous) in zip(row['hits'],before):
+        assert tick==tick0-(4 if s.startswith('RAGE') else 0)
+        for i,old in enumerate(previous):
+            assert boxes[i][3]==old[3]
+            changes.append(boxes[i][2]/old[2])
+    assert min(changes)>1.35
+    gains[s]=[min(changes),max(changes)]
+write(folder/'radii.json',dict(sha256=receipt['sha256'],radius_ratios_vs_G4=gains))
 print(len(report),'attack routes and',sum(len(k['active']) for k in report.values()),'active ticks checked')

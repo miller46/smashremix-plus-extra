@@ -9,7 +9,7 @@ contacts=read(folder/'contact.json')['routes']
 previous=sorted((x for x in OUT.glob('G*/actor.json') if x.parent!=folder and x.stat().st_mtime<(folder/'actor.json').stat().st_mtime),key=lambda x:x.stat().st_mtime)
 ref=ROOT/'artifacts/dragonite/stadium/D7/actor.json'
 d7=read(ref) if ref.exists() else None
-reference=next((f for f in previous if f.parent.name=='G3'),previous[0] if previous else None)
+reference=next((f for f in previous if f.parent.name=='G4'),previous[0] if previous else None)
 b=read(reference) if reference else d7 or a
 prior=reference.parent.name if reference else 'Dragonite D7' if d7 else 'Unmarked'
 font=ImageFont.truetype('segoeuib.ttf',16)
@@ -59,26 +59,29 @@ if previous:
         sequence.append(pic)
     sequence[0].save(folder/'polish.gif',save_all=True,append_images=sequence[1:],duration=50,loop=0,disposal=1)
     sheet(sequence[2::7],1,folder/'polish.png')
-scale=.088
+prior_boxes=read(OUT/prior/'contact.json')['routes'] if reference else {}
+scale=.074
+floor=256
 frames=[]
-for s,t in [('IDLE',26),('JAB_1',6),('USMASH',13),('USMASH',17),('DTILT',9),('FSMASH',18),('BAIR',11),('RAGE_GROUND',15)]:
+for s,t in [('IDLE',26),('JAB_1',6),('USMASH',13),('USMASH',17),('DTILT',9),('FSMASH',18),('BAIR',11),('BEAM_GROUND',11),('BEAM_GROUND',27),('USP_GROUND',10),('RAGE_GROUND',15)]:
     frames.extend([(k,s,t,-90) for k in (0,1)])
-images=raster([b,a],frames,432,scale,.75)
+images=raster([b,a],frames,432,scale,floor/432)
 for (k,s,t,_),im in zip(frames,images):
     d=ImageDraw.Draw(im,'RGBA')
-    d.text((18,66),(folder.name if k else prior)+'     /     '+s.replace('_',' ')+'     '+str(t),font=font,fill='#89e9ff' if k else '#b4c1cf')
+    name={'RAGE_GROUND':'Hydro Pump (mouth)','BEAM_GROUND':'Whirlpool','USP_GROUND':'Waterfall','BAIR':'Back air','USMASH':'Up Smash','JAB_1':'Jab','DTILT':'Down tilt','FSMASH':'Forward Smash','IDLE':'Idle'}[s]
+    d.text((18,66),(folder.name if k else prior)+'     /     '+name+'     '+str(t),font=font,fill='#89e9ff' if k else '#b4c1cf')
     if s=='IDLE':
-        y=324-scale*roster['GBOWSER']['idle_height']
+        y=floor-scale*roster['GBOWSER']['idle_height']
         d.line((15,y,417,y),fill=(170,228,250,150))
         d.text((18,y-20),'Giga Bowser',font=small,fill='#aceaff')
-    elif k:
+    else:
         def circle(y,z,r,rgb):
-            x=216+scale*z;y=324-scale*y;r*=scale
+            x=216+scale*z;y=floor-scale*y;r*=scale
             d.ellipse((x-r,y-r,x+r,y+r),outline=(*rgb,226),fill=(*rgb,31),width=2)
-        for z,y,r,_ in dict(contacts[s]['hits']).get(t,[]):circle(y,z,r,(255,181,89))
+        for z,y,r,_ in dict((contacts if k else prior_boxes).get(s,dict(hits=[]))['hits']).get(t,[]):circle(y,z,r,(255,181,89))
         for x,y,z,r in roster['MARIO']['frames'][0]:circle(y,450-z,r,(84,243,255))
-        d.text((18,343),'Gold   /   attack       Cyan   /   standing Mario',font=small,fill='#afc7d9')
-sheet([im.crop((0,54,432,378)) for im in images],2,folder/'match.png')
+        d.text((18,360),'Gold   /   attack       Cyan   /   standing Mario',font=small,fill='#afc7d9')
+sheet([im.crop((0,54,432,390)) for im in images],2,folder/'match.png')
 # Reconstruct the alternative tiles by following the actual per-joint display lists.
 from scripts.blitz_humanoid.profile import target
 m=read(OUT/'model.json')

@@ -1,4 +1,4 @@
-"""Render the last delivered G3 next to the proposed fighter on identical ticks."""
+"""Render the last delivered G4 next to the proposed fighter on identical ticks."""
 from review import *
 from plasma import cel
 lease()
@@ -6,7 +6,7 @@ name=sys.argv[1]
 draft=name=='study'
 folder=OUT/name
 folder.mkdir(exist_ok=True)
-old=OUT/'G3'
+old=OUT/'G4'
 labels={'IDLE':'Idle','RUN':'Swim','AIR_JUMP_F':'Forward stroke','AIR_JUMP_B':'Backstroke','FALL_AERIAL':'Descent',
         'RAGE_GROUND':'Hydro Pump','BEAM_GROUND':'Whirlpool','USP_GROUND':'Waterfall (projected)','FALL_SPECIAL':'Waterfall descent'}
 a=read(old/'actor.json')
@@ -23,7 +23,7 @@ def jet_data(directory):
 pairs=[jet_data(old)]
 if draft:
     mouths=clips['RAGE_GROUND'][:,8]@np.r_[(tip-xyz[8])@R[8],1]*1.5
-    pairs.append((read(OUT/'spell.json'),{t:mouths[t] for t in (14,20,26)}))
+    pairs.append((read(OUT/'spell.json'),{t:mouths[t] for t in (10,16,22)}))
 else:pairs.append(jet_data(folder))
 js_out=folder/'water-study.cjs'
 js_out.write_text(js.read_text().replace('W/2+scale*','p.center+scale*'))
@@ -32,8 +32,8 @@ tiny=ImageFont.truetype('segoeui.ttf',14)
 W,H=504,290
 def draw(s,ticks):
     pump=s=='RAGE_GROUND';rise=s=='USP_GROUND'
-    scale=.084 if pump else .067 if rise else .103
-    mid=157 if pump else 253
+    scale=.078 if pump else .067 if rise else .103
+    mid=143 if pump else 253
     ground=222 if s in ('USP_GROUND','FALL_SPECIAL') else 229
     actors=[]
     for g in [a,b]:
@@ -54,36 +54,38 @@ def draw(s,ticks):
     pics=[]
     for j,t in enumerate(ticks):
         im=Image.new('RGB',(2*W,H))
-        for k,label in enumerate(('G3',name)):
+        for k,label in enumerate(('G4',name)):
             tile=Image.fromarray(pix[j*2+k,:,:,:3])
             pen=ImageDraw.Draw(tile)
             if pump:
                 cells,muzzles=pairs[k]
                 for release,pt in muzzles.items():
                     age=t-release
-                    if age<0:continue
-                    idx=cel(age) if k else age//2 if age<8 else 4+age//2%4
+                    if age<0 or age>=(29 if k else 55):continue
+                    idx=cel(age)
                     for tri in cells[idx]:
-                        pen.polygon([(mid+scale*(pt[2]+54*age+x),ground-scale*(pt[1]+y)) for (x,y,z),c in tri],fill=tuple(tri[0][1][:3]))
+                        pen.polygon([(mid+scale*(pt[2]+(108 if k else 54)*age+x),ground-scale*(pt[1]+y)) for (x,y,z),c in tri],fill=tuple(tri[0][1][:3]))
             pen.text((17,11),label+'     /     '+labels[s],fill='#75eaff' if k else '#b0c1d5',font=font)
             pen.text((W-16,13),str(t).zfill(2),font=tiny,fill='#b5c9dc',anchor='ra')
             im.paste(tile,(W*k,0))
         pics.append(im)
     return pics
 
-frames=[];highlights=[];samples=[]
+frames=[];highlights=[];samples=[];specials=[]
 for s in labels:
     n=b['clips'][s]['n']-1
     ticks=list(range(0,n,3)) if not draft else list(range(0,n,max(1,n//6)))[:6]
-    if s=='RAGE_GROUND' and draft:ticks=[12,15,20,27,36,43]
+    if s=='RAGE_GROUND' and draft:ticks=[9,12,15,24,30,36]
     seq=draw(s,ticks)
+    if s in ('RAGE_GROUND','BEAM_GROUND','USP_GROUND','FALL_SPECIAL'):specials.extend(seq)
     frames+=seq*(3 if s=='RUN' else 2 if s in ('RAGE_GROUND','BEAM_GROUND','USP_GROUND') else 1)
     if s in ('RUN','RAGE_GROUND','BEAM_GROUND','USP_GROUND','AIR_JUMP_F'):
-        target={'RUN':8,'RAGE_GROUND':36,'BEAM_GROUND':29,'USP_GROUND':14,'AIR_JUMP_F':10}[s]
+        target={'RUN':8,'RAGE_GROUND':24,'BEAM_GROUND':29,'USP_GROUND':14,'AIR_JUMP_F':10}[s]
         highlights.append(seq[min(range(len(ticks)),key=lambda i:abs(ticks[i]-target))])
     samples.extend(im.crop((W,0,2*W,H)).resize((240,138),Image.Resampling.LANCZOS) for im in seq)
 sheet(highlights,1,folder/'water.png')
 for i in range(0,len(samples),60):sheet(samples[i:i+60],6,folder/f'swim-{i}.png')
 if not draft:
+    specials[0].save(folder/'specials.gif',save_all=True,append_images=specials[1:],duration=50,disposal=1,loop=0)
     frames[0].save(folder/'water.gif',save_all=True,append_images=frames[1:],duration=50,disposal=1,loop=0)
-print('G3 vs',name,len(frames),'paired frames')
+print('G4 vs',name,len(frames),'paired frames')
