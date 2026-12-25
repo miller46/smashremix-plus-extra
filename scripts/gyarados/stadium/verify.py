@@ -6,7 +6,7 @@ version=sys.argv[1]
 folder=OUT/version
 assert folder.parent==OUT and (folder/'build.json').is_file()
 checks=['size','flight','check','contact','reach','release']
-if '--preview' in sys.argv:checks+=['preview','transitions','reactions','reel','match','player']
+if '--preview' in sys.argv:checks+=['preview','transitions','reactions','reel','match','water_review','continuity','player']
 result={}
 for name in checks:
     path=Path(__file__).parent

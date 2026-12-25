@@ -11,6 +11,20 @@ def local_geometry(name):
         if np.cross(pts[1]-pts[0],pts[2]-pts[0]).any():
             yield pts.tolist(),col
 
+def display(data,links,packed):
+    pieces=[]
+    for vertices,indices in packed_vertex_batches(packed):
+        pieces.append((len(data),len(vertices),indices))
+        data.extend(b''.join(vertices))
+    offset=len(data)
+    data.extend(command(0xe7000000)+command(0xd7000000)+command(0xd9fdf9ff,5)+command(0xfcffffff,0xfffe793c))
+    for at,n,tris in pieces:
+        links[len(data)+4]=at
+        data.extend(command(0x01000000 | n<<12 | n<<1))
+        for a,b,c in tris:data.extend(bytes((5,2*a,2*b,2*c,0,0,0,0)))
+    data.extend(command(0xe7000000)+command(0xd9ffffff,0x20000)+command(0xdf000000))
+    return offset
+
 def append(data,links):
     # The action hook selects this actor-local display. It is never a
     # default display, so menu loads and native reactions start prop-free.
@@ -19,17 +33,7 @@ def append(data,links):
         data.extend(bytes(-len(data)%8))
         packed=[tuple(struct.pack('>hhhHhhBBBB',*v,0,0,0,*rgb,255) for v in face)
                 for face,rgb in local_geometry(name)]
-        pieces=[]
-        for vertices,indices in packed_vertex_batches(packed):
-            pieces.append((len(data),len(vertices),indices))
-            data.extend(b''.join(vertices))
-        info[name]=len(data)
-        data.extend(command(0xe7000000)+command(0xd7000000)+command(0xd9fdf9ff,5)+command(0xfcffffff,0xfffe793c))
-        for at,n,tris in pieces:
-            links[len(data)+4]=at
-            data.extend(command(0x01000000 | n<<12 | n<<1))
-            for a,b,c in tris:data.extend(bytes((5,2*a,2*b,2*c,0,0,0,0)))
-        data.extend(command(0xe7000000)+command(0xd9ffffff,0x20000)+command(0xdf000000))
+        info[name]=display(data,links,packed)
     return info
 
 def triangles(data,at):

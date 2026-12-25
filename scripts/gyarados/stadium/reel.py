@@ -5,11 +5,11 @@ lease()
 folder=OUT/sys.argv[1]
 new=read(folder/'actor.json')
 size=new['mesh']['scale']
-W,H,F=680,352,300
+W,H=680,352
 script=folder/'render.cjs'
 script.write_text(js.read_text().replace('W/2+scale*','p.center+scale*'))
 rows=[('MENU_SELECTED','Character select',-19),('IDLE','Watchful idle',-72),
-      ('RUN','Slither',-62),('AIR_JUMP_B','Backstroke',-71),('JAB_1','Warning bite',-90),
+      ('RUN','Swimming rush',-68),('AIR_JUMP_F','Forward stroke',-78),('AIR_JUMP_B','Backstroke',-71),('JAB_1','Warning bite',-90),
       ('USMASH','Rising scoop',-90),('FSMASH','Crunch',-80),
       ('RAGE_GROUND','B    /    Hydro Pump',-90),('BEAM_GROUND','Down B    /    Whirlpool',-79),
       ('USP_GROUND','Up B    /    Waterfall',-80),('FALL_SPECIAL','Fall after Waterfall',-80),
@@ -21,7 +21,8 @@ frames=[];example=[];key=[]
 for s,label,angle in rows:
     pump=s=='RAGE_GROUND';rise=s in ('USP_GROUND','FALL_SPECIAL','LANDING_SPECIAL')
     center=193 if pump else 337
-    scale=.077 if rise else .113 if pump else .124
+    F=253 if rise else 300
+    scale=.074 if rise else .113 if pump else .124
     clip=new['clips'][s].copy()
     if s=='USP_GROUND':y=0.;vy=0.
     if rise and s!='LANDING_SPECIAL':
@@ -57,12 +58,12 @@ for s,label,angle in rows:
         draw.text((W-22,316),'PROJECTED     /     1x' if rise else 'IN PLACE     /     1x',font=b,fill='#91e2f7',anchor='ra')
         group.append(im)
     if s=='USP_GROUND':start=len(frames)
-    frames+=group*(2 if s in ('RUN','AIR_JUMP_B') else 1)
+    frames+=group*(2 if s in ('RUN','AIR_JUMP_B','AIR_JUMP_F') else 1)
     if s=='LANDING_SPECIAL':
         sequence=frames[start:]
         sequence[0].save(folder/'waterfall.gif',save_all=True,append_images=sequence[1:],duration=50,loop=0,disposal=1)
     if s in ['MENU_SELECTED','USMASH','RAGE_GROUND','BEAM_GROUND','USP_GROUND','MENU_VICTORY_2']:
-        example.append(group[{'MENU_SELECTED':9,'USMASH':5,'RAGE_GROUND':10,'BEAM_GROUND':7,'USP_GROUND':5,'MENU_VICTORY_2':21}[s]])
+        example.append(group[{'MENU_SELECTED':9,'USMASH':5,'RAGE_GROUND':12,'BEAM_GROUND':7,'USP_GROUND':5,'MENU_VICTORY_2':21}[s]])
 sheet(example,2,folder/'highlights.png')
 frames[0].save(folder/'motion.gif',save_all=True,append_images=frames[1:],duration=50,loop=0,optimize=False,disposal=1)
 # Frame-ordered strips for inspecting the full reel where GIF viewers

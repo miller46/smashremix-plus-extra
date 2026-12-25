@@ -47,9 +47,9 @@ R45 includes these fighters. The older builds below use their own saves and IDs.
 
 ## Giant Gyarados · separate 32 KB SRAM save
 
-[Play G3](../artifacts/gyarados/stadium/G3/GYARADOS-G3-SRAM32.z64) | [Moves and review](../docs/gyarados-stadium.md) | [Motion](../artifacts/gyarados/stadium/G3/motion.gif)
+[Play G4](../artifacts/gyarados/stadium/G4/GYARADOS-G4-SRAM32.z64) | [Moves and review](../docs/gyarados-stadium.md) | [G3 vs G4](../artifacts/gyarados/stadium/G4/water.gif)
 
-Choose Gyarados in the single bonus slot (0x4D). Start on Dream Land with Mario touching the front coil. Try jab and Up Smash, then swim twice and use Waterfall to recover. Swap sides with Kirby. This is a standalone test. Keep the full-roster save separate.
+Choose Gyarados in the single bonus slot (0x4D). Aim Hydro Pump high and low, then fire while drifting. Watch for a gap at the jaw. Swim twice into Waterfall and interrupt Whirlpool in a mirror. This is a standalone test. Keep the full-roster save separate.
 
 ## Giant Dragonite · separate 32 KB SRAM save
 
@@ -103,7 +103,7 @@ The [four-player Tag Team loading and Hyrule Castle fixes](../docs/cu-fall-r38.m
 
 | Pass | Last checkpoint | Next stopping point |
 | --- | --- | --- |
-| Gyarados | [G3](../docs/gyarados-stadium.md) standalone. Two swim jumps, three water specials and a low bite. | Try both throws, break out of Whirlpool and rematch with two colors. |
+| Gyarados | [G4](../docs/gyarados-stadium.md) standalone. Continuous Hydro Pump, a full-body swim and bigger swells. | Try both throws, break out of Whirlpool and rematch with two colors. |
 | Dragonite | D7 in R45 at **0x58**. Larger body, matching hip colors and a lower first hit on Up Smash. | Try a close Up Smash on Mundo and Stout. Check point-blank Hyper Beam, flight into Body Slam and the camera at the ledge. |
 | Kamek | K9 in R45 at **0x5A**. | Recover on the broomstick and interrupt a spell against Dragonite. |
 | Core, Stout and Tall | H04 in R45 at **0x54**, **0x6A** and **0x6C**. | Compare taunts and try grabs against one another. |

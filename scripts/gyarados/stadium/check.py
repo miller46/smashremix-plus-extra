@@ -50,9 +50,9 @@ def cast(rom,L,fighter,action,facing,stick,fail=False):
     vx,vy=c.float_at(P+0x20),c.float_at(P+0x24)
     assert vx==54*facing and vy==(0 if abs(stick)<=12 else .375*stick),(vx,vy)
     assert c.read(P+0x268)==55
-    from plasma import cel
-    cells=[rom.word(L['GyaradosSpecials.fire_cells']+i*4) for i in range(8)]
-    assert len(set(cells))==8
+    from plasma import cel,CELLS
+    cells=[rom.word(L['GyaradosSpecials.fire_cells']+i*4) for i in range(CELLS)]
+    assert len(set(cells))==CELLS
     assert c.read(D+0x50)==base_fx+cells[0]
     for n in range(1,56):
         c.run(L['GyaradosSpecials.projectile_main_'],a0=W)
@@ -285,20 +285,28 @@ def check(folder):
         assert image.word(menu+12*i+8)==1
     for fn,off in [('main.bin',0),('character.bin',12),('rage.bin',20)]:
         assert bytes(table[image.word(base+off)].extract('data'))==(OUT/'workspace/build/extra_characters/Gyarados'/fn).read_bytes(),fn
-    # Check the eight linked display lists as extracted from this ROM.
+    # Check the linked display lists as extracted from this ROM.
     import magic,plasma
     from scripts.blitz_humanoid.profile import chain,target
     raw=bytes(table[image.word(base+20)].extract('data'))
     linkpoints=chain(raw,0)
     counts=[]
-    for i in range(8):
+    fields=[0]
+    for i in range(plasma.CELLS):
         offset=rom.word(L['GyaradosSpecials.fire_cells']+4*i)
         if i==0:assert target(raw,0)==offset
         actual=list(magic.triangles(raw,offset))
         expected=[([v for v,c in tri],tuple(tri[0][1][:3])) for tri in plasma.frame(i)]
         assert actual==expected,(i,len(actual))
         counts.append(len(actual))
-    assert len(linkpoints)==1+sum(counts)
+        pc=offset
+        while raw[pc]!=0xdf:
+            if raw[pc]==1:
+                count=(int.from_bytes(raw[pc:pc+4],'big')>>12)&255
+                assert 0<count<=32 and target(raw,pc+4)+count*16<=offset
+                fields.append(pc+4)
+            pc+=8
+    assert linkpoints==fields and len(fields)<1+sum(counts)
     write(folder/'water.json',dict(triangles=counts,relocations=len(linkpoints)))
     for f in (PKG/'animations').glob('*.bin'):
         assert bytes(table[files['GYARADOS_ANIM_'+f.stem]].extract('data'))==f.read_bytes(),f.name

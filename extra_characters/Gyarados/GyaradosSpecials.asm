@@ -343,11 +343,12 @@ scope GyaradosSpecials {
         lw t2,0x268(t0)
         lli t3,GyaradosMovesData.PROJECTILE_LIFETIME
         subu t3,t3,t2
-        srl t3,t3,1
-        sltiu t4,t3,4
+        // Twelve growing sections, then four cycling foam phases.
+        sltiu t4,t3,12
         bnez t4,_cell
+        nop
         andi t3,t3,3
-        addiu t3,t3,4
+        addiu t3,t3,12
         _cell:
         sll t3,t3,2
         li t4,fire_cells

@@ -7,14 +7,14 @@
       "loop": false,
       "duration": 35,
       "hidden_prefix": false,
-      "sha256": "68f6659c565a3edffe9a31aada533203a757fc5c6c9465b346a00bc19e1aa6c7"
+      "sha256": "b6a80e0c3438586ae7528bbbe20a6ec7ebb6547b2e021837c9723cd8986b947e"
     },
     "AIR_JUMP_F": {
       "action": "GYARADOS_AIR_JUMP_F",
       "loop": false,
       "duration": 50,
       "hidden_prefix": false,
-      "sha256": "26776577b826d22ab47fb8f073c8dc40d5ffa8d4297fba04d9235e812d16565d"
+      "sha256": "49c7ac83cbf3788330d2d42c9f5d1377dfb6d8a42d8b8519e4ecfe968ee9dea2"
     },
     "BAIR": {
       "action": "GYARADOS_BAIR",
@@ -28,14 +28,14 @@
       "loop": false,
       "duration": 46,
       "hidden_prefix": false,
-      "sha256": "0b090b5903769bd6db8eaa92c1cdd029c24a91af1adaefd5a99b22aa60148084"
+      "sha256": "5f50b6a546560225b6ada7c38ee249b7ac26fbb1b5dd9c573718b07ee5b9fcfc"
     },
     "RAGE_GROUND": {
       "action": "GYARADOS_RAGE_GROUND",
       "loop": false,
       "duration": 46,
       "hidden_prefix": false,
-      "sha256": "71b83a8f4dc4f3e3b555bdd0c4dcd63848586d670fad4d24935ebb2eeb57506d"
+      "sha256": "b3a6836d712fac0dfdc0d6cf5caf431fddd6976792bd993dd5ca4e7865f16459"
     },
     "CROUCH": {
       "action": "GYARADOS_CROUCH",
@@ -63,14 +63,14 @@
       "loop": false,
       "duration": 48,
       "hidden_prefix": false,
-      "sha256": "57ecfe4c266d3ede8b692ba75b70a0689bf7121ba8f29f33a5c843cc54f5f372"
+      "sha256": "4ec7d71d577cc498d43ee2a9d4c87726e30a423f48231e11ab664855a4086edd"
     },
     "DASH": {
       "action": "GYARADOS_DASH",
       "loop": false,
       "duration": 29,
       "hidden_prefix": false,
-      "sha256": "3ab4cbd77ac6f50d547e3639a6fc124776c341294f26aa6e849c260afa269810"
+      "sha256": "e3416d5bad5ad8a230af91a274c096240dfeb4ebcd3e31f6b48865befc32e5ee"
     },
     "DASH_ATTACK": {
       "action": "GYARADOS_DASH_ATTACK",
@@ -84,14 +84,14 @@
       "loop": false,
       "duration": 66,
       "hidden_prefix": false,
-      "sha256": "e01de24560fe827710087ecf31576aec2780b0dfc50cd646dd34a06c6c63db78"
+      "sha256": "80ebfdac199c2c6fa5307a435b2273d9808fee781eca21a21bdde30eab532d7b"
     },
     "BEAM_GROUND": {
       "action": "GYARADOS_BEAM_GROUND",
       "loop": false,
       "duration": 66,
       "hidden_prefix": false,
-      "sha256": "8e7b797934036fcd72306263999475085d795111abb682a68ab25e6ec8471452"
+      "sha256": "58794925042c1d5314bb63774a324b069999f1200405973da10f61a39d11a0e7"
     },
     "DSMASH": {
       "action": "GYARADOS_DSMASH",
@@ -126,28 +126,28 @@
       "loop": false,
       "duration": 44,
       "hidden_prefix": false,
-      "sha256": "450dd2bfc0c8185f47ad89dcf38c4e715433f494e49a0e3a48ff26d7ef7443e6"
+      "sha256": "166c50ccd462c2eb058f2f70548efde9030d536d54075cad3775734c7bbe4caf"
     },
     "FALL": {
       "action": "GYARADOS_FALL",
       "loop": true,
       "duration": 32,
       "hidden_prefix": false,
-      "sha256": "3f4242fcf6ae729ae14ea995a319bc17e1353f5995e64afa902a33fb0d10b3d5"
+      "sha256": "5ef3f505ce12a43233e03b56fdffe667a485c07c85533b090486387533ee516f"
     },
     "FALL_AERIAL": {
       "action": "GYARADOS_FALL_AERIAL",
       "loop": true,
       "duration": 32,
       "hidden_prefix": false,
-      "sha256": "3f4242fcf6ae729ae14ea995a319bc17e1353f5995e64afa902a33fb0d10b3d5"
+      "sha256": "5ef3f505ce12a43233e03b56fdffe667a485c07c85533b090486387533ee516f"
     },
     "FALL_SPECIAL": {
       "action": "GYARADOS_FALL_SPECIAL",
       "loop": true,
       "duration": 32,
       "hidden_prefix": false,
-      "sha256": "305f7c5edfa058935d3bb315505fffa7e492d135d48dd2d1d9d575d3e959021d"
+      "sha256": "1e84a97f76eab6856f2e6a0fda610f7fa4dab722606c2880ee0abdfca95dd7c8"
     },
     "FSMASH": {
       "action": "GYARADOS_FSMASH",
@@ -238,7 +238,7 @@
       "loop": true,
       "duration": 144,
       "hidden_prefix": false,
-      "sha256": "14da894f888d2de085bb7c13dc292a7b73d6329e46d22d1a401e2acc2964a1f7"
+      "sha256": "e3764d41a046fd4d040d82b3e64b4720f6cedd415dca642264d2ea4209b5234c"
     },
     "JAB_1": {
       "action": "GYARADOS_JAB_1",
@@ -259,14 +259,14 @@
       "loop": false,
       "duration": 40,
       "hidden_prefix": false,
-      "sha256": "20c5288f2c040169dbf4886b8ee0ba0ea2e4f48b2c30d201cf516964f9c5a983"
+      "sha256": "8d45c278fb9e0a9dcecb539d068b8db463d9fd177a1d7e81df480ba391f89ef3"
     },
     "JUMP_F": {
       "action": "GYARADOS_JUMP_F",
       "loop": false,
       "duration": 35,
       "hidden_prefix": false,
-      "sha256": "a2519aecd2bfb547fbd322aef8f29f9319524583903a2cf20ad992da0ab866c2"
+      "sha256": "f1078b94808241b0d7a81a34cbb42bc5d375c351c6097d97179b1f674b1fe95b"
     },
     "JUMP_SQUAT": {
       "action": "GYARADOS_JUMP_SQUAT",
@@ -280,56 +280,56 @@
       "loop": false,
       "duration": 16,
       "hidden_prefix": false,
-      "sha256": "d89b3430bd5b6f8c1a3a3b37582b0a1f7a26b75cad12da79a93c7323173eec18"
+      "sha256": "7240766412edd22f32b619d71b05c3a253155e70f919cb742b5e24b4eb468c79"
     },
     "LANDING_DAIR": {
       "action": "GYARADOS_LANDING_DAIR",
       "loop": false,
       "duration": 20,
       "hidden_prefix": false,
-      "sha256": "21b5f5161035a0832ea4b203a38568130de9bdf948f24c821a1566e972aa01a0"
+      "sha256": "f6b6cb0c8b08a8c8f0a1e507fc0a2b9f80fef3399c60d3b4692e1a95a6084c5d"
     },
     "LANDING_FAIR": {
       "action": "GYARADOS_LANDING_FAIR",
       "loop": false,
       "duration": 16,
       "hidden_prefix": false,
-      "sha256": "d6077d90d0e4ade6734212b6ca64b7f5ed96ea1b94aca36e8dd8d9ca91ef2f67"
+      "sha256": "e9995c365301e2f40cd27b78f27d38dbac68997f2b064cb9a6817c8a85459145"
     },
     "LANDING_HEAVY": {
       "action": "GYARADOS_LANDING_HEAVY",
       "loop": false,
       "duration": 11,
       "hidden_prefix": false,
-      "sha256": "a5d8dc7168a08cae53e7353a0a6c1719f45e3a6845b361aacbd2370f7010dbe6"
+      "sha256": "9cf2aeea6f658980b86dbbbc45e89b652d2f4c5a98580d879e04cfa158721506"
     },
     "LANDING_LIGHT": {
       "action": "GYARADOS_LANDING_LIGHT",
       "loop": false,
       "duration": 11,
       "hidden_prefix": false,
-      "sha256": "1c33ab5bcdc2f06fda83aa0d7a0136392751509964f53c3ec0f32de960d4e37b"
+      "sha256": "887d095312c00ef7b7e05efb3ec4d4f1ff949be8f331919a967311194cb29c8a"
     },
     "LANDING_NAIR": {
       "action": "GYARADOS_LANDING_NAIR",
       "loop": false,
       "duration": 12,
       "hidden_prefix": false,
-      "sha256": "3500a04930469c0ed9d70862ab3d8dc7c79034d7476190c164852a3c60be5080"
+      "sha256": "de3f23b1198ff79fcb9cdaca6f7d38c7cfc07c6b4a574f2bd3c49cd871b9813d"
     },
     "LANDING_SPECIAL": {
       "action": "GYARADOS_LANDING_SPECIAL",
       "loop": false,
       "duration": 22,
       "hidden_prefix": false,
-      "sha256": "b7ebe34ff2c8a24ace3a4b5fd568eed5010e396256d8120d14f94025c51feadd"
+      "sha256": "3b464cf588b849d68698f02dca1b40d6367cd2579da654d7263afde86493a9ce"
     },
     "LANDING_UAIR": {
       "action": "GYARADOS_LANDING_UAIR",
       "loop": false,
       "duration": 12,
       "hidden_prefix": false,
-      "sha256": "3500a04930469c0ed9d70862ab3d8dc7c79034d7476190c164852a3c60be5080"
+      "sha256": "de3f23b1198ff79fcb9cdaca6f7d38c7cfc07c6b4a574f2bd3c49cd871b9813d"
     },
     "MENU_LOSE": {
       "action": "GYARADOS_MENU_LOSE",
@@ -364,28 +364,28 @@
       "loop": false,
       "duration": 40,
       "hidden_prefix": false,
-      "sha256": "b96742fda713cd0378ad28819f322177fbf7dc227c340f5aa611f4bb2ceb8c5f"
+      "sha256": "6d3eee8388f40036483cfad43d1e624ad73f89f47f268c018acd2a06b8b1779b"
     },
     "RUN": {
       "action": "GYARADOS_RUN",
       "loop": true,
       "duration": 20,
       "hidden_prefix": false,
-      "sha256": "255f832beb20f1c688b978065afdd3bceb9673e639c34d66cec5beca0e408513"
+      "sha256": "0e68c461445064086bf5bacc9c7db8355d8711ff705767d75a95cabcada88984"
     },
     "RUN_BRAKE": {
       "action": "GYARADOS_RUN_BRAKE",
       "loop": false,
       "duration": 30,
       "hidden_prefix": false,
-      "sha256": "4193e40900ceab7eaf99f61eaeecac66308eca416111dbc3d5317164d0390449"
+      "sha256": "fb0f40250cb5e7f393e483277e5890ceab476c900bb03b90535ceeb9bfeb22f8"
     },
     "RUN_TURN": {
       "action": "GYARADOS_RUN_TURN",
       "loop": false,
       "duration": 28,
       "hidden_prefix": true,
-      "sha256": "d8a0e66378dbb89a8e10e59be3ff9c9559bf00810e58a6ad9b7bfe313cb9e95f"
+      "sha256": "1a38cc9e06cd5024d4de470b040f853db1e4edf3440ca14957cc643697132913"
     },
     "TAUNT": {
       "action": "GYARADOS_TAUNT",
@@ -413,14 +413,14 @@
       "loop": false,
       "duration": 12,
       "hidden_prefix": false,
-      "sha256": "47d275cce65c075d16503c24df5e2bddf267d7389b53e5827a5d6b976cd8e04b"
+      "sha256": "d50611698facc61818a2d4fb801a851c8fb76b101eaf8f841984b15910220536"
     },
     "UAIR": {
       "action": "GYARADOS_UAIR",
       "loop": false,
       "duration": 38,
       "hidden_prefix": false,
-      "sha256": "7d1a22efba4b0b3b5137eaa4d67a542c1071225459fc6b5cc6388ce7646843b2"
+      "sha256": "160fdb30e94daf99e6c482597456e9a8cff1f888a6cec4a4a12551106fa410fd"
     },
     "USMASH": {
       "action": "GYARADOS_USMASH",
@@ -434,14 +434,14 @@
       "loop": false,
       "duration": 40,
       "hidden_prefix": false,
-      "sha256": "5b7589ed75d84425332efdb5076b67a4c72febc2fa8c8120bdb13f766b3233e1"
+      "sha256": "68b32c285e7bcf168f60482e06c0ce8562a7c04dfbd33ffbcb6dc459dbef2593"
     },
     "USP_GROUND": {
       "action": "GYARADOS_USP_GROUND",
       "loop": false,
       "duration": 40,
       "hidden_prefix": false,
-      "sha256": "7d84e31aa387d9e2b4e740e7f0f365f7611fefc31999f3a7f83feaedf8c06ef5"
+      "sha256": "15b0aaf5fc7c782331e9d0aec9655892cff4642ebe9ebcd2117ea3004ca807ef"
     },
     "UTILT": {
       "action": "GYARADOS_UTILT",
@@ -455,21 +455,21 @@
       "loop": true,
       "duration": 64,
       "hidden_prefix": false,
-      "sha256": "e8436773f73b23278c9c194cb854b4ce6d79c0b19753960d1e374a8ae3121fbb"
+      "sha256": "ba257529459707043343672c2b3092c9e226c2b40275be353a8fcf3e602d82f5"
     },
     "WALK_MEDIUM": {
       "action": "GYARADOS_WALK_MEDIUM",
       "loop": true,
       "duration": 95,
       "hidden_prefix": false,
-      "sha256": "e727b153955f2fddd85775a6ec014a2e109c2e3adbf485a9efb8ddbb6ca37d4f"
+      "sha256": "4d5f2729358c062d1c1b77a4710505244f05fe278f8d8510292f1d7e936efa52"
     },
     "WALK_SLOW": {
       "action": "GYARADOS_WALK_SLOW",
       "loop": true,
       "duration": 85,
       "hidden_prefix": false,
-      "sha256": "517948d007fab7db813b135b2bd837fc60e8cf7dae1ce690c21ed7db676d4b5d"
+      "sha256": "b38b95184d4a9271a2d68cc4146ce4b78c91b768ade0289b374384a96535d744"
     }
   },
   "hold": "GYARADOS_HOLD"

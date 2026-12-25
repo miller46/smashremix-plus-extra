@@ -88,10 +88,10 @@ def pose(s,t,n):
         if s=='UAIR':rear=1.16*h;tilt-=62*h;whip=h;low-=.26*h;jaw+=13*h
         if s=='DAIR':low+=.95*k;tilt+=51*k;coil=.92*k;lift-=244*k;bank=16*k;bite=.51*k
     if s.startswith('RAGE'):
-        gather=f(0,8,9,14);blast=f(9,14,28,43)
-        recoil=sum(arc(i,i+5) for i in (14,20,26))
-        low=1.035*blast;rear=.94*gather;tilt=-5*blast+6*recoil-20*gather
-        strike=.41*blast-.15*recoil;coil=.4*gather;whip=.35*blast
+        gather=f(0,8,9,14);blast=f(9,14,37,46)
+        recoil=sum(arc(i,i+6) for i in (14,20,26,32))
+        low=1.035*blast;rear=.94*gather;tilt=-5*blast+2.3*recoil-20*gather
+        strike=.41*blast-.095*recoil;coil=.4*gather;whip=.35*blast+.18*recoil
         jaw=6*blast;bite=.56*gather;bank=4*gather
     if s.startswith('BEAM'):
         wind=f(0,11,17,29);burst=f(19,27,33,55)
@@ -172,15 +172,47 @@ def pose(s,t,n):
         tilt+=((25 if down else 33 if special else 15)-tilt)*u
         coil+=((.91 if down else .65 if special else .38)-coil)*u
         if down:bite+=.51*u;bank+=16*u
+    # One traveling stroke. Offsets are phases measured along the spine,
+    # beginning at the crown, passing through the belly and ending at the fan.
+    travel=0.;phase=q
+    if s=='IDLE':
+        travel=.48;phase=2*q
+    elif s.startswith('WALK') or s in ('DASH','RUN','RUN_TURN','RUN_BRAKE','TURN'):
+        phase=wave
+        travel=(.52+.47*swim) if 'TURN' not in s else .48
+        if s=='RUN_BRAKE':travel=1-.52*ease(0,n,t)
+    elif s.startswith(('JUMP_F','JUMP_B','AIR_JUMP','FALL')):
+        phase=q+(.44 if s.endswith('_B') else 0)
+        travel=1.0 if s!='FALL_SPECIAL' else .72
+        if s.startswith('JUMP_'):travel*=ease(0,6,t)
+    elif s.startswith('USP_') and t>=30:
+        travel=.72*ease(30,40,t)
+        phase=(t-40)*2*pi/32
+    elif s.startswith('LANDING'):
+        travel=.48*ease(3,n,t)
+    if travel:
+        sway=4+6*travel
+        bank+=travel*8*sin(phase+.43)
+        look+=travel*9*cos(phase+.12)
+        # Allow the belly to rise and roll instead of pinning the hips
+        # to a single point. The player marker and physics stay unchanged.
+        lift+=travel*(94+87*sin(phase-2.28))
     # Chain rotation is evaluated at each ring. Adjacent rings share pivots.
     p=xyz.copy();rot=[np.eye(3) for _ in xyz]
     p[1]+=[0,lift,(128 if s.startswith('FSMASH') else 28)*strike]
+    if travel:
+        p[1]+=[34*travel*cos(phase-2.2),0,48*travel*sin(phase-1.3)]
+        rot[1]=ry(D*travel*10*cos(phase-2.3))@rx(D*travel*14*sin(phase-2.3))@rz(D*travel*8*sin(phase-2))
     def join(j,k,m):
         p[j]=p[k]+rot[k]@(xyz[j]-xyz[k]);rot[j]=m
     for i,j in enumerate(front[1:]):
         ang=low*[18,52,86,66,0][i]-rear*[13,19,25,25,0][i]
         ang+=strike*[11,3,-14,-16,0][i]+(tilt if j==8 else 2.5*sin(wave+.5*i))
         yaw=sway*sin(wave+i*.72)+look*(i/4)**2
+        if travel:
+            u=phase-(4-i)*.46
+            ang+=travel*(7 if j==8 else 15)*sin(u)
+            yaw+=travel*9*cos(u+.42)
         if native and j!=8:
             # The reaction bank shares the same neck rotation between the
             # fixed spine rings. The jaw still has its own track.
@@ -195,6 +227,15 @@ def pose(s,t,n):
         k=(i+1)/9
         ang=(5+11*swim)*sin(wave-.58*i)+whip*(26-52*k)+coil*(53*k-11)
         yaw=(8+sway)*sin(wave-.47*i)+sweep*k+coil*(35+56*k)
+        if travel:
+            u=phase-2.32-(i+1)*.52
+            ang=(14+17*k)*travel*sin(u)+whip*(23-43*k)+coil*(43*k-10)
+            yaw=(13+13*k)*travel*cos(u+.39)+sweep*k+coil*(28+46*k)
+        elif s.startswith(('RAGE','BEAM','USP')) or s in ('FAIR','UAIR','NAIR','DAIR'):
+            # Keep the reactive rings in motion while preserving attack sockets.
+            u=2*q-2.3-i*.59
+            ang+=(6+5*k)*sin(u)
+            yaw+=9*k*cos(u)
         if s=='DTILT':
             # Bring the fan around the near hip and fan it along the floor.
             h=f(0,8,14,n-2)
@@ -209,7 +250,7 @@ def pose(s,t,n):
             # during the recovery. Split the twist across two rings.
             snap=(f(4,10,17,29) if s=='BAIR' else f(3,8,14,24) if s=='DTILT' else
                   f(21,30,36,49) if s=='DSMASH' else 0)
-            twist=(.35 if j==23 else 1)*(23+10*sin(wave-1)+39*snap)
+            twist=(.35 if j==23 else 1)*(23+10*sin(wave-1)+39*snap+travel*(3+24*sin(phase-7.5)))
         if native and j in (15,18,23):join(j,back[i],rot[back[i]])
         else:join(j,back[i],ry(D*yaw)@rx(D*ang)@ry(D*twist))
     if not air or s=='USP_GROUND' and t<=7:
@@ -229,9 +270,13 @@ def pose(s,t,n):
         m=ry(D*spin)
         for j in range(1,25):p[j]=m@p[j];rot[j]=m@rot[j]
     if s.startswith('RAGE'):
-        p[14]=p[6];rot[14]=rz(.4*sin(1.6*t))*(.001+.998*f(11,14,28,33))
+        p[14]=p[6];rot[14]=rz(.39*t)*(.001+.998*f(11,14,38,42))
     elif s.startswith('BEAM'):
-        p[14]=p[1];rot[14]=ry(.47*t)*(.001+.998*f(7,13,31,39))
+        p[14]=p[1]
+        height=.75+.39*arc(9,18)+.55*arc(17,26)+1.22*arc(24,36)
+        rot[14]=ry(.37*t)@np.diag([1,height,1])*(.001+.998*f(6,11,32,41))
     elif s.startswith('USP'):
-        p[14]=p[1];rot[14]=ry(.38*t)*(.001+.998*f(4,7,17,25))
+        p[14]=p[1]
+        height=.44+.66*ease(5,14,t)+.14*arc(13,23)
+        rot[14]=ry(.224*t)@np.diag([1,height,1])*(.001+.998*f(3,7,20,30))
     return np.concatenate([np.stack(rot)@R,p[:,:,None]],axis=2)

@@ -21,7 +21,7 @@ section{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}p{mar
 <output id="tick"></output><select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option></select></div>
 <section><label>Angle <input type="range" min="-180" max="180" value="-90" id="angle"></label>
 <label id="aimwrap">Shot <select id="aim"><option value="80">High</option><option selected value="0">Level</option><option value="-80">Low</option></select></label>
-<label>Scale <select id="zoom"><option value=".14">Match</option><option selected value=".15">Close</option><option value=".115">Wide</option></select></label></section>
+<label>Scale <select id="zoom"><option value=".14">Match</option><option selected value=".15">Close</option><option value=".115">Wide</option><option value=".083">Full spray</option></select></label></section>
 <p id="note"></p><small>Model and animation decoded from the fighter files. Full kit steps through all 67 clips in place with direct cuts between them.  Hydro Pump is projected from the mouth at the side view. Hitboxes show the active attacks in profile. The markers show a flat floor and standing Mario at 450 units. Stage travel, hit reactions and other effects are omitted.</small>
 <script>
 /*STUDY*/
@@ -58,7 +58,7 @@ function render(){
     const origin=cfg.pulses[id][release];
     ctx.translate((cfg.center)+sc*(origin[2]+54*age),cfg.ground-sc*(origin[1]+.375*aim.value*age));
     ctx.scale(sc,-sc);ctx.rotate(.017*.375*aim.value);
-    for(const tri of cfg.spell[(age<8?0:4)+Math.floor(age/2)%4]){
+    for(const tri of cfg.spell[age<12?age:12+age%4]){
       ctx.beginPath();for(const [v] of tri)ctx.lineTo(v[0],v[1]);ctx.closePath();
       ctx.fillStyle='rgb('+tri[0][1].slice(0,3).join(',')+')';ctx.fill();
     }
@@ -71,11 +71,11 @@ function select(){
   const id=menu.value;
   time.max=cfg.actors[0].clips[id].n-1;t=0;
   angle.value=id.startsWith('MENU_')&&!$('both').checked?-20:-90;
-  zoom.value=id.startsWith('BEAM')?'.14':id.startsWith('ENTRANCE_')||cfg.origins[id]?'.15':'.15';
+  zoom.value=id.startsWith('USP_')?'.083':id.startsWith('BEAM')?'.14':'.15';
   const shot=!!cfg.origins[id];
   $('aimwrap').style.display=shot?'flex':'none';
   const key=/^F(TILT|SMASH)/.test(id)?id.split('_')[0]:id, hit=cfg.timing[key];
-  $('note').innerHTML=shot?'<b>Neutral B</b> &nbsp; Start centered. Tilt up or down during the windup. Aim locks on frame 14. Three pulses leave the jaws on frames 14, 20 and 26.':id.startsWith('USP_')?'<b>Up B</b> &nbsp; Aim the leap left or right. He rises in the spray and drops into special fall.':id.startsWith('BEAM_')?'<b>Down B</b> &nbsp; Two inward sweeps before the burst on frame 27.':hit?'<b>Active</b> &nbsp; Frames '+hit[0]+'–'+(hit[1]-1)+(id==='DSMASH'?' and 31–36':'')+' · '+hit[2]+'% at the sweet spot.':id==='AIR_JUMP_B'?'<b>Backstroke</b> &nbsp; Hold back and tap jump. Two swimming strokes after takeoff.':'Use the slider to inspect a pose or rotate the view to follow the whiskers and tail.';
+  $('note').innerHTML=shot?'<b>Neutral B</b> &nbsp; Start centered. Tilt up or down during the windup. Aim locks on frame 14. One sustained jet, with hits released on frames 14, 20 and 26.':id.startsWith('USP_')?'<b>Up B</b> &nbsp; Aim the leap left or right. He rises in the spray and drops into special fall.':id.startsWith('BEAM_')?'<b>Down B</b> &nbsp; Two inward sweeps before the burst on frame 27.':hit?'<b>Active</b> &nbsp; Frames '+hit[0]+'–'+(hit[1]-1)+(id==='DSMASH'?' and 31–36':'')+' · '+hit[2]+'% at the sweet spot.':id==='AIR_JUMP_B'?'<b>Backstroke</b> &nbsp; Hold back and tap jump. Two swimming strokes after takeoff.':'Use the slider to inspect a pose or rotate the view to follow the whiskers and tail.';
   render();
 }
 function toggle(on){playing=on;$('play').textContent=playing?'Pause':'Play'}

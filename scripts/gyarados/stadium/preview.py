@@ -57,6 +57,8 @@ def preview(folder):
         size,scale,floor=(182,.106,.82) if k=='Specials' else (132,.079,.82)
         if k in ('Specials','Air and landing'):
             size,scale,floor=176,.094,.68
+        if k=='Specials':
+            size,scale,floor=222,.089,.561
         width=304 if k=='Air and landing' else 246 if k=='Specials' else 204
         tiles=raster([parts],frames,width,scale/size_multi,floor*size/width)
         sheet([im.crop((0,0,width,size)) for im in tiles],7,folder/(k.split()[0]+'.png'),labels)

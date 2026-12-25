@@ -2,7 +2,6 @@
 from body import *
 import shutil,wave
 from scripts.blitz_humanoid.profile import chain,target
-from scripts.drmundo.signature_data import projectile_bytes
 from scripts.blitz.projectile import LAYOUT
 from view import actor,raster,Image,ImageDraw
 lease()
@@ -38,18 +37,18 @@ def resource():
         assert all(target(data,i)<len(data) for i in chain(data,desc['table_head']))
 def rage():
     import plasma
-    # One loaded file with eight display lists. Rebase the internal vertex
-    # pointers and keep the first native projectile header and its map bounds.
-    frames=[plasma.frame(i) for i in range(8)]
-    payload=bytearray()
+    # Use the fighter renderer's batched vertex loads, keeping all animated
+    # sections in one immutable file behind one native weapon header.
+    import magic
+    frames=[plasma.frame(i) for i in range(plasma.CELLS)]
+    payload=bytearray(64)
     displays=[];links={}
     for tris in frames:
-        local=projectile_bytes(dict(triangles=tris))
-        shift=len(payload)
-        displays.append(target(local,0)+shift)
-        for field in chain(local,0):
-            if not shift or field:links[field+shift]=target(local,field)+shift
-        payload.extend(local)
+        batches=[tuple(struct.pack('>hhhHhhBBBB',*v,0,0,0,*c) for v,c in tri) for tri in tris]
+        displays.append(magic.display(payload,links,batches))
+    links[0]=displays[0]
+    assert len(payload)<0x3fffc
+    print('Hydro Pump bytes',len(payload),'vertex batches',len(links)-1)
     offsets=sorted(links)
     for i,field in enumerate(offsets):
         after=offsets[i+1] if i+1<len(offsets) else 0x3fffc

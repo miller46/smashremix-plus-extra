@@ -9,8 +9,9 @@ contacts=read(folder/'contact.json')['routes']
 previous=sorted((x for x in OUT.glob('G*/actor.json') if x.parent!=folder and x.stat().st_mtime<(folder/'actor.json').stat().st_mtime),key=lambda x:x.stat().st_mtime)
 ref=ROOT/'artifacts/dragonite/stadium/D7/actor.json'
 d7=read(ref) if ref.exists() else None
-b=read(previous[0]) if previous else d7 or a
-prior=previous[0].parent.name if previous else 'Dragonite D7' if d7 else 'Unmarked'
+reference=next((f for f in previous if f.parent.name=='G3'),previous[0] if previous else None)
+b=read(reference) if reference else d7 or a
+prior=reference.parent.name if reference else 'Dragonite D7' if d7 else 'Unmarked'
 font=ImageFont.truetype('segoeuib.ttf',16)
 small=ImageFont.truetype('segoeui.ttf',14)
 source=actor(True)

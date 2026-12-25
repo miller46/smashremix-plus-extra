@@ -1,6 +1,6 @@
 # Giant Gyarados
 
-**[Play Giant Gyarados G3](gyarados-stadium.md)** · [Motion reel](../artifacts/gyarados/stadium/G3/motion.gif) · [Scrub moves](../artifacts/gyarados/stadium/G3/index.html)
+**[Play Giant Gyarados G4](gyarados-stadium.md)** · [Motion reel](../artifacts/gyarados/stadium/G4/motion.gif) · [Scrub moves](../artifacts/gyarados/stadium/G4/index.html)
 
 **December 24 · Design proposal.** [Dragonite D7](dragonite-stadium.md) is the size and playtest reference. The proposed moves, jump count and tuning are starting choices. The build notes above track what shipped and what still needs two players.
 
