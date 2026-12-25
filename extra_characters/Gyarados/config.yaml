@@ -1,0 +1,60 @@
+offsets:
+  main: ["0164", "0000"]
+  character: ["0004", "A1A4"]
+definitions:
+  base_character: CAPTAIN
+  series_logo_css: POKEMON
+  series_logo_model: POKEMON
+  select_pose: 4
+name: "Gyarados"
+num_costumes: 4
+sounds:
+  "7F80": rage
+  "7F82": beam
+  "7F83": roar
+  "7F84": surge
+  "7F85": ko
+  "7F81": announcer
+announcer_fgm: "7F81"
+sounds_special:
+  "7F81": {sample_rate: 16000, fgm_type: VOICE, reverb: 0, length: -1, loop: false}
+files: [["rage", "0000", "3FFFC"], "0x15E", "0x14D", "0x0"]
+tag_team_preloads: ["rage", "0x14D", "0x15E"]
+shield_pose: ["04D4", "3FFFC"]
+results:
+  name: "Gyarados"
+  name_scale: 0.8
+  name_x: 32
+  wins_x: 174
+attributes:
+  size_multi: 1.50
+  num_jumps: 3
+  gravity: 2.45
+  base_jump_height: 24.0
+  aerial_jump_height: 0.86
+  aerial_jump_vel_x: 0.56
+  aerial_acceleration: 0.053
+  max_fall_speed: 60.0
+  fast_fall_speed: 91.0
+  weight: 0.68
+  shield_size: 695.0
+  shadow_size: 440.0
+  push_range_width: 288.0
+  ecb_upper_y: 1270.0
+  ecb_center_y: 580.0
+  ecb_width: 350.0
+  # Camera center and close-up distance live at 0x8C and 0x90 in main.bin.
+  default_camera_zoom: 1350.0
+  ledge_grab_x: 980.0
+  ledge_grab_y: 1320.0
+  run_speed: 51.0
+  dash_speed: 57.0
+  aerial_speed_max_x: 36.0
+  death_fgm: "7F85"
+  death_fgm_2: "7F85"
+  star_ko_fgm: "7F85"
+  damaged_fgm: "02B7"
+  attack_sfx_1: "02B7"
+  attack_sfx_2: "02B7"
+  attack_sfx_3: "02B7"
+  heavy_lift_fgm: "02B7"

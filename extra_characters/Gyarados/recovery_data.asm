@@ -1,0 +1,42 @@
+scope GyaradosRecoveryData {
+    usp_ground:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(7)
+    Moveset.SFX(GyaradosSounds.FGM.SURGE)
+    Moveset.HITBOX(5,0,0,0,44,206,380,1,1,6,0,0,1,6,32,36,86,0,2)
+    Moveset.HITBOX(10,1,0,0,0,0,320,1,1,6,0,0,1,6,32,36,86,0,2)
+    Moveset.HITBOX(6,2,0,0,0,0,335,1,1,6,0,0,1,6,32,36,86,0,2)
+    Moveset.WAIT(6)
+    Moveset.END_HITBOXES()
+    Moveset.HITBOX(12,0,0,0,0,0,437,1,1,15,0,0,1,43,0,99,79,0,2)
+    Moveset.HITBOX(6,1,0,0,0,0,395,1,1,14,0,0,1,43,0,99,79,0,2)
+    Moveset.HITBOX(11,2,0,0,0,0,398,1,1,15,0,0,1,43,0,99,79,0,2)
+    Moveset.WAIT(10)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    usp_air:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(7)
+    Moveset.SFX(GyaradosSounds.FGM.SURGE)
+    Moveset.HITBOX(5,0,0,0,44,206,380,1,1,6,0,0,1,6,32,36,86,0,2)
+    Moveset.HITBOX(10,1,0,0,0,0,320,1,1,6,0,0,1,6,32,36,86,0,2)
+    Moveset.HITBOX(6,2,0,0,0,0,335,1,1,6,0,0,1,6,32,36,86,0,2)
+    Moveset.WAIT(6)
+    Moveset.END_HITBOXES()
+    Moveset.HITBOX(12,0,0,0,0,0,437,1,1,15,0,0,1,43,0,99,79,0,2)
+    Moveset.HITBOX(6,1,0,0,0,0,395,1,1,14,0,0,1,43,0,99,79,0,2)
+    Moveset.HITBOX(11,2,0,0,0,0,398,1,1,15,0,0,1,43,0,99,79,0,2)
+    Moveset.WAIT(10)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    fall_special:
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    landing_special:
+    Moveset.END_HITBOXES()
+    Moveset.SFX(0x29)
+    Moveset.CREATE_GFX(0,18,0,12,96,16,0,22)
+    Moveset.END()
+    rise_velocity:
+    float32 0.72,102.0
+}

@@ -45,6 +45,12 @@ R45 includes these fighters. The older builds below use their own saves and IDs.
 <details>
 <summary>Dragonite, Base Human and Kamek matches and comparisons</summary>
 
+## Giant Gyarados · separate 32 KB SRAM save
+
+[Play G3](../artifacts/gyarados/stadium/G3/GYARADOS-G3-SRAM32.z64) | [Moves and review](../docs/gyarados-stadium.md) | [Motion](../artifacts/gyarados/stadium/G3/motion.gif)
+
+Choose Gyarados in the single bonus slot (0x4D). Start on Dream Land with Mario touching the front coil. Try jab and Up Smash, then swim twice and use Waterfall to recover. Swap sides with Kirby. This is a standalone test. Keep the full-roster save separate.
+
 ## Giant Dragonite · separate 32 KB SRAM save
 
 [Play D7](../artifacts/dragonite/stadium/D7/DRAGONITE-D7-SRAM32.z64) | [D6 vs D7](../artifacts/dragonite/stadium/D7/compare.gif) | [Rear detail](../artifacts/dragonite/stadium/D7/hips.png) | [Motion viewer](../artifacts/dragonite/stadium/D7/index.html) | [Notes](../docs/dragonite-stadium.md)
@@ -97,6 +103,7 @@ The [four-player Tag Team loading and Hyrule Castle fixes](../docs/cu-fall-r38.m
 
 | Pass | Last checkpoint | Next stopping point |
 | --- | --- | --- |
+| Gyarados | [G3](../docs/gyarados-stadium.md) standalone. Two swim jumps, three water specials and a low bite. | Try both throws, break out of Whirlpool and rematch with two colors. |
 | Dragonite | D7 in R45 at **0x58**. Larger body, matching hip colors and a lower first hit on Up Smash. | Try a close Up Smash on Mundo and Stout. Check point-blank Hyper Beam, flight into Body Slam and the camera at the ledge. |
 | Kamek | K9 in R45 at **0x5A**. | Recover on the broomstick and interrupt a spell against Dragonite. |
 | Core, Stout and Tall | H04 in R45 at **0x54**, **0x6A** and **0x6C**. | Compare taunts and try grabs against one another. |

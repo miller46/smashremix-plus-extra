@@ -1,0 +1,476 @@
+{
+  "scene": "gyarados.blend",
+  "rig": "HumanoidRig",
+  "bindings": {
+    "AIR_JUMP_B": {
+      "action": "GYARADOS_AIR_JUMP_B",
+      "loop": false,
+      "duration": 35,
+      "hidden_prefix": false,
+      "sha256": "68f6659c565a3edffe9a31aada533203a757fc5c6c9465b346a00bc19e1aa6c7"
+    },
+    "AIR_JUMP_F": {
+      "action": "GYARADOS_AIR_JUMP_F",
+      "loop": false,
+      "duration": 50,
+      "hidden_prefix": false,
+      "sha256": "26776577b826d22ab47fb8f073c8dc40d5ffa8d4297fba04d9235e812d16565d"
+    },
+    "BAIR": {
+      "action": "GYARADOS_BAIR",
+      "loop": false,
+      "duration": 44,
+      "hidden_prefix": false,
+      "sha256": "7807b99c3f6351b665f72346ee0cc9c5de98b78e026bad9331ae3c0b1240d991"
+    },
+    "RAGE_AIR": {
+      "action": "GYARADOS_RAGE_AIR",
+      "loop": false,
+      "duration": 46,
+      "hidden_prefix": false,
+      "sha256": "0b090b5903769bd6db8eaa92c1cdd029c24a91af1adaefd5a99b22aa60148084"
+    },
+    "RAGE_GROUND": {
+      "action": "GYARADOS_RAGE_GROUND",
+      "loop": false,
+      "duration": 46,
+      "hidden_prefix": false,
+      "sha256": "71b83a8f4dc4f3e3b555bdd0c4dcd63848586d670fad4d24935ebb2eeb57506d"
+    },
+    "CROUCH": {
+      "action": "GYARADOS_CROUCH",
+      "loop": false,
+      "duration": 8,
+      "hidden_prefix": false,
+      "sha256": "8a0ea038bb9bc9e104d24c66fee888b29c1d40451528e2cfcadc344c1115358b"
+    },
+    "CROUCH_END": {
+      "action": "GYARADOS_CROUCH_END",
+      "loop": false,
+      "duration": 10,
+      "hidden_prefix": false,
+      "sha256": "83095f3b0298de8d95cbd2c100e3b72e7966361e8f978a6080d85b8a6af15466"
+    },
+    "CROUCH_IDLE": {
+      "action": "GYARADOS_CROUCH_IDLE",
+      "loop": true,
+      "duration": 80,
+      "hidden_prefix": false,
+      "sha256": "ca460b269299655022ac0577709a28defe17dc0ce56cb415361ba145b7313654"
+    },
+    "DAIR": {
+      "action": "GYARADOS_DAIR",
+      "loop": false,
+      "duration": 48,
+      "hidden_prefix": false,
+      "sha256": "57ecfe4c266d3ede8b692ba75b70a0689bf7121ba8f29f33a5c843cc54f5f372"
+    },
+    "DASH": {
+      "action": "GYARADOS_DASH",
+      "loop": false,
+      "duration": 29,
+      "hidden_prefix": false,
+      "sha256": "3ab4cbd77ac6f50d547e3639a6fc124776c341294f26aa6e849c260afa269810"
+    },
+    "DASH_ATTACK": {
+      "action": "GYARADOS_DASH_ATTACK",
+      "loop": false,
+      "duration": 40,
+      "hidden_prefix": true,
+      "sha256": "4053e3b9c5c9da79cb5a86f365f4bed61e8e79142955a7a0983099f5242d88f6"
+    },
+    "BEAM_AIR": {
+      "action": "GYARADOS_BEAM_AIR",
+      "loop": false,
+      "duration": 66,
+      "hidden_prefix": false,
+      "sha256": "e01de24560fe827710087ecf31576aec2780b0dfc50cd646dd34a06c6c63db78"
+    },
+    "BEAM_GROUND": {
+      "action": "GYARADOS_BEAM_GROUND",
+      "loop": false,
+      "duration": 66,
+      "hidden_prefix": false,
+      "sha256": "8e7b797934036fcd72306263999475085d795111abb682a68ab25e6ec8471452"
+    },
+    "DSMASH": {
+      "action": "GYARADOS_DSMASH",
+      "loop": false,
+      "duration": 54,
+      "hidden_prefix": false,
+      "sha256": "b3e4ce8b70dfaf9b1d7a42b6d1967048a7608eaf8cd41fd51b5015d416c747d9"
+    },
+    "DTILT": {
+      "action": "GYARADOS_DTILT",
+      "loop": false,
+      "duration": 32,
+      "hidden_prefix": false,
+      "sha256": "e55415b9a5c4d14e87708573507d9c0a1a23f13bc442b02a13e36ebae0f18162"
+    },
+    "ENTRANCE_ARRIVE": {
+      "action": "GYARADOS_ENTRANCE_ARRIVE",
+      "loop": false,
+      "duration": 90,
+      "hidden_prefix": true,
+      "sha256": "8d21a584fbb1c4d9c63f19d5bd5c9b2b62dd90dd9f1c706c531200f36f80d1d6"
+    },
+    "ENTRANCE_SETTLE": {
+      "action": "GYARADOS_ENTRANCE_SETTLE",
+      "loop": false,
+      "duration": 30,
+      "hidden_prefix": true,
+      "sha256": "772c865f8a5c1fc9c9f31f94310f99682d0db4a70bc78bdfd0131751eaa4f01b"
+    },
+    "FAIR": {
+      "action": "GYARADOS_FAIR",
+      "loop": false,
+      "duration": 44,
+      "hidden_prefix": false,
+      "sha256": "450dd2bfc0c8185f47ad89dcf38c4e715433f494e49a0e3a48ff26d7ef7443e6"
+    },
+    "FALL": {
+      "action": "GYARADOS_FALL",
+      "loop": true,
+      "duration": 32,
+      "hidden_prefix": false,
+      "sha256": "3f4242fcf6ae729ae14ea995a319bc17e1353f5995e64afa902a33fb0d10b3d5"
+    },
+    "FALL_AERIAL": {
+      "action": "GYARADOS_FALL_AERIAL",
+      "loop": true,
+      "duration": 32,
+      "hidden_prefix": false,
+      "sha256": "3f4242fcf6ae729ae14ea995a319bc17e1353f5995e64afa902a33fb0d10b3d5"
+    },
+    "FALL_SPECIAL": {
+      "action": "GYARADOS_FALL_SPECIAL",
+      "loop": true,
+      "duration": 32,
+      "hidden_prefix": false,
+      "sha256": "305f7c5edfa058935d3bb315505fffa7e492d135d48dd2d1d9d575d3e959021d"
+    },
+    "FSMASH": {
+      "action": "GYARADOS_FSMASH",
+      "loop": false,
+      "duration": 48,
+      "hidden_prefix": false,
+      "sha256": "16898e9044fb210b5b8a0eaabe742c74dd41ae72a0cdcdb6b43127f2b6ade2cd"
+    },
+    "FSMASH_HIGH": {
+      "action": "GYARADOS_FSMASH_HIGH",
+      "loop": false,
+      "duration": 48,
+      "hidden_prefix": false,
+      "sha256": "12eb8f95a7411d647dad4aa0d5403740ba6fe22f294e9ab348b78dc09ffd09ab"
+    },
+    "FSMASH_LOW": {
+      "action": "GYARADOS_FSMASH_LOW",
+      "loop": false,
+      "duration": 48,
+      "hidden_prefix": false,
+      "sha256": "e12c620550e931aae9c928951d3a98a8daf16918fb7894f214cf5bc07716c686"
+    },
+    "FSMASH_MID_HIGH": {
+      "action": "GYARADOS_FSMASH_MID_HIGH",
+      "loop": false,
+      "duration": 48,
+      "hidden_prefix": false,
+      "sha256": "a59b441710c7b1c558f6db9dbc5309b8575e88d07cf17a5bd9c0c573cb198fde"
+    },
+    "FSMASH_MID_LOW": {
+      "action": "GYARADOS_FSMASH_MID_LOW",
+      "loop": false,
+      "duration": 48,
+      "hidden_prefix": false,
+      "sha256": "83d5b00769fcc68dfd6f1fcce74abf441f24868761d3468631945babd0b3b6a3"
+    },
+    "FTILT": {
+      "action": "GYARADOS_FTILT",
+      "loop": false,
+      "duration": 34,
+      "hidden_prefix": false,
+      "sha256": "d7621fea204f45adba3f2e266ad5dff260dc20bc50708fa8afce6650f2264737"
+    },
+    "FTILT_HIGH": {
+      "action": "GYARADOS_FTILT_HIGH",
+      "loop": false,
+      "duration": 34,
+      "hidden_prefix": false,
+      "sha256": "61f9182e226658cc445462e24ee545e035d812f57abacf1be82a2e756827bcc2"
+    },
+    "FTILT_LOW": {
+      "action": "GYARADOS_FTILT_LOW",
+      "loop": false,
+      "duration": 34,
+      "hidden_prefix": false,
+      "sha256": "d68d1eba7c9dfed0282ee912b9fb05438febe69dd58f3294d16e6c5b5fac839b"
+    },
+    "FTILT_MID_HIGH": {
+      "action": "GYARADOS_FTILT_MID_HIGH",
+      "loop": false,
+      "duration": 34,
+      "hidden_prefix": false,
+      "sha256": "bf9d3b856f608f06e46965fc09966a8d37204b2efa0499cf6646ebf577f521cc"
+    },
+    "FTILT_MID_LOW": {
+      "action": "GYARADOS_FTILT_MID_LOW",
+      "loop": false,
+      "duration": 34,
+      "hidden_prefix": false,
+      "sha256": "f43996eff780e44dcaff297e9f96ad4ae25698342f18cd43f3dd40f5040115a2"
+    },
+    "GRAB": {
+      "action": "GYARADOS_GRAB",
+      "loop": false,
+      "duration": 26,
+      "hidden_prefix": false,
+      "sha256": "c8fe51ff6e1fa944d768b565bfc6dea0d2d13a34f4c1804e6053b89ea94078c4"
+    },
+    "GRAB_PULL": {
+      "action": "GYARADOS_GRAB_PULL",
+      "loop": false,
+      "duration": 18,
+      "hidden_prefix": false,
+      "sha256": "77c3cb5390de281d592a730ecc4c1bf727baddee9618358c8735d7bec3130dfc"
+    },
+    "IDLE": {
+      "action": "GYARADOS_IDLE",
+      "loop": true,
+      "duration": 144,
+      "hidden_prefix": false,
+      "sha256": "14da894f888d2de085bb7c13dc292a7b73d6329e46d22d1a401e2acc2964a1f7"
+    },
+    "JAB_1": {
+      "action": "GYARADOS_JAB_1",
+      "loop": false,
+      "duration": 24,
+      "hidden_prefix": false,
+      "sha256": "af2970ba67e8f30f41b1a853dec6acc02e523d81ba7f81c95c85fec5450cf9a6"
+    },
+    "JAB_2": {
+      "action": "GYARADOS_JAB_2",
+      "loop": false,
+      "duration": 32,
+      "hidden_prefix": false,
+      "sha256": "c4aadfe25ef36edd879d891277c522fb1da63487d2b9474217253208512b2d4b"
+    },
+    "JUMP_B": {
+      "action": "GYARADOS_JUMP_B",
+      "loop": false,
+      "duration": 40,
+      "hidden_prefix": false,
+      "sha256": "20c5288f2c040169dbf4886b8ee0ba0ea2e4f48b2c30d201cf516964f9c5a983"
+    },
+    "JUMP_F": {
+      "action": "GYARADOS_JUMP_F",
+      "loop": false,
+      "duration": 35,
+      "hidden_prefix": false,
+      "sha256": "a2519aecd2bfb547fbd322aef8f29f9319524583903a2cf20ad992da0ab866c2"
+    },
+    "JUMP_SQUAT": {
+      "action": "GYARADOS_JUMP_SQUAT",
+      "loop": false,
+      "duration": 11,
+      "hidden_prefix": false,
+      "sha256": "b7d35ad505b634761759aee663740c72a84131df50d84f309344c18b624467f8"
+    },
+    "LANDING_BAIR": {
+      "action": "GYARADOS_LANDING_BAIR",
+      "loop": false,
+      "duration": 16,
+      "hidden_prefix": false,
+      "sha256": "d89b3430bd5b6f8c1a3a3b37582b0a1f7a26b75cad12da79a93c7323173eec18"
+    },
+    "LANDING_DAIR": {
+      "action": "GYARADOS_LANDING_DAIR",
+      "loop": false,
+      "duration": 20,
+      "hidden_prefix": false,
+      "sha256": "21b5f5161035a0832ea4b203a38568130de9bdf948f24c821a1566e972aa01a0"
+    },
+    "LANDING_FAIR": {
+      "action": "GYARADOS_LANDING_FAIR",
+      "loop": false,
+      "duration": 16,
+      "hidden_prefix": false,
+      "sha256": "d6077d90d0e4ade6734212b6ca64b7f5ed96ea1b94aca36e8dd8d9ca91ef2f67"
+    },
+    "LANDING_HEAVY": {
+      "action": "GYARADOS_LANDING_HEAVY",
+      "loop": false,
+      "duration": 11,
+      "hidden_prefix": false,
+      "sha256": "a5d8dc7168a08cae53e7353a0a6c1719f45e3a6845b361aacbd2370f7010dbe6"
+    },
+    "LANDING_LIGHT": {
+      "action": "GYARADOS_LANDING_LIGHT",
+      "loop": false,
+      "duration": 11,
+      "hidden_prefix": false,
+      "sha256": "1c33ab5bcdc2f06fda83aa0d7a0136392751509964f53c3ec0f32de960d4e37b"
+    },
+    "LANDING_NAIR": {
+      "action": "GYARADOS_LANDING_NAIR",
+      "loop": false,
+      "duration": 12,
+      "hidden_prefix": false,
+      "sha256": "3500a04930469c0ed9d70862ab3d8dc7c79034d7476190c164852a3c60be5080"
+    },
+    "LANDING_SPECIAL": {
+      "action": "GYARADOS_LANDING_SPECIAL",
+      "loop": false,
+      "duration": 22,
+      "hidden_prefix": false,
+      "sha256": "b7ebe34ff2c8a24ace3a4b5fd568eed5010e396256d8120d14f94025c51feadd"
+    },
+    "LANDING_UAIR": {
+      "action": "GYARADOS_LANDING_UAIR",
+      "loop": false,
+      "duration": 12,
+      "hidden_prefix": false,
+      "sha256": "3500a04930469c0ed9d70862ab3d8dc7c79034d7476190c164852a3c60be5080"
+    },
+    "MENU_LOSE": {
+      "action": "GYARADOS_MENU_LOSE",
+      "loop": true,
+      "duration": 36,
+      "hidden_prefix": false,
+      "sha256": "3e39b55c2ab15809be68d69ad4947688674146059f1521f2c78e677c0924ae6e"
+    },
+    "MENU_SELECTED": {
+      "action": "GYARADOS_MENU_SELECTED",
+      "loop": false,
+      "duration": 120,
+      "hidden_prefix": false,
+      "sha256": "a4b8f69e13687e24bb6055bf017295364e90c8a94b98a68e8dcef0a951e3ee94"
+    },
+    "MENU_VICTORY_1": {
+      "action": "GYARADOS_MENU_VICTORY_1",
+      "loop": false,
+      "duration": 120,
+      "hidden_prefix": false,
+      "sha256": "4d0dedd85bee0bfdb432bb2ced10c38274939d6cdee7788311c4fdc3d5b6b008"
+    },
+    "MENU_VICTORY_2": {
+      "action": "GYARADOS_MENU_VICTORY_2",
+      "loop": false,
+      "duration": 120,
+      "hidden_prefix": false,
+      "sha256": "4529de23fb30be8992ea8d3792ec23f495af9dca875db53a6bca7ed0c09dcf96"
+    },
+    "NAIR": {
+      "action": "GYARADOS_NAIR",
+      "loop": false,
+      "duration": 40,
+      "hidden_prefix": false,
+      "sha256": "b96742fda713cd0378ad28819f322177fbf7dc227c340f5aa611f4bb2ceb8c5f"
+    },
+    "RUN": {
+      "action": "GYARADOS_RUN",
+      "loop": true,
+      "duration": 20,
+      "hidden_prefix": false,
+      "sha256": "255f832beb20f1c688b978065afdd3bceb9673e639c34d66cec5beca0e408513"
+    },
+    "RUN_BRAKE": {
+      "action": "GYARADOS_RUN_BRAKE",
+      "loop": false,
+      "duration": 30,
+      "hidden_prefix": false,
+      "sha256": "4193e40900ceab7eaf99f61eaeecac66308eca416111dbc3d5317164d0390449"
+    },
+    "RUN_TURN": {
+      "action": "GYARADOS_RUN_TURN",
+      "loop": false,
+      "duration": 28,
+      "hidden_prefix": true,
+      "sha256": "d8a0e66378dbb89a8e10e59be3ff9c9559bf00810e58a6ad9b7bfe313cb9e95f"
+    },
+    "TAUNT": {
+      "action": "GYARADOS_TAUNT",
+      "loop": false,
+      "duration": 60,
+      "hidden_prefix": false,
+      "sha256": "6245a5f2be36a9a19728a58e387b73037e3ae81c1ba3bbf056a9dbcde875e0c6"
+    },
+    "THROW_B": {
+      "action": "GYARADOS_THROW_B",
+      "loop": false,
+      "duration": 48,
+      "hidden_prefix": false,
+      "sha256": "fd481c8d2c4d7b5e30d29551a43dacbb18a0c70c5a3bc4147da7ee1c91867d12"
+    },
+    "THROW_F": {
+      "action": "GYARADOS_THROW_F",
+      "loop": false,
+      "duration": 44,
+      "hidden_prefix": false,
+      "sha256": "f9965aeff9bc644ba8e15a2802f44d302cfe95d11c7e5fb5baf0010d25ce12c8"
+    },
+    "TURN": {
+      "action": "GYARADOS_TURN",
+      "loop": false,
+      "duration": 12,
+      "hidden_prefix": false,
+      "sha256": "47d275cce65c075d16503c24df5e2bddf267d7389b53e5827a5d6b976cd8e04b"
+    },
+    "UAIR": {
+      "action": "GYARADOS_UAIR",
+      "loop": false,
+      "duration": 38,
+      "hidden_prefix": false,
+      "sha256": "7d1a22efba4b0b3b5137eaa4d67a542c1071225459fc6b5cc6388ce7646843b2"
+    },
+    "USMASH": {
+      "action": "GYARADOS_USMASH",
+      "loop": false,
+      "duration": 44,
+      "hidden_prefix": false,
+      "sha256": "d1074a026930a9774cc252b1ac09e29f8a1b1771d41292da47a2bc0b33441b7b"
+    },
+    "USP_AIR": {
+      "action": "GYARADOS_USP_AIR",
+      "loop": false,
+      "duration": 40,
+      "hidden_prefix": false,
+      "sha256": "5b7589ed75d84425332efdb5076b67a4c72febc2fa8c8120bdb13f766b3233e1"
+    },
+    "USP_GROUND": {
+      "action": "GYARADOS_USP_GROUND",
+      "loop": false,
+      "duration": 40,
+      "hidden_prefix": false,
+      "sha256": "7d84e31aa387d9e2b4e740e7f0f365f7611fefc31999f3a7f83feaedf8c06ef5"
+    },
+    "UTILT": {
+      "action": "GYARADOS_UTILT",
+      "loop": false,
+      "duration": 36,
+      "hidden_prefix": false,
+      "sha256": "ddbf4cd1157399469a4e624a5f8f4e73dd0e36f898fb50cdb1434fbca2e1b79e"
+    },
+    "WALK_FAST": {
+      "action": "GYARADOS_WALK_FAST",
+      "loop": true,
+      "duration": 64,
+      "hidden_prefix": false,
+      "sha256": "e8436773f73b23278c9c194cb854b4ce6d79c0b19753960d1e374a8ae3121fbb"
+    },
+    "WALK_MEDIUM": {
+      "action": "GYARADOS_WALK_MEDIUM",
+      "loop": true,
+      "duration": 95,
+      "hidden_prefix": false,
+      "sha256": "e727b153955f2fddd85775a6ec014a2e109c2e3adbf485a9efb8ddbb6ca37d4f"
+    },
+    "WALK_SLOW": {
+      "action": "GYARADOS_WALK_SLOW",
+      "loop": true,
+      "duration": 85,
+      "hidden_prefix": false,
+      "sha256": "517948d007fab7db813b135b2bd837fc60e8cf7dae1ce690c21ed7db676d4b5d"
+    }
+  },
+  "hold": "GYARADOS_HOLD"
+}
