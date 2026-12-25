@@ -1,5 +1,7 @@
 # Dennis Rodman • Keep the basketball, rebuild the stance
 
+**December 25 update** · [Phase 1 build and findings](rodman-foundation.md) · [Play P3](../artifacts/rodman/foundation/P3/RODMAN-P3-SRAM32.z64) · [Compare with R48 and the earlier guard](../artifacts/rodman/foundation/P3/index.html). The assessment below records the starting point.
+
 [Compare the saved poses](../artifacts/rodman/plan-r46/index.html) · [R46 baseline](../Playtest/EXTRA34-20261224R46-STABILITY-SRAM96.z64) · [Source art](../artifacts/rodman/source-visual-20261127/decoded/hangtime-visual-reference.png)
 
 **My pick is one roster slot.** Pursue the green-haired, white-and-red Chicago look from Jack's Hangtime reference first. Keep R46 intact. Try a punchier Jam-inspired alternate on the same fighter once the proportions work. A second slot earns its place if the two versions play differently enough that a friend would pick one for the moves alone.

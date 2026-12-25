@@ -1,0 +1,2 @@
+# Native inputs are re-exported and compared byte for byte.
+Rodman/** -text whitespace=cr-at-eol

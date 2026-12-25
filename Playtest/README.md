@@ -2,7 +2,9 @@
 
 [Two-player playtest card](../output/pdf/fighter-playtest-card.pdf) | [Fighter polish checklist](../docs/fighter-polish-checklist.md)
 
-**December 24 · [Play R48 — full roster](EXTRA34-20261224R48-LANDING-SRAM96.z64)** · [Project64 match log](../docs/project64-stress-r46.md) · [Offline checks](../artifacts/landing-r48/candidate/qualification.json) · [Project64 profile](../artifacts/landing-r48/candidate/Project64.rdb)
+**December 25 · [Play R48 — full roster](EXTRA34-20261224R48-LANDING-SRAM96.z64)** · [Project64 match log](../docs/project64-stress-r46.md) · [Offline checks](../artifacts/landing-r48/candidate/qualification.json) · [Project64 profile](../artifacts/landing-r48/candidate/Project64.rdb)
+
+December 25 carries forward the verified December 24 ROM. The Rodman test below is separate while the new stance and first steps await a match.
 
 R48 fixes a crash when Sub-Zero lands during airborne Down-B. It also keeps Bomberman’s gloves and helmet ball from covering the arena. The R46 roster and save layout carry over. R47 was an intermediate test build.
 
@@ -11,6 +13,10 @@ R48 fixes a crash when Sub-Zero lands during airborne Down-B. It also keeps Bomb
 **Try Meta Crystal** · Bomberman (bonus 13), Gengar (21), Sub-Zero (36) and Kamek (22). Jump and press Down-B just before touching down as Sub-Zero. The same four level-9 CPUs finished their three-minute rematch on R48. All 10 four-player matches returned to character select across seven stages. All 24 offline checks passed.
 
 [Archived R46](EXTRA34-20261224R46-STABILITY-SRAM96.z64) · [Earlier stability fixes](../docs/stability-r46.md) · Avoid Sub-Zero and Bomberman on R46.
+
+**Separate fighter test · [Rodman P3](../artifacts/rodman/foundation/P3/RODMAN-P3-SRAM32.z64)** · [Watch the comparison](../artifacts/rodman/foundation/P3/index.html) · [Phase 1 checks](../docs/rodman-foundation.md)
+
+Cold boot with 8 MB and fresh **SRAM32**. Have P2 pick the green-haired portrait, the only bonus fighter (**0x4D**), against DK on Dream Land. Walk one step, release the stick, reverse, then hold down and rise. Look for a sliding shoe or a snap back into the guard. Try three taps of A and each special. Offline selection passed in both orders. Live play is open.
 
 **Separate fighter test · [Blitz B04](../artifacts/blitz/finish/B04/BLITZ-B04-SRAM32.z64)** · [Compare R46 and B04](../artifacts/blitz/finish/B04/index.html) · [Plan and checks](../docs/blitz-finish.md)
 

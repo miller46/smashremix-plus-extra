@@ -1,0 +1,113 @@
+{
+  "bindings": {
+    "IDLE": {
+      "action": "COURT_IDLE",
+      "loop": true
+    },
+    "PASS_GROUND": {
+      "action": "RODMAN_PASS_GROUND_GROUNDED_V1_NATIVE_COORD_V1",
+      "loop": false
+    },
+    "PASS_AIR": {
+      "action": "RODMAN_PASS_AIR_NATIVE_COORD_V1",
+      "loop": false
+    },
+    "DUNK_GROUND": {
+      "action": "RODMAN_DUNK_GROUND_GROUNDED_V1_NATIVE_COORD_V1",
+      "loop": false
+    },
+    "DUNK_AIR": {
+      "action": "RODMAN_DUNK_AIR_NATIVE_COORD_V1",
+      "loop": false
+    },
+    "FALL_SPECIAL": {
+      "action": "RODMAN_FALL_SPECIAL",
+      "loop": true
+    },
+    "LANDING_SPECIAL": {
+      "action": "RODMAN_LANDING_SPECIAL_GROUNDED_V1",
+      "loop": false
+    },
+    "BOXOUT_GROUND": {
+      "action": "RODMAN_BOXOUT_GROUND",
+      "loop": false
+    },
+    "BOXOUT_AIR": {
+      "action": "RODMAN_BOXOUT_AIR",
+      "loop": false
+    },
+    "JAB_1": {
+      "action": "RODMAN_JAB_1",
+      "loop": false
+    },
+    "JAB_2": {
+      "action": "RODMAN_JAB_2",
+      "loop": false
+    },
+    "JAB_3": {
+      "action": "RODMAN_JAB_3",
+      "loop": false
+    },
+    "MENU_WAIT": {
+      "action": "COURT_MENU_WAIT",
+      "loop": true
+    },
+    "MENU_SELECTED": {
+      "action": "COURT_MENU_SELECTED",
+      "loop": true
+    },
+    "CROUCH": {
+      "action": "COURT_CROUCH",
+      "loop": false
+    },
+    "CROUCH_IDLE": {
+      "action": "COURT_CROUCH_IDLE",
+      "loop": true
+    },
+    "CROUCH_END": {
+      "action": "COURT_CROUCH_END",
+      "loop": false
+    },
+    "WALK_SLOW": {
+      "action": "COURT_WALK_SLOW",
+      "loop": true
+    },
+    "WALK_MEDIUM": {
+      "action": "COURT_WALK_MEDIUM",
+      "loop": true
+    },
+    "WALK_FAST": {
+      "action": "COURT_WALK_FAST",
+      "loop": true
+    },
+    "TURN": {
+      "action": "COURT_TURN",
+      "loop": false
+    }
+  },
+  "source": "rodman.blend",
+  "original_source_sha256": "d2a5df5f5b392289a87a533c503fc4dbc09f28c2a78150684c97359367fd1443",
+  "preserved_actions": [
+    "RODMAN_ARTICULATION_CHECK",
+    "RODMAN_BOXOUT_AIR",
+    "RODMAN_BOXOUT_GROUND",
+    "RODMAN_DUNK_AIR",
+    "RODMAN_DUNK_AIR_NATIVE_COORD_V1",
+    "RODMAN_DUNK_GROUND",
+    "RODMAN_DUNK_GROUND_GROUNDED_V1",
+    "RODMAN_DUNK_GROUND_GROUNDED_V1_NATIVE_COORD_V1",
+    "RODMAN_FALL_SPECIAL",
+    "RODMAN_IDLE",
+    "RODMAN_IDLE_GROUNDED_V1",
+    "RODMAN_JAB_1",
+    "RODMAN_JAB_2",
+    "RODMAN_JAB_3",
+    "RODMAN_LANDING_SPECIAL",
+    "RODMAN_LANDING_SPECIAL_GROUNDED_V1",
+    "RODMAN_PASS_AIR",
+    "RODMAN_PASS_AIR_NATIVE_COORD_V1",
+    "RODMAN_PASS_GROUND",
+    "RODMAN_PASS_GROUND_GROUNDED_V1",
+    "RODMAN_PASS_GROUND_GROUNDED_V1_NATIVE_COORD_V1"
+  ]
+}
