@@ -243,7 +243,7 @@ def skellington():
     child('skellington',['scripts/check_throw_pair.py',OUT,'Skellington'])
     assert read(OUT/'Skellington-throws.json')['passed']
 
-def publish(version='R45', additional=()):
+def publish(version='R45', additional=(), project64=None):
     gates='boot preview payloads portraits castle dispatch dragon kamek mundo humans tests heap tag release unit spear scorpion skellington ring matchup'.split()
     gates.extend(additional)
     assert all((OUT/(test+'.ok')).read_text()==sha for test in gates)
@@ -283,6 +283,9 @@ def publish(version='R45', additional=()):
                 ninja_throws=len(read(OUT/'ring.json')['rows']),
                 throw_to_next_grab=len(read(OUT/'release.json')['rows']),
                 dragonite_opponents=128,dragonite_checks=samples,manual_emulator=None,manual_N64=None)
+    if project64 is not None:
+        assert project64['rom_sha256']==sha
+        result['project64']=project64
     write(OUT/'qualification.json',result)
     dest=ROOT/'Playtest'/RELEASE
     temp=dest.with_suffix('.partial')

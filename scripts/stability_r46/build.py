@@ -85,7 +85,7 @@ def build():
           changes={p:digest(HERE/p) for p in ('runtime.patch','Memory.asm','inputs.json')}))
 
 
-def verify(key):
+def verify(key, version='R46', additional=(), project64=None):
     import verify_roster_r45 as checks
     checks.info=read(OUT/'build.json')
     checks.sha=checks.info['rom_sha256']
@@ -108,9 +108,10 @@ def verify(key):
         assert replay['recycle']==dict(cycles=64,ports=4,objects=1)
         assert len(read(OUT/'queues.json')['data_screen'])==2
         assert read(OUT/'sram-layout.json')==read(BASE/'sram-layout.json')
-        checks.publish(version='R46',additional=['pressure','queues'])
+        checks.publish(version=version,additional=['pressure','queues',*additional],project64=project64)
     elif key in ('pressure','queues'):
         import probe
+        probe.DEST=DEST
         if key=='pressure':
             probe.run(BASE)
             probe.run(OUT)

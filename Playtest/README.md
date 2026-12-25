@@ -2,13 +2,15 @@
 
 [Two-player playtest card](../output/pdf/fighter-playtest-card.pdf) | [Fighter polish checklist](../docs/fighter-polish-checklist.md)
 
-**December 24 · [Play R46 — full roster stability](EXTRA34-20261224R46-STABILITY-SRAM96.z64)** · [What changed](../docs/stability-r46.md) · [Offline results](../artifacts/stability-r46/candidate/qualification.json)
+**December 24 · [Play R48 — full roster](EXTRA34-20261224R48-LANDING-SRAM96.z64)** · [Project64 match log](../docs/project64-stress-r46.md) · [Offline checks](../artifacts/landing-r48/candidate/qualification.json) · [Project64 profile](../artifacts/landing-r48/candidate/Project64.rdb)
 
-R46 keeps R45’s roster. It fixes a freeze when the game runs out of room for another object. Snake’s Up Smash and six pickups can skip an unavailable projectile or effect. It also fixes Stopwatch cleanup and guards Tag Team swaps against stale stock counts.
+R48 fixes a crash when Sub-Zero lands during airborne Down-B. It also keeps Bomberman’s gloves and helmet ball from covering the arena. The R46 roster and save layout carry over. R47 was an intermediate test build.
 
-**Start with Project64**, 8 MB RDRAM and a separate **SRAM96** save. Cold boot without an old state. Keep R45 and its save as a fallback. All 22 offline checks passed. Project64 and N64 play remain unverified. The 88.4 MiB ROM exceeds the builder’s 64 MiB console warning. The intended EverDrive-64 PRO settings are **SRAM96** and **Start Game / STD**.
+**Start with Project64** and 8 MB RDRAM. Cold boot with a separate save. Keep older saves and states separate. Boot restores four stocks and items off. Set **VS Options → Item Switch → Appearance % → High** after restarting. The ROM uses SRAM96. The test verified a 32 KiB Project64 save file. The upper banks remain unverified. Real N64 play remains unverified. The 88.4 MiB image exceeds the builder’s 64 MiB console warning.
 
-**First match** · Snake (bonus 34) vs. Giant Dragonite (20) on Dream Land with items on. Try Up Smash against Dragon Rage, take a KO and rematch. If it freezes, a photo and the last move or pickup would help narrow it down.
+**Try Meta Crystal** · Bomberman (bonus 13), Gengar (21), Sub-Zero (36) and Kamek (22). Jump and press Down-B just before touching down as Sub-Zero. The same four level-9 CPUs finished their three-minute rematch on R48. All 10 four-player matches returned to character select across seven stages. All 24 offline checks passed.
+
+[Archived R46](EXTRA34-20261224R46-STABILITY-SRAM96.z64) · [Earlier stability fixes](../docs/stability-r46.md) · Avoid Sub-Zero and Bomberman on R46.
 
 **Separate fighter test · [Blitz B04](../artifacts/blitz/finish/B04/BLITZ-B04-SRAM32.z64)** · [Compare R46 and B04](../artifacts/blitz/finish/B04/index.html) · [Plan and checks](../docs/blitz-finish.md)
 

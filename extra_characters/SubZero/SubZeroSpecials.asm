@@ -375,15 +375,16 @@ scope SubZeroSpecials {
         nop
         lw t0,0x14C(v0)
         bnez t0,_air
-        nop
+        lw t0,PHASE(v0) // safe on either path after active_ validated the owner
         li a1,depart_
         j 0x800DDDDC //actual native floor/edge/wall handling, unchanged ECB
         nop
         _air:
-        lw t0,PHASE(v0)
+        // li expands to two instructions. Both must run before either branch.
+        li a1,land_
         lli t1,WHIFF
         beq t0,t1,_whiff
-        li a1,land_
+        nop
         j 0x800DE80C //actual native rising landing/ledge tests
         nop
         _whiff:

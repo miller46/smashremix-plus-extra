@@ -83,21 +83,21 @@ scope BombermanSprites {
         beqz t0,_invalid
         nop
         lbu t0,4(t0)
-        lli t1,0x4F
+        lli t1,0x12
         bne t0,t1,_invalid
         nop
         lw t0,0x5C(s2)
         beqz t0,_invalid
         nop
         lbu t0,4(t0)
-        lli t1,0x12
+        lli t1,0x27
         bne t0,t1,_invalid
         nop
         lw t0,0x60(s2)
         beqz t0,_invalid
         nop
         lbu t0,4(t0)
-        lli t1,0x2C
+        lli t1,0x20
         bne t0,t1,_invalid
         nop
         li t0,Character.BOMBERMAN_file_7_ptr
@@ -341,12 +341,61 @@ scope BombermanSprites {
         bnez t0,_end
         nop
         li t9,0x80013E68
-        jal draw_pose_
+        jal draw_sprite_
         or a1,v1,r0
         _end:
         lw ra,0x14(sp)
         jr ra
         addiu sp,sp,0x20
+    }
+
+    // World translation, camera-facing rotation and ordinary uniform scale.
+    // Use the live joint matrix for size without the old partial MVP rewrite.
+    // refresh_ restores the source-local point before every camera traversal.
+    scope draw_sprite_: {
+        addiu sp,sp,-0x28
+        sw t9,0x20(sp)
+        sw a1,0x24(sp)
+        sw ra,0x14(sp)
+        sw a0,0x18(sp)
+        lw t0,0x74(a0)
+        sw t0,0x1C(sp)
+        lw a0,0x84(t0)
+        lw t1,0x84(a0)
+        beqz t1,_skip
+        nop
+        jal 0x800EDF24 // gmCollisionGetFighterPartsWorldPosition
+        addiu a1,t0,0x1C
+        lw t0,0x1C(sp)
+        lw t1,0x84(t0)
+        lw t1,0x84(t1)
+        // FTParts.mtx_translate, same row length as the old attachment.
+        lwc1 f0,0x50(t1)
+        lwc1 f2,0x54(t1)
+        lwc1 f4,0x58(t1)
+        mul.s f0,f0,f0
+        mul.s f2,f2,f2
+        mul.s f4,f4,f4
+        add.s f0,f0,f2
+        add.s f0,f0,f4
+        sqrt.s f0,f0
+        mfc1 t1,f0
+        lui t2,0x4180 // reject invalid or runaway scale (>= 16)
+        sltu t2,t1,t2
+        beqz t2,_skip
+        nop
+        beqz t1,_skip
+        sw t1,0x40(t0)
+        sw t1,0x44(t0)
+        sw t1,0x48(t0)
+        lw t9,0x20(sp)
+        lw a1,0x24(sp)
+        jal draw_pose_
+        lw a0,0x18(sp)
+        _skip:
+        lw ra,0x14(sp)
+        jr ra
+        addiu sp,sp,0x28
     }
 
     // Call from a balanced initial-script wrapper before tail-jumping to
@@ -430,19 +479,19 @@ scope BombermanSprites {
         or s5,v0,r0
         sw s1,0x7C(s5)
         or a0,s5,r0
-        lli a1,0x4F
-        jal 0x80008CC0
-        or a2,r0,r0
-        beqz v0,_partial
-        nop
-        or a0,s5,r0
         lli a1,0x12
         jal 0x80008CC0
         or a2,r0,r0
         beqz v0,_partial
         nop
         or a0,s5,r0
-        lli a1,0x2C
+        lli a1,0x27
+        jal 0x80008CC0
+        or a2,r0,r0
+        beqz v0,_partial
+        nop
+        or a0,s5,r0
+        lli a1,0x20
         jal 0x80008CC0
         or a2,r0,r0
         beqz v0,_partial

@@ -10,7 +10,7 @@ Cold boot in Project64 with 8 MB RDRAM and a separate **SRAM96** save. Keep R45 
 
 Pick **Snake** at bonus position 34 and **Giant Dragonite** at 20. Play Dream Land with items on. Trade Up Smashes and Dragon Rage while items are active, take a KO, then rematch. If play stops, record the platform, stage, fighters, last move or item and whether it happened after a rematch. A photo of the error screen helps.
 
-**Project64 and N64 play remain unverified.** The 88.4 MiB image exceeds the appender’s 64 MiB console warning. The intended EverDrive-64 PRO settings are SRAM96 and Start Game / STD.
+**[Project64 stress test](project64-stress-r46.md)** · All 12 four-CPU rounds with High items reached results and returned to character select. Bomberman intermittently covered the arena in six matches. An additional four-player stock match crashed on landing from Sub-Zero’s airborne Down-B. Use R48 for both repairs. N64 play remains unverified. The 88.4 MiB image exceeds the appender’s 64 MiB console warning. The intended EverDrive-64 PRO settings are SRAM96 and Start Game / STD.
 
 ## What failed under pressure
 

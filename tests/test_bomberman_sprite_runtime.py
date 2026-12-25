@@ -18,7 +18,7 @@ import unittest
 ROOT=Path(__file__).resolve().parents[1]
 sys.path[:0]=[str(ROOT),str(ROOT/'tests')]
 from blitz_mips import CompiledRom,Mips,STACK,symbols,float_word
-from SSB import N64,SSBtbl
+from tests.css_native_files import compiled_file_table
 
 ROM_ENV=os.getenv('BOMBERMAN_SPRITE_ROM')
 SYM_ENV=os.getenv('BOMBERMAN_SPRITE_SYMBOLS')
@@ -31,8 +31,9 @@ LIVE_FIGHTERS,LIVE_SPRITES=0x800466FC,0x80046724
 
 
 class SpriteRom(CompiledRom):
-    @staticmethod
-    def offset(address):
+    def offset(self,address):
+        if 0x80400000<=address<0x80800000:
+            return (self.word(0x80000440) & 0xffff)*65536 + address-0x80400000
         if 0x80000400<=address<0x8003E000: return address-0x7FFFF400
         return CompiledRom.offset(address)
 
@@ -56,7 +57,8 @@ class BombermanSpriteCompiledTests(unittest.TestCase):
         cls.own_id=cls.rom.fighter_id(cls.fighter_struct)
         cls.pointer=cls.rom.word(cls.fighter_struct+0x40)
         cls.file_id=cls.rom.word(cls.fighter_struct+0x18)
-        cls.table=SSBtbl.fromROM(N64(cls.rom.data))
+        cls.table=compiled_file_table(cls.rom)
+        cls.world=any(k.endswith("BombermanSprites.draw_sprite_") for k in cls.labels)
         entry=cls.table[cls.file_id]
         cls.raw=bytes(entry.extract('data'))
         if entry.tbl!=0x14 or entry.res not in (None,0x3FFFC):
@@ -98,6 +100,8 @@ class BombermanSpriteCompiledTests(unittest.TestCase):
             joint=struct.unpack_from('>I',self.raw,0x10+n*0x20)[0]
             target=0x81005000+n*0x200
             c.write(FP+0x8E8+joint*4,target);c.write(target+4,OWNER);c.write(target+0x14,TOP)
+            c.write(target+0x84,target+0x100)
+            c.float_at(target+0x150,1.0)
         def clobber(cpu,value=None):
             # Native services may destroy every o32 caller-saved integer reg
             # and spill all four argument home slots. Saved sN are preserved.
@@ -133,10 +137,10 @@ class BombermanSpriteCompiledTests(unittest.TestCase):
             address=0x81030000+index*0x80
             cpu.write(node+0x58+count*4,address);cpu.write(node+0x56,count+1,1)
             cpu.write(address+4,kind,1)
-            # Native0x12/0x2C reset their TRS vectors during construction.
+            # Native translation and scale constructors reset their vectors.
             if kind==0x12:
                 for offset in (0x1C,0x20,0x24):cpu.write(node+offset,0)
-            if kind==0x2C:
+            if kind in (0x2C,0x20):
                 for offset in (0x40,0x44,0x48):cpu.write(node+offset,float_word(1))
             clobber(cpu,address)
         def submit(cpu):
@@ -154,6 +158,12 @@ class BombermanSpriteCompiledTests(unittest.TestCase):
                 previous=current;current=cpu.read(current+4)
             else:raise AssertionError('Ejected object was not in live native list')
             clobber(cpu)
+        def world_position(cpu):
+            joint,point=cpu.r[4:6]
+            self.assertGreater(cpu.read(joint+0x84),0)
+            cpu.float_at(point,cpu.float_at(point)+123.)
+            clobber(cpu)
+        c.traps[0x800EDF24]=world_position
         def draw(cpu):c.draws.append(cpu.r[4]);clobber(cpu)
         c.traps.update({0x80009968:make_gobj,0x800092D0:make_dobj,0x80008CC0:make_matrix,
                         0x80009DF4:submit,0x80009A84:eject,0x80013E68:draw})
@@ -169,7 +179,8 @@ class BombermanSpriteCompiledTests(unittest.TestCase):
     def test_three_own_objects_exact_matrix_order_duplicate_free(self):
         c=self.fixture();self.ensure(c)
         self.assertEqual(len(c.active),3);self.assertEqual(len(c.submissions),3)
-        self.assertEqual([kind for _,kind,_ in c.matrices],[0x4F,0x12,0x2C]*3)
+        kinds=[0x12,0x27,0x20] if self.world else [0x4F,0x12,0x2C]
+        self.assertEqual([kind for _,kind,_ in c.matrices],kinds*3)
         for row,actor in enumerate(c.gobjects):
             node=c.read(actor+0x74)
             self.assertEqual(c.read(node+0x7C),FP)
@@ -220,11 +231,36 @@ class BombermanSpriteCompiledTests(unittest.TestCase):
         for row,actor in enumerate(c.gobjects):
             index=struct.unpack_from('>I',self.raw,0x10+row*0x20)[0]
             new=0x81008000+row*0x100
+            c.write(new+0x84,0x81005100)
             c.write(new+4,OWNER);c.write(new+0x14,TOP)
             c.write(FP+0x8E8+index*4,new)
             c.run(self.label('display_'),a0=actor)
             self.assertEqual(c.read(c.read(actor+0x74)+0x84),new)
         self.assertEqual(c.draws,c.gobjects)
+
+    def test_world_draw_restores_local_offset_and_rejects_bad_scales(self):
+        if not self.world:
+            return
+        c=self.fixture();self.ensure(c)
+        actor=c.gobjects[0];node=c.read(actor+0x74)
+        joint=c.read(node+0x84);parts=c.read(joint+0x84)
+        local=c.float_at(node+0x1c)
+        c.float_at(parts+0x50,.75)
+        c.float_at(parts+0x54,1.0)
+        for _ in range(2):
+            c.run(self.label('display_'),a0=actor)
+            self.assertEqual(c.r[29],STACK)
+            self.assertAlmostEqual(c.float_at(node+0x1c),local+123.,places=4)
+            self.assertEqual([c.float_at(node+k) for k in (64,68,72)],[1.25]*3)
+        self.assertEqual(c.draws,[actor,actor])
+        c.float_at(parts+0x54,0)
+        for bad in [0.,16.,float('inf'),float('nan')]:
+            c.float_at(parts+0x50,bad)
+            c.run(self.label('display_'),a0=actor)
+        c.write(joint+0x84,0)
+        c.run(self.label('display_'),a0=actor)
+        self.assertEqual(c.draws,[actor,actor])
+        self.assertEqual(c.r[29],STACK)
 
     def test_missing_or_wrong_each_matrix_skips_draw_then_run_ejects(self):
         for slot in range(3):
@@ -256,9 +292,9 @@ class BombermanSpriteCompiledTests(unittest.TestCase):
         reached=[]
         def common(cpu):
             reached.append((cpu.r[29],cpu.r[16],cpu.r[3],cpu.read(FP+0xADC)))
-        c.traps[0x800D7F0C]=common
+        c.traps[0x800D7DCC]=common
         c.run(initial,a0=0,limit=60000)
-        self.assertEqual(reached,[(STACK,OWNER,FP,0)])
+        self.assertEqual(reached,[(STACK,OWNER,FP,0x12345678)])
         self.assertEqual(len(c.active),3)
 
     def test_compiled_action_change_adapter_receives_ftstruct(self):
@@ -293,12 +329,14 @@ def main():
     suite=unittest.defaultTestLoader.loadTestsFromTestCase(BombermanSpriteCompiledTests)
     result=unittest.TextTestRunner(verbosity=2).run(suite)
     report=dict(schema='bomberman-compiled-sprite-lifecycle-v1',tests_run=result.testsRun,
+                world_draw=getattr(BombermanSpriteCompiledTests,'world',False),
                 failures=len(result.failures),errors=len(result.errors),skipped=len(result.skipped),
                 passed=result.wasSuccessful()and not result.skipped,
                 rom_sha256=hashlib.sha256(args.rom.read_bytes()).hexdigest(),
                 symbols_sha256=hashlib.sha256(args.symbols.read_bytes()).hexdigest(),
                 fixture_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                 boundaries=['native allocator/list/XObj API fixture services',
+                            'world-position service stub translates the attachment for each draw',
                             'native GPU draw submission is recorded, not executed',
                             'full scheduling, native billboard math and live gameplay not qualified'])
     args.out.parent.mkdir(parents=True,exist_ok=True);args.out.write_text(json.dumps(report,indent=2)+'\n')
