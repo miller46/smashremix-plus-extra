@@ -1,0 +1,73 @@
+// Generated from actual saved A Actions and packed fist/boot vertices.
+scope ZangiefAttacksData {
+    jab_1:
+    Moveset.END_HITBOXES()
+    dw 0x58000000
+    Moveset.WAIT(4)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(10,0,0,0,0,0,110,1,1,4,0,0,1,23,0,20,73,0,1)
+    Moveset.HITBOX(9,1,0,0,0,0,110,1,1,4,0,0,1,23,0,20,73,0,1)
+    Moveset.WAIT(3)
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(5)
+    dw 0x58000001
+    Moveset.END()
+    jab_2:
+    Moveset.END_HITBOXES()
+    dw 0x58000000
+    Moveset.WAIT(6)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(16,0,0,0,0,0,123,1,1,7,0,0,1,37,0,74,44,0,1)
+    Moveset.HITBOX(15,1,0,0,0,0,123,1,1,7,0,0,1,37,0,74,44,0,1)
+    Moveset.WAIT(4)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    ftilt_high:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(10)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(28,0,0,0,0,0,124,1,1,11,0,0,1,31,0,85,37,1,1)
+    Moveset.HITBOX(26,1,0,0,0,0,124,1,1,11,0,0,1,31,0,85,37,1,1)
+    Moveset.WAIT(4)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    ftilt:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(10)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(28,0,0,0,0,0,124,1,1,11,0,0,1,31,0,85,37,1,1)
+    Moveset.HITBOX(26,1,0,0,0,0,124,1,1,11,0,0,1,31,0,85,37,1,1)
+    Moveset.WAIT(4)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    ftilt_low:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(10)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(28,0,0,0,0,0,124,1,1,11,0,0,1,31,0,85,37,1,1)
+    Moveset.HITBOX(26,1,0,0,0,0,124,1,1,11,0,0,1,31,0,85,37,1,1)
+    Moveset.WAIT(4)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    utilt:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(8)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(16,0,0,0,0,0,132,1,1,10,0,0,1,46,0,79,88,0,1)
+    Moveset.HITBOX(15,1,0,0,0,0,132,1,1,10,0,0,1,46,0,79,88,0,1)
+    Moveset.WAIT(5)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    dtilt:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(10)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(28,0,0,0,0,0,111,1,1,9,0,0,1,34,0,76,28,1,1)
+    Moveset.HITBOX(26,1,0,0,0,0,111,1,1,9,0,0,1,34,0,76,28,1,1)
+    Moveset.WAIT(5)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    inactive:
+    Moveset.END_HITBOXES()
+    Moveset.END()
+}

@@ -1,0 +1,19 @@
+{
+  "source_page": "https://www.cadnav.com/3d-models/model-22670.html",
+  "source_game": "unverified",
+  "source_obj_sha256": "f24f6c15ab5bf96dd0cc79194b91a273924de44244e4261de85868796f0b3318",
+  "original_triangles": 14526,
+  "source_triangles": 2076,
+  "fitted_triangles": 3526,
+  "source_uv_v_integer_offset": 1,
+  "reduction_ratio": 0.143,
+  "weld": {
+    "epsilon_original_source": 1e-06,
+    "original_vertices": 9290,
+    "coherent_vertices": 7528,
+    "welded_vertices": 1762,
+    "maximum_source_position_distance": 0.0,
+    "maximum_nominal_native_distance": 0.0,
+    "all_corner_uvs_and_materials_preserved": true
+  }
+}
