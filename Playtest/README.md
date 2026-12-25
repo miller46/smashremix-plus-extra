@@ -4,19 +4,28 @@
 
 **December 24 · [Play R44 — full roster, throw fix](EXTRA29-20261223R44-THROWS-SRAM96.z64)** · [What changed and what passed](../docs/throws-r44.md)
 
-R44 fixes the recursive throw request for **Scorpion 0x64**, **Sub-Zero 0x67**, **Achilles 0x4D** and **Dr. Mundo 0x56**. Four bytes changed from R43. The same animations, damage and save layout carry over. On EverDrive-64 PRO use **SRAM96** and **Start Game / STD**.
+**Switch from R43 to R44 for throws.** R44 fixes the freeze when **Scorpion 0x64**, **Sub-Zero 0x67**, **Achilles 0x4D** or **Dr. Mundo 0x56** tries to throw. Only four bytes changed. R43’s moves, damage and saves carry over. On EverDrive-64 PRO use **SRAM96** and **Start Game / STD**.
 
-**Quick match.** Boot R44 fresh. On Dream Land, grab Sub-Zero with Scorpion, hold briefly, throw backward, then grab again and throw forward. Check that both players can jump after release. Switch sides and swap roles. In Training Mode at Hyrule Castle, retry Achilles facing left against Jigglypuff and flick right for the back throw.
+**Quick match.** Boot R44 fresh. On Dream Land, grab Sub-Zero with Scorpion, hold briefly, throw backward, then grab again and throw forward. Check that both players can jump after release.
 
-The [verified copy](../artifacts/throw-r44/candidate/qualification.json) passed 504 throw selections, 16 release and repeat-grab checks and 81 roster tests offline. Project64 and N64 checks are open. **Avoid throws with these four on [R43](EXTRA29-20261222R43-BORIS-SRAM96.z64), R42 and R6.** [Earlier failures](../docs/throw-audit.md) · [R43 Boris changes](../docs/boris-r43.md)
+The ROM’s SHA-256 matches the [offline results](../artifacts/throw-r44/candidate/qualification.json). R44 passed 504 throw inputs, 16 checks through release and the start of another grab, and 81 roster tests.
 
-**Boris’s selection twist and December 11 throw crash remain open.** He passed the new check in all three builds. The original crash followed a grab and throw. Its build, platform and direction are unknown.
+**The next checkpoint is a live retest.** Project64 and N64 checks remain open. To repeat the [Achilles back throw that froze A09](../docs/achilles-throw-crash.md), face left in Hyrule Castle Training Mode, grab Jigglypuff and flick right.
+
+**Avoid throws with those four on [R43](EXTRA29-20261222R43-BORIS-SRAM96.z64), R42 and R6.** [Boris](../docs/boris-r43.md) passed the [throw audit](../docs/throw-audit.md) in all three. His selection twist and December 11 throw crash remain open. The original build, platform and direction are unknown.
+
+## Separate test builds
+
+R44 leaves these experiments out. Use a separate **32 KB SRAM** save for [Dragonite D7](../artifacts/dragonite/stadium/D7/DRAGONITE-D7-SRAM32.z64) or [Kamek K9](../artifacts/kamek/K9/KAMEK-K9-SRAM32.z64). [Base Human H04](../artifacts/base-human/H04-input/H04/BaseHuman-H04-SRAM96.z64) needs its own **96 KB SRAM** save.
+
+<details>
+<summary>Dragonite, Base Human and Kamek matches and comparisons</summary>
 
 ## Giant Dragonite · separate 32 KB SRAM save
 
 [Play D7](../artifacts/dragonite/stadium/D7/DRAGONITE-D7-SRAM32.z64) | [D6 vs D7](../artifacts/dragonite/stadium/D7/compare.gif) | [Rear detail](../artifacts/dragonite/stadium/D7/hips.png) | [Motion viewer](../artifacts/dragonite/stadium/D7/index.html) | [Notes](../docs/dragonite-stadium.md)
 
-Pick **Dragonite 0x4D** with a separate **SRAM32** save. Walk right up to Mario on flat ground and Up Smash without charging. Repeat against Kirby in both directions. Test jab, Up Tilt, Forward Smash and Down B from close range, then fire Down B from across the stage. Check the back of his hips during a turn and compare his height with Giga Bowser. The standing overlap checks passed offline. Project64 and hardware play remain open. R44 remains the December 24 full-roster pick.
+Pick **Dragonite 0x4D** with a separate **SRAM32** save. Walk right up to Mario on flat ground and Up Smash without charging. Repeat against Kirby in both directions. Test jab, Up Tilt, Forward Smash and Down B from close range, then fire Down B from across the stage. Check the back of his hips during a turn and compare his height with Giga Bowser. The standing overlap checks passed offline. Project64 and hardware play remain open.
 
 ## Base Human · separate 96 KB SRAM save
 
@@ -30,16 +39,16 @@ Use a fresh **SRAM96** save for this roster. Pick **Tall 0x4F** and **Stout 0x4E
 
 **Kamek 0x4D** is the only extra fighter in this build. Try the new broomstick Up B from offstage, then Down B at close range. Fire Neutral B from across the stage and tilt up or down during the windup. Check his heels in idle and the hem when reversing a run. The full roster stays on R44. Live checks are open.
 
-## Optional throw tests · separate 32 KB SRAM saves
+</details>
+
+<details>
+<summary>Achilles A10, Dr. Mundo M09 and the N56 ninjas · separate 32 KB SRAM saves</summary>
 
 These three builds passed the new check offline. Start fresh, throw backward, grab again and throw forward. Check that both players regain control.
 
 - [Achilles A10](../artifacts/achilles/redesign/throw-fix/A10/ssb64asm_extra.z64) · A09 froze on a [back throw against Jigglypuff in Project64](../docs/achilles-throw-crash.md).
 - [Dr. Mundo M09](../artifacts/drmundo/embers/M09/ssb64asm_extra.z64) · Spinning cleaver, new fire and M08b’s throws. Avoid throws in M06 and the original M07.
 - [Scorpion and Sub-Zero N56](../artifacts/n56/MK-COMBO-20261220-SRAM32.z64) · Avoid throws in N52 and N53.
-
-<details>
-<summary>Mundo’s cleaver and fire · Scorpion’s spear combo</summary>
 
 ### Dr. Mundo M09 · separate 32 KB SRAM save
 
