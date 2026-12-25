@@ -45,4 +45,10 @@ def common(out):
     print('Sampled inherited actions',len(examples)//3)
 if __name__=='__main__':
     assert os.environ.get('BLITZ_HEAVY_LOCK_HELD')=='1'
-    common(D/sys.argv[1])
+    out=D/sys.argv[1]
+    common(out)
+    if int(sys.argv[1][1:3])>=9:
+        # Last check against the camera used for the inherited contact poses.
+        kick=actor(out/'Zangief',['FAIR'])
+        board(out/'kick.png',render([kick],[(0,'FAIR',14,a) for a in (-90,-54,-125,0)],
+               548,360,.513),2)

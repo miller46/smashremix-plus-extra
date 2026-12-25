@@ -10,7 +10,7 @@ R46 keeps R45’s roster. It fixes a freeze when the game runs out of room for a
 
 **First match** · Snake (bonus 34) vs. Giant Dragonite (20) on Dream Land with items on. Try Up Smash against Dragon Rage, take a KO and rematch. If it freezes, a photo and the last move or pickup would help narrow it down.
 
-**Separate fighter test · [Zangief Z08b](../artifacts/zangief/cyclone/Z08b/ZANGIEF-Z08b-SRAM32.z64)** · [Moves and review](../docs/zangief-cyclone.md) · [Motion viewer](../artifacts/zangief/cyclone/Z08b/Zangief.html)
+**Separate fighter test · [Zangief Z09a](../artifacts/zangief/cyclone/Z09a/ZANGIEF-Z09a-SRAM32.z64)** · [Moves and review](../docs/zangief-cyclone.md) · [Paired throws and dropkick](../artifacts/zangief/cyclone/Z09a/Ringside.html)
 
 Use fresh **SRAM32** for this single extra fighter, ID **0x4D**. Tap B beside Mario, check the 22% landing, then jump and grab again from the opposite side. The full roster above uses a different save.
 

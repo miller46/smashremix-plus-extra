@@ -1,5 +1,6 @@
 """Measure packed, articulated surfaces against the nominal floor."""
-from review import *
+if __package__:from .review import *
+else:from review import *
 def probe(v,keys):
     pkg=D/v/'Zangief'
     g=geometry(pkg)

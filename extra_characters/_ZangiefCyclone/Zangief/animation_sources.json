@@ -58,9 +58,9 @@
     "loop": false,
     "duration_ticks": 44,
     "markers": {},
-    "sha256": "af149e95d8776ed84ecfcf32f62b9de3323b30dc05910a542ee97a1b704414bc",
+    "sha256": "441dab60963b01ce10eab6855117ecf252001f25a724f417a4e9d6ff8aaa23e1",
     "tolerance": 0,
-    "source": "98782145d241647cb38c1903fcd5623d6c1f2fa513b2b252ad83308698a51a7a"
+    "source": "61fcd4d42cd53291a63d2f75c18f007781a5bdde3559aed480de478f31e5f6ed"
   },
   "DASH": {
     "action": "ZANGIEF_DASH",
@@ -85,18 +85,18 @@
     "loop": false,
     "duration_ticks": 48,
     "markers": {},
-    "sha256": "19df3e2a0e77bc6a6536153aa5a0a5f67c181b4a0c58bee1827590c498e0df43",
+    "sha256": "e810a4da42e0ea3a63d20ddcfacc8440b0c9f8dd2441820ffd64af26fdc43215",
     "tolerance": 0,
-    "source": "9dd4c15d0d0bdef833af78b86fe86a042973196595615706dabe30d2f494a797"
+    "source": "8636392284914b96624598a644f6c240357899875e716fa65fd551b76dd88f34"
   },
   "DTILT": {
     "action": "ZANGIEF_DTILT",
     "loop": false,
     "duration_ticks": 34,
     "markers": {},
-    "sha256": "b539737a972e6d87166da32fc87fc2704290bd0e2f234541b3dd529e4a6ddef2",
+    "sha256": "b402b109cd236c2578bfe448dd70aa4b17220a1dce9b9e4cb97fa88279b85de3",
     "tolerance": 0,
-    "source": "84a96039f5f2b6cb14641c7f809dfeb2df603acadfbd17c899e8fe75c3d657ac"
+    "source": "409ba413330897a9d89e7601b41e4d54d81ead298ef016ce80fc5a6551cbf256"
   },
   "ENTRY_END": {
     "action": "ZANGIEF_ENTRY_END",
@@ -112,18 +112,18 @@
     "loop": false,
     "duration_ticks": 90,
     "markers": {},
-    "sha256": "a8c5996328a83f21a1e1898c3cfa5c44b1efecdf8be35282a0203c3ec4994acd",
+    "sha256": "2e4435dd3c32e855c544dce72a05b6548be4265294f8c4b7d942426889bcc8e7",
     "tolerance": 0,
-    "source": "a3883ea3f54d8605dc9ba64aa58c01478231f73fa9f021439b989df347dfad3a"
+    "source": "453c98df6cbfd02b5fbb528e3f4fceb764dbb082934a8f8e9f438eca609eac84"
   },
   "FAIR": {
     "action": "ZANGIEF_FAIR",
     "loop": false,
     "duration_ticks": 40,
     "markers": {},
-    "sha256": "053baeb4f46c9bf31af95daecb4dce96933c383235a7758e1100cb3374ffd6e8",
+    "sha256": "f4049d111853e6bb53465245c87598f2020ea8932b2388a13fa236c100621f0e",
     "tolerance": 0,
-    "source": "63d91715857c44e833a6d5057fea41cc06d12c9c769816944a5ed697b38ca6b0"
+    "source": "d6d4e30b6a2635bd678772782d442caed3105a25c3d90c7b226ec5037488ee3a"
   },
   "FALL": {
     "action": "ZANGIEF_FALL",
@@ -157,27 +157,27 @@
     "loop": false,
     "duration_ticks": 44,
     "markers": {},
-    "sha256": "87e987d740589c9d5f00c91e1905bb7af5fafa57d34e2822668981193d937625",
+    "sha256": "601adefd87cec3395d092c04c5df0a008d9a8c5eb1384fa4fb032cb898f782fa",
     "tolerance": 0,
-    "source": "ae131d51ea642591c7ebd2def496202e1c4d3679c43d509ef58c4136a384194f"
+    "source": "949b36421d3ab008545089bf7dd6f0428bd2b3e50cbdb2ca465e1a3acbb75f7e"
   },
   "FSMASH_HIGH": {
     "action": "ZANGIEF_FSMASH_HIGH",
     "loop": false,
     "duration_ticks": 44,
     "markers": {},
-    "sha256": "b8875cd67fcd4d9b76f487661eeb91c4b9384984ab3eb700bb8d5f839f7959ba",
+    "sha256": "88dd93638591cd8ec6ad7481af72592589b6797cf4086fdd0327456f104cc09e",
     "tolerance": 0,
-    "source": "33404e71bd542f0011278b719d200a1292d2ec3c059121e7bb3ca486dfb2ba44"
+    "source": "80f0334a2c58bf31c35a849b354a0819bac31d2c259a8db05cc0a0476b035dea"
   },
   "FSMASH_LOW": {
     "action": "ZANGIEF_FSMASH_LOW",
     "loop": false,
     "duration_ticks": 44,
     "markers": {},
-    "sha256": "419b8e58eb37c394fee7664bb60660e6964927f012b925f7a09dcf87be0dd07b",
+    "sha256": "531f4a1db064991112e629ad285ecf19c8b108b158f5cd753723578cbd37cfed",
     "tolerance": 0,
-    "source": "4d24e625b1bb9c16f14269a4ccb4c92c3e7dcd2f11787a83095cf715aac591ec"
+    "source": "f51f2bcd160fbb56a79536c3de65711e322d7bec6e9fa98fb7abea01467fa95a"
   },
   "FTILT": {
     "action": "ZANGIEF_FTILT",
@@ -193,9 +193,9 @@
     "loop": false,
     "duration_ticks": 32,
     "markers": {},
-    "sha256": "15ad28ffd3d8aeaacc7e284b57230ab63f01b44d98537c30c0927d5bfa177009",
+    "sha256": "b2c4f58bba74be1327c9b1e4000d88c4fff4c99d242b5743dacb526f2186f1e4",
     "tolerance": 0,
-    "source": "b1db1c4ba8ae496e6104ad746a7cfaff8ad5ff2e7fda5dfaf2c32abe94c057be"
+    "source": "a2db934d68d82b90c29bb1a43c8038cd683fbab41d8c666893936a9672253e67"
   },
   "FTILT_LOW": {
     "action": "ZANGIEF_FTILT_LOW",
@@ -220,9 +220,9 @@
     "loop": false,
     "duration_ticks": 14,
     "markers": {},
-    "sha256": "35d732c4125e1183730775c784708c5f69010af0dd1cddba6a07613930f69ac8",
+    "sha256": "45f725c1f36ee480d7aa9916ea901566de8d93cd9e490689e0e78780ef99d27b",
     "tolerance": 0,
-    "source": "9955a6af4efa7dca60b040c2fc0f5b25a5eb733b173e456695f698029d14b97f"
+    "source": "8963a080fb7adde81667e81d1e8d81a37548bfd079e055b9f1d073660c0e96fa"
   },
   "IDLE": {
     "action": "ZANGIEF_IDLE",
@@ -301,9 +301,9 @@
     "loop": false,
     "duration_ticks": 14,
     "markers": {},
-    "sha256": "b105756379df170a63c534f734ed8f13ef2dd486604e7aee53019732bba8c109",
+    "sha256": "25e3899639a1637038cf6639e404768f24aa1e77573379ec8f4edb48f94bc747",
     "tolerance": 0,
-    "source": "a61784ad3a8557d9b5f0a4397435b39f456aba5be080c2b95dee5cf023b22a1b"
+    "source": "ef59838f356adfe386132408862bdcc6c172850dd7e87f0a49cd6c0c2ddebd47"
   },
   "LANDING_HEAVY": {
     "action": "ZANGIEF_LANDING_HEAVY",
@@ -337,9 +337,9 @@
     "loop": false,
     "duration_ticks": 12,
     "markers": {},
-    "sha256": "1d0d5e751817aafabdadca413552d29d6355a90db9cef98112cfc1ae4e93a87d",
+    "sha256": "b27e701badc0a2ea98c4d301b2dcadd030a36600e307b56589dbfe97434416e9",
     "tolerance": 0,
-    "source": "0227a5e149a7704e62f43c09d8de9ac631cf254b78eec976f8b1c7a25bdf533f"
+    "source": "173bd5958d01649aa465f9d9653150b267750b160e45128a88e7598e1545ea2f"
   },
   "LANDING_UAIR": {
     "action": "ZANGIEF_LANDING_UAIR",
@@ -358,9 +358,9 @@
       "HIT_ON": 8,
       "HIT_OFF": 22
     },
-    "sha256": "390bd57e1568ae17f2f411f1833e1beb5e1cc7406fa92a531ff1bdd872e766d7",
+    "sha256": "002a4f24a27b47af17e6a57c20d960fee3c17032797518d539d0442c209c3627",
     "tolerance": 0,
-    "source": "d4cdd01c3f18423cc8019893aba4acd1309ae7da8d888d33f58ed9308d244587"
+    "source": "9ec054a53bdb4c1f65ad2e5b12ae9feb916575341b423d325a5b6bf52aa37c57"
   },
   "LARIAT_GROUND": {
     "action": "ZANGIEF_LARIAT_GROUND",
@@ -370,9 +370,9 @@
       "HIT_ON": 8,
       "HIT_OFF": 32
     },
-    "sha256": "a994e8a2d3d7c54dc45637bad58ef3daa86bdb8987759bf96101e4a9c012df44",
+    "sha256": "0259b6ea66bddad8652b37a8dd3dcaeb0dcd30f5f1c5426c6180afbb53ddfa6d",
     "tolerance": 0,
-    "source": "16978fddb7460c77950002b8e58501f7aaf0d42c5380a72778f7be4776b4e4ce"
+    "source": "a171e031e2f5c55a78f5353356a794c3e9294652c9e04c07fce09b48120dc9e9"
   },
   "MENU_LOSE": {
     "action": "ZANGIEF_MENU_LOSE",
@@ -397,9 +397,9 @@
     "loop": false,
     "duration_ticks": 120,
     "markers": {},
-    "sha256": "872ac23ea89db16b9aa63f13b8e530492311d5ba55bb5672d200abe1ab358fef",
+    "sha256": "5ec87c1ab022dd5ec504476234181b2afd5cd88a6b6578732dc8d5fec24fb625",
     "tolerance": 0.8,
-    "source": "17ffff0afb214461e63d956e34706fd0b643622dc5f1809259a62b17a682fa89"
+    "source": "13ab9a35eb807efff5f6f4a2b723d69dd8be4fc9cc0bc6d058c54c3a105abe61"
   },
   "MENU_VICTORY_2": {
     "action": "ZANGIEF_MENU_VICTORY_2",
@@ -424,9 +424,9 @@
     "loop": false,
     "duration_ticks": 36,
     "markers": {},
-    "sha256": "61efa6cb37b4c0561c86dc9239ba9a88a1194f2872493a25ccc3dffbc26695fc",
+    "sha256": "d9e403c316f50e569623f3356835a75852e18c1d5fa965527f8728c03541232a",
     "tolerance": 0,
-    "source": "14b7415fb83811fd5271aacd742697a80ec6fc0b1196ba1a28598ec435a8052d"
+    "source": "82f493001be4f4aba58e681df9bc366234e5ded9ee0233b5827d6ce105eb5104"
   },
   "RUN": {
     "action": "ZANGIEF_RUN",
@@ -463,9 +463,9 @@
       "HIT_ON": 6,
       "HIT_OFF": 18
     },
-    "sha256": "097167511cd4b92d7ed7dca9acb2a73e6615abbd6f05948eeb0cc7614043bd84",
+    "sha256": "65a548b1810ef95084f784fd7b06e3c337eccc49332875859cf83eba994ed9c9",
     "tolerance": 0,
-    "source": "d031fcccb7f7589f97e1be0d14ae9ed15c7f4504b1c9bd5125aaa77e043ded72"
+    "source": "46642935017453db05bc5a9b7fac5321de26e4dc829909f17922e796bcd68e36"
   },
   "SKY_GROUND": {
     "action": "ZANGIEF_SKY_GROUND",
@@ -475,9 +475,9 @@
       "HIT_ON": 6,
       "HIT_OFF": 18
     },
-    "sha256": "f2d9640e2963623d4317d6ce40fcf92b7dee5ce277a2d1d5a79bc6d5db82fe60",
+    "sha256": "3eea3d6d6406c4e603cb520b8ebc8f4e1b786f8be936a07bd38496cf2bfa6eaf",
     "tolerance": 0,
-    "source": "f80b5bd2103f61530bb100773cf2d3134c213ea98956b38c0bc985e5d61ca494"
+    "source": "34f6827b940e9eded676fefbfecf08e43047049db3925f6f4914852e9dd99676"
   },
   "SPD_AIR_WHIFF": {
     "action": "ZANGIEF_SPD_AIR_WHIFF",
@@ -496,18 +496,18 @@
       "LIFT": 6,
       "DROP": 24
     },
-    "sha256": "2c1e10288bc8e6ea17274320026fdfe165e2a82a03601eb85cb489c4d7b86b83",
+    "sha256": "fe3a5c6fe7c1a667e0be33ce3e8ad3e1765b013c7ddc5269642272ddce51d4a8",
     "tolerance": 0,
-    "source": "c1b78c5eb8bdaa06c1900117d3b12ca6899aaacf0cb239b611dd3138466da264"
+    "source": "94c1dbcced818b6f9d287dc237cca4d92fa6da0ab6d403b7aeba265d53830d95"
   },
   "SPD_RECOVERY": {
     "action": "ZANGIEF_SPD_RECOVERY",
     "loop": false,
     "duration_ticks": 20,
     "markers": {},
-    "sha256": "5d14348f96e38d934256614eef087944cd62d7012a3d68af218af7e687974cf8",
+    "sha256": "5efb466ea5ac9fa9d244fa3d144cfcdcb05b20f2b12331d58edbcdef29d24ec1",
     "tolerance": 0,
-    "source": "1118bf475fb9fc448a194c7cf45607298759aabc779f5a727c5dcdb9022a0c30"
+    "source": "2f02e14ced0fabc54554a0bdd6a80fa3ea792738fc5655669ca1cab2774ef506"
   },
   "SPD_START": {
     "action": "ZANGIEF_SPD_START",
@@ -535,18 +535,18 @@
     "loop": false,
     "duration_ticks": 40,
     "markers": {},
-    "sha256": "39c518b970a066120d28f1387100e0af6f87a1cf591659b0157493019f967f5b",
+    "sha256": "2397c86c2261e3e4bc090b86c05b626d72b9f88b0cddbea910fb026c903edf03",
     "tolerance": 0,
-    "source": "135f111aa3369e65527b8206386ca9bcf4e04ee494459552bbccd98164bee398"
+    "source": "f6a4bd8dc1a6dd7a0faf2565694270d5337d0d0f1772152a6a8b06db6f5c39ad"
   },
   "THROW_F": {
     "action": "ZANGIEF_THROW_F",
     "loop": false,
     "duration_ticks": 36,
     "markers": {},
-    "sha256": "718746e4929c9f3d8be2ca836c661e3653cc1ef3751271adf2cb66f7c37951de",
+    "sha256": "95dd6fd111bc0ae1c92f58890f22e4316a1015783c58945d7b4d2be207751284",
     "tolerance": 0,
-    "source": "27c06a1b5048c89c452fa95a31ac6fa77695bf90f156eedc71d253f4d4275a58"
+    "source": "138e67a031378157150b50d2f6e5fb83cdd23997d13db9a99a251bd2b0af2e2d"
   },
   "TURN": {
     "action": "ZANGIEF_TURN",
@@ -562,18 +562,18 @@
     "loop": false,
     "duration_ticks": 34,
     "markers": {},
-    "sha256": "471323d15602d442a9bb19f6b05566fdc066fde700c7badd67d7a74ab470e7e3",
+    "sha256": "9a0cb76d407345117ff3f1992dcdbc89e39b502c25f9cfa43bbe065bf1ded119",
     "tolerance": 0,
-    "source": "815159e3e25911cad4f3c585bf0932f3755b76d18599ed92e6ccdbdfb94bd8eb"
+    "source": "4866a117ee2f9883c8e49d1a12079c525eb1d9998c1fec2ee13ce25a1ca03e0f"
   },
   "USMASH": {
     "action": "ZANGIEF_USMASH",
     "loop": false,
     "duration_ticks": 42,
     "markers": {},
-    "sha256": "fb9f884978837c754dadd183bc779969fa07fc7763c269efbeac64c4f09f3c79",
+    "sha256": "128f0eca465aa3b02847b2c5fddf2cd061f02f98af363badc08838a926e19827",
     "tolerance": 0,
-    "source": "8f6cc593fcd7b2009dc3a7890d427591d3985ba07b37c635e1d85ac96a9ffa71"
+    "source": "f3e5b0cab880018a9944444eae771a207cc41cc5145f4ef21ba36ef87ff7a772"
   },
   "UTILT": {
     "action": "ZANGIEF_UTILT",

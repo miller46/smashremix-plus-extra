@@ -13,6 +13,9 @@ def exercise(case,facing,back):
     o,fp,v = grab.O,grab.FP,grab.VFP
     slot,action,flag,at,damage = ('THROW_B',170,2,18,13) if back else ('THROW_F',169,1,16,10)
     c = case.fixture(facing=facing)
+    # Tilted throws use the resident trigonometric coefficients at release.
+    # Same address mapping as the native pair fixture (ROM 0x1000 -> 80000400).
+    c.map(0x8003e300,case.rom.data[0x3ef00:0x3f000])
     case.held(c)
     c.run(c.read(v+0x9E0),a0=grab.V)
     assert c.read(fp+0x24)==0xA8 and c.read(v+0x24)==0xAC
@@ -129,6 +132,11 @@ def check(v,paired=True):
         write(dest/'releases.json',results);print(results)
         if paired:
             original=throws.attach
+            if int(v[1:3])>=9:
+                # Both throws now turn the receiving fighter. Verify the full
+                # native rotation and point in place of the old upright test.
+                from scripts.zangief.cyclone.pair import verify
+                original=verify
             sizes=dict(small={'scale':.7},mirror={'scale':1.08},large={'scale':1.41})
             with patch.object(throws,'attach',lambda case,_:original(case,sizes)):
                 cases=throws.test_release(path,labels,table,people,profile,paired=True)

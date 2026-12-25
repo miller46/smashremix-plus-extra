@@ -35,6 +35,20 @@ def fit(out,pkg):
     save_json(pkg/'model-import.json',report)
     rig=save(pkg/'zangief.blend')
     body(rig,out,pkg)
+from contextlib import contextmanager
+
+@contextmanager
+def throw_channels(k):
+    # Allow authored rotation of the carry joint on just the two throws.
+    # Bind translation, hierarchy and all other clips keep the normal locks.
+    locks=PROFILE['authoring']['immutable_joints']
+    try:
+        if k in ('THROW_F','THROW_B'):
+            PROFILE['authoring']['immutable_joints']=[j for j in locks if j!=25]
+        yield
+    finally:
+        PROFILE['authoring']['immutable_joints']=locks
+
 def run():
     assert os.environ.get('BLITZ_HEAVY_LOCK_HELD')=='1'
     version=sys.argv[-1]
@@ -42,7 +56,7 @@ def run():
     out.mkdir(exist_ok=False)
     shutil.copytree(OLD,pkg)
     stage=int(version[1:3])
-    from wrestling import perform, Wrestler
+    from wrestling import perform, Wrestler, flow
     from roots import root_values
     if stage==1:
         fit(out,pkg)
@@ -87,10 +101,11 @@ def run():
                 pose['pelvis'].translation -= actor.inverse[1].to_3x3() @ pivot
             poses.append(pose)
         if loops.get(k,False):poses[-1]=poses[0]
-        if k in ('THROW_B','THROW_F','MENU_VICTORY_2','TAUNT','DASH_ATTACK','NAIR','BAIR','DAIR'):actor.untwist(poses)
+        if k in ('SPD_HOLD','SPD_RECOVERY','FAIR','THROW_B','THROW_F','MENU_VICTORY_2','TAUNT','DASH_ATTACK','NAIR','BAIR','DAIR'):actor.untwist(poses)
+        if stage>=9:flow(actor,poses)
         name='ZANGIEF_'+k
         if name in bpy.data.actions:bpy.data.actions.remove(bpy.data.actions[name])
-        a=key_clip(rig,name,poses)
+        with throw_channels(k):a=key_clip(rig,name,poses)
         for key,frame in TIMINGS.get(k,(0,{}))[1].items():a.pose_markers.new(key).frame=frame
     for act in dst.actions:bpy.data.actions.remove(act)
     sample(rig,scene,bpy.data.actions['ZANGIEF_IDLE'],0)
@@ -103,7 +118,7 @@ def run():
         k=act.name.removeprefix('ZANGIEF_')
         if k not in durations and not (pkg/'animations'/(k+'.bin')).exists():continue
         print('Export',k,flush=True)
-        info[k]=export_motion(rig,act,k,loops.get(k,False),shared)
+        with throw_channels(k):info[k]=export_motion(rig,act,k,loops.get(k,False),shared)
         shutil.copyfile(shared/(act.name+'.bin'),pkg/'animations'/(k+'.bin'))
     assert not {p.stem for p in (pkg/'animations').glob('*.bin')}-set(info)
     save_json(pkg/'animation_sources.json',info)
@@ -117,5 +132,6 @@ def selected(k,stage):
     if stage==6:return k.removeprefix('LANDING_') in ('FAIR','NAIR','BAIR','UAIR','DAIR')
     if stage==7:return k.startswith(('MENU_','ENTRY_')) or k in ('TAUNT','DTILT','DSMASH','SPD_HOLD','SPD_RECOVERY','THROW_B','LANDING_SPECIAL')
     if stage==8:return k in ('DTILT','DSMASH','FAIR','LANDING_SPECIAL','LANDING_NAIR','LANDING_DAIR','MENU_SELECTED','MENU_VICTORY_1','MENU_VICTORY_2','ENTRY_START')
+    if stage==9:return k.startswith(('SKY_','LARIAT_','FSMASH')) or k in ('ENTRY_START','MENU_VICTORY_1','NAIR','DAIR','UAIR','LANDING_SPECIAL','USMASH','FTILT_HIGH','THROW_F','THROW_B','GRAB_PULL','SPD_HOLD','SPD_RECOVERY','DTILT','DSMASH','FAIR','LANDING_FAIR')
     return False
 if __name__=='__main__':run()

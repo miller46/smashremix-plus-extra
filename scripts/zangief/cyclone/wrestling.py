@@ -17,10 +17,10 @@ AIR=dict(G,hip=(1,378,-10,-.23),chest=(.27,-.34,.02),eyes=(.15,.15),
 REACH=dict(G,hip=(6,329,34,-.03),chest=(.55,.05,0),eyes=(.21,.2),
            a=(9,-69,198,-1.35),b=(29,-67,199,-1.34))
 LOCK=dict(G,hip=(2,343,-3,-.17),chest=(.32,.03,0),eyes=(.24,.21),
-          a=(-32,-48,173,-1.59),b=(63,-41,178,-1.6))
+          a=(-40,-19,180,-1.59),b=(71,-9,190,-1.6))
 SIT=dict(LOCK,hip=(0,186,-28,-.08),chest=(.27,-.05,-.03),eyes=(.19,.21),
-         l=(167,5,287,-.82,.18),r=(-158,4,274,-.83,-.31),
-         a=(-16,1,155,-1.85),b=(37,2,159,-1.89))
+         l=(193,4,269,-.84,.27),r=(-194,4,263,-.86,-.32),
+         a=(-37,-91,168,-1.16),b=(63,-85,173,-1.18))
 class Wrestler(Actor):
     def __init__(self,p,rig,soles):
         Human.__init__(self,p,rig)
@@ -55,36 +55,46 @@ def grapple(k,t,n):
     if k=='GRAB_PULL':return curve(t,(0,REACH),(8,dict(LOCK,hip=(2,305,-16,.01))),(n,LOCK))
     if k=='SPD_AIR_WHIFF':return curve(t,(0,AIR),(6,dict(REACH,l=AIR['l'],r=AIR['r'])),(13,dict(AIR,chest=(.7,-.05,.06))),(n,AIR))
     if k=='SPD_HOLD':
-        load=dict(LOCK,hip=(2,275,-20,-.1),chest=(.48,.05,0))
-        haul=dict(LOCK,hip=(2,416,10,-.05),chest=(-.27,-.05,0),eyes=(-.33,.2),
-                  a=(-28,115,147,-2.43),b=(55,115,153,-2.41))
-        apex=dict(LOCK,hip=(0,356,0,0),l=(134,153,80,.56,.36),r=(-130,155,103,.58,-.29),
-                  chest=(-.12,0,0),eyes=(-.14,.18),a=(-27,59,168,-1.87),b=(50,58,166,-1.85))
-        return curve(t,(0,REACH),(4,load),(9,haul),(17,apex),(23,dict(apex,hip=(0,322,0,0))),
-                     (31,SIT),(39,dict(SIT,chest=(.39,-.08,.01))),(n,SIT))
+        load=dict(LOCK,hip=(1,266,9,-.07),chest=(.51,.03,0),eyes=(.32,.18),
+                  a=(-37,54,178,-1.96),b=(67,65,186,-1.92))
+        haul=dict(LOCK,hip=(0,420,10,-.05),chest=(-.12,-.02,0),eyes=(-.47,.2),
+                  a=(-52,111,167,-2.25),b=(72,103,173,-2.18))
+        apex=dict(LOCK,hip=(0,360,0,0),l=(189,198,106,.43,.36),r=(-190,183,156,.38,-.29),
+                  chest=(-.12,0,0),eyes=(-.21,.18),a=(-41,22,191,-1.7),b=(70,18,186,-1.72))
+        drive=dict(apex,hip=(0,315,-14,0),eyes=(.22,.18),chest=(.12,0,0),
+                   a=(-36,-52,195,-1.51),b=(65,-56,191,-1.45))
+        return curve(t,(0,dict(REACH,b=(53,24,194,-1.59))),(4,load),(10,haul),(18,apex),
+                     (23,dict(apex,eyes=(.12,.21))),(27,drive),(33,SIT),(n,SIT))
     if k=='SPD_RECOVERY':
         brace=dict(SIT,hip=(0,196,-24,-.21),l=(116,15,161,-.37,.11),r=(-123,12,102,-.25,-.22),
                    chest=(.62,-.28,.02),a=(79,-152,71,-.53),b=(-66,-152,22,-.44))
-        return curve(t,(0,SIT),(4,brace),(10,LOW),(17,dict(G,hip=(0,388,1,-.24))),(n,G))
+        crush=dict(SIT,hip=(0,188,-28,-.09),chest=(.53,-.12,-.04),eyes=(.44,.11))
+        return curve(t,(0,SIT),(2,crush),(6,brace),(11,LOW),(17,dict(G,hip=(0,388,1,-.24))),(n,G))
     if k=='THROW_F':
         # Load the shoulder and release the high toss over the lead boot.
-        squat=dict(LOCK,hip=(31,267,-27,-.54),chest=(.66,-.48,-.2),b=(65,28,139,-1.82))
-        turn=dict(LOCK,hip=(15,321,12,-.8),chest=(.2,-1.05,-.19),eyes=(-.29,-.51),
-                  a=(24,76,127,-2.55),b=(56,159,24,-2.47))
+        squat=dict(LOCK,hip=(19,263,-12,-.29),chest=(.54,-.21,-.11),
+                   a=(-19,41,176,-1.92),b=(48,77,168,-2.11))
+        turn=dict(LOCK,hip=(14,346,3,-.5),chest=(.07,-.57,-.14),eyes=(-.29,-.51),
+                  a=(-40,124,104,-2.49),b=(16,191,64,-2.93))
         pop=dict(G,hip=(27,414,48,-.18),chest=(.28,.22,-.11),eyes=(-.4,.18),
-                 r=(-110,57,-82,.69,-.29),a=(-9,100,166,-2.41),b=(24,149,147,-2.45))
-        return curve(t,(0,LOCK),(5,squat),(11,turn),(16,pop),(20,dict(REACH,eyes=(-.22,.21))),(26,LOW),(n,G))
+                 r=(-110,57,-82,.69,-.29),a=(-27,141,154,-2.35),b=(39,157,139,-2.46))
+        return curve(t,(0,LOCK),(5,squat),(11,turn),(16,pop),(20,dict(REACH,hip=(0,358,57,.15),eyes=(-.31,.21),a=(-39,43,181,-1.77),b=(55,65,179,-2.05))),(26,LOW),(n,G))
     if k=='THROW_B':
-        dip=dict(LOCK,hip=(-11,274,20,-.05),chest=(.42,.15,.03))
-        high=dict(LOCK,hip=(1,414,19,.04),chest=(-.58,.04,0),eyes=(-.8,.17),
-                  a=(-32,133,90,-2.34),b=(43,164,79,-2.54))
+        dip=dict(LOCK,hip=(-6,268,19,-.05),chest=(.5,.09,.02),
+                 a=(-25,65,169,-2.01),b=(56,74,177,-2.04))
+        high=dict(LOCK,hip=(1,414,19,.04),chest=(-.42,.04,0),eyes=(-.8,.17),
+                  a=(-32,151,121,-2.39),b=(54,169,105,-2.54))
         arc=dict(LOCK,hip=(0,350,6,0),chest=(-1.45,0,.09),eyes=(-1.77,-.22),
-                 a=(-6,118,-112,-3.72),b=(38,123,-143,-3.84))
-        bridge=dict(LOCK,hip=(0,279,-69,0),chest=(-2.11,.06,.03),eyes=(-2.13,.17),
+                 a=(-24,144,-111,-3.72),b=(56,147,-124,-3.84))
+        bridge=dict(LOCK,hip=(0,282,-88,0),chest=(-2.11,.06,.03),eyes=(-2.13,.17),
                     l=(93,0,104,.09,.2),r=(-91,0,45,.13,-.31),
-                    a=(11,-117,-142,-5.37),b=(51,-141,-148,-5.56))
+                    a=(-24,-12,-184,-5.11),b=(51,-16,-192,-5.18))
+        brace=dict(bridge,hip=(-7,243,-94,.06),chest=(-1.76,.16,.11),eyes=(-1.84,.28),
+                   a=(39,-117,-84,-5.64),b=(-15,-124,-94,-5.76))
+        rise_up=dict(LOCK,hip=(0,340,-37,-.21),chest=(-.49,.18,.13),eyes=(-.26,.51),
+                     a=(63,84,-91,-3.76),b=(-65,73,-84,-3.8))
         return curve(t,(0,LOCK),(5,dip),(10,high),(14,arc),(18,bridge),
-                     (21,dict(bridge,hip=(0,276,-66,.04))),(26,arc),(31,high),(36,LOW),(n,G))
+                     (21,dict(bridge,hip=(0,276,-86,.04))),(25,brace),(31,rise_up),(36,LOW),(n,G))
     raise KeyError(k)
 
 def locomotion(k,t,n):
@@ -120,11 +130,11 @@ def locomotion(k,t,n):
 def perform(actor,k,t,n):
     if k.startswith(('SPD_','GRAB','THROW')):
         p=grapple(k,t,n)
-        if k=='SPD_HOLD':return actor.perform(p,tau*rise(t,5,25),pi*rise(t,2,10))
-        return actor.perform(p)
+        return carry(actor,k,p,t)
     if k.startswith(('SKY_','LARIAT_')) or k.endswith('_SPECIAL'):return specials(actor,k,t,n)
     base.READY=G;base.AIR=AIR;base.LOW=LOW
     if k.startswith(('JAB','FTILT','FSMASH')) or k in ('UTILT','DTILT','DSMASH','USMASH','DASH_ATTACK'):return actor.perform(mat(k,t,n))
+    if k=='FAIR':return dropkick(actor,t,n)
     if k.removeprefix('LANDING_') in ('NAIR','FAIR','UAIR','BAIR','DAIR'):return actor.perform(fly(k,t,n))
     if k.startswith(('MENU_','ENTRY_')) or k=='TAUNT':return actor.perform(show(k,t,n))
     return actor.perform(locomotion(k,t,n))
@@ -169,8 +179,8 @@ def mat(k,t,n):
         crouch=dict(LOW,hip=(26,233,-32,-.25),r=(-101,11,-65,.24,-.14))
         stab=dict(LOW,hip=(29,188 if sweep else 184,33,.36),eyes=(.26,.18),
                   l=(136,0,63,.34,.32),r=(-41,8,360,-.69,.17),chest=(.09,.23,-.11),
-                  a=(2,-204,17,-.08),b=(-132,125,-119,-2.38))
-        through=dict(stab,a=(3,-218,19,-.08),r=(-24,5,368,-.56,.22),hip=(28,185,47,.41),chest=(.22,.41,-.12))
+                  a=(2,-191,17,-.08),b=(-132,125,-119,-2.38))
+        through=dict(stab,a=(3,-203,19,-.08),r=(-24,5,368,-.56,.22),hip=(28,185,47,.41),chest=(.22,.41,-.12))
         keys=[(0,G),(hit-5,crouch),(hit-3,dict(crouch,r=(-67,60,97,.24,-.18))),(hit,stab),(hit+4,through)]
         if sweep:
             pivot=dict(LOW,hip=(-26,196,6,-.06),chest=(.74,-.28,.02),eyes=(.52,-.63),
@@ -207,12 +217,7 @@ def fly(k,t,n):
     land=k.startswith('LANDING_');slot=k.removeprefix('LANDING_')
     curl=dict(AIR,hip=(0,361,-34,-.24),chest=(.59,-.38,.07),eyes=(.25,.12),
               l=(104,196,96,.15,.18),r=(-100,187,93,.27,-.2),a=(29,-84,134,-1.12),b=(17,48,112,-2.48))
-    if slot=='FAIR':
-        hit=dict(AIR,hip=(0,352,0,.08),chest=(-1.51,.18,.17),eyes=(-.61,.13),
-                 l=(76,315,369,-1.14,.08),r=(-76,289,362,-1.14,-.08),
-                 a=(123,-144,12,-.64),b=(-97,-172,-38,-.12))
-        hold=dict(hit,chest=(-1.57,.24,.13),l=(74,268,358,-.98,.07),r=(-74,237,362,-1.02,-.08))
-        window=9,21
+    if slot=='FAIR':assert land
     if slot=='NAIR':
         hit=dict(AIR,hip=(0,382,0,-.07),chest=(1.46,-.18,-.08),eyes=(.6,.16),
                  l=(122,336,-343,1.09,.25),r=(-111,294,-334,1.16,-.14),
@@ -238,8 +243,12 @@ def fly(k,t,n):
     if land:
         impact=dict(LOW,hip=(-4,209,-12,-.18),chest=(.71,-.21,.07))
         if slot=='NAIR':impact.update(chest=(1.32,-.12,.01),a=(61,-166,7,-.52),b=(-49,-189,23,-.46))
-        if slot=='FAIR':impact.update(hip=(0,184,-23,.11),chest=(-.27,.2,.08),
-                                      r=(-97,0,209,-.52,.14),l=(106,0,193,-.47,.13),b=(-69,-181,-71,.12))
+        if slot=='FAIR':
+            slide=dict(LOW,hip=(0,205,-28,.03),chest=(-.25,-.06,.54),eyes=(.01,.24),
+                       r=(-108,0,198,-.55,.11),l=(124,0,190,-.48,.16),
+                       a=(41,21,157,-1.91),b=(-15,-140,-93,.27))
+            return curve(t,(0,dict(slide,hip=(0,273,-11,.03),chest=(-.62,-.05,.79))),
+                         (3,slide),(8,dict(LOW,chest=(.45,-.22,.18))),(n,G))
         if slot=='DAIR':impact.update(hip=(0,174,1,.2),r=(-99,0,-141,.91,-.12),a=(43,-174,69,-.6))
         if slot=='BAIR':impact.update(chest=(.26,-1.,-.08),eyes=(.08,-1.1))
         return curve(t,(0,dict(impact,hip=(0,279,-8,-.08))),(3,impact),(max(4,n-4),LOW),(n,G))
@@ -284,3 +293,97 @@ def show(k,t,n):
         return curve(t,(0,G),(.13*n,point),(.34*n,dict(point,eyes=(.11,.52))),(.51*n,gather),
                      (.64*n,roar),(.75*n,dict(roar,eyes=(-.46,.29))),(.88*n,flex),(n,proud))
     raise KeyError(k)
+
+def carry(actor,k,p,t):
+    if k not in ('THROW_F','THROW_B','SPD_HOLD','SPD_RECOVERY'):return actor.perform(p)
+    actor.world(actor.pose(p))
+    if k.startswith('THROW'):
+        # Keep the native point on hand.R. Lay the other body across the
+        # shoulder on the toss, roll it all the way over on the bridge.
+        theta=(-1.48*rise(t,3,12)+.61*rise(t,12,17)) if k=='THROW_F' else -2.93*rise(t,4,18)
+        actor.place(25,rot(X,theta*(1-rise(t,20,32))))
+    else:
+        recovery=k=='SPD_RECOVERY'
+        theta=-2.88*(1 if recovery else rise(t,2,12))
+        hand=rot(X,theta)@rot(Y,-.13)@actor.rest[12].to_3x3().inverted()
+        if recovery:
+            hand=hand.to_quaternion().slerp(actor.deform[12].to_quaternion(),rise(t,0,6)).to_matrix()
+        actor.place(12,hand)
+        if not recovery:
+            spin=rot(Y,tau*rise(t,6,26)).to_4x4()
+            actor.deform={j:spin@m for j,m in actor.deform.items() if j and j!=25}
+    return actor.basis()
+
+def dropkick(actor,t,n):
+    # Build the kick in the wrestler's own plane. Bank the entire skeleton
+    # about the pelvis so the hip line and shoulder line travel together.
+    tuck=dict(AIR,hip=(0,368,-36,-.13),chest=(.4,-.22,.07),eyes=(.28,.2),
+              l=(108,162,138,.06,.16),r=(-104,148,112,.02,-.12),
+              a=(60,36,121,-2.4),b=(-42,-6,133,-1.77))
+    start=dict(AIR,hip=(0,390,-4,0),chest=(.05,0,0),eyes=(.77,.15),
+               l=(90,10,8,.18,.07),r=(-90,14,1,.17,-.05),
+               a=(62,-102,123,-1.21),b=(-32,-135,72,-.81))
+    sustain=dict(start,hip=(0,380,6,0),chest=(.16,0,0),eyes=(.85,.18),
+                 l=(92,8,9,.27,.06),r=(-91,8,-6,.24,-.05),
+                 a=(44,-63,145,-1.63),b=(-38,-169,25,-.37))
+    fold=dict(tuck,hip=(0,344,-18,-.09),chest=(.36,-.21,.12),
+              a=(59,-37,144,-1.5),b=(-55,-148,42,-.59))
+    p=curve(t,(0,AIR),(3,tuck),(9,start),(20,sustain),(29,fold),(n,AIR))
+    turn=rise(t,2,9)*(1-rise(t,21,31))
+    # Extend from the hip as the shoulders finish turning. Without this
+    # extension both knees stay bent toward the lens behind the boots.
+    strike=rise(t,4,9)*(1-rise(t,20,28))
+    x,y,z,yaw=p['hip']
+    p['hip']=x,y+121*strike,z,yaw
+    actor.world(actor.pose(p))
+    # Keep the chin clear of the chest while tracking the heels.
+    for j in (7,8):
+        if strike:
+            m=actor.deform[j].to_3x3()
+            actor.place(j,rot(X,-.49*strike)@m if j==7 else m)
+    pivot=actor.deform[1]@actor.point[1]
+    r=rot(Z,turn*pi/2)@rot(X,-turn*pi/2)
+    m=Matrix.Translation(pivot+V((0,-121,-36))*strike)@r.to_4x4()@Matrix.Translation(-pivot)
+    actor.deform={j:m@v for j,v in actor.deform.items() if j and j!=25}
+    return actor.basis()
+
+def flow(actor,poses):
+    """Fair the bend plane through a pole crossing without shifting a single
+    wrist, sole or strike endpoint. Transport the reference along the changing
+    limb axis, then soften the local angular outlier in that frame.
+    """
+    from math import atan2
+    frames=[actor.world(p) for p in poses]
+    def relax(axes,normals):
+        phase=[0.]
+        for a,b,u,v in zip(axes,axes[1:],normals,normals[1:]):
+            m=a.rotation_difference(b)@u
+            phase.append(phase[-1]+atan2(b.dot(m.cross(v)),m.dot(v)))
+        if max(abs(a-b) for a,b in zip(phase,phase[1:]))<1.1:return
+        values=phase.copy()
+        for _ in range(5):
+            values=[values[0]]+[.25*(a+2*b+c) for a,b,c in zip(values,values[1:],values[2:])]+[values[-1]]
+        return [x-y for x,y in zip(values,phase)]
+    for j,end in [(4,6),(10,12),(16,19),(21,24)]:
+        origins=[f[j]@actor.point[j] for f in frames]
+        axes=[(f[end]@actor.point[end]-o).normalized() for o,f in zip(origins,frames)]
+        normals=[a.cross(f[j+1]@actor.point[j+1]-o).normalized() for o,f,a in zip(origins,frames,axes)]
+        correction=relax(axes,normals)
+        if correction:
+            for f,o,a,angle in zip(frames,origins,axes,correction):
+                m=Matrix.Translation(o)@rot(a,angle).to_4x4()@Matrix.Translation(-o)
+                for i in range(j,end):f[i]=m@f[i]
+        for index,next_joint in [(j,j+1),(j+1,end)]:
+            d=(actor.point[next_joint]-actor.point[index]).normalized()
+            u=d.orthogonal().normalized()
+            axes=[f[index].to_3x3()@d for f in frames]
+            normals=[f[index].to_3x3()@u for f in frames]
+            correction=relax(axes,normals)
+            if correction:
+                for f,a,angle in zip(frames,axes,correction):
+                    o=f[index]@actor.point[index]
+                    m=Matrix.Translation(o)@rot(a,angle).to_4x4()@Matrix.Translation(-o)
+                    for i in range(index,next_joint):f[i]=m@f[i]
+    for t in range(1,len(poses)-1):
+        actor.deform=frames[t]
+        poses[t]=actor.basis()

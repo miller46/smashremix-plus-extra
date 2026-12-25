@@ -15,8 +15,21 @@ def save(v):
     for name in ['boot','hold','heap','attachments','releases','routes','contacts']:
         assert json.loads((out/(name+'.json')).read_bytes())
     target=ROOT/'extra_characters/_ZangiefCyclone'
-    target.mkdir(exist_ok=False)
-    shutil.copytree(src,target/'Zangief')
+    if target.exists():
+        # Don't overwrite a new local edit or a different concurrent checkpoint.
+        prior=json.loads((target/'package.json').read_bytes())
+        assert len(sys.argv)==3 and prior['build']==sys.argv[2],prior['build']
+        current=target/'Zangief'
+        existing={p.relative_to(current).as_posix():digest(p) for p in current.rglob('*') if p.is_file()}
+        assert existing==prior['files'],'The saved package has local edits'
+        assert existing.keys()=={p.relative_to(src).as_posix() for p in src.rglob('*') if p.is_file()}
+        for name in ['pair-checks','motion-review']:
+            assert json.loads((out/(name+'.json')).read_bytes())
+        shutil.copytree(target,out/'previous-checkpoint')
+        for rel,h in existing.items():
+            if digest(src/rel)!=h:shutil.copyfile(src/rel,current/rel)
+    else:
+        shutil.copytree(src,target/'Zangief')
     manifest['files']={p.relative_to(src).as_posix():digest(p) for p in sorted(src.rglob('*')) if p.is_file()}
     assert all(digest(target/'Zangief'/f)==h for f,h in manifest['files'].items())
     manifest['build']=v

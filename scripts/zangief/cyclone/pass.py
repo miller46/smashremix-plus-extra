@@ -17,7 +17,9 @@ if __name__=='__main__':
     if not (folder/'shared').is_dir():
         run(blender,'-b','--threads','2','--factory-startup','--disable-autoexec','--python-exit-code','1','--python',HERE/'author.py','--',prior,v)
     step=int(v[1:3])
-    if step>=7:
+    if step>=9 and not (folder/'build.json').exists() and (D/'Z08b/build.json').exists():
+        run(sys.executable,HERE/'pair.py',v,'Z08b')
+    if step>=7 and not (folder/'build.json').exists():
         run(sys.executable,HERE/'card.py',v)
     if not (folder/'build.json').is_file():run(sys.executable,HERE/'stage.py',v)
     groups=range(max(0,int(prior[1:3])+1),min(step+1,8)) if step!=1 else [0,1]
@@ -25,8 +27,16 @@ if __name__=='__main__':
     run(sys.executable,HERE/'review.py',v,*map(str,groups))
     if step>=5:run(sys.executable,HERE/'contact.py',v)
     if step>=3:run(sys.executable,HERE/'callbacks.py',v)
-    run(sys.executable,HERE/'audit.py',v,'--quick' if step<8 else '--full')
     if step>=7:run(sys.executable,HERE/'studio.py',v)
+    if step>=9:
+        run(sys.executable,HERE/'motion.py',v)
+        run(sys.executable,HERE/'floor.py',v,'THROW_F','THROW_B','SPD_HOLD','SPD_RECOVERY','DTILT','DSMASH','LANDING_FAIR')
+        run(sys.executable,HERE/'pair.py',v)
+        if (D/'Z08b/build.json').exists():
+            run(sys.executable,HERE/'pair.py','Z08b')
+            run(sys.executable,HERE/'ringside.py',v,'Z08b')
+            run('node',HERE/'ringside_test.cjs',folder/'Ringside.html')
+    run(sys.executable,HERE/'audit.py',v,'--quick' if step<8 else '--full')
     if step>=8:run(sys.executable,HERE/'inherited.py',v)
     if step<3:
         run(sys.executable,ROOT/'tests/test_zangief_signatures.py','--rom',folder/('ZANGIEF-'+v+'-SRAM32.z64'),'--symbols',folder/'logfile.log','ZangiefCompiledTests')

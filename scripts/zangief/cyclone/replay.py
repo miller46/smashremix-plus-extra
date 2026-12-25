@@ -6,7 +6,8 @@ HERE=Path(__file__).resolve().parent
 CHECKPOINT=ROOT/'extra_characters/_ZangiefCyclone'
 def snapshot(v):
     assert os.environ.get('BLITZ_HEAVY_LOCK_HELD')=='1'
-    assert re.fullmatch(r'Z08[a-z0-9]+',v)
+    original=json.loads((CHECKPOINT/'package.json').read_bytes())['build']
+    assert re.fullmatch(original[:3]+r'[a-z0-9]+',v)
     out=D/v
     out.mkdir(exist_ok=False,parents=True)
     pkg=out/'Zangief'
