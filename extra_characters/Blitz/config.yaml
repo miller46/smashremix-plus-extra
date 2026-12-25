@@ -7,6 +7,13 @@ definitions:
   select_pose: 4
 name: "Blitz"
 num_costumes: 4
+sounds:
+  "7F81": announcer
+  "7F82": pads
+announcer_fgm: "7F81"
+sounds_special:
+  "7F81": {sample_rate: 16000, fgm_type: VOICE, reverb: 0, length: -1, loop: false}
+  "7F82": {sample_rate: 16000, fgm_type: VOICE, reverb: 0, length: -1, loop: false}
 files: [["uniforms", "0004", "001C"], "0x15E", "0x14D", "0x0"]
 # Keep native kick/entry and punch resources resident through Tag Team swaps.
 tag_team_preloads: ["0x14D", "0x15E"]
@@ -20,12 +27,12 @@ results:
 singleplayer:
   alt_name_width: 28
 
-# Keep impact effects; mute inherited Captain voice attributes pending Blitz audio.
+# Keep impact effects; keep inherited Captain voices muted.
 attributes:
-  # Scale both terms of the native jump impulse by 0.92. The existing aerial
+  # Scale both terms of the native jump impulse by 0.88. The existing aerial
   # multiplier then applies the same reduction to the double jump.
-  jump_height_multi: 0.92
-  base_jump_height: 22.08
+  jump_height_multi: 0.88
+  base_jump_height: 21.12
   death_fgm: "02B7"
   death_fgm_2: "02B7"
   star_ko_fgm: "02B7"

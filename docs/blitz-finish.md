@@ -1,0 +1,74 @@
+# Blitz finish pass
+
+**[Play B04](../artifacts/blitz/finish/B04/BLITZ-B04-SRAM32.z64)** · **[Compare R46 and B04](../artifacts/blitz/finish/B04/index.html)** · [Six sequences](../artifacts/blitz/finish/B04/Blitz.gif) · [Down B travel estimate](../artifacts/blitz/finish/B04/Tackle.gif)
+
+Single extra fighter **0x4D**, **SRAM32**. This is a separate test from the daily roster. Open the comparison viewer locally with its adjacent frame folders intact. Start on Down B and pause at the launch, then try the down-input and rapid-A sequences.
+
+## What to keep
+
+Blitz is a linebacker who thinks he can play quarterback. P2 should see the wide pads, staggered feet and weight over his toes before he throws a football. The legs load before he changes direction, push through a tackle and settle into a three-point stance on entry. The helmet scans during a lull, leads the shoulder check and drops when he has to applaud the winner.
+
+The supplied arcade mesh, helmet, rig, four uniforms, menu art, name **Blitz**, run and running A already sell the character. Keep those. Keep Neutral B as the pass, Up B as the interception and Down B as the spear. Leave run speed alone so the smaller jump can be judged in isolation. A ball-carrying stiff arm or moving the tackle to B and putting a defensive spin on Down B remain separate gameplay experiments.
+
+## Assessment and plan
+
+The starting point is [R46](../Playtest/EXTRA34-20261224R46-STABILITY-SRAM96.z64), full roster slot 0x4E. The December 11 report did not identify a ROM hash. All 122 files in the starting package matched the roster receipt. The 73 bound animation streams matched the ROM and the previous Ground93 export. Later private studies were outside that build. Positions below are model units on the original rig, before the game moves the fighter across the stage.
+
+| Priority | What stood out in R46 | What to try |
+| --- | --- | --- |
+| 1 · Down B | Both feet were already raised and about 400 units behind the body as speed engaged on tick 9. The recovery was worth keeping. | Load the legs, drive the shoulders over planted cleats and peel off into the existing dive. Keep the grounded push-up. Recover in the air without pushing against an invisible floor. |
+| 2 · Down and rapid A | Held down was one frozen shoulder-charge pose. The second jab borrowed a low elbow take and dropped the pelvis to 85 at contact. | Give crouch a moving stance, keep both jabs up, put the low reach on Down A and connect the chain at its first legal continuation. |
+| 3 · Movement | Post-interception fall barely moved. Jump height and braking exaggerated the change of direction. | Use separate ordinary and helpless descents, absorb landings and reduce the two jump impulse terms from 0.92 and 22.08 to 0.88 and 21.12. That is 4.35% less impulse. Measured height and feel still need play. |
+| 4 · Attacks and defense | The five aerial landing packets matched. The throw pair looked like variants of passing a ball. | Separate air silhouettes, landings and throw directions. Check low contact, overhead reach, get-ups, turns, guard, rolls and both ledge attacks against the same rig. |
+| 5 · Acting | Selection was quiet. The losing pose looked suspended. The menu used the generic call. | Check the pads on select, break from the line at spawn, thump the pads on taunt, signal touchdown on a win and give a reluctant two-beat clap after losing. |
+
+## Build decisions
+
+- **B01** isolated the spear. The first pose solver used the parent's rest transform and let the boots sink. Retire this build.
+- **B02** used the posed parent, corrected the push-off and added the movement and ground attacks. A view of all four squat ticks showed a jump straight to an overhead reach. Spread the extension into takeoff without adding startup.
+- **B03** adds that takeoff, both aerial and grounded special transitions, all air attacks, grabs, turns, defense, presentation and audio. The three victory routes share one touchdown celebration. The loss and selection have their own loops.
+- **B04** corrects the first complete review's weakest poses. A lifted foot crossed the helmet during neutral air, and back air reached just 108 units behind the hips. Rebuilt the stance from the legs up, gave forward and backward jumps opposite lead knees, moved the low glove toward the turf and extended the rear sweep. Rechecked all affected transitions.
+
+The announcer edit joins short sounds from the local Remix announcer bank. The pad knock is a new Sound take, trimmed and converted to 16 kHz VADPCM. Listen for a short, sharp final consonant on the name and two separate pad hits on taunt. Inherited Captain voice clips stay muted.
+
+## Offline review
+
+[Build checks](../artifacts/blitz/finish/B04/verify/validation.json) · [Pose, event and audio checks](../artifacts/blitz/finish/B04/finish-checks.json) · [Matched comparison](../artifacts/blitz/finish/B04/compare.png)
+
+All 73 installed animation streams were decoded over 2,428 ticks. I sampled all 73 at match scale. The 71 changed clips kept every duration and event marker. The export covers 83 matched files. Its largest reported rotation and translation errors were 0.0021 radians and 0.125 model units. All eight loop endpoints closed. The largest joint gap across 40 tested transitions was 0.396 units after rounding up.
+
+At launch the boot joints are now 20 and 22 units high, compared with 127 and 104 in R46. The second jab's pelvis is at 342 instead of 85 on tick 6. During neutral air the minimum vertical gap from cleats to helmet joint is 237. Back air keeps the striking glove at least 306 units behind the origin throughout its hit window.
+
+**ROM SHA-256** `99e22acabc2dc5ffc573ea093ec5329e57a1c376cdac4ac870fa0148faff750e`
+
+[The viewer](../artifacts/blitz/finish/B04/index.html) plays individual motions and 11 illustrative sequences at a nominal 60 ticks per second, with slower playback, single stepping and 12 alternate front views. It uses the saved textured mesh. The in-place camera keeps the same scale for both versions. The browser loaded every clip and [played ten at nominal speed](../artifacts/blitz/finish/B04/playback.json). It skipped some frames under load. Use single stepping to check a specific pose. The separate Down B projection assumes level ground and uninterrupted travel at 76 units per tick from launch to brake. The joins use boundary poses and the earliest continuation flags. The live game can transition at different times.
+
+| Group | Evidence and verdict | Still to check |
+| --- | --- | --- |
+| Spear, pass, interception | **Acceptable offline** for the sampled acting. Both feet stay low while the pads drive forward. Ground launch and brake stay at 9 and 26. The release stays at 12. The helpless drop opens the arms. | Tackle perceived speed in motion, hitlag, slopes, ledge transitions and close passes against short P2. |
+| Idle, walk, run, brake, turns, crouch, jumps, falls, landings | **Acceptable offline** for the sampled acting. Lower body reads more clearly. Held down shifts weight. Grounded feet and the lead knee distinguish a jump from another catch. | Three walk speeds share one take. Check consecutive reversals, footing, short-hop height and repeated landings. |
+| Ground attacks | **Acceptable offline** for the sampled poses. The second jab now reaches from standing. Down tilt reaches under the guard. Running A and the run are byte-identical to R46. | Confirm rapid taps, low shield and charge timing. Check all forward angles at close range. |
+| Air attacks and landings | **Acceptable offline** for the sampled silhouettes. The rear glove clears the trailing boot, the forward dive leads with the pads and down air drops the hips. The five landing clips now differ. | Check rising, falling, auto and Z-cancel routes and the next input. |
+| Capture and throws | **Unreviewed** for live pairing. The [mirror projection](../artifacts/blitz/finish/B04/pair.png) uses the compiled Thrown2 clip with its root at the right hand, one victim tick per throw tick. The forward shove and backward heave separate at ticks 20 and 22. | The projected partner starts feet-up. Check the first grip, hold, escape, orientation and both controls. The projection omits floor correction, the live victim clock and flight. |
+| Guard, rolls, get-ups and ledge attacks | **Acceptable offline** for sampled body poses. Guard covers the face and the rolls turn under the pads. The shield controller samples its separate pose resource. | Native roll travel, ledge heights, shield angles and the actual change of facing. |
+| Selection, entry, taunt, win, loss | **Acceptable offline** for sampled acting and decoded audio. The front view shows the two pad taps and the clap most clearly. | Menu camera, final sound mix and interrupted taunts. |
+| Inherited hurt, tumble, tech, item, KO and rebirth motions | **Unreviewed**. These compatibility states are outside the 73 owned slots. | Play through damage, a KO, respawn and rematch. |
+
+All 10 verification groups passed. They include 78 automated tests, 18 of which exercise the compiled runtime. All 17 focused pose, timing, jump and audio checks passed too. The canonical InputDelay source matched.
+
+This is a sampled artistic assessment. The checks cover all packed tracks, but live pacing, both players' control and hardware performance remain open. No manual emulator or N64 result is claimed.
+
+## First match for two people
+
+Use 8 MB RDRAM, a separate fresh **SRAM32** save and a cold boot. Start with **Blitz vs. Mario on Dream Land**. Keep old states and the roster save separate.
+
+1. Pick Blitz, listen for the name and cycle the four jerseys. Hold down for two seconds, let go and tap A three times. Try Down A separately. The jab chain should keep the pads up. Only Down A should go for the shins.
+2. Try Down B from a standstill beside a stage marking. Repeat into a shield, past P2 and off the edge. Watch the cleats at launch and try jumping immediately after recovery. Compare with running A.
+3. Short hop, double jump, use back air on the way down and land. Then try Up B offstage. Look for a readable change to the helpless fall and a clean first step on landing.
+4. Pass the football, get interrupted, then throw it again. Grab in each direction, switch ports and verify both players can move and re-grab. Interrupt the taunt, finish a match and swap the winner for the rematch.
+
+## Source and repeatability
+
+Choose the saved Action named by [the bindings](../extra_characters/Blitz/animation_sources.json). Suffixes distinguish revisions. The file keeps all 93 starting Actions, intermediate tries and the final edits. The untouched Ground93 receipt moved from `owned_source.json` to `ground93_source.json`. Its fixed 93-Action reproduction path describes that historical scene. The normal saved-scene exporter owns this larger set. Use [the authoring guide](../extra_characters/Blitz/README.md) to export model, animation and event data together.
+
+The Blender work in [finish.py](../scripts/blitz/finish.py) was applied in order, each time to a copy of the preceding checkpoint. [finish_audio.py](../scripts/blitz/finish_audio.py) documents the local sound edits. A normal build uses the saved scene and the two checked-in AIFCs directly. [check_finish.py](../scripts/blitz/check_finish.py) takes the local checkpoint directory with the captured build pointer and matching `File.asm`, plus an output JSON path. Run it and the existing `verify_candidate.py` under the shared resource lease. Keep generated previews and ROMs local.

@@ -124,9 +124,19 @@ def build_move_data(animation_reports: dict, model_report: dict) -> bytes:
         # A low root-owned contact follows the planted forward palm/shoulder.
         # Native coordinates rotate with facing. Shared group zero prevents a
         # tall and short contact from striking the same victim twice.
-        if slot == 'JAB1' or slot == 'DASH_ATTACK' or slot.startswith(('FTILT', 'FSMASH')):
+        if slot in ('JAB1', 'JAB2', 'JAB3', 'DASH_ATTACK') or slot.startswith(('FTILT', 'FSMASH')):
             events.append((timing['HIT_1_ON'], 3,
                 hit_command(slot, bone='root', index=1, offset=(0, 170, 180), radius=100)))
+        # Keep the near arm hittable while the glove travels over a target.
+        if slot in ('UTILT', 'USMASH', 'DTILT'):
+            events.append((timing['HIT_1_ON'], 3,
+                hit_command(slot, bone='root', index=1,
+                            offset=(0, 113 if slot=='DTILT' else 490, 122), radius=115)))
+        if slot == 'DSMASH':
+            # One continuous low sweep. Each hand travels with the turn.
+            for index, bone in enumerate(('hand.R', 'hand.L'), start=1):
+                events.append((timing['HIT_1_ON'], 2+index,
+                    hit_command(slot, bone=bone, index=index, radius=119)))
         if slot == 'NAIR':
             events.append((timing['HIT_1_ON'], 3, hit_command(slot, bone='hand.L', index=1)))
         if slot.startswith('GETUP_ATTACK'):

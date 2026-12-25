@@ -1,5 +1,16 @@
 // Blitz native26 rig: saved original-player choreography and marker-driven
 // football combat. Model, animation and moves_data are one exported set.
+scope BlitzSounds {
+}
+scope BlitzActing {
+    OS.align(4)
+    taunt:
+    Moveset.WAIT(24)
+    Moveset.SFX(BlitzSounds.FGM.PADS)
+    Moveset.WAIT(12)
+    Moveset.SFX(BlitzSounds.FGM.PADS)
+    Moveset.END()
+}
 include "./falcon_runtime.asm"
 include "./model_data.asm"
 include "./moves_data.asm"
@@ -72,7 +83,7 @@ Character.table_patch_start(grounded_script, Character.id.BLITZ, 0x4)
 dw Character.grounded_script.DISABLED
 OS.patch_end()
 
-Character.edit_action_parameters(BLITZ, Action.Taunt, File.BLITZ_ANIM_TAUNT, BlitzMovesData.empty_moveset, 0x1)
+Character.edit_action_parameters(BLITZ, Action.Taunt, File.BLITZ_ANIM_TAUNT, BlitzActing.taunt, 0x1)
 Character.edit_action_parameters(BLITZ, Action.Dash, File.BLITZ_ANIM_DASH, -1, 0x1)
 Character.edit_action_parameters(BLITZ, Action.RunBrake, File.BLITZ_ANIM_RUN_BRAKE, -1, 0x1)
 Character.edit_action_parameters(BLITZ, Action.Turn, File.BLITZ_ANIM_TURN, -1, 0x1)

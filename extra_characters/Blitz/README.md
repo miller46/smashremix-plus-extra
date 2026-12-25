@@ -1,5 +1,14 @@
 # Blitz authoring guide
 
+**[B04 finish pass](../../docs/blitz-finish.md)** · [Scoped ROM](../../artifacts/blitz/finish/B04/BLITZ-B04-SRAM32.z64) · [Compare with R46](../../artifacts/blitz/finish/B04/index.html)
+
+Use `animation_sources.json` for the active 73 Actions. The Blender scene
+keeps 196 saved Actions, including earlier versions. Run and running A are
+unchanged from R46. The current jump terms are 0.88 and 21.12. The files in
+`sounds/` supply the name call and the two pad hits. B04 needs manual play.
+
+## Earlier checkpoints
+
 The full first-pass candidate is committed as baseline `7241fe4`. The later
 jump, throw and catch polish build has also passed offline qualification:
 58 tests with no skips or failures. See [VALIDATION.md](VALIDATION.md) for both
@@ -11,8 +20,8 @@ reported black startup did not recur after clearing the old emulator session.
 See [VALIDATION.md](VALIDATION.md) for the captured build and live evidence.
 Blitz selection, match play and individual moves still need live acceptance.
 
-**Blitz** is the NFL Blitz football player package. Its working appearance is a
-four saved team uniforms, with broad pads and helmet: Chicago Bears, Miami
+**Blitz** is the NFL Blitz football player package. Its broad pads and helmet carry
+four saved team uniforms for the Chicago Bears, Miami
 Dolphins, San Francisco 49ers and Dallas Cowboys. The default remains Bears. The
 model and original motions come from the locally archived Blitz 2000 arcade
 source kit; this is not a claim that the original N64 player mesh was extracted.
@@ -39,7 +48,8 @@ own the fitted game animation. The research scene in ignored
    set. It does not regenerate the scene or overwrite authored Actions.
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-blitz.ps1
+# Use PowerShell 7 under a single lease.
+.\.venv\Scripts\python.exe scripts/heavy_resource.py --task "Blitz saved scene" --timeout 14400 -- pwsh.exe -NoProfile -ExecutionPolicy Bypass -File scripts/build-blitz.ps1
 ```
 
 The build uses the locked Python environment, pinned native submodule, local
@@ -64,7 +74,7 @@ enable the complete combat bindings after offline foundation checks. Those
 checks do not complete the live foundation gate. Files or Actions present on
 disk are not evidence that a move is enabled or accepted in the current ROM.
 
-## Current polish pass
+## Earlier jump and pass work
 
 The pass refines 11 targeted Actions, preserving 75 other Action fingerprints.
 Ready stance, jump anticipation, four jump variants and landing have been

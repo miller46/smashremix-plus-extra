@@ -10,6 +10,10 @@ R46 keeps R45’s roster. It fixes a freeze when the game runs out of room for a
 
 **First match** · Snake (bonus 34) vs. Giant Dragonite (20) on Dream Land with items on. Try Up Smash against Dragon Rage, take a KO and rematch. If it freezes, a photo and the last move or pickup would help narrow it down.
 
+**Separate fighter test · [Blitz B04](../artifacts/blitz/finish/B04/BLITZ-B04-SRAM32.z64)** · [Compare R46 and B04](../artifacts/blitz/finish/B04/index.html) · [Plan and checks](../docs/blitz-finish.md)
+
+Cold boot with fresh **SRAM32** and select Blitz **0x4D**. Hold down, release and tap A three times. Compare Down B from a standstill with running A, then watch the first grip on both throws. The new motion, lower jump and name call passed offline checks. Live play is open.
+
 **Separate fighter test · [Zangief Z09a](../artifacts/zangief/cyclone/Z09a/ZANGIEF-Z09a-SRAM32.z64)** · [Moves and review](../docs/zangief-cyclone.md) · [Paired throws and dropkick](../artifacts/zangief/cyclone/Z09a/Ringside.html)
 
 Use fresh **SRAM32** for this single extra fighter, ID **0x4D**. Tap B beside Mario, check the 22% landing, then jump and grab again from the opposite side. The full roster above uses a different save.

@@ -1,10 +1,10 @@
 {
   "IDLE": {
-    "action": "BLITZ_IDLE",
+    "action": "BLITZ_FINISH_IDLE",
     "loop": true
   },
   "WALK": {
-    "action": "BLITZ_WALK",
+    "action": "BLITZ_FINISH_WALK",
     "loop": true
   },
   "RUN": {
@@ -12,43 +12,43 @@
     "loop": true
   },
   "JUMP_SQUAT": {
-    "action": "BLITZ_JUMP_SQUAT",
+    "action": "BLITZ_FINISH_JUMP_SQUAT.001",
     "loop": false
   },
   "JUMP": {
-    "action": "BLITZ_JUMP",
+    "action": "BLITZ_FINISH_JUMP.002",
     "loop": false
   },
   "JUMP_BACK": {
-    "action": "BLITZ_JUMP_BACK",
+    "action": "BLITZ_FINISH_JUMP_BACK.002",
     "loop": false
   },
   "JUMP_AERIAL": {
-    "action": "BLITZ_JUMP_AERIAL",
+    "action": "BLITZ_FINISH_JUMP_AERIAL.002",
     "loop": false
   },
   "JUMP_AERIAL_BACK": {
-    "action": "BLITZ_JUMP_AERIAL_BACK",
+    "action": "BLITZ_FINISH_JUMP_AERIAL_BACK.002",
     "loop": false
   },
   "FALL": {
-    "action": "BLITZ_MOVEMENT_POLISH_V3_FALL",
+    "action": "BLITZ_FINISH_FALL.001",
     "loop": false
   },
   "LANDING": {
-    "action": "BLITZ_MOVEMENT_POLISH_V3_LANDING",
+    "action": "BLITZ_FINISH_LANDING.001",
     "loop": false
   },
   "JAB1": {
-    "action": "BLITZ_JAB1",
+    "action": "BLITZ_FINISH_JAB1",
     "loop": false
   },
   "JAB2": {
-    "action": "BLITZ_JAB2",
+    "action": "BLITZ_FINISH_JAB2",
     "loop": false
   },
   "JAB3": {
-    "action": "BLITZ_JAB3",
+    "action": "BLITZ_FINISH_JAB3",
     "loop": false
   },
   "DASH_ATTACK": {
@@ -56,239 +56,239 @@
     "loop": false
   },
   "FTILT_HIGH": {
-    "action": "BLITZ_FTILT_HIGH",
+    "action": "BLITZ_FINISH_FTILT_HIGH",
     "loop": false
   },
   "FTILT_MID_HIGH": {
-    "action": "BLITZ_FTILT_MID_HIGH",
+    "action": "BLITZ_FINISH_FTILT_MID_HIGH",
     "loop": false
   },
   "FTILT": {
-    "action": "BLITZ_FTILT",
+    "action": "BLITZ_FINISH_FTILT",
     "loop": false
   },
   "FTILT_MID_LOW": {
-    "action": "BLITZ_FTILT_MID_LOW",
+    "action": "BLITZ_FINISH_FTILT_MID_LOW",
     "loop": false
   },
   "FTILT_LOW": {
-    "action": "BLITZ_FTILT_LOW",
+    "action": "BLITZ_FINISH_FTILT_LOW",
     "loop": false
   },
   "UTILT": {
-    "action": "BLITZ_UTILT",
+    "action": "BLITZ_FINISH_UTILT",
     "loop": false
   },
   "DTILT": {
-    "action": "BLITZ_DTILT",
+    "action": "BLITZ_FINISH_DTILT",
     "loop": false
   },
   "FSMASH_HIGH": {
-    "action": "BLITZ_FSMASH_HIGH",
+    "action": "BLITZ_FINISH_FSMASH_HIGH",
     "loop": false
   },
   "FSMASH_MID_HIGH": {
-    "action": "BLITZ_FSMASH_MID_HIGH",
+    "action": "BLITZ_FINISH_FSMASH_MID_HIGH",
     "loop": false
   },
   "FSMASH": {
-    "action": "BLITZ_FSMASH",
+    "action": "BLITZ_FINISH_FSMASH",
     "loop": false
   },
   "FSMASH_MID_LOW": {
-    "action": "BLITZ_FSMASH_MID_LOW",
+    "action": "BLITZ_FINISH_FSMASH_MID_LOW",
     "loop": false
   },
   "FSMASH_LOW": {
-    "action": "BLITZ_FSMASH_LOW",
+    "action": "BLITZ_FINISH_FSMASH_LOW",
     "loop": false
   },
   "USMASH": {
-    "action": "BLITZ_USMASH",
+    "action": "BLITZ_FINISH_USMASH",
     "loop": false
   },
   "DSMASH": {
-    "action": "BLITZ_DSMASH",
+    "action": "BLITZ_FINISH_DSMASH.001",
     "loop": false
   },
   "NAIR": {
-    "action": "BLITZ_NAIR",
+    "action": "BLITZ_FINISH_NAIR.001",
     "loop": false
   },
   "FAIR": {
-    "action": "BLITZ_FAIR",
+    "action": "BLITZ_FINISH_FAIR.001",
     "loop": false
   },
   "BAIR": {
-    "action": "BLITZ_BAIR",
+    "action": "BLITZ_FINISH_BAIR.001",
     "loop": false
   },
   "UAIR": {
-    "action": "BLITZ_UAIR",
+    "action": "BLITZ_FINISH_UAIR.001",
     "loop": false
   },
   "DAIR": {
-    "action": "BLITZ_DAIR",
+    "action": "BLITZ_FINISH_DAIR.001",
     "loop": false
   },
   "LANDING_AIR_N": {
-    "action": "BLITZ_LANDING_AIR_N",
+    "action": "BLITZ_FINISH_LANDING_AIR_N",
     "loop": false
   },
   "LANDING_AIR_F": {
-    "action": "BLITZ_LANDING_AIR_F",
+    "action": "BLITZ_FINISH_LANDING_AIR_F",
     "loop": false
   },
   "LANDING_AIR_B": {
-    "action": "BLITZ_LANDING_AIR_B",
+    "action": "BLITZ_FINISH_LANDING_AIR_B",
     "loop": false
   },
   "LANDING_AIR_U": {
-    "action": "BLITZ_LANDING_AIR_U",
+    "action": "BLITZ_FINISH_LANDING_AIR_U",
     "loop": false
   },
   "LANDING_AIR_D": {
-    "action": "BLITZ_LANDING_AIR_D",
+    "action": "BLITZ_FINISH_LANDING_AIR_D",
     "loop": false
   },
   "THROW_F": {
-    "action": "BLITZ_THROW_F",
+    "action": "BLITZ_FINISH_THROW_F",
     "loop": false
   },
   "THROW_B": {
-    "action": "BLITZ_THROW_B",
+    "action": "BLITZ_FINISH_THROW_B",
     "loop": false
   },
   "CATCH": {
-    "action": "BLITZ_CATCH",
+    "action": "BLITZ_FINISH_CATCH",
     "loop": false
   },
   "GETUP_ATTACK_D": {
-    "action": "BLITZ_GETUP_ATTACK_D",
+    "action": "BLITZ_FINISH_GETUP_ATTACK_D",
     "loop": false
   },
   "GETUP_ATTACK_U": {
-    "action": "BLITZ_GETUP_ATTACK_U",
+    "action": "BLITZ_FINISH_GETUP_ATTACK_U",
     "loop": false
   },
   "LEDGE_ATTACK_QUICK_1": {
-    "action": "BLITZ_LEDGE_ATTACK_QUICK_1",
+    "action": "BLITZ_FINISH_LEDGE_ATTACK_QUICK_1",
     "loop": false
   },
   "LEDGE_ATTACK_QUICK_2": {
-    "action": "BLITZ_LEDGE_ATTACK_QUICK_2",
+    "action": "BLITZ_FINISH_LEDGE_ATTACK_QUICK_2",
     "loop": false
   },
   "LEDGE_ATTACK_SLOW_1": {
-    "action": "BLITZ_LEDGE_ATTACK_SLOW_1",
+    "action": "BLITZ_FINISH_LEDGE_ATTACK_SLOW_1",
     "loop": false
   },
   "LEDGE_ATTACK_SLOW_2": {
-    "action": "BLITZ_LEDGE_ATTACK_SLOW_2",
+    "action": "BLITZ_FINISH_LEDGE_ATTACK_SLOW_2",
     "loop": false
   },
   "NSP_GROUND": {
-    "action": "BLITZ_NSP_GROUND",
+    "action": "BLITZ_FINISH_NSP_GROUND",
     "loop": false
   },
   "NSP_AIR": {
-    "action": "BLITZ_NSP_AIR",
+    "action": "BLITZ_FINISH_NSP_AIR.001",
     "loop": false
   },
   "USP_GROUND": {
-    "action": "BLITZ_USP_GROUND",
+    "action": "BLITZ_FINISH_USP_GROUND.002",
     "loop": false
   },
   "USP_AIR": {
-    "action": "BLITZ_USP_AIR",
+    "action": "BLITZ_FINISH_USP_AIR.002",
     "loop": false
   },
   "DSP_GROUND": {
-    "action": "BLITZ_GROUNDED_TACKLE_V7_DSP_GROUND",
+    "action": "BLITZ_FINISH_DSP_GROUND.001",
     "loop": false
   },
   "DSP_AIR": {
-    "action": "BLITZ_DSP_AIR",
+    "action": "BLITZ_FINISH_DSP_AIR.003",
     "loop": false
   },
   "FALL_SPECIAL": {
-    "action": "BLITZ_MOVEMENT_POLISH_V3_FALL_SPECIAL",
+    "action": "BLITZ_FINISH_FALL_SPECIAL.001",
     "loop": true
   },
   "LANDING_SPECIAL": {
-    "action": "BLITZ_MOVEMENT_POLISH_V3_LANDING_SPECIAL",
+    "action": "BLITZ_FINISH_LANDING_SPECIAL.001",
     "loop": false
   },
   "TAUNT": {
-    "action": "BLITZ_TAUNT",
+    "action": "BLITZ_FINISH_TAUNT",
     "loop": false
   },
   "DASH": {
-    "action": "BLITZ_MOVEMENT_POLISH_V3_DASH",
+    "action": "BLITZ_FINISH_DASH",
     "loop": false
   },
   "RUN_BRAKE": {
-    "action": "BLITZ_MOVEMENT_POLISH_V3_RUN_BRAKE",
+    "action": "BLITZ_FINISH_RUN_BRAKE",
     "loop": false
   },
   "TURN": {
-    "action": "BLITZ_TURN",
+    "action": "BLITZ_FINISH_TURN",
     "loop": false
   },
   "TURN_RUN": {
-    "action": "BLITZ_TURN_RUN",
+    "action": "BLITZ_FINISH_TURN_RUN",
     "loop": false
   },
   "ENTRY": {
-    "action": "BLITZ_ENTRY",
+    "action": "BLITZ_FINISH_ENTRY.001",
     "loop": false
   },
   "CSS": {
-    "action": "BLITZ_CSS",
+    "action": "BLITZ_FINISH_CSS",
     "loop": true
   },
   "VICTORY": {
-    "action": "BLITZ_VICTORY",
+    "action": "BLITZ_FINISH_VICTORY",
     "loop": false
   },
   "CLAP": {
-    "action": "BLITZ_CLAP",
+    "action": "BLITZ_FINISH_CLAP",
     "loop": true
   },
   "CROUCH": {
-    "action": "BLITZ_CROUCH",
+    "action": "BLITZ_FINISH_CROUCH.001",
     "loop": false
   },
   "CROUCH_IDLE": {
-    "action": "BLITZ_CROUCH_IDLE",
+    "action": "BLITZ_FINISH_CROUCH_IDLE.001",
     "loop": true
   },
   "CROUCH_END": {
-    "action": "BLITZ_CROUCH_END",
+    "action": "BLITZ_FINISH_CROUCH_END.001",
     "loop": false
   },
   "SHIELD_ON": {
-    "action": "BLITZ_SHIELD_ON",
+    "action": "BLITZ_FINISH_SHIELD_ON",
     "loop": false
   },
   "SHIELD": {
-    "action": "BLITZ_SHIELD",
+    "action": "BLITZ_FINISH_SHIELD",
     "loop": true
   },
   "SHIELD_OFF": {
-    "action": "BLITZ_SHIELD_OFF",
+    "action": "BLITZ_FINISH_SHIELD_OFF",
     "loop": false
   },
   "SHIELD_STUN": {
-    "action": "BLITZ_SHIELD_STUN",
+    "action": "BLITZ_FINISH_SHIELD_STUN",
     "loop": false
   },
   "ROLL_F": {
-    "action": "BLITZ_ROLL_F",
+    "action": "BLITZ_FINISH_ROLL_F",
     "loop": false
   },
   "ROLL_B": {
-    "action": "BLITZ_ROLL_B",
+    "action": "BLITZ_FINISH_ROLL_B",
     "loop": false
   }
 }
