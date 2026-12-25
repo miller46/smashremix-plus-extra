@@ -2,6 +2,16 @@
 
 [Two-player playtest card](../output/pdf/fighter-playtest-card.pdf) | [Fighter polish checklist](../docs/fighter-polish-checklist.md)
 
+**December 24 · [Play R45 — combined roster](EXTRA34-20261224R45-ROSTER-SRAM96.z64)** · [Fighter list and checks](../docs/roster-r45.md) · [Build receipt](../artifacts/roster-r45/candidate/qualification.json)
+
+**Pick Giant Dragonite at bonus position 20**, between Dr. Mundo and Gengar. R45 adds Dragonite D7, Kamek K9 and the H04 trio of Core, Stout and Tall. Achilles A10, Dr. Mundo M09 and both N56 ninjas replace their R44 versions.
+
+**Start fresh in Project64** with 8 MB RDRAM and a separate **SRAM96** save. Keep R44’s save and old states separate. The appender warns about the 64 MiB console limit. R45 is 88.4 MiB. Project64 and N64 play remain unverified. The intended EverDrive-64 PRO settings are **SRAM96** and **Start Game / STD**.
+
+**First match** · Dragonite vs. Dr. Mundo on Dream Land. Try point-blank Up Smash, walk back and fire Hyper Beam. Trade throws and check that both players can jump. Switch Mundo to Achilles for the rematch.
+
+## Previous full roster · R44
+
 **December 24 · [Play R44 — full roster, throw fix](EXTRA29-20261223R44-THROWS-SRAM96.z64)** · [What changed and what passed](../docs/throws-r44.md)
 
 **Switch from R43 to R44 for throws.** R44 fixes the freeze when **Scorpion 0x64**, **Sub-Zero 0x67**, **Achilles 0x4D** or **Dr. Mundo 0x56** tries to throw. Only four bytes changed. R43’s moves, damage and saves carry over. On EverDrive-64 PRO use **SRAM96** and **Start Game / STD**.
@@ -14,9 +24,9 @@ The ROM’s SHA-256 matches the [offline results](../artifacts/throw-r44/candida
 
 **Avoid throws with those four on [R43](EXTRA29-20261222R43-BORIS-SRAM96.z64), R42 and R6.** [Boris](../docs/boris-r43.md) passed the [throw audit](../docs/throw-audit.md) in all three. His selection twist and December 11 throw crash remain open. The original build, platform and direction are unknown.
 
-## Separate test builds
+## Original standalone builds for comparison
 
-R44 leaves these experiments out. Use a separate **32 KB SRAM** save for [Dragonite D7](../artifacts/dragonite/stadium/D7/DRAGONITE-D7-SRAM32.z64) or [Kamek K9](../artifacts/kamek/K9/KAMEK-K9-SRAM32.z64). [Base Human H04](../artifacts/base-human/H04-input/H04/BaseHuman-H04-SRAM96.z64) needs its own **96 KB SRAM** save.
+R45 includes these fighters. The older builds below use their own saves and IDs. Use a separate **32 KB SRAM** save for [Dragonite D7](../artifacts/dragonite/stadium/D7/DRAGONITE-D7-SRAM32.z64) or [Kamek K9](../artifacts/kamek/K9/KAMEK-K9-SRAM32.z64). [Base Human H04](../artifacts/base-human/H04-input/H04/BaseHuman-H04-SRAM96.z64) needs its own **96 KB SRAM** save.
 
 <details>
 <summary>Dragonite, Base Human and Kamek matches and comparisons</summary>
@@ -37,7 +47,7 @@ Use a fresh **SRAM96** save for this roster. Pick **Tall 0x4F** and **Stout 0x4E
 
 [Play Kamek K9](../artifacts/kamek/K9/KAMEK-K9-SRAM32.z64) · [Compare with K6](../artifacts/kamek/K9/index.html) · [Short reel](../artifacts/kamek/K9/motion.gif) · [Controls and checks](../docs/kamek.md)
 
-**Kamek 0x4D** is the only extra fighter in this build. Try the new broomstick Up B from offstage, then Down B at close range. Fire Neutral B from across the stage and tilt up or down during the windup. Check his heels in idle and the hem when reversing a run. The full roster stays on R44. Live checks are open.
+**Kamek 0x4D** is the only extra fighter in this build. Try the new broomstick Up B from offstage, then Down B at close range. Fire Neutral B from across the stage and tilt up or down during the windup. Check his heels in idle and the hem when reversing a run. Kamek is 0x5A in R45. Live checks are open.
 
 </details>
 
@@ -73,11 +83,14 @@ The [four-player Tag Team loading and Hyrule Castle fixes](../docs/cu-fall-r38.m
 
 | Pass | Last checkpoint | Next stopping point |
 | --- | --- | --- |
-| Dr. Mundo | R44 **0x56** keeps R43’s moves with corrected throws. [M09](../docs/drmundo-embers.md) includes M08b’s grabs with new Neutral B and Down B effects. | Check cleaver rotation and the rear fire arc in M09. |
-| Achilles | [A10 throw repair](../artifacts/achilles/redesign/throw-fix/A10/ssb64asm_extra.z64) · [Cue preview](../artifacts/achilles/redesign/voice/A09/index.html) · [Name and poses](../artifacts/achilles/redesign/polish/index.html) · [Taunt and wins](../artifacts/achilles/redesign/fury/index.html) · [Throws](../artifacts/achilles/redesign/throws/index.html) · [Aerials](../artifacts/achilles/redesign/air/index.html) · [Ground](../artifacts/achilles/redesign/ground/index.html) · [Specials](../artifacts/achilles/redesign/specials/index.html). Achilles alone, **0x4D**, separate 32 KB save. R44 uses the original moves with the throw fix. | **[A09 crashed on back throw](../docs/achilles-throw-crash.md).** Fresh boot A10. In Training Mode at Hyrule Castle, face left, grab Jigglypuff, flick right. Try a forward throw and grab again. No confirmed live fallback yet. |
+| Dragonite | D7 in R45 at **0x58**. Larger body, matching hip colors and a lower first hit on Up Smash. | Try a close Up Smash on Mundo and Stout. Check point-blank Hyper Beam, flight into Body Slam and the camera at the ledge. |
+| Kamek | K9 in R45 at **0x5A**. | Recover on the broomstick and interrupt a spell against Dragonite. |
+| Core, Stout and Tall | H04 in R45 at **0x54**, **0x6A** and **0x6C**. | Compare taunts and try grabs against one another. |
+| Dr. Mundo | [M09](../docs/drmundo-embers.md) in R45 at **0x57**, with M08b’s grabs. | Check cleaver rotation and the rear fire arc while facing Dragonite. |
+| Achilles | [A10 throw repair](../artifacts/achilles/redesign/throw-fix/A10/ssb64asm_extra.z64) · [Cue preview](../artifacts/achilles/redesign/voice/A09/index.html) · [Name and poses](../artifacts/achilles/redesign/polish/index.html) · [Taunt and wins](../artifacts/achilles/redesign/fury/index.html) · [Throws](../artifacts/achilles/redesign/throws/index.html) · [Aerials](../artifacts/achilles/redesign/air/index.html) · [Ground](../artifacts/achilles/redesign/ground/index.html) · [Specials](../artifacts/achilles/redesign/specials/index.html). R45 includes A10 at **0x4D**. The standalone ROM uses a separate 32 KB save. | **[A09 crashed on back throw](../docs/achilles-throw-crash.md).** Cold boot R45. In Training Mode at Hyrule Castle, face left, grab Jigglypuff, flick right. Try a forward throw and grab again. No confirmed live fallback yet. |
 | Boris | R43 updates the name, glasses and 15 animations. The 155 Boris checks used full and isolated builds. | Compare his name with Blitz’s and check the jab on both sides of Kirby. The selection twist and facing, throws, point-blank Up A and HUD emblem still need work. |
-| Scorpion | R44 fixes the throw freeze. N56 separately extends the opening after a spear pull. | Try both throws in R44. Compare a grab on standing Jigglypuff with one as she jumps. |
-| Sub-Zero | R44 fixes the throw freeze. N55 separately added the two-handed ice ball, rising ice uppercut and longer ground slide. | Swap sides with Scorpion and repeat the throws. In N56, try Up B during a fall. |
+| Scorpion | N56 in R45 at **0x67**. The spear leaves a longer opening for an uppercut. | Try both throws in R45. Compare a grab on standing Jigglypuff with one as she jumps. |
+| Sub-Zero | N56 in R45 at **0x6B**. Includes the two-handed ice ball, rising ice uppercut and longer slide. | Swap sides with Scorpion and repeat the throws. Try Up B during a fall. |
 | Bomberman | R29 expands all 15 normal attacks and grab, and adds a new stock icon. | Try running A, forward and back air, a close grab and a long grab against shield. Check both throws and the new icon after a KO. |
 | Cú Chulainn | R38 adds a descending guard and a distinct Up B fall and landing. | Check both descents and the first step after landing. R37 rapid A and up tilt feedback is still welcome. |
 | Jack Skellington | R34 revises 19 movement clips, including both falls and the running turn. | Check a quick reversal, abrupt stop, long fall, air Up B and both landings. R33 eye and interruption checks remain open. [Notes](../docs/skellington-r34.md) |
