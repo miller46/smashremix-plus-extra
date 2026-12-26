@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rodman • @@BUILD@@ courtside</title>
+<style>
+:root{font:15px/1.45 system-ui;color-scheme:dark;background:#0b1018;color:#f5f3e9;--hi:#b9f562;--mut:#a6b5c5}
+*{box-sizing:border-box}body{max-width:1064px;margin:auto;padding:24px 22px 50px}
+header,.bar,nav,.caption,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,.caption{justify-content:space-between}h1{font:italic 900 clamp(36px,6vw,67px)/1 Arial;letter-spacing:-.065em;margin:0}
+h1 b{color:var(--hi)}small,.tag{font:bold 11px/1.5 monospace;color:var(--mut);letter-spacing:.13em;text-transform:uppercase}
+button,a,select{background:#202c3c;padding:10px 14px;border:1px solid #384351;border-radius:6px;font:inherit;color:#fff;text-decoration:none;cursor:pointer}
+button:hover,a:hover,select:hover{border-color:var(--hi)}.bright{background:var(--hi);color:#111924;font-weight:750}
+nav{margin:20px 0 13px}nav select{flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+figure{margin:0;overflow:hidden;border-radius:8px;background:#151e2b;border:1px solid #2f3a46}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated}
+figcaption{display:flex;align-items:center;justify-content:space-between;padding:12px 15px 0;font:bold 13px monospace;letter-spacing:.06em;color:#ccdae4}
+#after{color:var(--hi)}.bar{margin:14px 0}.bar input{flex:1;accent-color:var(--hi);min-width:90px}
+#tick{font:bold 14px monospace}#desc{margin:8px 0 18px;color:var(--mut);min-height:1.5em}
+.row{padding:14px 0;border-top:1px solid #2f3948}#swatches button{min-width:24px;border-radius:50%;width:27px;height:27px;padding:0;border:2px solid #111}
+#swatches button.chosen{outline:2px solid white}footer{color:var(--mut);font-size:13px}label{cursor:pointer}
+@media(max-width:610px){body{padding:14px 8px}header a{padding:7px}figcaption{font-size:10px;padding:8px 6px 0}.grid{gap:5px}select,button{padding:8px}.bar{gap:5px}}
+</style></head>
+<body>
+<header><div><small>SMASH REMIX &nbsp; / &nbsp; PLAYER STUDY &nbsp; / &nbsp; @@BUILD@@</small>
+<h1><b>91</b> RODMAN</h1></div>
+<a class="bright" href="RODMAN-@@BUILD@@-SRAM32.z64" download>Play @@BUILD@@ &nbsp;↓</a></header>
+<nav><button id="prev" aria-label="Previous clip">←</button><select id="choice" aria-label="Motion"></select><button id="next" aria-label="Next clip">→</button>
+<select id="angle" aria-label="Camera"><option value="-64">Three-quarter</option><option value="-90">Side view</option><option value="-15">Courtside</option><option value="0">Front</option><option value="90">Other side</option><option value="170">Back</option></select>
+<label><input id="far" type="checkbox"> Match scale</label></nav>
+<div class="grid">
+<figure><figcaption><span id="before">P5</span><span id="lt"></span></figcaption><canvas id="left" width="440" height="404"></canvas></figure>
+<figure><figcaption id="after"><span>@@BUILD@@</span><span id="rt"></span></figcaption><canvas id="right" width="440" height="404"></canvas></figure>
+</div>
+<div class="bar"><button id="pause" class="bright">Pause</button>
+<select id="rate" aria-label="Speed"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select>
+<input type="range" value="0" min="0" max="60" id="scrub" aria-label="Tick"><span id="tick"></span></div>
+<p id="desc"></p>
+<div class="row"><small>Hair</small><div id="swatches" class="caption"></div><small style="margin-left:auto">Sound</small>
+<button data-audio="announcer">Name call</button><button data-audio="squeak">Sneakers</button><button data-audio="bounce">Impact</button></div>
+<div class="row"><a href="roster.png">Six colors</a><a href="pair.png">Both throws</a><a href="comparison.png">P5 comparison</a><a href="paint.png">Contact sheets</a></div>
+<footer>Offline view from packed joints and textures, 60 ticks per second. The camera stays fixed. Engine travel, hitstop and stage physics need a match. Throws use the compiled wrist callback with a second Rodman through release. The missed dunk uses the separate flat-floor test. Space pauses. Left and right step one tick.</footer>
+<script>
+@@ENGINE@@
+const pack=@@DATA@@;
+@@CONTROLS@@
+</script></body></html>

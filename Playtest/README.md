@@ -20,14 +20,14 @@ R48 passed 24 offline checks. All 10 automated four-player Project64 matches acr
 
 Cold boot with 8 MB and a separate **SRAM32** save. Pick Mises (**0x4D**) against DK. Try B up close, recover with Up B, land during Down B and grab again after both throws. Try different jackets in a mirror match and rematch once. Project64 and N64 play remain open.
 
-[Blitz B06](../artifacts/blitz/finish/B06/BLITZ-B06-SRAM32.z64) changes smashes and doubles the football’s size. [Rodman P5](../artifacts/rodman/foundation/P5/RODMAN-P5-SRAM32.z64) adds a rebound after a missed dunk. [Gyarados G5](../artifacts/gyarados/stadium/G5/GYARADOS-G5-SRAM32.z64) speeds up Hydro Pump. [Zangief Z10b](../artifacts/zangief/cyclone/Z10b/ZANGIEF-Z10b-SRAM32.z64) adds lariat steering and revises four attacks. These changes are outside R48.
+[Blitz B06](../artifacts/blitz/finish/B06/BLITZ-B06-SRAM32.z64) changes smashes and doubles the football’s size. [Rodman P8b](../artifacts/rodman/foundation/P8b/RODMAN-P8b-SRAM32.z64) keeps the missed-dunk rebound and adds basketball attacks, throws and six hair colors. [Gyarados G5](../artifacts/gyarados/stadium/G5/GYARADOS-G5-SRAM32.z64) speeds up Hydro Pump. [Zangief Z10b](../artifacts/zangief/cyclone/Z10b/ZANGIEF-Z10b-SRAM32.z64) adds lariat steering and revises four attacks. These changes are outside R48.
 
 <details>
 <summary>Single-fighter matches, comparisons and checks</summary>
 
-**Separate fighter test · [Rodman P5](../artifacts/rodman/foundation/P5/RODMAN-P5-SRAM32.z64)** · [Compare the releases](../artifacts/rodman/foundation/P5/index.html) · [Phase 2 checks](../docs/rodman-rebound.md) · [Earlier P3](../artifacts/rodman/foundation/P3/RODMAN-P3-SRAM32.z64)
+**Separate fighter test · [Rodman P8b](../artifacts/rodman/foundation/P8b/RODMAN-P8b-SRAM32.z64)** · [Courtside player](../artifacts/rodman/foundation/P8b/index.html) · [Moves and checks](../docs/rodman-court.md) · [Earlier P5](../docs/rodman-rebound.md)
 
-Cold boot with 8 MB and fresh **SRAM32**. Pick Rodman (**0x4D**) against Fox on Dream Land. Try Neutral B at point-blank range. Land Up B, then miss it on purpose. Watch for one weaker bounce and try shielding or swatting it. Check the first step after landing. All 19 basketball checks passed offline. Live play is open.
+Cold boot with 8 MB and fresh **SRAM32**. Pick Rodman (**0x4D**) against Kirby on Dream Land. Try the low grab and both throws, then compare a 12% dunk with a single 4% rebound on a miss. Pick green and red Rodmans for the next game. Check the name call, both stock icons and hair colors after respawn. The offline match check reached a clean forward release against Kirby. Project64 and physical N64 remain open.
 
 **Separate fighter test · [Blitz B06](../artifacts/blitz/finish/B06/BLITZ-B06-SRAM32.z64)** · [Compare smashes and passes with B04](../artifacts/blitz/finish/B06/index.html) · [Checks and playtest](../docs/blitz-finish.md)
 

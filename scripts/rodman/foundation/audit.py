@@ -52,12 +52,34 @@ def joins(dest):
                 assert abs(hand[12,0])<6 and hand[12,2]-hand[8,2]>120
                 contact[k]=dict(support_distance=other[5:12].tolist(),release=12)
         write(dest/'grip.json',contact)
+    standard=len(edges)
+    if (dest/'Rodman/court.json').exists():
+        edges.extend([('IDLE','DASH'),('DASH','RUN'),('RUN','RUN_BRAKE'),('RUN_BRAKE','IDLE'),
+                      ('RUN','RUN_TURN'),('RUN_TURN','RUN'),('LANDING_HEAVY','IDLE'),('LANDING_LIGHT','IDLE')])
+        for side in 'FB':
+            edges.extend([('JUMP_SQUAT','JUMP_'+side),('JUMP_'+side,'FALL'),
+                          ('FALL','AIR_JUMP_'+side),('AIR_JUMP_'+side,'FALL_AERIAL')])
+        edges.extend((k,k) for k,v in checks.items() if v['loop'] and k not in names)
+        if 'GRAB' in clips:
+            for k in ('THROW_F','THROW_B'):
+                edges.extend([('GRAB_PULL',k),(k,'IDLE')])
+            for k in ('NAIR','FAIR','BAIR','UAIR','DAIR'):
+                edges.extend([('FALL',k),(k,'FALL'),('LANDING_'+k,'IDLE')])
+        if 'TAUNT' in clips:
+            edges.extend([('IDLE','TAUNT'),('TAUNT','IDLE'),('ENTRY_START','ENTRY_END'),('ENTRY_END','IDLE')])
     for k in sorted(names):
         if checks[k]['loop']:edges.append((k,k))
         assert max(abs(x) for x in checks[k]['ground'])<1 and checks[k]['max_step']<40,k
-    for a,b in edges:
-        assert np.array_equal(clips[a][-1],clips[b][0]),(a,b,np.abs(clips[a][-1]-clips[b][0]).max())
-    return dict(equal_endpoints=edges,ground_envelope={k:checks[k]['ground'] for k in sorted(names)})
+    exact=[];rounded=[]
+    for i,(a,b) in enumerate(edges):
+        delta=np.abs(clips[a][-1]-clips[b][0])
+        if not delta.any():
+            exact.append((a,b))
+        else:
+            # Alternate Euler wraps can differ by one packed angle unit.
+            assert i>=standard and a!=b and delta[:,:,:3].max()<.004 and delta[:,:,3].max()<.5,(a,b,delta.max())
+            rounded.append((a,b,float(delta.max())))
+    return dict(equal_endpoints=exact,subunit_endpoints=rounded,ground_envelope={k:checks[k]['ground'] for k in sorted(names)})
 
 def constants(path):
     return {k:int(n,16) for k,n in re.findall(r'constant (\w+)\(0x([a-fA-F0-9]+)\)',path.read_text())}
@@ -131,8 +153,12 @@ def check(v):
     slots=read(pkg/'animation_sources.json')['bindings']
     kept=[]
     shooting=(pkg/'rebound.asm').exists()
+    finish=read(pkg/'court.json') if (pkg/'court.json').exists() else None
     control=ROOT/'extra_characters/_RodmanFoundation/Rodman' if shooting else BASE
     changed={'DUNK_GROUND','DUNK_AIR','PASS_GROUND','PASS_AIR','LANDING_SPECIAL'} if shooting else {'IDLE'}
+    if finish:
+        control=ROOT/'extra_characters/_RodmanRebound/Rodman'
+        changed=set()
     for slot in slots:
         rel='animations/'+slot+'.bin'
         b=(pkg/rel).read_bytes()
@@ -143,9 +169,14 @@ def check(v):
         elif (control/rel).exists():
             assert b==(control/rel).read_bytes()
             kept.append(slot)
-    assert len(kept)==(16 if shooting else 11) and len(slots)==21
+    assert len(kept)==(21 if finish else 16 if shooting else 11)
+    assert len(slots)==(finish['bindings'] if finish else 21)
     same=['basketball.bin','RodmanKit.asm','kit_data.asm','config.yaml','profile.json']
-    if shooting:
+    if finish:
+        same+=['main.bin','moves_data.asm','portrait.png','rebound.asm','RodmanBasketball.asm']
+        if finish['phase']<5:same.append('character.bin')
+        else:same.remove('config.yaml')
+    elif shooting:
         same+=['character.bin','main.bin','main.asm','moves_data.asm','portrait.png']
         code=(pkg/'RodmanBasketball.asm').read_text()
         assert code.count('dw ball_main_,dunk_map_,')==1
@@ -170,7 +201,7 @@ def check(v):
         if command!='-1':
             assert rom.word(row+4) in [v for k,v in labels.items() if k==command or k.endswith('.'+command)],(token,command)
         routes.append((token,slot,command,flag,hex(row)))
-    assert {r[1] for r in routes}==set(slots) and len(routes)==27
+    assert {r[1] for r in routes}==set(slots) and len(routes)==(finish['routes'] if finish else 27)
     assert ('4','MENU_SELECTED') in [r[:2] for r in routes]
     print('All',len(routes),'routes,',len(slots),'clips and',len(kept),'retained actions')
     checks=joins(dest)

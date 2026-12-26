@@ -1,0 +1,364 @@
+{
+  "bindings": {
+    "IDLE": {
+      "action": "COURT_IDLE",
+      "loop": true
+    },
+    "PASS_GROUND": {
+      "action": "COURT_PASS_GROUND",
+      "loop": false
+    },
+    "PASS_AIR": {
+      "action": "COURT_PASS_AIR",
+      "loop": false
+    },
+    "DUNK_GROUND": {
+      "action": "COURT_DUNK_GROUND",
+      "loop": false
+    },
+    "DUNK_AIR": {
+      "action": "COURT_DUNK_AIR",
+      "loop": false
+    },
+    "FALL_SPECIAL": {
+      "action": "RODMAN_FALL_SPECIAL",
+      "loop": true
+    },
+    "LANDING_SPECIAL": {
+      "action": "COURT_LANDING_SPECIAL",
+      "loop": false
+    },
+    "BOXOUT_GROUND": {
+      "action": "RODMAN_BOXOUT_GROUND",
+      "loop": false
+    },
+    "BOXOUT_AIR": {
+      "action": "RODMAN_BOXOUT_AIR",
+      "loop": false
+    },
+    "JAB_1": {
+      "action": "RODMAN_JAB_1",
+      "loop": false
+    },
+    "JAB_2": {
+      "action": "RODMAN_JAB_2",
+      "loop": false
+    },
+    "JAB_3": {
+      "action": "RODMAN_JAB_3",
+      "loop": false
+    },
+    "MENU_WAIT": {
+      "action": "COURT_MENU_WAIT",
+      "loop": true
+    },
+    "MENU_SELECTED": {
+      "action": "COURT_MENU_SELECTED",
+      "loop": true
+    },
+    "CROUCH": {
+      "action": "COURT_CROUCH",
+      "loop": false
+    },
+    "CROUCH_IDLE": {
+      "action": "COURT_CROUCH_IDLE",
+      "loop": true
+    },
+    "CROUCH_END": {
+      "action": "COURT_CROUCH_END",
+      "loop": false
+    },
+    "WALK_SLOW": {
+      "action": "COURT_WALK_SLOW",
+      "loop": true
+    },
+    "WALK_MEDIUM": {
+      "action": "COURT_WALK_MEDIUM",
+      "loop": true
+    },
+    "WALK_FAST": {
+      "action": "COURT_WALK_FAST",
+      "loop": true
+    },
+    "TURN": {
+      "action": "COURT_TURN",
+      "loop": false
+    },
+    "DASH": {
+      "action": "COURT_DASH",
+      "loop": false
+    },
+    "RUN": {
+      "action": "COURT_RUN",
+      "loop": true
+    },
+    "RUN_BRAKE": {
+      "action": "COURT_RUN_BRAKE",
+      "loop": false
+    },
+    "RUN_TURN": {
+      "action": "COURT_RUN_TURN",
+      "loop": false
+    },
+    "JUMP_SQUAT": {
+      "action": "COURT_JUMP_SQUAT",
+      "loop": false
+    },
+    "JUMP_F": {
+      "action": "COURT_JUMP_F",
+      "loop": false
+    },
+    "JUMP_B": {
+      "action": "COURT_JUMP_B",
+      "loop": false
+    },
+    "AIR_JUMP_F": {
+      "action": "COURT_AIR_JUMP_F",
+      "loop": false
+    },
+    "AIR_JUMP_B": {
+      "action": "COURT_AIR_JUMP_B",
+      "loop": false
+    },
+    "FALL": {
+      "action": "COURT_FALL",
+      "loop": true
+    },
+    "FALL_AERIAL": {
+      "action": "COURT_FALL_AERIAL",
+      "loop": true
+    },
+    "LANDING_LIGHT": {
+      "action": "COURT_LANDING_LIGHT",
+      "loop": false
+    },
+    "LANDING_HEAVY": {
+      "action": "COURT_LANDING_HEAVY",
+      "loop": false
+    },
+    "FTILT_HIGH": {
+      "action": "COURT_FTILT_HIGH",
+      "loop": false
+    },
+    "FTILT": {
+      "action": "COURT_FTILT",
+      "loop": false
+    },
+    "FTILT_LOW": {
+      "action": "COURT_FTILT_LOW",
+      "loop": false
+    },
+    "UTILT": {
+      "action": "COURT_UTILT",
+      "loop": false
+    },
+    "DTILT": {
+      "action": "COURT_DTILT",
+      "loop": false
+    },
+    "DASH_ATTACK": {
+      "action": "COURT_DASH_ATTACK",
+      "loop": false
+    },
+    "FSMASH": {
+      "action": "COURT_FSMASH",
+      "loop": false
+    },
+    "USMASH": {
+      "action": "COURT_USMASH",
+      "loop": false
+    },
+    "DSMASH": {
+      "action": "COURT_DSMASH",
+      "loop": false
+    },
+    "NAIR": {
+      "action": "COURT_NAIR",
+      "loop": false
+    },
+    "FAIR": {
+      "action": "COURT_FAIR",
+      "loop": false
+    },
+    "BAIR": {
+      "action": "COURT_BAIR",
+      "loop": false
+    },
+    "UAIR": {
+      "action": "COURT_UAIR",
+      "loop": false
+    },
+    "DAIR": {
+      "action": "COURT_DAIR",
+      "loop": false
+    },
+    "GRAB": {
+      "action": "COURT_GRAB",
+      "loop": false
+    },
+    "GRAB_PULL": {
+      "action": "COURT_GRAB_PULL",
+      "loop": false
+    },
+    "THROW_F": {
+      "action": "COURT_THROW_F",
+      "loop": false
+    },
+    "THROW_B": {
+      "action": "COURT_THROW_B",
+      "loop": false
+    },
+    "LANDING_NAIR": {
+      "action": "COURT_LANDING_NAIR",
+      "loop": false
+    },
+    "LANDING_FAIR": {
+      "action": "COURT_LANDING_FAIR",
+      "loop": false
+    },
+    "LANDING_BAIR": {
+      "action": "COURT_LANDING_BAIR",
+      "loop": false
+    },
+    "LANDING_UAIR": {
+      "action": "COURT_LANDING_UAIR",
+      "loop": false
+    },
+    "LANDING_DAIR": {
+      "action": "COURT_LANDING_DAIR",
+      "loop": false
+    },
+    "TEETER_START": {
+      "action": "COURT_TEETER_START",
+      "loop": false
+    },
+    "TEETER": {
+      "action": "COURT_TEETER",
+      "loop": true
+    },
+    "CLIFF_CATCH": {
+      "action": "COURT_CLIFF_CATCH",
+      "loop": false
+    },
+    "CLIFF_WAIT": {
+      "action": "COURT_CLIFF_WAIT",
+      "loop": true
+    },
+    "ENTRY_START": {
+      "action": "COURT_ENTRY_START",
+      "loop": false
+    },
+    "ENTRY_END": {
+      "action": "COURT_ENTRY_END",
+      "loop": false
+    },
+    "TAUNT": {
+      "action": "COURT_TAUNT",
+      "loop": false
+    },
+    "MENU_VICTORY_1": {
+      "action": "COURT_MENU_VICTORY_1",
+      "loop": true
+    },
+    "MENU_VICTORY_2": {
+      "action": "COURT_MENU_VICTORY_2",
+      "loop": true
+    },
+    "MENU_VICTORY_3": {
+      "action": "COURT_MENU_VICTORY_3",
+      "loop": true
+    },
+    "MENU_LOSE": {
+      "action": "COURT_MENU_LOSE",
+      "loop": true
+    },
+    "HURT_HIGH_1": {
+      "action": "COURT_HURT_HIGH_1",
+      "loop": false
+    },
+    "HURT_HIGH_2": {
+      "action": "COURT_HURT_HIGH_2",
+      "loop": false
+    },
+    "HURT_HIGH_3": {
+      "action": "COURT_HURT_HIGH_3",
+      "loop": false
+    },
+    "HURT_MID_1": {
+      "action": "COURT_HURT_MID_1",
+      "loop": false
+    },
+    "HURT_MID_2": {
+      "action": "COURT_HURT_MID_2",
+      "loop": false
+    },
+    "HURT_MID_3": {
+      "action": "COURT_HURT_MID_3",
+      "loop": false
+    },
+    "HURT_LOW_1": {
+      "action": "COURT_HURT_LOW_1",
+      "loop": false
+    },
+    "HURT_LOW_2": {
+      "action": "COURT_HURT_LOW_2",
+      "loop": false
+    },
+    "HURT_LOW_3": {
+      "action": "COURT_HURT_LOW_3",
+      "loop": false
+    },
+    "HURT_AIR_1": {
+      "action": "COURT_HURT_AIR_1",
+      "loop": false
+    },
+    "HURT_AIR_2": {
+      "action": "COURT_HURT_AIR_2",
+      "loop": false
+    },
+    "HURT_AIR_3": {
+      "action": "COURT_HURT_AIR_3",
+      "loop": false
+    }
+  },
+  "source": "rodman.blend",
+  "original_source_sha256": "3778eb8a1e9696b8834d679e26506484fe3fc9e072ab5dff18163a834e6a56c0",
+  "preserved_actions": [
+    "COURT_CROUCH",
+    "COURT_CROUCH_END",
+    "COURT_CROUCH_IDLE",
+    "COURT_DUNK_AIR",
+    "COURT_DUNK_GROUND",
+    "COURT_IDLE",
+    "COURT_LANDING_SPECIAL",
+    "COURT_MENU_SELECTED",
+    "COURT_MENU_WAIT",
+    "COURT_PASS_AIR",
+    "COURT_PASS_GROUND",
+    "COURT_TURN",
+    "COURT_WALK_FAST",
+    "COURT_WALK_MEDIUM",
+    "COURT_WALK_SLOW",
+    "RODMAN_ARTICULATION_CHECK",
+    "RODMAN_BOXOUT_AIR",
+    "RODMAN_BOXOUT_GROUND",
+    "RODMAN_DUNK_AIR",
+    "RODMAN_DUNK_AIR_NATIVE_COORD_V1",
+    "RODMAN_DUNK_GROUND",
+    "RODMAN_DUNK_GROUND_GROUNDED_V1",
+    "RODMAN_DUNK_GROUND_GROUNDED_V1_NATIVE_COORD_V1",
+    "RODMAN_FALL_SPECIAL",
+    "RODMAN_IDLE",
+    "RODMAN_IDLE_GROUNDED_V1",
+    "RODMAN_JAB_1",
+    "RODMAN_JAB_2",
+    "RODMAN_JAB_3",
+    "RODMAN_LANDING_SPECIAL",
+    "RODMAN_LANDING_SPECIAL_GROUNDED_V1",
+    "RODMAN_PASS_AIR",
+    "RODMAN_PASS_AIR_NATIVE_COORD_V1",
+    "RODMAN_PASS_GROUND",
+    "RODMAN_PASS_GROUND_GROUNDED_V1",
+    "RODMAN_PASS_GROUND_GROUNDED_V1_NATIVE_COORD_V1"
+  ]
+}

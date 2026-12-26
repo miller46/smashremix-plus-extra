@@ -15,13 +15,14 @@ def read(p):return json.loads(p.read_bytes())
 def encoded(b):return base64.b64encode(b).decode()
 def floats(a):return encoded(np.asarray(a,dtype='<f4').tobytes())
 
-def avatar(pkg,held=False,profile_path=None):
+def avatar(pkg,held=False,profile_path=None,*,bodies=None,head=None):
     profile=read(profile_path or pkg/'profile.json')
     fighter=MF.load(pkg/'main.bin',pkg/'character.bin',main_int_head=profile['donor']['main']['table_head'],
         main_ext_head=profile['donor']['main']['resource_head'],char_int_head=profile['donor']['character']['table_head'])
     hi=fighter.details['hi']
     addr=int(re.search(r'HELD_BALL_DISPLAY\((\d+)\)',(pkg/'moves_data.asm').read_text())[1])
-    g,_=MF.decode_model(fighter,hi['joints'],hi['mobjs'],[(j.index,addr if held and j.index==12 else j.dl) for j in hi['joints']])
+    g,_=MF.decode_model(fighter,hi['joints'],hi['mobjs'],[(j.index,addr if held and j.index==12 else
+                       head if head is not None and j.index==8 else j.dl) for j in hi['joints']])
     atlas=[dict(w=1,h=1,rgb=encoded(bytes([255]*3)))]
     tex={}
     for k,d in g.materials.items():
@@ -48,7 +49,8 @@ def avatar(pkg,held=False,profile_path=None):
     for file in sorted((pkg/'animations').glob('*.bin')):
         k=file.stem
         if held and not k.startswith(('PASS','DUNK','BOXOUT')):continue
-        tr=decode_tracks(file.read_bytes(),26)
+        path=bodies/file.name if bodies and (bodies/file.name).exists() else file
+        tr=decode_tracks(path.read_bytes(),26)
         n=tr[0].duration
         assert len(tr)==26 and all(x.duration==n for x in tr.values())
         matrices=[]

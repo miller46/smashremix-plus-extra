@@ -1,5 +1,7 @@
 # Dennis Rodman • Keep the basketball, rebuild the stance
 
+**Phase 3 through presentation** · [Play Rodman P8b](../artifacts/rodman/foundation/P8b/RODMAN-P8b-SRAM32.z64) · [Compare P5 and P8b](../artifacts/rodman/foundation/P8b/index.html) · [Moves, review and tests](rodman-court.md). Jack kept the rebound. The scoped build is ready for two-player testing.
+
 **Phase 2** · [Rodman P5](rodman-rebound.md) · [Compare the pass and dunk](../artifacts/rodman/foundation/P5/index.html). Try the one-bounce rule in a match before adopting it.
 
 **December 25 update** · [Phase 1 build and findings](rodman-foundation.md) · [Play P3](../artifacts/rodman/foundation/P3/RODMAN-P3-SRAM32.z64) · [Compare with R48 and the earlier guard](../artifacts/rodman/foundation/P3/index.html). The assessment below records the starting point.
