@@ -12,6 +12,8 @@ Open [Jack’s playtest builds](Playtest/README.md) for the current ROM, what ch
 
 ## Develop a fighter
 
+Start with the [character workflow](docs/character-workflow.md) and the [Codex skill](.codex/skills/develop-smash-remix-character/SKILL.md). To reproduce the 35-extra playtest from committed inputs, follow the [unified R50 build](docs/unified-r50.md).
+
 For a character build in this checkout, use its named entry point and the existing locked environment. The scoped build notes cover the shared resource lease, locating the output and reading the fighter ID. [Package locations](docs/character-consolidation.md) · [Scoped build instructions](.codex/skills/develop-smash-remix-character/references/build.md) · [Character guide](extra_characters_guide.md)
 
 To set up a fresh clone on a local drive:

@@ -5,6 +5,8 @@ description: Build or finish a Smash Remix +EXTRA fighter in this repository. Us
 
 # Develop a Smash Remix character
 
+Start with the [character workflow](../../../docs/character-workflow.md) for a fresh checkout, the first playable checkpoint, and full-roster handoff. Use the [R50 instructions](../../../docs/unified-r50.md) to reproduce the integrated playtest from Git.
+
 Treat a build as compilation evidence, not gameplay evidence. Keep package
 changes inside `extra_characters/<name>` unless the requested feature truly
 requires shared runtime support.

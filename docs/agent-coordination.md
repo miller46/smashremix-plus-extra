@@ -4,6 +4,8 @@ Start with the current pointer at the top of [the work log](agent-worklog.md). C
 
 A new chat can start with “Continue the character queue.” An active coordinator or a configured follow-up runs the work. Check for an existing coordinator or follow-up before taking over.
 
+At each handoff, read the latest playtest priority before refilling a slot. If Jack reports a defect again, keep his report open, record the tested build if known and use the latest delivered ROM as the comparison if it is unknown. Identify what the player should see change. Keep the daily page short enough to tell at a glance which feedback shipped, what remains open, and whether putting a new ROM on the EverDrive is worth the trip. Carry the previous pick forward quietly when the reported behavior is the same.
+
 ## Daily playtest checkpoint
 
 [Jack’s playtest page](../Playtest/README.md) is the handoff between development and a two-controller test. At the end of a reviewed fighter pass, update its row in plain language with what landed or was held, and the next observable milestone. That review is a natural place to pause and resume. A second stopping point is a qualified full-roster ROM that Jack can play while development continues.
