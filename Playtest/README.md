@@ -10,6 +10,14 @@ R52 fixes eleven missed matchups across ten moves and keeps the six earlier cont
 
 **Cold boot with 8 MB RDRAM.** Back up the SRAM96 save. The 35 extras use R51’s save layout. The 88.5 MiB image exceeds the builder’s 64 MiB console warning. Use the image beginning `ce36e81d`.
 
+## Clippy playtest · December 26
+
+**[Play C01 with 36 extras](EXTRA36-20261226C01-CLIPPY-SRAM96.z64)** · [Changes and controller checklist](../docs/clippy-c01.md) · [Project64 profile](../artifacts/clippy-c01/candidate/Project64.rdb) · [Offline results](../artifacts/clippy-c01/candidate/qualification.json)
+
+Choose **Clippy, bonus 15** between Boris and Cloud. Face Kirby, throw an airplane and try a second throw before it disappears. Copy the move, trade shots, lose a stock and rematch. Check the sheet comes back for both players.
+
+Cold boot with **8 MB RDRAM and a separate blank SRAM96 save**. C01 adds Clippy to R51 with the Ken and Ryu CPU fix. Use R52 above for the newer contact and Gengar changes. All 35 offline groups passed. Project64 and N64 play are pending. The image is 88.6 MiB, above the 64 MiB console warning.
+
 ## Previous full roster · R51
 
 **December 26 · R51 crash warning** · Avoid CPU Ken and CPU Ryu. Level 10 Ken froze [this Project64 match](../artifacts/crash-r51-20261226/window.png) on Gym Leader Castle at 6:44. The attack selector also overflowed with Ryu’s table in an offline replay. R50 and the R52 candidate beginning `633dd28a` share the fault.
