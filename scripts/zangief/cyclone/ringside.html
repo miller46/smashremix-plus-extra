@@ -41,7 +41,8 @@ function current(){return model.list[move]}
 function paint(){
  const a=current(), t=Math.min(a.n-1,Math.floor(f));
  model.scale=a.scale;
- draw(+get('version').value*2+Number(!a.pair),a.slot,t*(a.pair?2:1),+get('yaw').value,buf.data);
+ const id=+get('version').value,actor=model.solo?id:id*2+Number(!a.pair);
+ draw(actor,a.slot,t*(a.pair?2:1),+get('yaw').value,buf.data);
  ctx.putImageData(buf,0,0);
  get('time').value=t;
  get('f').textContent=(t<a.start?'Pull '+t:'Tick '+(t-a.start))+' / '+(a.n-a.start-1)

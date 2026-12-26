@@ -50,10 +50,54 @@ def reach(t,n):
     miss=dict(REACH,chest=(.71,.19,.04),a=(4,-119,142,-1.05),b=(33,-139,145,-.9))
     return curve(t,(0,G),(2,coil),(6,REACH),(9,dict(REACH,hip=(1,317,40,.01))),(14,miss),(n-5,LOW),(n,G))
 
+def snatch(t,n,air):
+    # A lift needs both hands. Spread the palms, scoop high and low, then
+    # pull the empty grip against his ribs. The real catch exits at 6..9.
+    ready=AIR if air else G
+    open_=dict(ready,hip=(0,342,-43,-.55),chest=(.19,-.96,-.08),eyes=(-.08,.1),
+               a=(134,94,81,-2.54),b=(-146,-34,59,-1.24))
+    cast=dict(REACH,hip=(3,313,39,-.18),chest=(.58,-.49,-.09),eyes=(.16,.25),
+              a=(10,65,200,-1.86),b=(4,-112,182,-1.04))
+    hook=dict(REACH,hip=(1,295,49,.04),chest=(.7,.12,-.03),eyes=(.36,.3),
+              a=(-66,7,192,-1.6),b=(86,-73,182,-1.36))
+    empty=dict(LOW,hip=(0,278,21,-.21),chest=(.78,-.15,-.04),eyes=(.73,.25),
+               a=(-140,-13,135,-2.04),b=(152,-106,104,-1.13))
+    check=dict(LOW,hip=(0,357,-21,-.22),chest=(.05,-.24,-.04),eyes=(.39,.22),
+               a=(-119,-29,137,-1.95),b=(125,-92,142,-1.34))
+    reset=dict(LOW,hip=(0,321,-31,-.24),chest=(.51,-.55,.07),eyes=(.12,.19),
+               a=(57,-88,123,-1.2),b=(-42,-106,85,-.98))
+    if air:
+        for p in (open_,cast,hook,empty,check,reset):
+            p.update(l=(113,143,122,.34,.17),r=(-99,93,-132,.57,-.34))
+        empty.update(l=(117,192,113,.22,.2),r=(-105,135,-57,.42,-.3))
+    return curve(t,(0,ready),(3,open_),(6,cast),(9,hook),(13,empty),
+                 (17,check),(22,reset),(n,ready))
+
+def clasp(actor,p,t):
+    # The normal guard steers elbows around the ribs and can force one hand
+    # back outside the torso. Put both palms on one grip in front of the belt.
+    w=rise(t,4,8)*(1-rise(t,18,23))
+    pose=actor.pose(p)
+    if not w:return pose
+    cue=curve(t,(6,dict(lock=(74,396,252,64,.35))),
+                (9,dict(lock=(46,364,269,49,.73))),
+                (13,dict(lock=(35,334,224,26,1.23))),
+                (17,dict(lock=(35,481,160,26,1.23))),
+                (20,dict(lock=(64,399,165,50,.91))))['lock']
+    width,height,reach,lift,turn=cue
+    actor.world(pose)
+    for j,side in [(4,1),(10,-1)]:
+        start=actor.deform[j+2]@actor.point[j+2]
+        target=V((side*width,height+side*lift,reach))
+        current=actor.deform[j+2].to_quaternion()
+        palm=(rot(Y,-side*turn)@rot(X,-pi/2)).to_quaternion()
+        actor.limb(j,j+2,start.lerp(target,w),V((side,-.62,-.28)),current.slerp(palm,w).to_matrix())
+    return actor.basis()
+
 def grapple(k,t,n):
-    if k in ('GRAB','SPD_START'):return reach(t,n)
+    if k=='GRAB':return reach(t,n)
+    if k in ('SPD_START','SPD_AIR_WHIFF'):return snatch(t,n,k=='SPD_AIR_WHIFF')
     if k=='GRAB_PULL':return curve(t,(0,REACH),(8,dict(LOCK,hip=(2,305,-16,.01))),(n,LOCK))
-    if k=='SPD_AIR_WHIFF':return curve(t,(0,AIR),(6,dict(REACH,l=AIR['l'],r=AIR['r'])),(13,dict(AIR,chest=(.7,-.05,.06))),(n,AIR))
     if k=='SPD_HOLD':
         load=dict(LOCK,hip=(1,266,9,-.07),chest=(.51,.03,0),eyes=(.32,.18),
                   a=(-37,54,178,-1.96),b=(67,65,186,-1.92))
@@ -130,10 +174,14 @@ def locomotion(k,t,n):
 def perform(actor,k,t,n):
     if k.startswith(('SPD_','GRAB','THROW')):
         p=grapple(k,t,n)
+        if k in ('SPD_START','SPD_AIR_WHIFF'):return clasp(actor,p,t)
         return carry(actor,k,p,t)
     if k.startswith(('SKY_','LARIAT_')) or k.endswith('_SPECIAL'):return specials(actor,k,t,n)
     base.READY=G;base.AIR=AIR;base.LOW=LOW
-    if k.startswith(('JAB','FTILT','FSMASH')) or k in ('UTILT','DTILT','DSMASH','USMASH','DASH_ATTACK'):return actor.perform(mat(k,t,n))
+    if k=='DSMASH':
+        # Sweep to the other side by turning through the camera with the hips.
+        return actor.perform(mat(k,t,n),-pi*(rise(t,16,24)-rise(t,28,40)))
+    if k.startswith(('JAB','FTILT','FSMASH')) or k in ('UTILT','DTILT','USMASH','DASH_ATTACK'):return actor.perform(mat(k,t,n))
     if k=='FAIR':return dropkick(actor,t,n)
     if k.removeprefix('LANDING_') in ('NAIR','FAIR','UAIR','BAIR','DAIR'):return actor.perform(fly(k,t,n))
     if k.startswith(('MENU_','ENTRY_')) or k=='TAUNT':return actor.perform(show(k,t,n))
@@ -183,11 +231,15 @@ def mat(k,t,n):
         through=dict(stab,a=(3,-203,19,-.08),r=(-24,5,368,-.56,.22),hip=(28,185,47,.41),chest=(.22,.41,-.12))
         keys=[(0,G),(hit-5,crouch),(hit-3,dict(crouch,r=(-67,60,97,.24,-.18))),(hit,stab),(hit+4,through)]
         if sweep:
-            pivot=dict(LOW,hip=(-26,196,6,-.06),chest=(.74,-.28,.02),eyes=(.52,-.63),
-                       a=(35,-144,57,-.84),r=(-98,0,42,0,-.27))
-            rear=dict(pivot,hip=(-43,201,-34,-.32),chest=(.86,-.69,-.12),
-                      eyes=(.56,-1.13),l=(48,18,-351,.54,.43),b=(-26,55,153,-2.24))
-            keys.extend([(20,pivot),(24,rear),(28,dict(rear,hip=(-38,207,-41,-.45))),(34,pivot)])
+            tuck=dict(LOW,hip=(0,219,-5,0),chest=(.5,0,.02),eyes=(.21,-.19),
+                      l=(112,0,65,.12,.18),r=(-115,0,59,.14,-.18),
+                      a=(90,-156,54,-.6),b=(-96,-151,51,-.6))
+            rear=dict(stab,hip=(-26,192,38,-.34),chest=(.14,-.29,.08),eyes=(.18,.28),
+                      l=(48,8,360,-.68,-.16),r=(-127,0,48,.28,-.31),
+                      a=(110,89,-88,-2.32),b=(-7,-193,24,-.17))
+            finish=dict(rear,hip=(-31,191,46,-.41),l=(29,7,368,-.56,-.21),
+                        chest=(.23,-.38,.13),b=(-8,-204,21,-.12))
+            keys.extend([(20,tuck),(24,rear),(28,finish),(34,dict(tuck,hip=(0,256,0,0),eyes=(.17,.67)))])
         return curve(t,*keys,(n-8,LOW),(n,G))
     if k.startswith('FSMASH'):
         height={'FSMASH':-43,'FSMASH_HIGH':72,'FSMASH_LOW':-136}[k]
@@ -219,11 +271,20 @@ def fly(k,t,n):
               l=(104,196,96,.15,.18),r=(-100,187,93,.27,-.2),a=(29,-84,134,-1.12),b=(17,48,112,-2.48))
     if slot=='FAIR':assert land
     if slot=='NAIR':
-        hit=dict(AIR,hip=(0,382,0,-.07),chest=(1.46,-.18,-.08),eyes=(.6,.16),
-                 l=(122,336,-343,1.09,.25),r=(-111,294,-334,1.16,-.14),
-                 a=(175,-83,82,-.71),b=(-173,-63,88,-.93))
-        hold=dict(hit,chest=(1.64,-.11,.06),l=(117,363,-344,1.18,.22),r=(-118,346,-329,1.23,-.19))
-        window=6,21
+        # Throw the chest open and check both sides with the forearms.
+        # One knee stays tucked beneath him, the trailing boot hangs heavy.
+        gather=dict(AIR,hip=(2,336,-7,-.54),chest=(.48,-.81,.12),eyes=(.21,.03),
+                    a=(-94,-76,78,-1.51),b=(92,16,143,-2.05))
+        hit=dict(AIR,hip=(0,389,-4,-.76),chest=(-.13,-1.39,.01),eyes=(-.06,-.08),
+                 l=(82,144,146,.18,.24),r=(-77,62,-98,.43,-.55),
+                 a=(-33,48,215,-1.94),b=(-58,-22,-216,-1.45))
+        hold=dict(hit,hip=(0,362,-7,-.94),chest=(.16,-1.77,.08),eyes=(.21,-.21),
+                  l=(69,95,147,.31,.19),r=(-69,86,-126,.63,-.53),
+                  a=(-65,-62,205,-1.17),b=(-78,6,-205,-1.59))
+        if not land:
+            return curve(t,(0,AIR),(3,gather),(7,hit),(12,dict(hit,chest=(.03,-1.58,.06))),
+                         (20,hold),(26,dict(AIR,hip=(0,337,1,-.55),chest=(.42,-.67,.13),
+                         a=(39,-99,115,-.91),b=(-78,-119,42,-.69))),(n,AIR))
     if slot=='BAIR':
         hit=dict(AIR,chest=(-.44,-.98,-.14),eyes=(-.15,-1.53),hip=(0,353,0,-.67),
                  a=(32,46,179,-2.3),b=(-77,31,-149,-2.3))
@@ -242,7 +303,11 @@ def fly(k,t,n):
         window=10,21
     if land:
         impact=dict(LOW,hip=(-4,209,-12,-.18),chest=(.71,-.21,.07))
-        if slot=='NAIR':impact.update(chest=(1.32,-.12,.01),a=(61,-166,7,-.52),b=(-49,-189,23,-.46))
+        if slot=='NAIR':
+            wide=dict(LOW,hip=(0,308,1,-.72),chest=(.31,-1.18,.09),eyes=(.22,.08),
+                      a=(-42,-69,180,-1.36),b=(-83,-85,-164,-1.09))
+            impact.update(chest=(.63,-.85,.12),a=(-19,-129,146,-.84),b=(-96,-142,-76,-.4))
+            return curve(t,(0,wide),(3,impact),(7,LOW),(n,G))
         if slot=='FAIR':
             slide=dict(LOW,hip=(0,205,-28,.03),chest=(-.25,-.06,.54),eyes=(.01,.24),
                        r=(-108,0,198,-.55,.11),l=(124,0,190,-.48,.16),
@@ -321,10 +386,10 @@ def dropkick(actor,t,n):
               l=(108,162,138,.06,.16),r=(-104,148,112,.02,-.12),
               a=(60,36,121,-2.4),b=(-42,-6,133,-1.77))
     start=dict(AIR,hip=(0,390,-4,0),chest=(.05,0,0),eyes=(.77,.15),
-               l=(90,10,8,.18,.07),r=(-90,14,1,.17,-.05),
+               l=(26,10,5,.18,.01),r=(-26,10,5,.18,-.01),
                a=(62,-102,123,-1.21),b=(-32,-135,72,-.81))
     sustain=dict(start,hip=(0,380,6,0),chest=(.16,0,0),eyes=(.85,.18),
-                 l=(92,8,9,.27,.06),r=(-91,8,-6,.24,-.05),
+                 l=(26,8,3,.24,.01),r=(-26,8,3,.24,-.01),
                  a=(44,-63,145,-1.63),b=(-38,-169,25,-.37))
     fold=dict(tuck,hip=(0,344,-18,-.09),chest=(.36,-.21,.12),
               a=(59,-37,144,-1.5),b=(-55,-148,42,-.59))

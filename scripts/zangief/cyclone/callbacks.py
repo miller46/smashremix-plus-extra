@@ -48,15 +48,65 @@ class Specials(sig.ZangiefCompiledTests):
                     expect=held or (action==status and id_==self.own_id and 8<=t<end)
                     self.assertEqual(c.calls[-1][0],0x800E558C if expect else 0x800E5508,(t,id_,action,held))
                 c.write(FP+8,self.own_id);c.write(FP+0x24,status)
-    def test_ground_travel(self):
+    def spin_path(self,facing,axes,normal=(0.,1.)):
+        # Exercise the installed status callbacks, including the engine's
+        # local-to-world conversion. Material index 0, no push from a rival.
         c=self.fixture()
-        c.write(FP+0x14c,0);c.write(FP+0x17c,1);c.write(FP+0x1bc,0x4000,2)
+        c.write(FP+0x14c,0);c.write(FP+0x44,facing)
+        c.write(FP+0x1bc,0x4000,2)
+        c.float_at(FP+0xf8,normal[0]);c.float_at(FP+0xfc,normal[1])
+        row=self.labels['Character.ZANGIEF_action_array']+(0xe6-0xdc)*20
+        update,physics=[self.rom.word(row+i) for i in (4,12)]
+        self.assertEqual((update,physics),(self.labels['ZangiefSpin.main_'],self.labels['ZangiefSpin.physics_']))
+        attr=self.rom.word(self.labels['Character.ZANGIEF_character_struct']+0x60)
+        main=(sig.CONFIG.rom.parent/'Zangief/main.bin').read_bytes()
+        c.float_at(sig.ATTR+0x24,struct.unpack_from('>f',main,attr+0x24)[0])
+        c.run(self.labels['ZangiefSpin.ground_'],a0=O)
+        self.assertEqual(c.read(FP+0x24),0xe6)
+        path=[]
+        for t,axis in enumerate(axes):
+            c.float_at(O+0x78,t);c.write(FP+0x1c2,axis,1)
+            c.run(update,a0=O)
+            c.run(physics,a0=O)
+            path.append([c.float_at(FP+0x48),c.float_at(FP+0x4c)])
+        return path
+
+    def test_ground_travel(self):
+        report={}
+        old='ZangiefMovesData.miss_moveset' not in self.labels
         for facing in (1,-1):
-            c.write(FP+0x44,facing)
-            for axis in (-80,0,80):
-                c.write(FP+0x1c2,axis,1)
-                c.run(self.labels['ZangiefSpin.physics_'],a0=O,stop_at=0x800D8BB4)
-                self.assertEqual(c.float_at(FP+0x60),facing*axis/8)
+            for axis in (-80,0,40,80):
+                path=self.spin_path(facing,[axis]*44)
+                report[str((facing,axis))]=[round(x,4) for x,_ in path]
+                if old:continue
+                for t,(x,y) in enumerate(path):
+                    self.assertEqual(y,0.)
+                    if t<32:self.assertEqual(x,axis*3/16 if 8<=t else 0.,(t,facing,axis))
+                self.assertEqual(path[-1][0],0.)
+            if old:continue
+            axes=[0]*8+[11,-11,12,-12,-80,80,0,127,-128]
+            for axis,(x,y) in zip(axes,self.spin_path(facing,axes,(.6,.8))):
+                speed=0 if abs(axis)<12 else max(-80,min(80,axis))*3/16
+                self.assertAlmostEqual(x,.8*speed,places=4)
+                self.assertAlmostEqual(y,-.6*speed,places=4)
+        (sig.CONFIG.rom.parent/'steering.json').write_text(json.dumps(report,indent=2))
+    def test_miss_cue(self):
+        if 'ZangiefMovesData.miss_moveset' not in self.labels:
+            self.assertLess(int(sig.CONFIG.rom.parent.name[1:3]),10)
+            return
+        w=self.rom.word
+        start=self.labels['ZangiefMovesData.start_moveset']
+        miss=self.labels['ZangiefMovesData.miss_moveset']
+        # Air miss is wait, effort voice, end. The ground search clears before
+        # the same effort voice. Neither changes the successful carry sound.
+        self.assertEqual(w(miss),0x0400000a)
+        self.assertEqual(w(miss+4)>>26,17)
+        self.assertEqual(w(miss+8),0)
+        self.assertEqual(w(miss-8),w(miss+4))
+        self.assertEqual(w(miss-12)>>26,6)
+        self.assertEqual(w(miss-16),0x04000004)
+        self.assertIn(0x04000006,[w(start+4*i) for i in range(5)])
+        self.assertNotEqual(w(self.labels['ZangiefMovesData.hold_moveset']+8),w(miss+4))
     def test_touchdown(self):
         for t in (3,6,7,20):
             c=self.fixture()

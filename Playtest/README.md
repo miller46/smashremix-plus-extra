@@ -16,7 +16,7 @@ R48 passed 24 offline checks. All 10 automated four-player Project64 matches acr
 
 ## Separate fighter tests · fresh 32 KB SRAM saves
 
-[Blitz B06](../artifacts/blitz/finish/B06/BLITZ-B06-SRAM32.z64) changes smashes and doubles the football’s size. [Rodman P5](../artifacts/rodman/foundation/P5/RODMAN-P5-SRAM32.z64) adds a rebound after a missed dunk. [Gyarados G5](../artifacts/gyarados/stadium/G5/GYARADOS-G5-SRAM32.z64) speeds up Hydro Pump. [Zangief Z09a](../artifacts/zangief/cyclone/Z09a/ZANGIEF-Z09a-SRAM32.z64) revises throws and the dropkick. These changes are outside R48.
+[Blitz B06](../artifacts/blitz/finish/B06/BLITZ-B06-SRAM32.z64) changes smashes and doubles the football’s size. [Rodman P5](../artifacts/rodman/foundation/P5/RODMAN-P5-SRAM32.z64) adds a rebound after a missed dunk. [Gyarados G5](../artifacts/gyarados/stadium/G5/GYARADOS-G5-SRAM32.z64) speeds up Hydro Pump. [Zangief Z10b](../artifacts/zangief/cyclone/Z10b/ZANGIEF-Z10b-SRAM32.z64) adds lariat steering and revises four attacks. These changes are outside R48.
 
 <details>
 <summary>Single-fighter matches, comparisons and checks</summary>
@@ -29,7 +29,7 @@ Cold boot with 8 MB and fresh **SRAM32**. Pick Rodman (**0x4D**) against Fox on 
 
 Cold boot with fresh **SRAM32** and select Blitz **0x4D**. Try the angled stiff-arm, swat a jumping opponent and down smash with P2 behind you. Throw from the ground and a short hop into a shield. The football doubled in size and its collision radius grew with it. Project64 and N64 play are open.
 
-**Separate fighter test · [Zangief Z09a](../artifacts/zangief/cyclone/Z09a/ZANGIEF-Z09a-SRAM32.z64)** · [Moves and review](../docs/zangief-cyclone.md) · [Paired throws and dropkick](../artifacts/zangief/cyclone/Z09a/Ringside.html)
+**Separate fighter test · [Zangief Z10b](../artifacts/zangief/cyclone/Z10b/ZANGIEF-Z10b-SRAM32.z64)** · [Moves and review](../docs/zangief-cyclone.md) · [Compare all five changes](../artifacts/zangief/cyclone/Z10b/Playtest.html)
 
 Use fresh **SRAM32** for this single extra fighter, ID **0x4D**. Tap B beside Mario, check the 22% landing, then jump and grab again from the opposite side. The full roster above uses a different save.
 
@@ -133,7 +133,7 @@ The [four-player Tag Team loading and Hyrule Castle fixes](../docs/cu-fall-r38.m
 | --- | --- | --- |
 | Blitz | [B06](../docs/blitz-finish.md) only. Revised smashes and a larger football. | Try a rear sweep and throw into a shield from the ground and a short hop. |
 | Rodman | [P5](../docs/rodman-rebound.md) only. A missed dunk can bounce once. | Compare a clean dunk and a miss, then try to block the rebound. |
-| Zangief | [Z09a](../docs/zangief-cyclone.md) only. Updated carries and dropkick. | Try a close B on Mario and grab again after release. |
+| Zangief | [Z10b](../docs/zangief-cyclone.md) only. Steerable Down B, clearer missed grip, closer boots, revised sweep and neutral air. | Reverse the spin, then compare a missed B with a close catch. |
 | Gyarados | [G5](../docs/gyarados-stadium.md) standalone. Faster jet, wider vortex, curling spray, corrected tail joints and larger attacks. | Check idle after a dash and a rematch. Test two overlapping sprays for slowdown. |
 | Dragonite | D7 in R48 at **0x58**. Larger body, matching hip colors and a lower first hit on Up Smash. | Try a close Up Smash on Mundo and Stout. Check point-blank Hyper Beam, flight into Body Slam and the camera at the ledge. |
 | Kamek | K9 in R48 at **0x5A**. | Recover on the broomstick and interrupt a spell against Dragonite. |

@@ -14,7 +14,8 @@ const document={
   querySelector:s=>s==='canvas'?{getContext:()=>canvas}:{append:b=>buttons.push(b)}
 };
 vm.runInNewContext(src,{document,atob,performance,requestAnimationFrame:fn=>cycle=fn});
-assert.equal(buttons.length,4);
+const solo=process.argv[2].endsWith('Playtest.html');
+assert.equal(buttons.length,solo?6:4);
 for(const btn of buttons) {
   btn.onclick();
   cycle(performance.now()+80);
@@ -23,7 +24,7 @@ for(const btn of buttons) {
   const tick=+fields.time.value,final=pixels;
   fields.version.value=1; fields.version.onchange();
   assert.equal(+fields.time.value,tick);
-  if(btn!==buttons[3])assert.ok(!pixels.equals(final));
+  if(!solo && btn!==buttons[3])assert.ok(!pixels.equals(final));
   fields.version.value=0; fields.version.onchange();
   assert.ok(pixels.equals(final));
   fields.prev.onclick();assert.equal(+fields.time.value,tick-1);
@@ -31,6 +32,14 @@ for(const btn of buttons) {
   fields.angle.onclick();assert.ok(!pixels.equals(final));
   fields.front.onclick();fields.side.onclick();assert.ok(pixels.equals(final));
   fields.next.onclick();assert.equal(+fields.time.value,0);
+  if(solo){
+    fields.time.oninput({target:{value:[14,12,25,15,15,23][buttons.indexOf(btn)]}});
+    const shot=pixels;
+    fields.version.value=1;fields.version.onchange();
+    assert.ok(!pixels.equals(shot),btn.textContent);
+    fields.version.value=0;fields.version.onchange();
+    fields.time.oninput({target:{value:0}});
+  }
   fields.play.onclick();
   console.log(btn.textContent, tick+1,'frames OK');
 }

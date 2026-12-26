@@ -40,9 +40,9 @@ scope ZangiefCombatData {
     dw 0x58000064
     Moveset.WAIT(3)
     Moveset.SFX(0x002B)
-    Moveset.HITBOX(6,0,0,0,0,0,147,1,1,11,0,0,1,40,0,81,58,0,1)
-    Moveset.HITBOX(4,1,0,0,0,0,147,1,1,11,0,0,1,40,0,81,58,0,1)
-    Moveset.HITBOX(10,2,0,0,0,0,147,1,1,11,0,0,1,40,0,81,58,0,1)
+    Moveset.HITBOX(9,0,0,0,0,0,147,1,1,11,0,0,1,40,0,81,58,0,1)
+    Moveset.HITBOX(10,1,0,0,0,0,147,1,1,11,0,0,1,40,0,81,58,0,1)
+    Moveset.HITBOX(15,2,0,0,0,0,147,1,1,11,0,0,1,40,0,81,58,0,1)
     Moveset.HITBOX(16,3,0,0,0,0,147,1,1,11,0,0,1,40,0,81,58,0,1)
     Moveset.WAIT(15)
     Moveset.END_HITBOXES()

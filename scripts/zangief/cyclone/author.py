@@ -101,7 +101,7 @@ def run():
                 pose['pelvis'].translation -= actor.inverse[1].to_3x3() @ pivot
             poses.append(pose)
         if loops.get(k,False):poses[-1]=poses[0]
-        if k in ('SPD_HOLD','SPD_RECOVERY','FAIR','THROW_B','THROW_F','MENU_VICTORY_2','TAUNT','DASH_ATTACK','NAIR','BAIR','DAIR'):actor.untwist(poses)
+        if k in ('SPD_HOLD','SPD_RECOVERY','SPD_START','SPD_AIR_WHIFF','DSMASH','FAIR','THROW_B','THROW_F','MENU_VICTORY_2','TAUNT','DASH_ATTACK','NAIR','BAIR','DAIR'):actor.untwist(poses)
         if stage>=9:flow(actor,poses)
         name='ZANGIEF_'+k
         if name in bpy.data.actions:bpy.data.actions.remove(bpy.data.actions[name])
@@ -133,5 +133,6 @@ def selected(k,stage):
     if stage==7:return k.startswith(('MENU_','ENTRY_')) or k in ('TAUNT','DTILT','DSMASH','SPD_HOLD','SPD_RECOVERY','THROW_B','LANDING_SPECIAL')
     if stage==8:return k in ('DTILT','DSMASH','FAIR','LANDING_SPECIAL','LANDING_NAIR','LANDING_DAIR','MENU_SELECTED','MENU_VICTORY_1','MENU_VICTORY_2','ENTRY_START')
     if stage==9:return k.startswith(('SKY_','LARIAT_','FSMASH')) or k in ('ENTRY_START','MENU_VICTORY_1','NAIR','DAIR','UAIR','LANDING_SPECIAL','USMASH','FTILT_HIGH','THROW_F','THROW_B','GRAB_PULL','SPD_HOLD','SPD_RECOVERY','DTILT','DSMASH','FAIR','LANDING_FAIR')
+    if stage==10:return k in ('SPD_START','SPD_AIR_WHIFF','DSMASH','FAIR','NAIR','LANDING_NAIR')
     return False
 if __name__=='__main__':run()

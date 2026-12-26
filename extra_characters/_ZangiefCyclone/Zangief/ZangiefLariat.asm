@@ -99,16 +99,37 @@ scope ZangiefSpin {
         lw t1,LAUNCHED(t0)
         beqz t1,_ground
         nop
+        // Demand local ground velocity only during the grounded hit window.
+        // Ignore a small off-axis stick while the player is still holding down.
         lb t1,0x1C2(t0)
+        addiu t2,t1,11
+        sltiu t2,t2,23
+        bnez t2,_project
+        sw r0,0x60(t0)
+        slti t2,t1,81
+        bnez t2,_left
+        nop
+        lli t1,80
+        _left:
+        slti t2,t1,-80
+        beqz t2,_speed
+        nop
+        addiu t1,r0,-80
+        _speed:
         lw t2,0x44(t0)
         mult t1,t2
         mflo t1
         mtc1 t1,f4
-        lui t1,0x3E00
+        lui t1,0x3E40 // 3/16 per axis unit, capped at 15 vs run speed 44
         mtc1 t1,f6
         cvt.s.w f4,f4
         mul.s f4,f4,f6
         swc1 f4,0x60(t0)
+        _project:
+        // Project onto the floor like walking. Applying traction here used
+        // to eat the requested speed before world displacement was computed.
+        j 0x800D87D0
+        nop
         _ground:
         j 0x800D8BB4
         nop

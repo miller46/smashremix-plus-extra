@@ -4,7 +4,7 @@ include "./moves_data.asm"
 include "./ZangiefSPD.asm"
 include "./ZangiefSky.asm"
 Character.edit_action_parameters(ZANGIEF, 0xE4, File.ZANGIEF_ANIM_SPD_START, ZangiefMovesData.start_moveset, 0x1)
-Character.edit_action_parameters(ZANGIEF, 0xE5, File.ZANGIEF_ANIM_SPD_AIR_WHIFF, ZangiefMovesData.empty_moveset, 0x1)
+Character.edit_action_parameters(ZANGIEF, 0xE5, File.ZANGIEF_ANIM_SPD_AIR_WHIFF, ZangiefMovesData.miss_moveset, 0x1)
 Character.edit_action(ZANGIEF, 0xE4, 0x12, ZangiefSPD.start_main_, 0, ZangiefSPD.physics_, ZangiefSPD.start_collision_)
 Character.edit_action(ZANGIEF, 0xE5, 0x12, ZangiefSPD.start_main_, 0, ZangiefSPD.physics_, ZangiefSPD.start_collision_)
 Character.add_new_action_params(ZANGIEF, ZANGIEF_SPD_HOLD, -1, File.ZANGIEF_ANIM_SPD_HOLD, ZangiefMovesData.hold_moveset, 0x10000001)

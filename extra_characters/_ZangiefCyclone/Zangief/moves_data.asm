@@ -35,6 +35,11 @@ scope ZangiefMovesData {
     Moveset.HITBOX(4,0,0,0,0,150,140,1,0,0,0,0,0,0,0,100,281,0,1)
     Moveset.WAIT(4)
     Moveset.END_HITBOXES()
+    Moveset.VOICE(Zangief.FGM.EFFORT)
+    Moveset.END()
+    miss_moveset:
+    Moveset.WAIT(10)
+    Moveset.VOICE(Zangief.FGM.EFFORT)
     Moveset.END()
     hold_moveset:
     Moveset.THROW_DATA(throw_data)

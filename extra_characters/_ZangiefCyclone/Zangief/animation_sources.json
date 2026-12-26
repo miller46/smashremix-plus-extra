@@ -85,9 +85,9 @@
     "loop": false,
     "duration_ticks": 48,
     "markers": {},
-    "sha256": "e810a4da42e0ea3a63d20ddcfacc8440b0c9f8dd2441820ffd64af26fdc43215",
+    "sha256": "bcc614e7fcb6c057f457eb6cd3d62d15bdcf4a8600d644f0984a5e265bdab67c",
     "tolerance": 0,
-    "source": "8636392284914b96624598a644f6c240357899875e716fa65fd551b76dd88f34"
+    "source": "fdc9cfa4da9cf22e3138502aa6c929db725cfcd4009a9335d038ddf3da0f6d3e"
   },
   "DTILT": {
     "action": "ZANGIEF_DTILT",
@@ -121,9 +121,9 @@
     "loop": false,
     "duration_ticks": 40,
     "markers": {},
-    "sha256": "f4049d111853e6bb53465245c87598f2020ea8932b2388a13fa236c100621f0e",
+    "sha256": "2a2392ad3ed54856e0d549ec09a048482dc67300dcafdf7533d4328826532ca6",
     "tolerance": 0,
-    "source": "d6d4e30b6a2635bd678772782d442caed3105a25c3d90c7b226ec5037488ee3a"
+    "source": "b5cb9c7c9965449855b229304b9ad9072eae4873533ee40aacabb608ed0235f7"
   },
   "FALL": {
     "action": "ZANGIEF_FALL",
@@ -328,9 +328,9 @@
     "loop": false,
     "duration_ticks": 12,
     "markers": {},
-    "sha256": "36fc048419156071c629b5a29ed719d61a467fa8c13ec956444c0f8e0d68131b",
+    "sha256": "a80999b909e355000ae94809e82f99bfc00c2494084ddb07f6322fd6c3d1cef1",
     "tolerance": 0,
-    "source": "50402c056d719b2f68902afa81710afa17f46cab9d991b459b8db94484a00aea"
+    "source": "941a680ba882fb0dd66279194336084e4e6f271100e358b6dc720003d2b3544b"
   },
   "LANDING_SPECIAL": {
     "action": "ZANGIEF_LANDING_SPECIAL",
@@ -424,9 +424,9 @@
     "loop": false,
     "duration_ticks": 36,
     "markers": {},
-    "sha256": "d9e403c316f50e569623f3356835a75852e18c1d5fa965527f8728c03541232a",
+    "sha256": "ef39a558207c45c237b0db1af38291ce46d0289efad31f5f7bd7c6bd01e2024f",
     "tolerance": 0,
-    "source": "82f493001be4f4aba58e681df9bc366234e5ded9ee0233b5827d6ce105eb5104"
+    "source": "e0fcabd09bf9872e0adf7c4db63ea0bc93d320d8ef3082d14026f16226ccfc55"
   },
   "RUN": {
     "action": "ZANGIEF_RUN",
@@ -484,9 +484,9 @@
     "loop": false,
     "duration_ticks": 28,
     "markers": {},
-    "sha256": "e4c657a1e05539e16c419fe55974c2440418eb178bafffacd73366b5dffea25b",
+    "sha256": "e15e3ffeb8197fa00cd6f95dd4062ebaa71e006a39341076d28a214d87f2976e",
     "tolerance": 0,
-    "source": "ebfb5f63a97337e884fcf5bf75b43a54310befb665f42eee8b0901d0848e50f3"
+    "source": "3ab77dfb2fcb6195639505844a729f4a8eaed316faa6474fb75040a341abd6c5"
   },
   "SPD_HOLD": {
     "action": "ZANGIEF_SPD_HOLD",
@@ -517,9 +517,9 @@
       "GRAB_ON": 6,
       "GRAB_OFF": 10
     },
-    "sha256": "eea9f32275fa0500c4a3655282da64b1647fef8de3d85a2bc28d2b71a1d1f9eb",
+    "sha256": "fccae67af1354dc487fd48cb404c769d2392b29d1f6798a20c4d7892bf17f06d",
     "tolerance": 0,
-    "source": "9886c36fe01a8b2260694622cb9e4d0b2cdabee888fde009633ace497a3f7777"
+    "source": "1406d3901d4884b105a9cee43f68d8da055869f8d6845b0f158ee58db10655a5"
   },
   "TAUNT": {
     "action": "ZANGIEF_TAUNT",
