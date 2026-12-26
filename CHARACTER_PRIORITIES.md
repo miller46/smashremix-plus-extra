@@ -6,6 +6,8 @@ remains open; Cu Chulainn/Scorpion private finishing work continues in two slots
 
 # Character priorities
 
+**December 26 · [R53 playtest follow-up](docs/recovery-r53.md)** · All seven changes are in the [35-extra build](Playtest/EXTRA35-20261226R53-RECOVERY-SRAM96.z64). Jack’s controller verdict is open. In the rest of the roster, check Zangief and Rodman after spending the last jump, then Boris with a jump left. [Recovery measurements](artifacts/recovery-r53/candidate/recovery-screen.json) include the separate Clippy build.
+
 These are Jack’s observations from playing. Keep his suggested fixes tentative where he was unsure. Reproduce crashes and possible stage corruption first. His latest finishing requests include Cú Chulainn’s idle, hurley, spear and appearance, and Achilles’s recovery and anger cues. [Current ownership](docs/agent-worklog.md) · [Local test build and known issue](README.md#local-playtest) · [New character briefs](NEW_CHARACTERS.md)
 
 The December 9 playtest did not identify the exact ROM. A later test reproduced a specific Zangief grab fault on R5. See the [build note](docs/near-completion-rom-r5-20261211.md) for the R5 and R6 results. The dated observations below preserve what the player actually saw.

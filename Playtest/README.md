@@ -2,6 +2,16 @@
 
 [Two-player playtest card](../output/pdf/fighter-playtest-card.pdf) | [Fighter polish checklist](../docs/fighter-polish-checklist.md)
 
+**December 26 · [Play R53 with 35 extras](EXTRA35-20261226R53-RECOVERY-SRAM96.z64)** · [Match checklist and recovery review](../docs/recovery-r53.md) · [Compare the moves](../artifacts/recovery-r53/review/index.html) · [Project64 profile](../artifacts/recovery-r53/candidate/Project64.rdb) · [Offline results](../artifacts/recovery-r53/candidate/qualification.json)
+
+**Try Achilles (11) against Scorpion (33) on Dream Land.** Tap A until the spear repeats, then release and try holding A. Walk off opposite edges, spend your last jump and try coming back with Up B. Switch to Kirby to check Scorpion’s straighter punches against a short fighter.
+
+R53 improves recovery for Achilles, Blitz, Kamek, Mises and Scorpion. Blitz’s running A hits for 19%. Gyarados strikes earlier and curls in the air. Kamek is smaller with larger spells and a longer broom ride. Gengar has smaller stock icons. All 33 standard offline groups passed. Project64 and N64 play remain open.
+
+**Back up your SRAM96 save and cold boot with 8 MB RDRAM.** R53 keeps R52’s 35 extras and save layout. Use the image beginning `35d89bd4`. Its 88.5 MiB size exceeds the builder’s 64 MiB console warning. Clippy remains in C01 with a separate save.
+
+## Previous full roster · R52
+
 **December 26 · [Play R52 — full roster](EXTRA35-20261226R52-CONTACT-SRAM96.z64)** · [Match checklist](../docs/contact-r52.md) · [Attack review](../artifacts/contact-r52-cpu/index.html) · [Compare Gengar](../artifacts/contact-r52-cpu/Gengar.html) · [Project64 profile](../artifacts/contact-r52-cpu/candidate/Project64.rdb)
 
 **Try Gengar (21) against Mario, then Kirby.** Wait for the grin and raised paw, reverse out of a run, fly, land and taunt. Grab from close range, then try the [tongue swipe](../artifacts/contact-r52-cpu/Gengar-air.png) from a low hop. Check both sides, lose a stock and rematch.
