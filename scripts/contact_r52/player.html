@@ -1,0 +1,35 @@
+<!doctype html><meta charset=utf-8><title>Gengar movement · R51 and R52</title>
+<style>
+body{margin:4vh auto;background:#101520;color:#f0f5ff;max-width:924px;font:16px system-ui;padding:0 14px}
+small,p{color:#b8bed1}h1{font-size:32px;margin-bottom:4px}main{display:flex;gap:12px}figure{margin:0;flex:1}
+canvas{width:100%;border-radius:10px}figcaption{font-size:17px;font-weight:650;margin-bottom:8px}
+figure+figure{color:#82f7d4}button,select{background:#292f43;border:1px solid #454b61;border-radius:8px;color:inherit;padding:8px;font:inherit}
+label{display:flex;align-items:center;gap:10px;margin:12px 0}input{flex:1;accent-color:#8af4d0}output{min-width:70px}
+</style>
+<small>SMASH REMIX +EXTRA &nbsp; / &nbsp; MOTION REVIEW</small>
+<h1>Gengar</h1><p>Matched pose playback at 60 ticks per second. Both views use the same camera. The stage and the fighter’s travel are omitted.</p>
+<label>Motion <select id=clip></select><button id=toggle>Pause</button><select id=speed><option value=1>1×</option><option value=.5>0.5×</option><option value=.25>0.25×</option></select></label>
+<main><figure><figcaption>R51</figcaption><canvas width=432 height=456></canvas></figure>
+<figure><figcaption>R52</figcaption><canvas width=432 height=456></canvas></figure></main>
+<label>Frame<input id=tick type=range min=0 value=0><output id=frameNo></output></label>
+<label>Camera<input id=yaw type=range min=-180 max=180 value=-65><button id=front>Front</button><button id=side>Side</button></label>
+<script>/*raster*/
+const meta=/*motion*/,keys=/*list*/,render=study(meta);
+const clips=meta.actors[0].clips;
+const ctx=Array.from(document.querySelectorAll('canvas'),c=>c.getContext('2d'));
+const buffers=ctx.map(c=>c.createImageData(meta.width,meta.height));
+let running=true,started=0;
+for(const key of keys)clip.add(new Option(key.replaceAll('_',' '),key));
+function restart(){started=performance.now()-tick.value/(.06*speed.value)}
+clip.onchange=()=>{tick.value=0;tick.max=clips['R52'+clip.value].n-1;restart()};
+clip.onchange();speed.onchange=restart;
+toggle.onclick=()=>{running=!running;toggle.textContent=running?'Pause':'Play';restart()};
+tick.oninput=()=>{running=false;toggle.textContent='Play'};
+front.onclick=()=>yaw.value=0;side.onclick=()=>yaw.value=-90;
+function draw(ms){
+ if(running)tick.value=Math.max(0,Math.floor((ms-started)*.06*speed.value))%(+tick.max+1);
+ frameNo.value=tick.value+' / '+tick.max;
+ ctx.forEach((c,i)=>{render(0,(i?'R52':'R51')+clip.value,+tick.value,+yaw.value,buffers[i].data);c.putImageData(buffers[i],0,0)});
+ requestAnimationFrame(draw);
+}
+requestAnimationFrame(draw)</script>

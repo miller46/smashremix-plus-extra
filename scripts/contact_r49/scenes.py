@@ -16,13 +16,13 @@ info=json.loads((OUT/'build.json').read_text())
 assert __debug__ and os.environ.get('BLITZ_HEAVY_LOCK_HELD')=='1'
 
 
-def pair(one,two,target,key):
+def pair(one,two,target,key,second_target=8):
     # Reuse the checkout's four-player scene with the spectator pair replaced.
-    # Only the P3 fighter and spacing differ from the shared throw harness.
+    # Keep Kirby on P4 by default. Contact checks can also compare two Marios.
     src=inspect.getsource(native.prepare)
-    env=dict(vars(native),other=int(info['packages'][two.upper()],16))
+    env=dict(vars(native),other=int(info['packages'][two.upper()],16),other_target=second_target)
     layout='(-690,-570,985,1105)' if key=='throws' else '(-690,-570,570,690)'
-    for before,after in [('own, opponent, 0, 8','own, opponent, other, 8'),
+    for before,after in [('own, opponent, 0, 8','own, opponent, other, other_target'),
             ('(-200, -200 + separation * facing, -1500, 1500)',layout)]:
         assert src.count(before)==1
         src=src.replace(before,after)

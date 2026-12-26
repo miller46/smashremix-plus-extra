@@ -2,6 +2,16 @@
 
 [Two-player playtest card](../output/pdf/fighter-playtest-card.pdf) | [Fighter polish checklist](../docs/fighter-polish-checklist.md)
 
+**December 26 · [Play R52 — full roster](EXTRA35-20261226R52-CONTACT-SRAM96.z64)** · [Match checklist](../docs/contact-r52.md) · [Attack review](../artifacts/contact-r52-cpu/index.html) · [Compare Gengar](../artifacts/contact-r52-cpu/Gengar.html) · [Project64 profile](../artifacts/contact-r52-cpu/candidate/Project64.rdb)
+
+**Try Gengar (21) against Mario, then Kirby.** Wait for the grin and raised paw, reverse out of a run, fly, land and taunt. Grab from close range, then try the [tongue swipe](../artifacts/contact-r52-cpu/Gengar-air.png) from a low hop. Check both sides, lose a stock and rematch.
+
+R52 fixes eleven missed matchups across ten moves and keeps the six earlier contact fixes. It includes the Ken and Ryu CPU repair. [All 33 groups](../artifacts/contact-r52-cpu/candidate/qualification.json) and [seven CPU replays](../artifacts/contact-r52-cpu/candidate/cpu.json) passed offline. The Project64 rematch and N64 play are pending.
+
+**Cold boot with 8 MB RDRAM.** Back up the SRAM96 save. The 35 extras use R51’s save layout. The 88.5 MiB image exceeds the builder’s 64 MiB console warning. Use the image beginning `ce36e81d`.
+
+## Previous full roster · R51
+
 **December 26 · R51 crash warning** · Avoid CPU Ken and CPU Ryu. Level 10 Ken froze [this Project64 match](../artifacts/crash-r51-20261226/window.png) on Gym Leader Castle at 6:44. The attack selector also overflowed with Ryu’s table in an offline replay. R50 and the R52 candidate beginning `633dd28a` share the fault.
 
 [R52 CPU results](../artifacts/contact-r52-cpu/candidate/cpu.json) · The corrected candidate `ce36e81d` passed all seven offline replays. [Crash details and live rematch checklist](../docs/cpu-attack-crash-r51.md).

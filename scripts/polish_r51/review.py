@@ -149,20 +149,23 @@ def reactions(E,D):
 
 
 
-def punches(E,D):
-    """Show the FigaTree, CI4 / CI8 materials and the two active glove joints."""
+def gengar_mesh(d, tongue=False):
+    """Decode the visible joints and the CI4 / CI8 materials once per review."""
     from scripts.gengar_runtime_layout import DESCRIPTOR_OFFSET
-    from scripts.gengar_figatree_runtime import simulate
     from scripts.gengar_punch_proposals import target
-    d=(E/'Gengar/character.bin').read_bytes()
-    jab=(E/'Gengar/animations/JAB_1.bin').read_bytes()
     # Only 13 body joints carry visible geometry. Pack the active matrices
     # into the existing 25-slot rasterizer in that same order.
     joints=[1,3,4,5,11,12,13,19,20,21,25,26,27]
+    if tongue:
+        joints.append(15)
     verts,indices,materials=[],[],[]
     atlas=[]
     for j,bone in enumerate(joints):
         off=target(d,target(d,DESCRIPTOR_OFFSET+44*bone+4)+4)
+        if bone==15:
+            # The default hidden list starts with END. The move shows the surface only.
+            assert d[off:off+8]==bytes.fromhex('df00000000000000')
+            off+=8
         end=d.index(bytes.fromhex('df00000000000000'),off)
         tris=display_triangles(d,off)
         entries=[]
@@ -186,6 +189,11 @@ def punches(E,D):
             elif a>>24 in (5,6):
                 entries.extend([len(atlas)-1]*((a>>24)-4))
         assert len(entries)==len(tris)
+        if bone==15:
+            from scripts.gengar_tongue_geometry import CAVITY_SOURCE_TRIANGLES, SURFACE_SOURCE_TRIANGLES
+            cut=len(CAVITY_SOURCE_TRIANGLES)
+            assert len(tris)==cut+len(SURFACE_SOURCE_TRIANGLES)
+            tris,entries=tris[cut:],entries[cut:]
         materials.extend(entries)
         for tri in tris:
             for v in tri:
@@ -195,6 +203,14 @@ def punches(E,D):
                 indices.extend((len(verts),v[4]/32,v[5]/32,light,light,light))
                 verts.append((j,*v[:3]))
     model=dict(verts=floats(verts),corners=floats(indices),material=encode(bytes(materials)),atlas=atlas,scale=1)
+    return joints,model
+
+
+def punches(E,D):
+    from scripts.gengar_figatree_runtime import simulate
+    d=(E/'Gengar/character.bin').read_bytes()
+    jab=(E/'Gengar/animations/JAB_1.bin').read_bytes()
+    joints,model=gengar_mesh(d)
     frames=[]
     for t in range(19):
         sample=simulate(jab,d,t,1)

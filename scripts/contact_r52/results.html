@@ -1,0 +1,73 @@
+<!doctype html><html lang=en><meta charset=utf-8>
+<meta name=viewport content="width=device-width, initial-scale=1">
+<title>Attack contact · R52</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#101725;color:#f3f7fb;font:16px/1.5 system-ui;max-width:1120px;padding:4vw 20px 8vw}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}a{color:#79e9d1;text-decoration-thickness:1px;text-underline-offset:4px}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.1;margin:28px 0 10px;letter-spacing:-.04em}h2{font-size:24px;margin:34px 0 6px}
+.intro{max-width:820px;color:#c2cddb;margin-top:5px}small,output,.muted{color:#9cacc4}
+.table{overflow:auto;border-radius:10px;border:1px solid #314058;max-height:600px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;text-align:right;font-size:15px}
+th,td{white-space:nowrap;padding:8px 12px;border-bottom:1px solid #29364a}th{font-weight:600;position:sticky;top:0;background:#213149}
+td:first-child,th:first-child,td:nth-child(2),th:nth-child(2){text-align:left}tr:hover td{background:#19283d}
+.controls{display:flex;gap:14px;flex-wrap:wrap;margin:20px 0;align-items:center}input,select{color:#eff6fa;background:#213149;border:1px solid #455b74;border-radius:6px;font:inherit;padding:7px;accent-color:#72dbc9}
+.yes{color:#80ead4}.no{color:#ffb477}small{letter-spacing:.09em}code{word-break:break-all}
+summary{cursor:pointer;margin:22px 0 6px}li{margin-bottom:8px}
+</style>
+<header><small>SMASH REMIX +EXTRA &nbsp; / &nbsp; R52</small><nav><a href="Gengar.html">Compare Gengar</a> &nbsp; <a href="../../docs/contact-r52.md">Playtest notes</a></nav></header>
+<h1>Attack contact</h1>
+<p><a href="candidate/cpu.json">Ken and Ryu CPU replay results</a> · The Project64 rematch and N64 test are still open.</p>
+<p class=intro id=lead></p>
+<h2>Dream Land match checks</h2>
+<p class=intro>Two pairs per scene. Ground checks start close to a standing target. Gengar’s <a href="Gengar-air.png">forward air</a> starts low in the air at fixed spacing. Damage and grabs come from the game’s match routines. The tick counts updates after the attack starts.</p>
+<div class=table><table><thead><tr><th>Fighter</th><th>Move</th><th>Opponent</th><th>R51</th><th>R52</th><th>First tick</th></tr></thead><tbody id=pairs></tbody></table></div>
+<section id=spacing hidden><h2>Extra spacing checks on R52</h2>
+<p class=intro>These test three moves that had large gaps against resting targets. The jab check buffers a second punch and lets the game move the opponent after the first hit.</p>
+<ul id=follow></ul>
+<a href="candidate/follow-grab.json">Grab samples</a> &nbsp; <a href="candidate/follow-chain.json">Jab samples</a>
+</section>
+<h2>Review by fighter</h2>
+<p class=intro id=totals></p>
+<p class=intro>Each value is the smallest gap in stage units from a compiled strike to an approximate target. Negative values mean overlap. Positive gaps flag moves to try in a match. High angles and anti-airs can intentionally pass above a standing fighter.</p>
+<p class=intro>Ground tests use three idle poses at touching distance. Aerial tests sweep nearby offsets in the attack direction. The last column counts the opponents out of 129 with no close overlap on selected ground attacks. Travel, shields, projectiles and actual opponent reactions need separate tests.</p>
+<div class=controls><select aria-label=Fighter id=who></select><select aria-label=Filter id=filter><option value=all>All moves</option><option value=edited>Revised contact</option><option value=priority>Most opponents with gaps</option><option value=gaps>Gaps against Kirby or Mario</option><option value=jabs>First jabs</option><option value=air>Five aerials</option></select><output id=count></output></div>
+<div class=table><table><thead><tr><th>Fighter</th><th>Move</th><th>Script ticks</th><th>Kirby</th><th>Mario</th><th>Puff</th><th>Falcon</th><th>DK</th><th>Gaps / 129</th></tr></thead><tbody id=entries></tbody></table></div>
+<p class=muted>Arrows show R51 → R52. A dash means the test does not apply. Hex numbers identify fighter-specific slots, including aliases. “Base” entries show the original slot before the game substitutes another action. They are excluded from the gap ranking. Snake’s forward smash uses a projectile. The sample range can contain pauses between hits.</p>
+<details><summary>Partial or unresolved scripts</summary><p>For moves still active at script exit, the table includes the timed portion only. Other unmatched scripts are listed here so they cannot be mistaken for passes.</p><ul id=limits></ul></details>
+<p class=muted>ROM SHA-256 &nbsp; <code id=sha></code></p>
+<a href="r51/contact.csv">R51 data</a> &nbsp; <a href="r52/contact.csv">R52 data</a> &nbsp; <a href="candidate/contacts.json">Match results</a>
+<script>
+const info=/*report*/,rows=/*catalog*/;
+const byId=id=>document.getElementById(id);
+const title=k=>({jab1:'Jab 1',jab2:'Jab 2',dash:'Dash attack',grab:'Grab',ut:'Up tilt',us:'Up smash',dt:'Down tilt',ds:'Down smash',na:'Neutral air',fa:'Forward air',ba:'Back air',ua:'Up air',da:'Down air',riseF:'Get-up 1',riseB:'Get-up 2',ledgeQ:'Quick ledge',ledgeS:'Slow ledge'}[k]||k.replace(/^ft/,'Forward tilt ').replace(/^fs/,'Forward smash '));
+const row=data=>'<tr>'+data.map(d=>'<td>'+d+'</td>').join('')+'</tr>';
+byId('sha').textContent=info.rom;
+byId('lead').textContent=info.actors+' extra fighters · '+info.actions.toLocaleString()+' measured action entries, including '+rows.filter(r=>r.move.startsWith('base ')).length+' replaced slots · '+info.changed.length+' changed contact paths or sizes. All evidence is from offline checks.';
+byId('totals').textContent='Across '+info.ground+' ground actions and 129 targets, close-range gaps fell from '+info.gaps[0].toLocaleString()+' to '+info.gaps[1].toLocaleString()+'. All '+info.aerials+' standard aerials reach Kirby and Mario somewhere in the sampled space.';
+byId('pairs').innerHTML=info.scenes.map(s=>row([s.name,title(s.move),s.opponent,s.r51==='miss'?'<span class=no>Miss</span>':s.r51,'<span class='+(s.tick?'yes':'no')+'>'+s.r52+'</span>',s.tick||'—'])).join('');
+const fighter=byId('who'),mode=byId('filter');
+if(info.spacing){
+ const {catches,second,damage}=info.spacing;
+ byId('spacing').hidden=false;
+ const checks=['Achilles','Mises'].map((n,i)=>n+(catches[i]?' caught':' missed')+' Mario at touching distance.');
+ for(const [i,n] of ['Mario','Kirby'].entries()){
+   const detail=second[i]?'Damage went from '+damage[i].join('% to ')+'%.':'The second punch did not start.';
+   checks.push('DK Ult vs '+n+' · '+detail);
+ }
+ byId('follow').innerHTML=checks.map(s=>'<li>'+s+'</li>').join('');
+}
+fighter.add(new Option('All fighters',''));
+for(const n of [...new Set(rows.map(x=>x.fighter))].sort())fighter.add(new Option(n,n));
+function gap(r,k){
+ const v=r[k],old=r.prior[k];if(!v)return '—';
+ return (v===old?'':'<span class=muted>'+old+' → </span>')+'<span class='+(+v>0?'no':'yes')+'>'+v+'</span>';
+}
+function refresh(){
+ const chosen=rows.filter(r=>(!fighter.value||fighter.value===r.fighter)&&({all:true,edited:r.changed,priority:+r.no_overlap>0,gaps:!r.move.startsWith('base ')&&(+r.KIRBY>0||+r.MARIO>0),jabs:r.move==='jab1',air:r.test==='direction'})[mode.value]);
+ if(mode.value==='priority')chosen.sort((a,b)=>+b.no_overlap- +a.no_overlap);
+ byId('count').textContent=chosen.length+' entries';
+ byId('entries').innerHTML=chosen.map(r=>row([r.fighter,title(r.move),r.first+'–'+r.last,...['KIRBY','MARIO','PUFF','FALCON','DONKEY'].map(k=>gap(r,k)),r.no_overlap===''?'—':(r.prior.no_overlap===r.no_overlap?'':r.prior.no_overlap+' → ')+r.no_overlap])).join('');
+}
+fighter.onchange=mode.onchange=refresh;refresh();
+byId('limits').innerHTML=Object.entries(info.limits).filter(([n,d])=>Object.keys(d).length).map(([n,d])=>'<li>'+n+' &nbsp; '+Object.entries(d).map(([k,v])=>title(k)+' ('+v+')').join(', ')+'</li>').join('');
+</script></html>

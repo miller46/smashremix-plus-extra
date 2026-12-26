@@ -43,7 +43,7 @@ def export():
     write(C/'changed.json',changed)
 
 
-def main():
+def main(entry=__file__, before_assemble=None):
     b.lease()
     task,*keys = sys.argv[1:]
     if task in ('stage','build','append','install','assemble'):
@@ -59,6 +59,8 @@ def main():
             b.append()
         if task!='assemble':
             m.install()
+        if before_assemble:
+            before_assemble(W)
         b.assemble()
     elif task=='export':
         export()
@@ -76,7 +78,7 @@ def main():
             if path.exists() and path.read_text()==sha: continue
             print(time.ctime(),key,flush=True)
             with (D/(key+'-test.log')).open('ab') as out:
-                ret=subprocess.run([sys.executable,'-B','-u',__file__,'check',key],cwd=ROOT,stdout=out,stderr=subprocess.STDOUT)
+                ret=subprocess.run([sys.executable,'-B','-u',entry,'check',key],cwd=ROOT,stdout=out,stderr=subprocess.STDOUT)
             if ret.returncode or not path.exists() or path.read_text()!=sha:
                 failures.append(key)
                 print('FAILED',key,flush=True)

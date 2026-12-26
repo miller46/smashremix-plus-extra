@@ -1,6 +1,7 @@
 """Promote exactly the tested local image. Leave the R50 image untouched."""
 import re,shutil
 from run import ROOT,ROM,D,C,PREV,NAME,read,write,digest,b,rebuild
+import run
 
 b.lease()
 b.delay()
@@ -52,6 +53,8 @@ result=dict(passed=True,version='R51',rom=sha,release=NAME,parent=q['rom'],fight
             extras=q['extras'],gates=gates,save_layout=sram['identity_SHA256'],sram_identity=sram['identity_u64'],
             changed=delta,bonus_order=q['bonus_order'],manual_emulator=None,manual_N64=None,
             achilles_missing=read(C/'achilles-cues.json')['missing'])
+if getattr(run,'release_review',None):
+    run.release_review(result)
 target=ROOT/'Playtest'/NAME
 temp=target.with_suffix('.partial')
 assert not target.exists() and not temp.exists()
