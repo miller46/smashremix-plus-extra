@@ -2,6 +2,16 @@
 
 [Two-player playtest card](../output/pdf/fighter-playtest-card.pdf) | [Fighter polish checklist](../docs/fighter-polish-checklist.md)
 
+**December 25 · [Play R50 — full roster](EXTRA35-20261225R50-UNIFIED-SRAM96.z64)** · [Changes, IDs and test results](../docs/unified-r50.md) · [Local receipt](../artifacts/roster-r50/candidate/qualification.json) · [Project64 profile](../artifacts/roster-r50/candidate/Project64.rdb)
+
+R50 puts **Zangief Z10b, Blitz B08 with B06’s bigger football, Gyarados G5, Rodman P10 and Mises L7** in the same build as R49’s fixes. It has 35 extra packages. All 24 roster checks and five incoming fighter checks passed offline. Project64 and N64 play are pending.
+
+**Cold boot with 8 MB RDRAM and a new, separate SRAM96 save.** The roster and save identity changed. Keep R49 saves and states separate. This 88.5 MiB image exceeds the builder’s 64 MiB console warning.
+
+**Try Blitz (bonus 12) versus Skellington (34) first.** Grab, throw in both directions and jump after each release. Then try Gyarados (22), Mises (29), Rodman (31) and Zangief (40) in Tag Team. Lose a stock on each port, return to select, cycle past Zangief and rematch.
+
+## Previous full roster · R49
+
 **December 25 · [Play R49 — full roster](EXTRA34-20261225R49-CONTACT-SRAM96.z64)** · [Changes and match card](../docs/contact-r49.md) · [Offline results](../artifacts/contact-r49/final/candidate/qualification.json) · [Project64 profile](../artifacts/contact-r49/final/candidate/Project64.rdb)
 
 R49 keeps the R48 roster and SRAM96 layout. It fixes Boris’s grab crash and throw direction, brings his upward attacks down to Kirby, and adjusts close contact for Sub-Zero, Scorpion, Dr. Mundo and Jack Skellington. [Compare the six strikes](../artifacts/contact-r49/final/poses-1.png). All 24 roster checks and five targeted four-player scenes passed offline. Project64 and physical N64 play are still open for R49.
