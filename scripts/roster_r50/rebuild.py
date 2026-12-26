@@ -73,6 +73,11 @@ def stage():
             file.parent.mkdir(parents=True, exist_ok=True)
             with file.open('xb') as stream:
                 stream.write(raw)
+        # The manifest carries the fixed selector for every new roster. Only
+        # exact historical rebuilds need the original, byte-identical source.
+        if build.RELEASE in (RELEASE, 'EXTRA35-20261225R51-POLISH-SRAM96.z64'):
+            from scripts.cpu_attack_slots.install import restore_for_archive
+            restore_for_archive(work)
         roms = work / 'smashremix/roms'
         shutil.copyfile(vanilla, roms/'ssb.rom')
         for name in ('xdelta.exe', 'original.xdelta'):

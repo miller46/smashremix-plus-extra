@@ -4,7 +4,7 @@
 
 **December 26 · R51 crash warning** · Avoid CPU Ken and CPU Ryu. Level 10 Ken froze [this Project64 match](../artifacts/crash-r51-20261226/window.png) on Gym Leader Castle at 6:44. The attack selector also overflowed with Ryu’s table in an offline replay. R50 and the R52 candidate beginning `633dd28a` share the fault.
 
-[R51K crash test and match checklist](../docs/cpu-attack-crash-r51.md) · All seven offline replays passed. A live rematch and full qualification are pending.
+[R52 CPU results](../artifacts/contact-r52-cpu/candidate/cpu.json) · The corrected candidate `ce36e81d` passed all seven offline replays. [Crash details and live rematch checklist](../docs/cpu-attack-crash-r51.md).
 
 **December 25 · [Play R51 — full roster](EXTRA35-20261225R51-POLISH-SRAM96.z64)** · [Changes and match checklist](../docs/polish-r51.md) · [Offline results](../artifacts/polish-r51/candidate/qualification.json) · [Project64 profile](../artifacts/polish-r51/candidate/Project64.rdb)
 

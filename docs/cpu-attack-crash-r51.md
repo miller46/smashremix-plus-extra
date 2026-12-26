@@ -22,8 +22,12 @@ R51K SHA-256 `3ac9dbc7c9a35a5642fcf38c82a43d54f92f250db828511a8119b31cab57bd01` 
 
 The [offline replay](../scripts/cpu_attack_slots/replay.py) clears the selector stack, restores the random seed and runs the compiled selector and command lookup. It supplies cosine at zero and models the positive conversion used by the input delay. R51 reproduced the original fault, including the saved weight and command arrays. R51K dispatched Up B through `0x801881A0` and returned normally. The Ryu case substitutes ID `0x67` in the same position. A separate synthetic case widens the target to admit all 23 Ryu options. Two level 9 draws per fighter check the second command and an unaffected later command. Five of the seven R51 cases faulted. All seven R51K cases returned valid routines. These checks stop before the resulting attacks play.
 
-## Next roster
+## R52 and later builds
 
-The patch is isolated from the pinned R50 and R51 inputs. In a fresh private workspace under `artifacts`, call [install.py](../scripts/cpu_attack_slots/install.py) with the workspace path after the appender and runtime patches, before assembly. Use the normal build lease. The installer checks both source hashes and leaves older workspaces alone. Check both attack tables for every registered ID before promotion. Recheck the 24-entry limit when adding moves.
+R52 candidate `ce36e81d` passed [all seven CPU replays](../artifacts/contact-r52-cpu/candidate/cpu.json) with its own compiled selector and relocated tables. The check covered 132 IDs and 66 distinct attack tables. The superseded candidate `633dd28a` still has the bug.
+
+The [default AI source](../smashremix_overwrite/AI.asm) and [roster manifest](../scripts/roster_r50/inputs.tsv) now supply the same 24-slot selector. [The installer](../scripts/cpu_attack_slots/install.py) can upgrade a stale generated copy before assembly. Only the named R50 and R51 archive rebuilds reverse the patch to reproduce their original checksums. Run `.venv/Scripts/python.exe -B -m unittest tests.test_cpu_attack_slots` to check both paths. Check both attack lists for every registered ID before promotion. Recheck the 24-entry limit when adding moves.
+
+Upstream [issue #78](https://github.com/joaorb64/smashremix-plus-extra/issues/78) and [PR #79](https://github.com/joaorb64/smashremix-plus-extra/pull/79) cover the newer selector on upstream main. That version already checks for 20 slots. The proposed branch skips further options once those slots fill. Our 24-slot selector retains all current options.
 
 To repeat the R51 comparison locally, run `.venv/Scripts/python.exe -B scripts/cpu_attack_slots/replay.py` with the saved capture and both builds present. The local guest snapshot is `artifacts/crash-r51-20261226/dfe40000.ram`. The assembler, captured RAM, ROMs and logs stay outside Git.
