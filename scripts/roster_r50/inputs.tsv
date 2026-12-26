@@ -3126,7 +3126,7 @@ e7db1d944b1138f1024cb82e0bf3d4325e08a9bf0b578716549ea9f8dd5a1405	extra_character
 1c0c768c0dfcc5a0b8dcaec7fd09c077bdb496ddaf8a3d98a647662db6358a20	extra_characters/Kamek/main_reqlist.txt	extra_characters/Kamek/main_reqlist.txt|crlf
 adc476beac42be054e318fe83354b65c6f516375c0f4c5e1a109b9dc41d0a874	extra_characters/Kamek/menus_data.asm	extra_characters/Kamek/menus_data.asm|crlf
 d8abbf821c121ec8860d98743497ea3a76bd8563ea92a3f500e177d34ca30a77	extra_characters/Kamek/motions_data.asm	extra_characters/Kamek/motions_data.asm|crlf
-b40e9da49a1180dcda77f2faf3b20304773bb2665bf4504c55dd0470726ebcc3	extra_characters/Kamek/moves_data.asm	extra_characters/Kamek/moves_data.asm|crlf
+b40e9da49a1180dcda77f2faf3b20304773bb2665bf4504c55dd0470726ebcc3	extra_characters/Kamek/moves_data.asm	extra_characters/Kamek/moves_data.asm|crlf:1,2,3,4,5,6,7,8,9
 8a1b29699cb36c6f792d683aff47f6efbe420d9f7cdc24a371468983b8770dd9	extra_characters/Kamek/portrait.png	-
 8a1b29699cb36c6f792d683aff47f6efbe420d9f7cdc24a371468983b8770dd9	extra_characters/Kamek/portrait_flash.png	-
 72bab6fd7cd68594089b4ba291df0af50e0412880d54d3b56c8aed5f0ab18828	extra_characters/Kamek/profile.json	extra_characters/Kamek/profile.json|crlf
@@ -7226,7 +7226,7 @@ bc24657a2347058fb16f99114be0fdc2bd9653eabeef91a1ea92c1bedfbb4bf9	smashremix/src/
 7a0a8763bb237e2b23ca4e050af1a7e90d0bc02606aa5883a3180e0669d724d3	smashremix/src/1p/sounds/TEAM.aifc	-
 8863cd89849076aae86c5e6ff040a6ff2838cc91e42ff8c2b0a232b191faf512	smashremix/src/1p/sounds/TINY_TEAM.aifc	-
 711a80a56b8ca05c8ed298ed232b1bc1513b42649f6559d90ed84db65283572b	smashremix/src/AA.asm	smashremix/src/AA.asm|crlf
-24b50d10030e232d7ad545e16cf17de6876ce64da2f287b3d674017338e92418	smashremix/src/AI.asm	smashremix/src/AI.asm|crlf
+24b50d10030e232d7ad545e16cf17de6876ce64da2f287b3d674017338e92418	smashremix/src/AI.asm	smashremix/src/AI.asm|crlf:259,260,261,262,263,941,942,943,944,945,1055,1056,1057,1058,1059,1224,1225,1226,1227,1228
 30bfb3e2981e4a490bc2303f47878034859493cbe48fe1ab749ce9700371cb00	smashremix/src/Accessibility.asm	smashremix/src/Accessibility.asm|crlf
 5921007f6fdbf7e12e9edc1ff253ff902fbbb4134fe536b842081f95d17bc3aa	smashremix/src/Action.asm	smashremix/src/Action.asm|crlf
 a7c5a3796ff12108e14a9893bd165d3ca41504d52660f180a0011c9deca0302f	smashremix/src/AerialAttackFastFall.asm	smashremix/src/AerialAttackFastFall.asm|crlf
@@ -7403,12 +7403,12 @@ dfb51cf297e46741ab7c2fe01ce44275d3a005c00f5c2adc974b0e7d687aa8d1	smashremix/src/
 d40908a55e8400ef7426b2261855027286713155c93814c7fceece9e8129c67b	smashremix/src/Bowser/sounds/BOWSER_UPSPECIAL.aifc	-
 7db3bc07c433751c04e8bd5b6376206db0eaa6795c9fc9563df086c12f941a4d	smashremix/src/Bowser/sounds/BOWSER_VICTORY_LAUGH.aifc	-
 d9ac1126d85f8e41813072250558ed4463e20eb268053d1ed7cde22ff7e8cce1	smashremix/src/Camera.asm	smashremix/src/Camera.asm|crlf
-3c82db9f221faf39245b33c6db50530d72f8f028154f57880904b4b505cfa741	smashremix/src/CharEnvColor.asm	smashremix/src/CharEnvColor.asm|crlf
+3c82db9f221faf39245b33c6db50530d72f8f028154f57880904b4b505cfa741	smashremix/src/CharEnvColor.asm	smashremix/src/CharEnvColor.asm|crlf:1038,1039,1040,1041,1042,1043,1452,1453,1454,1455,1456,1457,1458,1459
 3460fe1d42f0d7ddb95bb4164e76d26ce6e21f6bcb40fcf5750a1cc411743fb1	smashremix/src/Character.asm	smashremix/src/Character.asm|crlf
 e7217644b12e784b383bded9c6154adf4932aa1c7548841a62729b470ff63d4e	smashremix/src/CharacterDataScreen.asm	smashremix/src/CharacterDataScreen.asm|crlf
 b1a5f887d1babcb9f1bf312b1fa0a17feb645e4f7835d88d57ef3554b80f7bb0	smashremix/src/CharacterSelect.asm	smashremix/src/CharacterSelect.asm|crlf
 914ba275eb27a2fc0974e139750c47dbc1d089601eef8675c3be49e607b7eec9	smashremix/src/CharacterSelectDebugMenu.asm	smashremix/src/CharacterSelectDebugMenu.asm|crlf
-c9cfddd6a50b93474b863bbc6ca692454a5ce7f09b555816029ffddc182fb842	smashremix/src/ChargeSmashAttacks.asm	smashremix/src/ChargeSmashAttacks.asm|crlf
+c9cfddd6a50b93474b863bbc6ca692454a5ce7f09b555816029ffddc182fb842	smashremix/src/ChargeSmashAttacks.asm	smashremix/src/ChargeSmashAttacks.asm|crlf:656,657,693
 7a0514e30169def0ab6287f1a94412cc436a59661672126f37fbb2f89a041d2c	smashremix/src/Cheats.asm	smashremix/src/Cheats.asm|crlf
 cfba53c20d33bc217313e312733b10927c9d4ca4729fd41bc646cc1a742d6798	smashremix/src/Color.asm	smashremix/src/Color.asm|crlf
 fa8c1cac9694e874b6891cfe7f83cfbb042fe163bd8b68c8c0e4ec3bd0e93230	smashremix/src/Combo.asm	smashremix/src/Combo.asm|crlf
@@ -7505,7 +7505,7 @@ a872014cc54ec101f14ae5c46122512636d9fa972f03809e8ebd736d7e94b42f	smashremix/src/
 aa48355394103dfc12d73d3de607ee05c92e5659f1b074ff4f20f07d4b16130a	smashremix/src/Conker/sounds/CONKER_TECH.aifc	-
 0e1fb6f9c3162b530ff702365219c90a84d81e746f9a3886a2e00f5ba57d1ecd	smashremix/src/Conker/sounds/CONKER_TEETER.aifc	-
 21b11f8cc49057d8d49a1e8801d5eda8337bd805299fe5fad5730ebc0c53a1e8	smashremix/src/Conker/sounds/CONKER_THROW.aifc	-
-bb56219cc24e331af88e2918a931a065a407da131c72bbd18030473418dacd48	smashremix/src/Costumes.asm	smashremix/src/Costumes.asm|crlf
+bb56219cc24e331af88e2918a931a065a407da131c72bbd18030473418dacd48	smashremix/src/Costumes.asm	smashremix/src/Costumes.asm|crlf:670,671,672,673,674,675,676,919,1281,1282,1283,1284,1285,1286,1287,1288,1289,1290,1291,1292,1293,1294,1295,1296,1297,1298,1299,1300,1301,1302,1303,1304,1305,1306,1307
 d1ad49647e00f0a6686c80c425e8f50af2e01bf572e792cf0af87e6543aad59a	smashremix/src/Crash.asm	smashremix/src/Crash.asm|crlf
 349e4753caaabeabda60981628fc2aefc39654994564c17758109b6f61e1d8f9	smashremix/src/Crash/AI/Attacks.asm	smashremix/src/Crash/AI/Attacks.asm|crlf
 7ef734a7af9ec98cc5a3716cf0dcce03348d826d36848f12ef817ed36919f780	smashremix/src/Crash/Crash.asm	smashremix/src/Crash/Crash.asm|crlf
@@ -7596,7 +7596,7 @@ a0ec602a9ce06bc30f332605911025fa72b44496f4e69e4f5a8727d7785b45e6	smashremix/src/
 2565028b83f30d112f944f92ffe1a2b2ad102646acb1d1b2fdc73e0627cd6986	smashremix/src/Credits.asm	smashremix/src/Credits.asm|crlf
 e4381b581d8b7af9bf43e4d20bb3c87ae4d5392207d62b64a19c516e18d68359	smashremix/src/CustomGrabAction.asm	smashremix/src/CustomGrabAction.asm|crlf
 295be1e321f411053f95ba47893052fed57fb22ee23c2ff6f4b7094089da9a62	smashremix/src/DI.asm	smashremix/src/DI.asm|crlf
-d2ec73ad87038cce740b6149059aecbf1171b15b6b91f476cba38ccbfef4819c	smashremix/src/DKMode.asm	smashremix/src/DKMode.asm|crlf
+d2ec73ad87038cce740b6149059aecbf1171b15b6b91f476cba38ccbfef4819c	smashremix/src/DKMode.asm	smashremix/src/DKMode.asm|crlf:119,120,121,122,219
 8c1b70a0c00ee8cc80a5b5dfec27440243bc637e6296059a6df43b4bf4e80c17	smashremix/src/DSamus/AI/Attacks.asm	smashremix/src/DSamus/AI/Attacks.asm|crlf
 f6f80312f9aefa199fc0952c5e7a54be616330c021019336656af63a589fe5a9	smashremix/src/DSamus/DSamus.asm	smashremix/src/DSamus/DSamus.asm|crlf
 63e0954e5c6f99e0e219a28612cf4331e2e4a94323dc999d232fd53d93490696	smashremix/src/DSamus/DsamusSpecial.asm	smashremix/src/DSamus/DsamusSpecial.asm|crlf
@@ -8412,7 +8412,7 @@ df2bd4c22b154a7afdfb73831cbff808bb89e0cfa0b6d6f63e3d2b001d682722	smashremix/src/
 415f86c414adc6006db933e916f3822e1f4408c0563ddb997d0cdb34d1c61c82	smashremix/src/Japan.asm	smashremix/src/Japan.asm|crlf
 477f5283a39844e5bf0db9338d6f9abf0ec4ddb073cbceb79c92ba1bd56b1026	smashremix/src/Joypad.asm	smashremix/src/Joypad.asm|crlf
 769643f9068d1a75951bd46499d8dbc689969965e505528a5889b3ebb4df0539	smashremix/src/KingOfTheHill.asm	smashremix/src/KingOfTheHill.asm|crlf
-b85e44e56f46b9a44c7e8cb52efab65d85ea62bdc22e808cfe7dfb25c28e3f61	smashremix/src/Kirby/Kirby.asm	smashremix/src/Kirby/Kirby.asm|crlf
+b85e44e56f46b9a44c7e8cb52efab65d85ea62bdc22e808cfe7dfb25c28e3f61	smashremix/src/Kirby/Kirby.asm	smashremix/src/Kirby/Kirby.asm|crlf:886,887,888,1134
 b50368cc021a7f3339be210f0bb5a48b528e60a5dfc345d3441df064685cd0f8	smashremix/src/Kirby/Moveset/BOWSER_NSP.bin	-
 4387cddd91570a2d29b3c7f6639465ff04cd718962cd34dd93f1d743fba29a1a	smashremix/src/Kirby/Moveset/CONKER_NSP2_BEGIN.bin	-
 7462e5a24f25188ab902f9d84042479c1643f102b6da7a7173ab3bf739122206	smashremix/src/Kirby/Moveset/CONKER_NSP2_END.bin	-
@@ -8858,8 +8858,8 @@ d768f7cdb69fc1cc2b274dcdf62da2ea472c8d0a7f8adfd5085ddb74d9441dcb	smashremix/src/
 1c2068421b3e91b7430deac98dc10e9dfb1d7a01d22fd19eee4346fcdfc5fef1	smashremix/src/Menu.asm	smashremix/src/Menu.asm|crlf
 41db56d2abd9e2c40dbcfbfe913fc6cd0ff727abee242dedc55912094c354a21	smashremix/src/MetalMario/MetalMario.asm	smashremix/src/MetalMario/MetalMario.asm|crlf
 57d9dcc7d164bc2cbc450cc5e0861aade5a3ab07e034147891b7962cc8c09b7c	smashremix/src/Mewtwo/AI/Attacks.asm	smashremix/src/Mewtwo/AI/Attacks.asm|crlf
-d1f336226fc40c0f5d5eaf673b78d58f40ad523a29e4fd48c999f97fcc8b8deb	smashremix/src/Mewtwo/Mewtwo.asm	smashremix/src/Mewtwo/Mewtwo.asm|crlf
-6b1049ff8ab8e95707f6d59f1111d988a5624c900cbfaa593e5e81c6b5554819	smashremix/src/Mewtwo/MewtwoSpecial.asm	smashremix/src/Mewtwo/MewtwoSpecial.asm|crlf
+d1f336226fc40c0f5d5eaf673b78d58f40ad523a29e4fd48c999f97fcc8b8deb	smashremix/src/Mewtwo/Mewtwo.asm	smashremix/src/Mewtwo/Mewtwo.asm|crlf:529,530,531,532,533
+6b1049ff8ab8e95707f6d59f1111d988a5624c900cbfaa593e5e81c6b5554819	smashremix/src/Mewtwo/MewtwoSpecial.asm	smashremix/src/Mewtwo/MewtwoSpecial.asm|crlf:433,434,1091,1092,1093,1094,1118,1119,1120,1121,1158,1159,1160,1161,1199,1200,1201,1202,1203,1222,1223,1224,1225
 79a372cd24e71aad86e497bd2f3b50f347015cec022560e60354ebe4d447f0c0	smashremix/src/Mewtwo/Moveset/ASLEEP.bin	-
 307cf42e99c2819a967a33c6eb2ee173403d6f4187f1ee8de8cd24d69888ce74	smashremix/src/Mewtwo/Moveset/BACK_AERIAL.bin	-
 6d0e00aef6a9b047ee20a83d0c0c4b5d6cde806a630c847cf03017a2cb41eb74	smashremix/src/Mewtwo/Moveset/BACK_THROW.bin	-
@@ -9630,7 +9630,7 @@ e1b36c7354252a8d92e527e39f3aeefe051e884c9fb2c603ce9211980ef85ab3	smashremix/src/
 fe1ee925c228859018649f6502dfeb70d5dae75460bee6d7d495e8e8184e1e33	smashremix/src/Slippy/Moveset/USP_MOVE.bin	-
 d7ba07cc8de27e058f1d53b130e1bfc14f9eecbafdbdca27cde8076980869b1a	smashremix/src/Slippy/Moveset/VICTORY_POSE_1.bin	-
 eb443a42d9e5874a49a7cbc903783b8a2d5fcc986d6ba852a82734502bc64675	smashremix/src/Slippy/Moveset/VICTORY_POSE_2.bin	-
-39ee5ab07bb4c6fceec7f0db773e286c28c81d3f995da1224c8c83a3cac104f7	smashremix/src/Slippy/Slippy.asm	smashremix/src/Slippy/Slippy.asm|crlf
+39ee5ab07bb4c6fceec7f0db773e286c28c81d3f995da1224c8c83a3cac104f7	smashremix/src/Slippy/Slippy.asm	smashremix/src/Slippy/Slippy.asm|crlf:410,411,412,413,414,415,416,417,418,419,420,421,422,423,424,425,426,427,428,429,430,431,432,433,434,435
 c2bcc037c281f68070d26f82b1996701cdc111d73d962b42b23a79de63173bf9	smashremix/src/Slippy/SlippyHipTranslation.asm	smashremix/src/Slippy/SlippyHipTranslation.asm|crlf
 ab2c5478504d76189b79d53b6731b039735dcc8ad09d355ca1836498bb08fab3	smashremix/src/Slippy/SlippySpecial.asm	smashremix/src/Slippy/SlippySpecial.asm|crlf
 4d6fd38a86950257427405792186546af970b662541e9a1d9e0bfa6b2c559bf6	smashremix/src/Slippy/sounds/ANNOUNCER.aifc	-
@@ -9988,7 +9988,7 @@ c363dfb9443bf3b75d725fc52ddf25393d4eb25ea922dbd876934acc66803a8c	smashremix/src/
 3ffeca1d61bf7767b0fc99103488591d1313a204d40899a02877b0ecc3376336	smashremix/src/YoungLink/sounds/yltaunt.aifc	-
 9763c6a32f18157bb196e4e2dc9c24703dad96a9ff872c85ee38179f5ff76afd	smashremix/src/YoungLink/sounds/yltauntdrink.aifc	-
 6e55538388d70c33863b92d53088d90b11798f122e8aa37e3599e1643b89d44a	smashremix/src/ZCancel.asm	smashremix/src/ZCancel.asm|crlf
-6e65c5392641f9956499d221ce3db993f20537a019f62827e4f35b5282f7a3dd	smashremix/src/captainshared.asm	smashremix/src/captainshared.asm|crlf
+6e65c5392641f9956499d221ce3db993f20537a019f62827e4f35b5282f7a3dd	smashremix/src/captainshared.asm	smashremix/src/captainshared.asm|crlf:202,203,204,205,206,207,208,209,373,374,375,376,377,378
 8f6bd3e6bc55787381a3a88786ef0e43474359b601aa4fab70b7159d0e58242c	smashremix/src/command.asm	smashremix/src/command.asm|crlf
 bcd45f29e1995a1f4ccfdc018b14c6b992ba229c90ae9f2e2e0d45922923e9a6	smashremix/src/costumes/Banjo.asm	smashremix/src/costumes/Banjo.asm|crlf
 875f01ad0c73cb7965e343ec8590e5afd43ea061525aec8a75bbb4d3b842d4ff	smashremix/src/costumes/Banjo/cos_7_1.bin	-
@@ -11048,7 +11048,7 @@ e0110f0d44f1ff2e5c7b8f9cb40e14ddf5ba5361608046b8e486c3ca153907a0	smashremix/src/
 a0235e7daaf7769748956574fad130228ad207216b9cc027d7545fcc80cb73df	smashremix/src/os.asm	smashremix/src/os.asm|crlf
 0cd9cf9d5b2a59fa7504fdb706808d8f8172baa67401d08eebfb09f9375f381b	smashremix/src/pikashared.asm	smashremix/src/pikashared.asm|crlf
 1146d21fee99d93d9890e4cabeb0d5e139188dab8a9a011e0fe11a94db2f22ed	smashremix/src/resultsscreen.asm	smashremix/src/resultsscreen.asm|crlf
-670789dfc9b122fca49a904261cddd6e5ebb5e99a310b7f586d1e4aef879ce8b	smashremix/src/samusshared.asm	smashremix/src/samusshared.asm|crlf
+670789dfc9b122fca49a904261cddd6e5ebb5e99a310b7f586d1e4aef879ce8b	smashremix/src/samusshared.asm	smashremix/src/samusshared.asm|crlf:80,81,82,83,84,85,86,87,115,116,117,118,119,146,147,148,149,150,230,231,232,233,234
 8e40c30d671ab49f1a28fd2fc81a91fd4d95ab7e28d93aa7a43776deed087b4a	smashremix/src/sounds/All_Star.aifc	-
 d0f0a29d994ef0469c5ea27412f0707d0a40a4078fd7382a8c7dd39a90f9a8ec	smashremix/src/sounds/Bonus_Character.aifc	-
 d1cb581c7bc8b3b89bc54f0ead16f7732564085f625aaa47048cb76898157afb	smashremix/src/sounds/Homerun_Contest.aifc	-

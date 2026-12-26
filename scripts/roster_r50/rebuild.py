@@ -47,9 +47,16 @@ def stage():
         for line in local('scripts/roster_r50/inputs.tsv').decode().splitlines():
             expected, key, source = line.split('\t')
             path, _, option = (key if source == '-' else source).partition('|')
-            assert option in ('', 'crlf')
+            assert option in ('', 'crlf') or option.startswith('crlf:')
             raw = remix(path.removeprefix('smashremix/')) if path.startswith('smashremix/') else local(path)
-            if option == 'crlf':
+            if option.startswith('crlf:'):
+                # A few assembler files had mixed endings. Keep just their
+                # exceptional LF line numbers, without duplicating the source.
+                exceptions = set(map(int, option[5:].split(',')))
+                rows = raw.split(b'\n')
+                raw = b''.join(line + (b'\n' if i in exceptions else b'\r\n')
+                               for i, line in enumerate(rows[:-1], 1)) + rows[-1]
+            elif option == 'crlf':
                 raw = raw.replace(b'\n', b'\r\n')
             assert hashlib.sha256(raw).hexdigest() == expected, key
             if key.startswith('extra_characters/'):
