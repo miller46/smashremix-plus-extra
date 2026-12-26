@@ -43,7 +43,7 @@ class CompiledLifecycleTests(unittest.TestCase):
         for action,slot in [(0xE0,'ENTRY'),(0xE1,'ENTRY'),(0xA6,'GRAB'),(0xA7,'GRAB_PULL'),(0xA9,'THROW_F'),(0xAA,'THROW_B')]:
             anim,script,flags=self.params(action)
             self.assertEqual(self.table[anim].extract('data'),(PACKAGE/'animations'/f'{slot}.bin').read_bytes())
-            self.assertEqual(flags,1)
+            self.assertEqual(flags,0x10000001 if slot in GRABS else 1)
             for track in decode_tracks(self.table[anim].extract('data'),26).values():
                 self.assertEqual(track.duration,self.data[slot]['schedule']['DURATION'])
         self.assertEqual(self.table[self.params(0xA)[0]].extract('data'),(PACKAGE/'animations/IDLE.bin').read_bytes())
@@ -76,9 +76,17 @@ class CompiledLifecycleTests(unittest.TestCase):
                     if frame>0:
                         cpu.run(0x8014A0C0,a0=GOBJ) # actual native ThrowProcUpdate clears latch/catch
                     self.assertEqual(len(calls),int(frame>=release))
-                direction=facing if tune['direction']==2 else -facing
+                direction=-facing if slot=='THROW_F' else facing
                 self.assertEqual(calls,[(VICTIM,direction&0xffffffff,int(slot=='THROW_B'),1)])
                 self.assertEqual(cpu.read(PLAYER+0x840),0)
+
+    def test_exit_after_native_carry_removal(self):
+        for previous in range(0xA6,0xAB):
+            cpu=self.fixture()
+            cpu.write(PLAYER+0x95C,0)
+            cpu.r[5:7]=[10,previous]
+            cpu.run(self.labels['BorisLifecycle.on_action_changed_'],a0=PLAYER)
+            self.assertEqual(cpu.read(PLAYER+0x95C),0)
 
     def test_native_grab_search_window_uses_low_hand_and_clears(self):
         cpu=self.fixture();cpu.write(PLAYER+0x24,0xA6)

@@ -2,15 +2,25 @@
 
 [Two-player playtest card](../output/pdf/fighter-playtest-card.pdf) | [Fighter polish checklist](../docs/fighter-polish-checklist.md)
 
-**December 25 · [Play R48 — full roster](EXTRA34-20261224R48-LANDING-SRAM96.z64)** · [Project64 match log](../docs/project64-stress-r46.md) · [Offline checks](../artifacts/landing-r48/candidate/qualification.json) · [Project64 profile](../artifacts/landing-r48/candidate/Project64.rdb)
+**December 25 · [Play R49 — full roster](EXTRA34-20261225R49-CONTACT-SRAM96.z64)** · [Changes and match card](../docs/contact-r49.md) · [Offline results](../artifacts/contact-r49/final/candidate/qualification.json) · [Project64 profile](../artifacts/contact-r49/final/candidate/Project64.rdb)
 
-Keep the December 24 ROM if you already have it. Its SHA-256 matches the passing receipt. Today’s newer fighter builds are separate tests.
+R49 keeps the R48 roster and SRAM96 layout. It fixes Boris’s grab crash and throw direction, brings his upward attacks down to Kirby, and adjusts close contact for Sub-Zero, Scorpion, Dr. Mundo and Jack Skellington. [Compare the six strikes](../artifacts/contact-r49/final/poses-1.png). All 24 roster checks and five targeted four-player scenes passed offline. Project64 and physical N64 play are still open for R49.
+
+**Start fresh with 8 MB RDRAM and a separate save.** The 88.4 MiB ROM exceeds the builder’s 64 MiB console warning. Avoid loading a state from an older build.
+
+**Try Boris (bonus 14) versus Kirby on Dream Land.** Hold a grab, throw forward, then grab again and throw back. Make sure both players can jump afterward. At touching distance, try up tilt and uncharged up smash. On fresh targets, expect 11% and 18%. Then try a single jab as Sub-Zero (36) or Mundo (19) against Mario, and as Scorpion (32) or Skellington (33) against Kirby.
+
+## Previous full roster
+
+[R48](EXTRA34-20261224R48-LANDING-SRAM96.z64) · [Project64 match log](../docs/project64-stress-r46.md) · [Offline checks](../artifacts/landing-r48/candidate/qualification.json) · [Project64 profile](../artifacts/landing-r48/candidate/Project64.rdb)
+
+**Avoid grabs with Boris on R48 (bonus 14).** In [three offline Dream Land tests](../artifacts/priority-review-r48-v1/boris.md), the game stopped as Boris pulled in Jigglypuff or Kirby, before the throw input. The ten Project64 matches below did not include Boris.
 
 **Coming from R44?** The [expanded roster](../docs/roster-r45.md) adds Giant Dragonite, Kamek, Core, Stout and Tall. It also updates Achilles, Dr. Mundo, Scorpion and Sub-Zero. R48 fixes the airborne Down-B landing crash for Sub-Zero and stops Bomberman’s gloves and helmet ball from covering the arena.
 
 **Start fresh in Project64 with 8 MB RDRAM.** Keep old saves and states separate. R48 uses SRAM96 and a different save layout from R44. Project64 wrote a 32 KiB save. The upper banks and physical N64 play remain unverified. The 88.4 MiB ROM exceeds the builder’s 64 MiB console warning.
 
-**Next checkpoint · two controllers on Meta Crystal.** Boot resets the rules to four stocks and items off. Set **VS Options → Item Switch → Appearance % → High**. Pick Sub-Zero (bonus 36) and Bomberman (13) against Gengar (21) and Kamek (22). As Sub-Zero, press Down-B just before landing. Check that play continues and the arena stays visible through a rematch.
+**R48 regression test · two controllers on Meta Crystal.** Boot resets the rules to four stocks and items off. Set **VS Options → Item Switch → Appearance % → High**. Pick Sub-Zero (bonus 36) and Bomberman (13) against Gengar (21) and Kamek (22). As Sub-Zero, press Down-B just before landing. Check that play continues and the arena stays visible through a rematch.
 
 R48 passed 24 offline checks. All 10 automated four-player Project64 matches across seven stages returned to character select, including the [level-9 CPU rematch](../artifacts/landing-r48/live/s02/result.png). Two-controller play remains open.
 

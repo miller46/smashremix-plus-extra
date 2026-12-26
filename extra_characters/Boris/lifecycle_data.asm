@@ -26,7 +26,7 @@ scope BorisLifecycleData {
     Moveset.SLOPE_CONTOUR(3)
     Moveset.WAIT(13)
     Moveset.SFX(0x002B)
-    dw 0x5C000000 | 2
+    dw 0x5C000000 | 1
     Moveset.END()
     align(4)
     THROW_B_hit:
@@ -37,7 +37,7 @@ scope BorisLifecycleData {
     Moveset.SLOPE_CONTOUR(3)
     Moveset.WAIT(20)
     Moveset.SFX(0x002B)
-    dw 0x5C000000 | 1
+    dw 0x5C000000 | 2
     Moveset.END()
     GRAB_moveset:
     Moveset.THROW_DATA(THROW_F_hit)

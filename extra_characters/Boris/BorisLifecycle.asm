@@ -5,9 +5,8 @@ scope BorisLifecycle {
     // Shared statuses keep their native identities/input/collision handling.
     // Only Boris's installed callbacks change; no shared action table edit.
     scope on_action_changed_: {
-        // A hit, breakout, ledge fall or normal completion must not leave the
-        // carry sample attached to later heavy-item states. Previous status
-        // guarantees the model exists; no resource fallback/null guard.
+        // Native status change removes optional joints before this callback.
+        // Reset the sampled position only if the next action kept joint 29.
         addiu t0, a2, -Action.Grab
         sltiu t0, t0, 5
         beqz t0, _status
@@ -17,6 +16,8 @@ scope BorisLifecycle {
         bnez t0, _status
         nop
         lw t0, 0x95C(a0)
+        beqz t0, _status
+        nop
         li t1, BorisLifecycleData.CARRY_REST
         lw t2, 0(t1)
         sw t2, 0x1C(t0)
@@ -137,11 +138,13 @@ scope BorisLifecycle {
     }
 }
 
-Character.edit_action_parameters(BORIS, Action.Grab, File.BORIS_ANIM_GRAB, BorisLifecycleData.GRAB_moveset, 0x00000001)
-Character.edit_action_parameters(BORIS, Action.GrabPull, File.BORIS_ANIM_GRAB_PULL, BorisLifecycleData.empty_moveset, 0x00000001)
+// The authored 26th track is the native carry attachment. The catch effect
+// needs it on GrabPull before the first capture physics callback runs.
+Character.edit_action_parameters(BORIS, Action.Grab, File.BORIS_ANIM_GRAB, BorisLifecycleData.GRAB_moveset, 0x10000001)
+Character.edit_action_parameters(BORIS, Action.GrabPull, File.BORIS_ANIM_GRAB_PULL, BorisLifecycleData.empty_moveset, 0x10000001)
 // GrabWait natively holds the terminal GrabPull pose; it has no descriptor.
-Character.edit_action_parameters(BORIS, Action.ThrowF, File.BORIS_ANIM_THROW_F, BorisLifecycleData.THROW_F_moveset, 0x00000001)
-Character.edit_action_parameters(BORIS, Action.ThrowB, File.BORIS_ANIM_THROW_B, BorisLifecycleData.THROW_B_moveset, 0x00000001)
+Character.edit_action_parameters(BORIS, Action.ThrowF, File.BORIS_ANIM_THROW_F, BorisLifecycleData.THROW_F_moveset, 0x10000001)
+Character.edit_action_parameters(BORIS, Action.ThrowB, File.BORIS_ANIM_THROW_B, BorisLifecycleData.THROW_B_moveset, 0x10000001)
 
 // The generic Entry/EntryNull descriptor aliases Idle and cannot own a clip.
 // Reuse Boris's two existing, dedicated Falcon entry slots with his own pose

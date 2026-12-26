@@ -6,8 +6,9 @@ SLOTS = {'GRAB':False, 'GRAB_PULL':False,
          'THROW_F':False, 'THROW_B':False, 'ENTRY':False, 'SELECTED':False,
          'VICTORY_1':False, 'VICTORY_2':False, 'VICTORY_3':False, 'CLAP':True}
 GRABS = ('GRAB','GRAB_PULL','GRAB_WAIT','THROW_F','THROW_B')
-THROWS = {'THROW_F':dict(damage=9,angle=32,kbg=70,bkb=45,direction=2),
-          'THROW_B':dict(damage=11,angle=45,kbg=80,bkb=55,direction=1)}
+# Native damage-facing is opposite the actual launch direction.
+THROWS = {'THROW_F':dict(damage=9,angle=32,kbg=70,bkb=45,direction=1),
+          'THROW_B':dict(damage=11,angle=45,kbg=80,bkb=55,direction=2)}
 
 
 def schedule(slot, markers, report):
