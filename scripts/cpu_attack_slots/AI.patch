@@ -1,0 +1,141 @@
+--- a/src/AI.asm
++++ b/src/AI.asm
+@@ -5863,4 +5863,43 @@
+         }
+ 
++        // ftComputer attack selection uses parallel arrays of floats and command IDs.
++        // Ken and Ryu can queue 22 and 23 grounded options. The old 21st float
++        // at sp+0x10C overwrote the first ID. Keep the stack frame and IDs fixed.
++        //   0x0A0     last range temporary
++        //   0x0A8     saved selection index across the RNG call (formerly 0xB4)
++        //   0x0AC     24 weights, including the cumulative sums
++        //   0x10C     24 command IDs
++        //   0x16C     predicted opponent Y
++        constant ATTACK_WEIGHTS(0xAC)
++        constant ATTACK_INDEX(0xA8)
++
++        OS.patch_start(0xAE200, 0x801337C0)
++        addiu t4, sp, ATTACK_WEIGHTS
++        OS.patch_end()
++        OS.patch_start(0xAE2E0, 0x801338A0)
++        addiu t3, sp, ATTACK_WEIGHTS
++        OS.patch_end()
++        OS.patch_start(0xAE420, 0x801339E0)
++        swc1 f16, ATTACK_WEIGHTS(t9)
++        OS.patch_end()
++        OS.patch_start(0xAE43C, 0x801339FC)
++        swc1 f30, ATTACK_WEIGHTS(t8)
++        OS.patch_end()
++        OS.patch_start(0xAE44C, 0x80133A0C)
++        swc1 f28, ATTACK_WEIGHTS(t3)
++        OS.patch_end()
++        OS.patch_start(0xAE55C, 0x80133B1C)
++        addiu v0, sp, ATTACK_WEIGHTS
++        OS.patch_end()
++        OS.patch_start(0xAE890, 0x80133E50)
++        sw a0, ATTACK_INDEX(sp)
++        OS.patch_end()
++        OS.patch_start(0xAE8A0, 0x80133E60)
++        lw a0, ATTACK_INDEX(sp)
++        OS.patch_end()
++        OS.patch_start(0xAE8A8, 0x80133E68)
++        addiu v0, sp, ATTACK_WEIGHTS
++        OS.patch_end()
++
+         // 80132EC8+8BC
+         scope weight_attack_options: {
+@@ -5884,9 +5923,9 @@
+ 
+             // s2 = current input config
+-            // 0xBC(sp+a0) = address for chance
++            // ATTACK_WEIGHTS(sp+a0) = address for chance
+ 
+             addu t0, sp, a0 // t0 = chance address
+             lui at, 0x3F80
+-            sw at, 0xBC(t0) // initial chance = 1.0
++            sw at, ATTACK_WEIGHTS(t0) // initial chance = 1.0
+ 
+             lw t4, 0x1CC+0x6C(s0) // opponent struct
+@@ -5944,5 +5983,5 @@
+                 }
+                 _landing:
+-                sw r0, 0xBC(t0) // discard this move
++                sw r0, ATTACK_WEIGHTS(t0) // discard this move
+ 
+                 _not_landing:
+@@ -6087,7 +6126,7 @@
+                 mtc1 at, f4 // f4 = 1000.0
+ 
+-                lwc1 f8, 0xBC(t0) // f8 = current value for detect_ranges_x (chance of using this move)
++                lwc1 f8, ATTACK_WEIGHTS(t0) // f8 = current value for detect_ranges_x (chance of using this move)
+                 mul.s f4, f4, f8 // f4 = chance * multiplier
+-                swc1 f4, 0xBC(t0) // save new chance
++                swc1 f4, ATTACK_WEIGHTS(t0) // save new chance
+ 
+                 b _end
+@@ -6096,5 +6135,5 @@
+                 _zero_odds:
+                 b _end
+-                sw r0, 0xBC(t0) // discard this move
++                sw r0, ATTACK_WEIGHTS(t0) // discard this move
+ 
+                 _not_combo:
+@@ -6145,5 +6184,5 @@
+ 
+                     _zero_odds:
+-                    sw r0, 0xBC(t0) // discard this move
++                    sw r0, ATTACK_WEIGHTS(t0) // discard this move
+ 
+                     _end:
+@@ -6214,7 +6253,7 @@
+                 cvt.s.w f4, f4 // f4 = float(move start frame)
+                 mul.s f4, f4 // f4^2
+-                lwc1 f8, 0xBC(t0) // f8 = current value for detect_ranges_x (chance of using this move)
++                lwc1 f8, ATTACK_WEIGHTS(t0) // f8 = current value for detect_ranges_x (chance of using this move)
+                 div.s f8, f8, f4 // f8 = chance / start frame (chance decreases with starting frame)
+-                swc1 f8, 0xBC(t0) // save new chance
++                swc1 f8, ATTACK_WEIGHTS(t0) // save new chance
+                 b _end
+                 nop
+@@ -6224,7 +6263,7 @@
+                 mtc1 t1, f4 //
+                 cvt.s.w f4, f4 // f4 = float(move start frame)
+-                lwc1 f8, 0xBC(t0) // f8 = current value for detect_ranges_x (chance of using this move)
++                lwc1 f8, ATTACK_WEIGHTS(t0) // f8 = current value for detect_ranges_x (chance of using this move)
+                 mul.s f8, f8, f4 // f8 = chance * start frame (chance increases with starting frame)
+-                swc1 f8, 0xBC(t0) // save new chance
++                swc1 f8, ATTACK_WEIGHTS(t0) // save new chance
+                 b _end
+                 nop
+@@ -6235,7 +6274,7 @@
+                 cvt.s.w f4, f4 // f4 = float(move start frame)
+                 mul.s f4, f4 // f4^2
+-                lwc1 f8, 0xBC(t0) // f8 = current value for detect_ranges_x (chance of using this move)
++                lwc1 f8, ATTACK_WEIGHTS(t0) // f8 = current value for detect_ranges_x (chance of using this move)
+                 mul.s f8, f8, f4 // f8 = chance * start frame ^ 2 (chance increases with starting frame)
+-                swc1 f8, 0xBC(t0) // save new chance
++                swc1 f8, ATTACK_WEIGHTS(t0) // save new chance
+ 
+                 _end:
+@@ -6269,7 +6308,7 @@
+                 mtc1 at, f4 // f4 = 1000.0
+ 
+-                lwc1 f8, 0xBC(t0) // f8 = current value for detect_ranges_x (chance of using this move)
++                lwc1 f8, ATTACK_WEIGHTS(t0) // f8 = current value for detect_ranges_x (chance of using this move)
+                 mul.s f4, f4, f8 // f4 = chance * multiplier
+-                swc1 f4, 0xBC(t0) // save new chance
++                swc1 f4, ATTACK_WEIGHTS(t0) // save new chance
+ 
+                 _end:
+@@ -6305,9 +6344,9 @@
+                 nop
+                 addu at, sp, a0 // at = chance address
+-                lwc1 f2, 0xBC+0x10(at) // f2 = current value for detect_ranges_x (chance of using this move)
++                lwc1 f2, ATTACK_WEIGHTS+0x10(at) // f2 = current value for detect_ranges_x (chance of using this move)
+                 jalr t0 // jump to custom function
+                 nop
+                 addu t0, sp, a0 // t0 = chance address
+-                swc1 f2, 0xBC+0x10(t0) // save new chance
++                swc1 f2, ATTACK_WEIGHTS+0x10(t0) // save new chance
+                 _custom_weight_table_end:
+ 

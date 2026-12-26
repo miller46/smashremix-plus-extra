@@ -2,11 +2,15 @@
 
 [Two-player playtest card](../output/pdf/fighter-playtest-card.pdf) | [Fighter polish checklist](../docs/fighter-polish-checklist.md)
 
+**December 26 · R51 crash warning** · Avoid CPU Ken and CPU Ryu. Level 10 Ken froze [this Project64 match](../artifacts/crash-r51-20261226/window.png) on Gym Leader Castle at 6:44. The attack selector also overflowed with Ryu’s table in an offline replay. R50 and the R52 candidate beginning `633dd28a` share the fault.
+
+[R51K crash test and match checklist](../docs/cpu-attack-crash-r51.md) · All seven offline replays passed. A live rematch and full qualification are pending.
+
 **December 25 · [Play R51 — full roster](EXTRA35-20261225R51-POLISH-SRAM96.z64)** · [Changes and match checklist](../docs/polish-r51.md) · [Offline results](../artifacts/polish-r51/candidate/qualification.json) · [Project64 profile](../artifacts/polish-r51/candidate/Project64.rdb)
 
 **Try Boris (14) against Gengar (21) first.** Hover for several seconds, then select Boris on each port. Check that he faces you through the glasses gesture. [Compare the two selection animations](../artifacts/polish-r51/Boris.html). Tap A with Gengar to check the 3% and 5% hits, lose a stock, then check the [new face and emblems](../artifacts/polish-r51/hud/index.html) after a color change and rematch.
 
-R51 also revises Bomberman’s kick, Mundo’s reactions and Stout’s rear arm. Achilles still needs his fighter recordings. All 33 offline groups passed. Project64 and N64 play are pending.
+R51 also revises Bomberman’s kick, Mundo’s reactions and Stout’s rear arm. Achilles still needs his fighter recordings. All 33 offline groups passed before the Project64 crash above. N64 play is pending.
 
 **Cold boot with 8 MB RDRAM.** The 35 extra fighters use R50’s SRAM96 layout. Back up the save before testing. The 88.5 MiB image exceeds the builder’s 64 MiB console warning.
 
