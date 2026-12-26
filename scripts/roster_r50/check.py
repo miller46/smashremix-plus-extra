@@ -20,7 +20,12 @@ def check(key):
     checks.MATCHED=OLD/'matched'
     checks.OLD=OLD
     contact.OLD=OLD
-    if key=='landing':
+    if key=='tests':
+        # Keep the historical test environment except for the table-boundary
+        # fix. R50 has no null padding between the list and the next pointer.
+        checks.entry=HERE/'regressions.py'
+        adapt(checks,'tests',{"['-m','unittest',*REGRESSIONS":"[entry, str(FROZEN), *REGRESSIONS"})
+    elif key=='landing':
         adapt(contact,'landing',{'changes={}':'''changes={}
     at=fp+8-0x80000000
     assert struct.unpack_from('>I',snapshot,at)[0]==int(read(r47/'build.json')['packages']['SUBZERO'],16)

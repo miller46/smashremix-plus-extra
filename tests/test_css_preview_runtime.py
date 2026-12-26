@@ -422,10 +422,15 @@ class CssPreviewRuntimeTests(unittest.TestCase):
                     indices=self.address('bonus_char_index_vs')
                     q.write(self.address('bonus_char_index_pointer'),indices)
                     roster=self.address('bonus_chars')
-                    # This byte table ends at the next aligned label. Ignore
-                    # alignment padding (Mario=0 is not a bonus-bookend entry).
-                    count=0
-                    while q.read(roster+count,1):count+=1
+                    # The table has no terminator when it fills an aligned
+                    # word. Bound it by the next symbol before trimming padding.
+                    end=self.address('bonus_char_index_pointer')
+                    raw=bytes(q.read(addr,1) for addr in range(roster,end))
+                    entries=raw.rstrip(b'\0')
+                    count=len(entries)
+                    self.assertGreater(count,0)
+                    self.assertNotIn(0,entries)
+                    self.assertEqual(len(raw),(count+3)&~3)
                     # Compare the byte-table extent to both actual compiled wrap
                     # immediates; the installed extra roster can grow.
                     wrap=self.address('check_variant_input_._set_bonus_char')
