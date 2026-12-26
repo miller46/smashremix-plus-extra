@@ -112,6 +112,10 @@ def main():
         return
     b.append()
     build.install()
+    assemble()
+
+
+def assemble():
     b.assemble()
     image = b.OUT / ROM
     assert digest(image) == CARTRIDGE, 'Assembled ROM differs from the qualified R50 image'

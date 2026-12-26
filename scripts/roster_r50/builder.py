@@ -118,7 +118,6 @@ def install():
     b.unsigned_slots()
     # Replay the R46 stability changes against generated files. R50's
     # character IDs differ from R46, so use exact hunks instead of copying.
-    stable=HERE.parent/'stability_r46'
     pins=read(HERE/'pinned.json')
     for name in pins:
         f=W/name
@@ -127,7 +126,16 @@ def install():
     subprocess.run(['git','apply','--whitespace=nowarn',
                     '--directory='+W.relative_to(ROOT).as_posix(),'-'],cwd=ROOT,check=True,
                    input=(HERE/'runtime.patch').read_text(encoding='utf8').encode())
-    for name in pins:assert digest(W/name)==pins[name][1],name
+    finish_install()
+
+
+def finish_install():
+    # git apply can write CRLF on Windows even when the input patch is LF.
+    # Use the same canonical text bytes as the pre-patch check.
+    for name,(_,expected) in read(HERE/'pinned.json').items():
+        data=(W/name).read_text(encoding='utf8').encode()
+        assert hashlib.sha256(data).hexdigest()==expected,name
+    stable=HERE.parent/'stability_r46'
     shutil.copyfile(stable/'Memory.asm',W/'src/Stability.asm')
     change(W/'main.asm','include "src/Stages.asm"','include "src/Stages.asm"\ninclude "src/Stability.asm"')
     for rel in ['Bomberman/BombermanSprites.asm','SubZero/SubZeroSpecials.asm']:
