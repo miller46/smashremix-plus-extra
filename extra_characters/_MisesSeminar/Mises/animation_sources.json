@@ -1,0 +1,278 @@
+{
+  "IDLE": {
+    "action": "SEMINAR_IDLE",
+    "loop": true
+  },
+  "NSP_GROUND": {
+    "action": "SEMINAR_NSP_GROUND",
+    "loop": false
+  },
+  "NSP_AIR": {
+    "action": "SEMINAR_NSP_AIR",
+    "loop": false
+  },
+  "USP_GROUND": {
+    "action": "SEMINAR_USP_GROUND",
+    "loop": false
+  },
+  "USP_AIR": {
+    "action": "SEMINAR_USP_AIR",
+    "loop": false
+  },
+  "FALL_SPECIAL": {
+    "action": "SEMINAR_FALL_SPECIAL",
+    "loop": true
+  },
+  "LANDING_SPECIAL": {
+    "action": "SEMINAR_LANDING_SPECIAL",
+    "loop": false
+  },
+  "MENU_WAIT": {
+    "action": "SEMINAR_MENU_WAIT",
+    "loop": true
+  },
+  "MENU_SELECTED": {
+    "action": "SEMINAR_MENU_SELECTED",
+    "loop": false
+  },
+  "CROUCH": {
+    "action": "SEMINAR_CROUCH",
+    "loop": false
+  },
+  "CROUCH_IDLE": {
+    "action": "SEMINAR_CROUCH_IDLE",
+    "loop": true
+  },
+  "CROUCH_END": {
+    "action": "SEMINAR_CROUCH_END",
+    "loop": false
+  },
+  "WALK_SLOW": {
+    "action": "SEMINAR_WALK_SLOW",
+    "loop": true
+  },
+  "WALK_MEDIUM": {
+    "action": "SEMINAR_WALK_MEDIUM",
+    "loop": true
+  },
+  "WALK_FAST": {
+    "action": "SEMINAR_WALK_FAST",
+    "loop": true
+  },
+  "DASH": {
+    "action": "SEMINAR_DASH",
+    "loop": false
+  },
+  "RUN": {
+    "action": "SEMINAR_RUN",
+    "loop": true
+  },
+  "RUN_BRAKE": {
+    "action": "SEMINAR_RUN_BRAKE",
+    "loop": false
+  },
+  "TURN": {
+    "action": "SEMINAR_TURN",
+    "loop": false
+  },
+  "RUN_TURN": {
+    "action": "SEMINAR_RUN_TURN",
+    "loop": false
+  },
+  "JUMP_SQUAT": {
+    "action": "SEMINAR_JUMP_SQUAT",
+    "loop": false
+  },
+  "JUMP_F": {
+    "action": "SEMINAR_JUMP_F",
+    "loop": false
+  },
+  "JUMP_B": {
+    "action": "SEMINAR_JUMP_B",
+    "loop": false
+  },
+  "AIR_JUMP_F": {
+    "action": "SEMINAR_AIR_JUMP_F",
+    "loop": false
+  },
+  "AIR_JUMP_B": {
+    "action": "SEMINAR_AIR_JUMP_B",
+    "loop": false
+  },
+  "FALL": {
+    "action": "SEMINAR_FALL",
+    "loop": true
+  },
+  "FALL_AERIAL": {
+    "action": "SEMINAR_FALL_AERIAL",
+    "loop": true
+  },
+  "LANDING_LIGHT": {
+    "action": "SEMINAR_LANDING_LIGHT",
+    "loop": false
+  },
+  "LANDING_HEAVY": {
+    "action": "SEMINAR_LANDING_HEAVY",
+    "loop": false
+  },
+  "DSP_GROUND": {
+    "action": "SEMINAR_DSP_GROUND",
+    "loop": false
+  },
+  "DSP_AIR": {
+    "action": "SEMINAR_DSP_AIR",
+    "loop": false
+  },
+  "JAB_1": {
+    "action": "SEMINAR_JAB_1",
+    "loop": false
+  },
+  "JAB_2": {
+    "action": "SEMINAR_JAB_2",
+    "loop": false
+  },
+  "DASH_ATTACK": {
+    "action": "SEMINAR_DASH_ATTACK",
+    "loop": false
+  },
+  "UTILT": {
+    "action": "SEMINAR_UTILT",
+    "loop": false
+  },
+  "DTILT": {
+    "action": "SEMINAR_DTILT",
+    "loop": false
+  },
+  "USMASH": {
+    "action": "SEMINAR_USMASH",
+    "loop": false
+  },
+  "DSMASH": {
+    "action": "SEMINAR_DSMASH",
+    "loop": false
+  },
+  "NAIR": {
+    "action": "SEMINAR_NAIR",
+    "loop": false
+  },
+  "FAIR": {
+    "action": "SEMINAR_FAIR",
+    "loop": false
+  },
+  "BAIR": {
+    "action": "SEMINAR_BAIR",
+    "loop": false
+  },
+  "UAIR": {
+    "action": "SEMINAR_UAIR",
+    "loop": false
+  },
+  "DAIR": {
+    "action": "SEMINAR_DAIR",
+    "loop": false
+  },
+  "FTILT_HIGH": {
+    "action": "SEMINAR_FTILT_HIGH",
+    "loop": false
+  },
+  "FSMASH_HIGH": {
+    "action": "SEMINAR_FSMASH_HIGH",
+    "loop": false
+  },
+  "FTILT_MID_HIGH": {
+    "action": "SEMINAR_FTILT_MID_HIGH",
+    "loop": false
+  },
+  "FSMASH_MID_HIGH": {
+    "action": "SEMINAR_FSMASH_MID_HIGH",
+    "loop": false
+  },
+  "FTILT": {
+    "action": "SEMINAR_FTILT",
+    "loop": false
+  },
+  "FSMASH": {
+    "action": "SEMINAR_FSMASH",
+    "loop": false
+  },
+  "FTILT_MID_LOW": {
+    "action": "SEMINAR_FTILT_MID_LOW",
+    "loop": false
+  },
+  "FSMASH_MID_LOW": {
+    "action": "SEMINAR_FSMASH_MID_LOW",
+    "loop": false
+  },
+  "FTILT_LOW": {
+    "action": "SEMINAR_FTILT_LOW",
+    "loop": false
+  },
+  "FSMASH_LOW": {
+    "action": "SEMINAR_FSMASH_LOW",
+    "loop": false
+  },
+  "LANDING_NAIR": {
+    "action": "SEMINAR_LANDING_NAIR",
+    "loop": false
+  },
+  "LANDING_FAIR": {
+    "action": "SEMINAR_LANDING_FAIR",
+    "loop": false
+  },
+  "LANDING_BAIR": {
+    "action": "SEMINAR_LANDING_BAIR",
+    "loop": false
+  },
+  "LANDING_UAIR": {
+    "action": "SEMINAR_LANDING_UAIR",
+    "loop": false
+  },
+  "LANDING_DAIR": {
+    "action": "SEMINAR_LANDING_DAIR",
+    "loop": false
+  },
+  "GRAB": {
+    "action": "SEMINAR_GRAB",
+    "loop": false
+  },
+  "GRAB_PULL": {
+    "action": "SEMINAR_GRAB_PULL",
+    "loop": false
+  },
+  "THROW_F": {
+    "action": "SEMINAR_THROW_F",
+    "loop": false
+  },
+  "THROW_B": {
+    "action": "SEMINAR_THROW_B",
+    "loop": false
+  },
+  "TAUNT": {
+    "action": "SEMINAR_TAUNT",
+    "loop": false
+  },
+  "MENU_VICTORY_1": {
+    "action": "SEMINAR_MENU_VICTORY_1",
+    "loop": false
+  },
+  "MENU_VICTORY_2": {
+    "action": "SEMINAR_MENU_VICTORY_2",
+    "loop": false
+  },
+  "MENU_VICTORY_3": {
+    "action": "SEMINAR_MENU_VICTORY_3",
+    "loop": false
+  },
+  "MENU_LOSE": {
+    "action": "SEMINAR_MENU_LOSE",
+    "loop": true
+  },
+  "ENTRY_START": {
+    "action": "SEMINAR_ENTRY_START",
+    "loop": false
+  },
+  "ENTRY_END": {
+    "action": "SEMINAR_ENTRY_END",
+    "loop": false
+  }
+}

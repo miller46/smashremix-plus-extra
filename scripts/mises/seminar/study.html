@@ -1,0 +1,101 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mises · The Seminar</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#efe8d7;color:#132c3c;font:15px/1.5 system-ui}
+main{max-width:1080px;margin:auto;padding:24px 20px}header,nav,.transport,.slider{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;padding:5px 0 14px;border-top:4px solid;border-bottom:1px solid;margin-bottom:14px}
+h1{font: bold clamp(28px,4vw,52px)/1.1 Georgia;margin:0}small,figcaption{font:bold 12px/1.4 system-ui;letter-spacing:.14em;text-transform:uppercase}
+header small{padding-top:8px;color:#8b2430}button,select{background:#fff9ea;border:1px solid #b6ad96;border-radius:4px;padding:9px 12px;color:inherit;font:600 14px system-ui;cursor:pointer}
+select{max-width:100%}button:hover,button[aria-pressed=true],#pause{background:#8d2431;color:white;border-color:#8d2431}button:disabled{opacity:.4;cursor:default}
+#view{display:flex;justify-content:center;color:#ffd690;background:linear-gradient(#132a3c,#2c4d58);margin:14px 0 12px;border-radius:5px}
+figure{margin:0;position:relative;min-width:0}figure+figure{border-left:1px solid #acc9c344}
+figcaption{position:absolute;top:3%;left:4%;color:#ffda8f}canvas{display:block;width:100%;max-width:518px;aspect-ratio:1}
+.slider{flex-wrap:nowrap;margin-bottom:12px}input{flex:1;min-width:50px;accent-color:#96273b}output{font:14px monospace}#old[hidden]{display:none}
+footer{border-top:1px solid #b6ad96;padding-top:12px;color:#546266;font-size:13px}p{margin:14px 0}#description{font:20px/1.42 Georgia;min-height:32px}
+@media(max-width:610px){main{padding:12px}nav,.transport{gap:5px}figcaption{font-size:9px}button,select{padding:8px}}
+</style>
+<main>
+<header><h1>Ludwig von Mises</h1><small>The Seminar &nbsp; / &nbsp; @VERSION</small></header>
+<nav><select id="clip" aria-label="Action"></select><button id="compare">Compare R48</button>
+<button id="prev" aria-label="Previous action">◀</button><button id="next" aria-label="Next action">▶</button><button id="cycle">Play all</button>
+<select id="angle" aria-label="Camera"><option value="-65">Three-quarter</option><option value="-90">Side</option><option value="90">Other side</option><option value="0">Front</option><option value="180">Back</option></select></nav>
+<div id="view"><figure id="old"><figcaption>R48</figcaption><canvas id="before"></canvas></figure><figure><figcaption id="title"></figcaption><canvas id="after"></canvas></figure></div>
+<div class="slider"><button id="pause">Pause</button><input id="time" aria-label="Frame" type="range" min="0" value="0"><output id="stamp"></output></div>
+<div class="transport"><button id="slower">−1 frame</button><button id="faster">+1 frame</button>
+<select id="speed" aria-label="Speed"><option value="1">1× speed</option><option value=".5">½ speed</option><option value=".25">¼ speed</option></select>
+<button id="scale">Match size</button><button id="voice">Name call ♪</button><button id="slam">Book slam ♪</button></div>
+<p id="description"></p>
+<footer>Native model and animation data · 60 ticks per second · Scrub with the arrow keys. Space pauses playback.
+R48 comparison is available for the seven original clips. The viewer keeps the feet relative to the origin and omits stage physics, hit pause and effects. Audio buttons play decoded game samples.</footer>
+</main>
+<script>
+@DRAW
+const $=id=>document.getElementById(id), actors=@PAIR, clips=@CLIPS, samples=@SAMPLES;
+const keys=Object.keys(clips), captions={
+IDLE:"He finds the passage, looks up and makes a small correction.",
+NSP:"Compound Interest · A warning, a citation, then the entire book. Three hits for 2, 4 and 12%.",
+USP:"Inflation · Launch behind the book, then try to use it as a parachute.",
+DSP_GROUND:"Market Correction · Drive the book into the floor. The shock travels both ways.",
+DSP_AIR:"Market Correction · Suspend judgment for twelve ticks. Then drop.",
+FALL_SPECIAL:"The cover catches the wind. He is visibly reconsidering his position.",
+TAUNT:"He checks the text twice. You are still wrong.",
+MENU_LOSE:"A few reluctant taps on the cover. He checks the numbers again.",
+THROW_B:"The invisible hand sends his opponent over his head.",
+ENTRY_START:"One last page before class begins."
+};
+let i=0, cursor=0, last=performance.now(), running=true, both=true, small=false, touring=false, dirty=true, lastTick=-1;
+const W=640,H=640;
+for(const id of ['before','after']){$(id).width=W;$(id).height=H}
+for(const k of keys)$('clip').add(new Option(k.replaceAll('_',' '),k));
+function select(index){
+ i=(index+keys.length)%keys.length;cursor=0;dirty=true;let k=keys[i];
+ $('clip').value=k;$('time').max=clips[k];$('title').textContent='@VERSION  /  '+k.replaceAll('_',' ');
+ $('description').textContent=captions[k]||captions[k.split('_')[0]]||'';
+ $('compare').disabled=!(k+'0' in actors[0].frames);
+ update();
+}
+function update(){
+ $('old').hidden= !both||$('compare').disabled;
+ for(const [id,state] of [['compare',!$('old').hidden],['cycle',touring],['scale',small]])$(id).setAttribute('aria-pressed',state);
+ $('pause').textContent=running?'Pause':'Play';dirty=true
+}
+function paint(id,index,k,t){
+ const cx=$(id).getContext('2d'),a=actors[index];
+ while(!(k+t in a.frames)&&t>0)t--;
+ const layer=draw(a,{slot:k+t,width:W,height:H,ground:581,scale:small?.192:.584,angle:+$('angle').value,elevation:0,unlit:true});
+ cx.putImageData(new ImageData(layer,W,H),0,0);
+ cx.fillStyle='#b9ded580';cx.fillRect(28,582,584,1)
+}
+function tick(now){
+ let k=keys[i],n=clips[k];if(running)cursor+=(now-last)*.060*+$('speed').value;
+ last=now;
+ if(cursor>=n+1){
+   if(touring){select(i+1);k=keys[i];n=clips[k]}else cursor%=n+1;
+ }
+ const t=Math.floor(cursor);
+ if(t!==lastTick||dirty){
+   $('time').value=t;$('stamp').value=t+' / '+n;
+   paint('after',1,k,t);
+   if(!$('old').hidden)paint('before',0,k,t);
+   dirty=false;lastTick=t;
+ }
+ requestAnimationFrame(tick)
+}
+function step(d){running=false;cursor=Math.max(0,Math.min(clips[keys[i]],Math.floor(cursor)+d));update()}
+$('prev').onclick=()=>select(i-1);$('next').onclick=()=>select(i+1);
+$('clip').onchange=()=>select($('clip').selectedIndex);
+$('compare').onclick=()=>{both=!both;update()};$('angle').onchange=update;
+$('time').oninput=()=>{cursor=+$('time').value;step(0)};
+$('pause').onclick=()=>{running=!running;update()};
+$('slower').onclick=()=>step(-1);$('faster').onclick=()=>step(1);
+$('scale').onclick=()=>{small=!small;update()};
+$('cycle').onclick=()=>{touring=!touring;running=true;update()};
+for(const id of ['voice','slam'])$(id).onclick=()=>new Audio('data:audio/wav;base64,'+samples[id]).play();
+document.onkeydown=e=>{
+ if(e.target.tagName==='SELECT')return;
+ if(e.code==='Space')$('pause').click();else if(e.code==='ArrowLeft')step(-1);else if(e.code==='ArrowRight')step(1);else return;e.preventDefault()
+};
+select(0);requestAnimationFrame(tick);
+</script>

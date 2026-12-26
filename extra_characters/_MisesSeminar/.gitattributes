@@ -1,0 +1,2 @@
+# Inputs are re-exported and compared byte for byte.
+Mises/** -text whitespace=cr-at-eol
