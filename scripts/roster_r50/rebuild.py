@@ -64,7 +64,9 @@ def stage():
                 packages.setdefault(name, {})[rel] = expected
             file = work / key
             if key.startswith('extra_characters/') and key.endswith(('.blend', '.json')):
-                file = build.DEST / 'authoring' / key
+                # Verify matched authoring assets in Git. The appender only
+                # needs the exported fighter assets in its scratch space.
+                continue
             if key.startswith('build/'):
                 file = build.OLD / 'workspace' / key
             assert file.resolve().is_relative_to(build.DEST.resolve())
