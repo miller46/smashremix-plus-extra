@@ -26,9 +26,9 @@ R48 passed 24 offline checks. All 10 automated four-player Project64 matches acr
 
 ## Separate fighter tests · fresh 32 KB SRAM saves
 
-**[Mises L5 · The Seminar](../artifacts/mises/seminar/L5/MISES-L5-SRAM32.z64)** · [Watch the reel](../artifacts/mises/seminar/L5/seminar.gif) · [Compare R48](../artifacts/mises/seminar/L5/index.html) · [Moves and checks](../docs/mises-seminar.md)
+**[Mises L7 · The Seminar](../artifacts/mises/seminar/L7/MISES-L7-SRAM32.z64)** · [Watch L5 vs L7](../artifacts/mises/seminar/L7/polish.gif) · [Scrub every action](../artifacts/mises/seminar/L7/index.html) · [Moves and checks](../docs/mises-seminar.md)
 
-Cold boot with 8 MB and a separate **SRAM32** save. Pick Mises (**0x4D**) against DK. Try B up close, recover with Up B, land during Down B and grab again after both throws. Try different jackets in a mirror match and rematch once. Project64 and N64 play remain open.
+Cold boot with 8 MB and a separate **SRAM32** save. Pick Mises (**0x4D**) against DK. Jump off a high platform, double jump, then try a high Up B. Watch the book rock overhead and fold on landing. Charge down smash on either side of DK to test the low book sweep. Project64 and N64 play remain open.
 
 [Blitz B08](../artifacts/blitz/finish/B08/BLITZ-B08-SRAM32.z64) reworks tilts, aerials, landings and smashes and keeps the larger football. [Rodman P8b](../artifacts/rodman/foundation/P8b/RODMAN-P8b-SRAM32.z64) keeps the missed-dunk rebound and adds basketball attacks, throws and six hair colors. [Gyarados G5](../artifacts/gyarados/stadium/G5/GYARADOS-G5-SRAM32.z64) speeds up Hydro Pump. [Zangief Z10b](../artifacts/zangief/cyclone/Z10b/ZANGIEF-Z10b-SRAM32.z64) adds lariat steering and revises four attacks. These changes are outside R48.
 

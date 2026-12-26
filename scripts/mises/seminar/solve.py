@@ -68,6 +68,11 @@ class Skeleton:
     def bake(self,k,frames):
         rig=self.rig;rig.animation_data.action=None
         seq=[self.solve(p) for p in frames]
+        if k=='DSMASH':
+            from impact import sweep_angle
+            for t,world in enumerate(seq):
+                turn=R(0,sweep_angle(t)).to_4x4()
+                for j in world:world[j]=turn@world[j]
         if k in ('RUN_TURN','TURN'):
             for t,world in enumerate(seq):
                 u=min(1,max(0,(t-4)/16 if k=='RUN_TURN' else t/9))

@@ -18,22 +18,27 @@ footer{border-top:1px solid #b6ad96;padding-top:12px;color:#546266;font-size:13p
 </style>
 <main>
 <header><h1>Ludwig von Mises</h1><small>The Seminar &nbsp; / &nbsp; @VERSION</small></header>
-<nav><select id="clip" aria-label="Action"></select><button id="compare">Compare R48</button>
+<nav><select id="clip" aria-label="Action"></select><button id="compare">Compare @OLD</button>
 <button id="prev" aria-label="Previous action">◀</button><button id="next" aria-label="Next action">▶</button><button id="cycle">Play all</button>
 <select id="angle" aria-label="Camera"><option value="-65">Three-quarter</option><option value="-90">Side</option><option value="90">Other side</option><option value="0">Front</option><option value="180">Back</option></select></nav>
-<div id="view"><figure id="old"><figcaption>R48</figcaption><canvas id="before"></canvas></figure><figure><figcaption id="title"></figcaption><canvas id="after"></canvas></figure></div>
+<div id="view"><figure id="old"><figcaption>@OLD</figcaption><canvas id="before"></canvas></figure><figure><figcaption id="title"></figcaption><canvas id="after"></canvas></figure></div>
 <div class="slider"><button id="pause">Pause</button><input id="time" aria-label="Frame" type="range" min="0" value="0"><output id="stamp"></output></div>
 <div class="transport"><button id="slower">−1 frame</button><button id="faster">+1 frame</button>
 <select id="speed" aria-label="Speed"><option value="1">1× speed</option><option value=".5">½ speed</option><option value=".25">¼ speed</option></select>
 <button id="scale">Match size</button><button id="voice">Name call ♪</button><button id="slam">Book slam ♪</button></div>
 <p id="description"></p>
 <footer>Native model and animation data · 60 ticks per second · Scrub with the arrow keys. Space pauses playback.
-R48 comparison is available for the seven original clips. The viewer keeps the feet relative to the origin and omits stage physics, hit pause and effects. Audio buttons play decoded game samples.</footer>
+Both models use the same camera. The viewer keeps the feet relative to the origin and omits stage physics, hit pause and effects. Audio buttons play decoded game samples.</footer>
 </main>
 <script>
 @DRAW
 const $=id=>document.getElementById(id), actors=@PAIR, clips=@CLIPS, samples=@SAMPLES;
-const keys=Object.keys(clips), captions={
+const oldLengths=@OLD_CLOCKS, keys=Object.keys(clips), captions={
+DSMASH:"Down smash · Sweep the book at shin height, first in front and then behind.",
+FSMASH:"Forward smash · Lift the lead foot, plant it and swing through the target.",
+FALL:"The book stays close as the free arm swings out to balance the descent.",
+FALL_AERIAL:"After a second jump he pitches forward, reaches back and searches for the floor.",
+JUMP_F:"Watch the turn at the top of the jump and the leading heel coming down.",
 IDLE:"He finds the passage, looks up and makes a small correction.",
 NSP:"Compound Interest · A warning, a citation, then the entire book. Three hits for 2, 4 and 12%.",
 USP:"Inflation · Launch behind the book, then try to use it as a parachute.",
@@ -41,16 +46,16 @@ DSP_GROUND:"Market Correction · Drive the book into the floor. The shock travel
 DSP_AIR:"Market Correction · Suspend judgment for twelve ticks. Then drop.",
 FALL_SPECIAL:"The cover catches the wind. He is visibly reconsidering his position.",
 TAUNT:"He checks the text twice. You are still wrong.",
-MENU_LOSE:"A few reluctant taps on the cover. He checks the numbers again.",
+MENU_LOSE:"Two reluctant claps. Then he buries his face in his hand.",
 THROW_B:"The invisible hand sends his opponent over his head.",
 ENTRY_START:"One last page before class begins."
 };
-let i=0, cursor=0, last=performance.now(), running=true, both=true, small=false, touring=false, dirty=true, lastTick=-1;
+let i=0, cursor=0, elapsed=0, last=performance.now(), running=true, both=true, small=false, touring=false, dirty=true, lastTick=-1;
 const W=640,H=640;
 for(const id of ['before','after']){$(id).width=W;$(id).height=H}
 for(const k of keys)$('clip').add(new Option(k.replaceAll('_',' '),k));
 function select(index){
- i=(index+keys.length)%keys.length;cursor=0;dirty=true;let k=keys[i];
+ i=(index+keys.length)%keys.length;cursor=0;elapsed=0;dirty=true;let k=keys[i];
  $('clip').value=k;$('time').max=clips[k];$('title').textContent='@VERSION  /  '+k.replaceAll('_',' ');
  $('description').textContent=captions[k]||captions[k.split('_')[0]]||'';
  $('compare').disabled=!(k+'0' in actors[0].frames);
@@ -71,19 +76,22 @@ function paint(id,index,k,t){
 function tick(now){
  let k=keys[i],n=clips[k];if(running)cursor+=(now-last)*.060*+$('speed').value;
  last=now;
- if(cursor>=n+1){
-   if(touring){select(i+1);k=keys[i];n=clips[k]}else cursor%=n+1;
+ if(running && cursor>=n){
+   if(touring){select(i+1);k=keys[i];n=clips[k]}else{elapsed+=n*Math.floor(cursor/n);cursor%=n;}
  }
  const t=Math.floor(cursor);
  if(t!==lastTick||dirty){
    $('time').value=t;$('stamp').value=t+' / '+n;
    paint('after',1,k,t);
-   if(!$('old').hidden)paint('before',0,k,t);
+   if(!$('old').hidden){
+     const oldN=actors[0].frames[k+'0']&&oldLengths[k];
+     paint('before',0,k,running&&oldN?(elapsed+t)%oldN:t);
+   }
    dirty=false;lastTick=t;
  }
  requestAnimationFrame(tick)
 }
-function step(d){running=false;cursor=Math.max(0,Math.min(clips[keys[i]],Math.floor(cursor)+d));update()}
+function step(d){running=false;elapsed=0;cursor=Math.max(0,Math.min(clips[keys[i]],Math.floor(cursor)+d));update()}
 $('prev').onclick=()=>select(i-1);$('next').onclick=()=>select(i+1);
 $('clip').onchange=()=>select($('clip').selectedIndex);
 $('compare').onclick=()=>{both=!both;update()};$('angle').onchange=update;

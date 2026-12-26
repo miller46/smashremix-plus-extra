@@ -20,5 +20,7 @@ def main(v):
     build(out)
     from check_rom import verify
     verify(out)
+    from scripts.mises.seminar.native_fall import run_falls
+    run_falls(out)
 
 if __name__=='__main__':main(sys.argv[1])

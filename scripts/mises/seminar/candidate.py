@@ -9,11 +9,16 @@ def review(out):
     study(out,pair)
     reel(out,pair)
     seams(out)
+    return pair
 
 if __name__=='__main__':
     v=sys.argv[1]
     assert os.environ.get('BLITZ_HEAVY_LOCK_HELD')=='1' and re.fullmatch('L[0-9]+[a-z]?',v)
     out=HOME/v
     if not (out/'build.json').exists():finish.finish(out)
-    if not (out/'bounds.json').exists():review(out)
+    pair=review(out)
     verify(out)
+    from scripts.mises.seminar.polish import proof
+    proof(out,pair)
+    from scripts.mises.seminar.native_fall import run_falls
+    run_falls(out)

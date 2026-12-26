@@ -2,11 +2,11 @@
 import base64,io
 from inspect_motion import inspect
 from review import *
-from acting import SLOTS,AIRS
+from acting import SLOTS,AIRS,STRIKES
 
 def study(out,pair):
     samples={k:base64.b64encode((out/(f+'.wav')).read_bytes()).decode() for k,f in [('voice','call'),('slam','book')]}
-    slot_order=['IDLE','NSP_GROUND','USP_GROUND','FALL_SPECIAL','LANDING_SPECIAL','DSP_GROUND',
+    slot_order=['DSMASH','JUMP_F','FALL','AIR_JUMP_F','FALL_AERIAL','IDLE','NSP_GROUND','USP_GROUND','FALL_SPECIAL','LANDING_SPECIAL','DSP_GROUND',
           'NSP_AIR','USP_AIR','DSP_AIR','TAUNT','MENU_SELECTED']
     source=read(out/'Mises/export-manifest.json')
     if 'suits' in source['model']:
@@ -14,6 +14,8 @@ def study(out,pair):
     clips={k:source['clips'][k]['ticks'] for k in dict.fromkeys(slot_order+list(source['clips']))}
     for k,n in clips.items():assert k+str(n) in pair[1]['frames'],(k,n)
     page=(HERE/'study.html').read_text(encoding='utf8').replace('@VERSION',out.name).replace('@DRAW',DRAW.read_text(encoding='utf8'))
+    clocks={k:val['ticks'] for k,val in read(previous()/'export-manifest.json')['clips'].items()}
+    page=page.replace('@OLD_CLOCKS',json.dumps(clocks)).replace('@OLD','L5' if 'RUN0' in pair[0]['frames'] else 'R48')
     for k,x in [('PAIR',pair),('CLIPS',clips),('SAMPLES',samples)]:page=page.replace('@'+k,json.dumps(x,separators=(',',':')))
     (out/'index.html').write_text(page,encoding='utf8')
     # Check every selection and every frame endpoint through the very JS the file ships with.
@@ -87,6 +89,8 @@ def seams(out):
                  'GRAB_PULL THROW_F IDLE','GRAB_PULL THROW_B IDLE','LANDING_SPECIAL IDLE',
                  'LANDING_HEAVY IDLE','LANDING_LIGHT IDLE','IDLE TAUNT IDLE',
                  'IDLE DSP_GROUND IDLE NSP_GROUND IDLE','FALL DSP_AIR FALL NSP_AIR FALL',
+                 'IDLE GRAB IDLE','RUN DASH_ATTACK IDLE','CROUCH_IDLE DTILT IDLE',
+                 *['IDLE '+k+' IDLE' for k in STRIKES if k not in (*AIRS,'DASH_ATTACK','DTILT')],
                  *['FALL '+k+' FALL' for k in AIRS],*['LANDING_'+k+' IDLE' for k in AIRS]]:
         pairs.extend(zip(path.split(),path.split()[1:]))
     results={}
@@ -117,3 +121,6 @@ if __name__=='__main__':
     study(out,pair)
     reel(out,pair)
     seams(out)
+    if (out/'contacts.json').exists():
+        from scripts.mises.seminar.polish import proof
+        proof(out,pair)

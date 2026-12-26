@@ -21,7 +21,10 @@ def art(pkg):
 
 def finish(out):
     pkg=out/'Mises'
-    if not (pkg/'export-manifest.json').exists() or not (out/'body').exists():author(out,'author')
+    manifest=pkg/'export-manifest.json'
+    if not manifest.exists() or not (out/'body').exists():author(out,'author')
+    if read(manifest).get('source')!=sha(pkg/'mises.blend'):
+        raise RuntimeError('Scene differs from export. Preserve it and start a fresh candidate.')
     author(out,'verify')
     name(pkg)
     bind(pkg)

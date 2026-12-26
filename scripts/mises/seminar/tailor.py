@@ -119,18 +119,14 @@ def fit(rig):
         dot('forearm.'+side,sign*120,414,-24,25,27,26,1)
         bar('forearm.'+side,(sign*134,327,-24),(sign*136,310,-24),25,3,23)
         dot('forearm.'+side,sign*157,318,-24,6,6,6,10,5,2)
-    # Gilt H A monogram, corner bands and spine tooling.
+    # Plain oxblood cover, narrow gilt frame and raised bands on the spine.
     j='hand.L'
     for d in (-1,1):
         z=-11+23*d
         for x in (-61,61):box(j,137+x,357,z,2,75,2,10)
         for y in (-73,73):box(j,137,357+y,z,62,3,2,10)
-        def line(x,y,u,v,w=5):bar(j,(137+d*x,357+y,z),(137+d*u,357+v,z),w,11)
-        for x in (-42,-14):line(x,-23,x,24)
-        line(-42,0,-14,0);line(4,-23,24,24);line(24,24,44,-23);line(11,-8,37,-8)
-        line(-32,46,32,46,3);line(-32,-45,32,-45,3)
     for y in (287,305,408,426):box(j,70,y,-11,5,4,22,10)
     geo.save('Mises Seminar tailoring',rig,mats,'New suit, book tooling and expression on the original skin')
-    book['source_kind']='Human Action, gilt monogram edition'
+    book['source_kind']='Human Action, unlettered binding'
     bpy.context.scene['custom_moves']='Seminar, original comic moves'
     bpy.context.scene['source_status']='Refit of the original Mises scene'

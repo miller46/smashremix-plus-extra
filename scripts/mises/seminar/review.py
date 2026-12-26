@@ -36,9 +36,20 @@ def motion(pkg,k):
     n=tr[0].duration
     assert all(t.duration==n for t in tr.values())
     return np.array([worlds(tr,i,p) for i in range(n+1)])[:,:,:3]
+def previous():
+    base=HOME/'L5'
+    if (base/'body').exists() and (base/'build.json').exists():
+        info=read(base/'build.json')
+        assert info['sha256']=='7f966c12f2d680f9d9d0a0910645e3d41deb0df6b05a7b29715eeaa56ff45e33'
+        from stage import inputs
+        assert info['files']==inputs(base/'Mises')
+        return base/'Mises'
+    return HOME/'prior'
+
 def actors(pkg):
-    pair=[mesh(HOME/'prior'),mesh(pkg)]
-    for a,where in zip(pair,[HOME/'prior',pkg]):
+    old=previous()
+    pair=[mesh(old),mesh(pkg)]
+    for a,where in zip(pair,[old,pkg]):
         for f in sorted((where/'animations').glob('*.bin')):
             for t,frame in enumerate(motion(where,f.stem)):
                 a['frames'][f.stem+str(t)]=frame.round(5).tolist()
@@ -64,7 +75,7 @@ def compare(out,pair):
     label(d,25,14,'Ludwig von Mises',38,'#fff4da','cambriab.ttf')
     label(d,920,34,out.name+'    /    PACKED MODEL',17)
     views=[]
-    for col,(idx,name,k) in enumerate([(0,'R48   /   Match idle','IDLE0'),(1,'Seminar   /   Match idle','IDLE0'),(1,'The warning','IDLE88'),(1,'Selection','MENU_SELECTED22')]):
+    for col,(idx,name,k) in enumerate([(0,('L5' if 'RUN0' in pair[0]['frames'] else 'R48')+'   /   Match idle','IDLE0'),(1,'Seminar   /   Match idle','IDLE0'),(1,'The warning','IDLE88'),(1,'Selection','MENU_SELECTED22')]):
         x=col*300
         d.rectangle((x+2,70,x+297,747),fill=('#243445' if col==0 else '#253e4a'))
         label(d,x+17,83,name)

@@ -19,9 +19,14 @@ def strike(k):
     schedule={on:make(boxes,a),off:CLEAR,on-1:[SLAM if part=='book' and heavy else 'SFX(0x43)' if heavy else 'SFX(0x2B)']}
     if part=='book':schedule[on].append(SPARK)
     if 'SMASH' in k:schedule[on].append('SCREEN_SHAKE(0)')
+    if k.startswith('FSMASH'):
+        schedule[9]=['CREATE_GFX(0,18,0,18,-108,10,0,13)']
+    if k=='USMASH':schedule[8]=['CREATE_GFX(0,18,0,18,0,16,0,26)']
     if k=='DASH_ATTACK':schedule[2]=['CREATE_GFX(0,18,0,18,-125,16,0,26)']
     if k=='DSMASH':
-        schedule[21]=['SFX(0x43)']+make(leg(23),143)
+        schedule[on].append('CREATE_GFX(0,18,0,18,165,12,0,14)')
+        schedule[20]=[SLAM]
+        schedule[21]=[SPARK,'CREATE_GFX(0,18,0,18,-165,12,0,14)']+make(arm,143)
         schedule[26]=CLEAR
     if k in AIRS:
         schedule[0]=['dw 0x58000000']
@@ -46,7 +51,7 @@ def install(pkg,lines):
         route(k,i)
     for i,air in enumerate(AIRS,214):
         k='LANDING_'+air
-        entries.append(script(k.lower(),{1:['SFX(0x43)']} if air=='DAIR' else {}))
+        entries.append(script(k.lower(),{1:['SFX(0x43)','CREATE_GFX(0,18,0,18,0,14,0,21)']} if air=='DAIR' else {}))
         route(k,i)
     entries.append(script('taunt',{0:['SLOPE_CONTOUR(3)'],23:[SLAM],41:['SFX(0x2B)'],60:['SET_FLAG(1)']}))
     route('TAUNT',189)

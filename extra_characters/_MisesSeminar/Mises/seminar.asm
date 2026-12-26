@@ -69,7 +69,9 @@ scope MisesBook {
 
     usmash:
     Moveset.END_HITBOXES()
-    Moveset.WAIT(9)
+    Moveset.WAIT(8)
+    Moveset.CREATE_GFX(0,18,0,18,0,16,0,26)
+    Moveset.WAIT(1)
     Moveset.SFX(MisesSounds.FGM.SLAM)
     Moveset.WAIT(1)
     Moveset.HITBOX(10,0,0,-47,-12,10,139,1,1,17,3,0,1,38,0,103,85,0,2)
@@ -83,17 +85,22 @@ scope MisesBook {
     dsmash:
     Moveset.END_HITBOXES()
     Moveset.WAIT(8)
-    Moveset.SFX(0x43)
+    Moveset.SFX(MisesSounds.FGM.SLAM)
     Moveset.WAIT(1)
-    Moveset.HITBOX(28,0,0,32,-2,0,103,1,1,14,3,0,1,40,0,94,37,0,2)
-    Moveset.HITBOX(26,1,0,96,0,0,94,1,1,14,3,0,1,40,0,94,37,0,2)
+    Moveset.HITBOX(10,0,0,-47,-12,10,139,1,1,14,3,0,1,40,0,94,37,0,2)
+    Moveset.HITBOX(9,1,0,56,0,0,103,1,1,14,3,0,1,40,0,94,37,0,2)
+    Moveset.CREATE_GFX(10,31,0,0,0,4,4,4)
     Moveset.SCREEN_SHAKE(0)
+    Moveset.CREATE_GFX(0,18,0,18,165,12,0,14)
     Moveset.WAIT(5)
     Moveset.END_HITBOXES()
-    Moveset.WAIT(7)
-    Moveset.SFX(0x43)
-    Moveset.HITBOX(23,0,0,32,-2,0,103,1,1,14,3,0,1,40,0,94,143,0,2)
-    Moveset.HITBOX(21,1,0,96,0,0,94,1,1,14,3,0,1,40,0,94,143,0,2)
+    Moveset.WAIT(6)
+    Moveset.SFX(MisesSounds.FGM.SLAM)
+    Moveset.WAIT(1)
+    Moveset.CREATE_GFX(10,31,0,0,0,4,4,4)
+    Moveset.CREATE_GFX(0,18,0,18,-165,12,0,14)
+    Moveset.HITBOX(10,0,0,-47,-12,10,139,1,1,14,3,0,1,40,0,94,143,0,2)
+    Moveset.HITBOX(9,1,0,56,0,0,103,1,1,14,3,0,1,40,0,94,143,0,2)
     Moveset.WAIT(5)
     Moveset.END_HITBOXES()
     Moveset.END()
@@ -197,7 +204,9 @@ scope MisesBook {
 
     fsmash_high:
     Moveset.END_HITBOXES()
-    Moveset.WAIT(10)
+    Moveset.WAIT(9)
+    Moveset.CREATE_GFX(0,18,0,18,-108,10,0,13)
+    Moveset.WAIT(1)
     Moveset.SFX(MisesSounds.FGM.SLAM)
     Moveset.WAIT(1)
     Moveset.HITBOX(10,0,0,-47,-12,10,139,1,1,18,3,0,1,42,0,101,51,0,2)
@@ -224,7 +233,9 @@ scope MisesBook {
 
     fsmash_mid_high:
     Moveset.END_HITBOXES()
-    Moveset.WAIT(10)
+    Moveset.WAIT(9)
+    Moveset.CREATE_GFX(0,18,0,18,-108,10,0,13)
+    Moveset.WAIT(1)
     Moveset.SFX(MisesSounds.FGM.SLAM)
     Moveset.WAIT(1)
     Moveset.HITBOX(10,0,0,-47,-12,10,139,1,1,18,3,0,1,42,0,101,45,0,2)
@@ -251,7 +262,9 @@ scope MisesBook {
 
     fsmash:
     Moveset.END_HITBOXES()
-    Moveset.WAIT(10)
+    Moveset.WAIT(9)
+    Moveset.CREATE_GFX(0,18,0,18,-108,10,0,13)
+    Moveset.WAIT(1)
     Moveset.SFX(MisesSounds.FGM.SLAM)
     Moveset.WAIT(1)
     Moveset.HITBOX(10,0,0,-47,-12,10,139,1,1,18,3,0,1,42,0,101,39,0,2)
@@ -278,7 +291,9 @@ scope MisesBook {
 
     fsmash_mid_low:
     Moveset.END_HITBOXES()
-    Moveset.WAIT(10)
+    Moveset.WAIT(9)
+    Moveset.CREATE_GFX(0,18,0,18,-108,10,0,13)
+    Moveset.WAIT(1)
     Moveset.SFX(MisesSounds.FGM.SLAM)
     Moveset.WAIT(1)
     Moveset.HITBOX(10,0,0,-47,-12,10,139,1,1,18,3,0,1,42,0,101,33,0,2)
@@ -305,7 +320,9 @@ scope MisesBook {
 
     fsmash_low:
     Moveset.END_HITBOXES()
-    Moveset.WAIT(10)
+    Moveset.WAIT(9)
+    Moveset.CREATE_GFX(0,18,0,18,-108,10,0,13)
+    Moveset.WAIT(1)
     Moveset.SFX(MisesSounds.FGM.SLAM)
     Moveset.WAIT(1)
     Moveset.HITBOX(10,0,0,-47,-12,10,139,1,1,18,3,0,1,42,0,101,27,0,2)
@@ -337,6 +354,7 @@ scope MisesBook {
     Moveset.END_HITBOXES()
     Moveset.WAIT(1)
     Moveset.SFX(0x43)
+    Moveset.CREATE_GFX(0,18,0,18,0,14,0,21)
     Moveset.END()
 
     taunt:
