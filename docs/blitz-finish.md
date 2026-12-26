@@ -1,5 +1,40 @@
 # Blitz finish pass
 
+## B08 · Line play, aerials and landings
+
+**[Play Blitz B08](../artifacts/blitz/finish/B08/BLITZ-B08-SRAM32.z64)** · [Compare with B06](../artifacts/blitz/finish/B08/index.html) · [Tilts](../artifacts/blitz/finish/B08/Tilts.gif) · [Aerials](../artifacts/blitz/finish/B08/Aerials.gif) · [Smashes](../artifacts/blitz/finish/B08/Smashes.gif)
+
+Use 8 MB of RDRAM, fresh **SRAM32** and Blitz **0x4D**. This build adds Blitz to the base roster for a separate test.
+
+### What changed
+
+B06 often held a tilt at full extension. Several aerials shared the same running pose. His high knee, wide arm swing and lifted back foot made the smashes feel light. The focus here was to put more of the tackle in the legs and shoulders. B07 changed 24 actions. B08 gathers the first step of the cut block over five ticks, guides both knees through the down-air kick and lifts the lead cleat on the way up from landing.
+
+| Move | Motion review against B06 | Try in a match |
+| --- | --- | --- |
+| Five forward tilts | A short club comes down across the opponent’s hands. The far elbow stays in tight. | Angle high and low at the edge of a shield. |
+| Up and down tilt | The rip starts under the pads and clears the helmet. From a three-point stance, he reaches for an ankle and yanks back. | Tap up under a platform. Hold down, attack twice and release. |
+| Five forward smashes | Both palms drive through the block. The staggered feet stay under him as he leans into the second push. | Compare a low tilt with a low smash from the same spot. |
+| Up and down smash | He breaks through with both fists, then absorbs the landing. The cut block turns low with the spare glove covering his ribs. | Try a jumping target and a target directly behind Blitz. |
+| Neutral and forward air | He braces behind his forearm like a ball carrier. On the dive he leads with the pads, wraps both arms and braces for the turf. | Short hop into P2’s shield and repeat from a full jump. |
+| Back and up air | The helmet turns ahead of a blindside backhand. He reaches with one glove for a high interception and tucks it to his chest. | Reverse the jump direction, then try up air into a platform landing. |
+| Down air | He draws his feet up, kicks them out and drops his hips into a seat-first spike. | Compare a hit just off the ledge with a low landing on stage. |
+| Five aerial landings | Each carries the direction of its attack through the first few ticks. The knees take the weight and the hands reset to guard. | Land early and late, then turn or jab on the first free frame. |
+
+### Evidence and limits
+
+The [viewer](../artifacts/blitz/finish/B08/index.html) decodes the B06 and B08 animations at the same scale. Orange marks active frames. Each landing example cuts to the landing motion four ticks after the hit window. The game determines the actual cut. Check the side view for reach and switch to the front to see the arms wrap.
+
+The offline review supports keeping all 24 revised actions. The two-hand extension and staggered plant give forward smash a heavier impact. The short tilts move through contact. The front view makes the wrap tackle easiest to read. On down air the biggest one-tick turn of the trailing boot fell from 132° in B07 to 16° in B08. The low glove on down smash reaches about 298 model units behind the fighter while the hit is active.
+
+I reviewed the side and front poses at the same scale and checked the exported paths against the timing markers. The viewer ran 11 sequences and 24 individual clips at the nominal rate in a desktop browser. All ten verification groups, nine new motion tests, five earlier power tests and 17 regression checks passed. These are offline results. Game speed under hitlag and the feel of returning to control need a match.
+
+The remaining 49 animation packets, model, football and move scripts match B06. Damage, active ticks, landing flags and durations are unchanged. Hitboxes attached to moving joints travel with them. Reach and live landing transitions still need a two-controller check in Project64 and on hardware. Unchanged movement, specials, throws, selection and end screens did not get another visual review.
+
+[Authoring script](../scripts/blitz/contact.py) · [Motion tests](../tests/test_blitz_contact.py) · [Verification](../artifacts/blitz/finish/B08/verify/validation.json) · [Comparison checks](../artifacts/blitz/finish/B08/contact-checks.json) · [Regression checks](../artifacts/blitz/finish/B08/finish-checks.json)
+
+B08 SHA-256 `2e2a4d898cfe8d43960ba9ee77557c63f33668b03766ce61bc9c3ad0451c677c`
+
 ## B06 · Smash attacks and a larger football
 
 **[Play Blitz B06](../artifacts/blitz/finish/B06/BLITZ-B06-SRAM32.z64)** · [Compare with B04](../artifacts/blitz/finish/B06/index.html) · [Smash reel](../artifacts/blitz/finish/B06/Smashes.gif) · [Neutral B reel](../artifacts/blitz/finish/B06/Football.gif)

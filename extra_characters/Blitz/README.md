@@ -1,17 +1,23 @@
 # Blitz authoring guide
 
-**[B06 smashes and Neutral B](../../docs/blitz-finish.md)** · [Scoped ROM](../../artifacts/blitz/finish/B06/BLITZ-B06-SRAM32.z64) · [Compare with B04](../../artifacts/blitz/finish/B06/index.html)
+**[B08 tilts, smashes and aerials](../../docs/blitz-finish.md)** · [Scoped ROM](../../artifacts/blitz/finish/B08/BLITZ-B08-SRAM32.z64) · [Compare with B06](../../artifacts/blitz/finish/B08/index.html)
 
 Use `animation_sources.json` for the active 73 Actions. The Blender scene
-keeps 211 saved Actions, including earlier versions. Run and running A are
+keeps 238 saved Actions, including earlier versions. Run and running A are
 unchanged from R46. The current jump terms are 0.88 and 21.12. The files in
-`sounds/` supply the name call and the two pad hits. B06 needs manual play.
+`sounds/` supply the name call and the two pad hits. B08 needs manual play.
+
+[Contact pass](../../scripts/blitz/contact.py) records the B07 blocking and
+aerial takes plus the B08 footwork refinements. The current scene already
+contains the finished actions. After a complete export, run
+`python -m unittest discover -s tests -p test_blitz_contact.py` to check all
+tilt and smash angles, aerial contacts, the cleats and landing reactions.
 
 B06 doubles the shared held and airborne football mesh. Keep the hand grip
 at `(76, 0, 32)` in native coordinates. Exporting recenters the ball for flight
 and computes a radius of 94. After a full export, run
 `python -m unittest discover -s tests -p test_blitz_power.py` to check the
-plant, swat, sweep, helmet clearance and release on both passes.
+plant, overhead strike, sweep, helmet clearance and release on both passes.
 
 ## Earlier checkpoints
 

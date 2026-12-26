@@ -20,7 +20,7 @@ R48 passed 24 offline checks. All 10 automated four-player Project64 matches acr
 
 Cold boot with 8 MB and a separate **SRAM32** save. Pick Mises (**0x4D**) against DK. Try B up close, recover with Up B, land during Down B and grab again after both throws. Try different jackets in a mirror match and rematch once. Project64 and N64 play remain open.
 
-[Blitz B06](../artifacts/blitz/finish/B06/BLITZ-B06-SRAM32.z64) changes smashes and doubles the football’s size. [Rodman P8b](../artifacts/rodman/foundation/P8b/RODMAN-P8b-SRAM32.z64) keeps the missed-dunk rebound and adds basketball attacks, throws and six hair colors. [Gyarados G5](../artifacts/gyarados/stadium/G5/GYARADOS-G5-SRAM32.z64) speeds up Hydro Pump. [Zangief Z10b](../artifacts/zangief/cyclone/Z10b/ZANGIEF-Z10b-SRAM32.z64) adds lariat steering and revises four attacks. These changes are outside R48.
+[Blitz B08](../artifacts/blitz/finish/B08/BLITZ-B08-SRAM32.z64) reworks tilts, aerials, landings and smashes and keeps the larger football. [Rodman P8b](../artifacts/rodman/foundation/P8b/RODMAN-P8b-SRAM32.z64) keeps the missed-dunk rebound and adds basketball attacks, throws and six hair colors. [Gyarados G5](../artifacts/gyarados/stadium/G5/GYARADOS-G5-SRAM32.z64) speeds up Hydro Pump. [Zangief Z10b](../artifacts/zangief/cyclone/Z10b/ZANGIEF-Z10b-SRAM32.z64) adds lariat steering and revises four attacks. These changes are outside R48.
 
 <details>
 <summary>Single-fighter matches, comparisons and checks</summary>
@@ -29,9 +29,9 @@ Cold boot with 8 MB and a separate **SRAM32** save. Pick Mises (**0x4D**) agains
 
 Cold boot with 8 MB and fresh **SRAM32**. Pick Rodman (**0x4D**) against Kirby on Dream Land. Try the low grab and both throws, then compare a 12% dunk with a single 4% rebound on a miss. Pick green and red Rodmans for the next game. Check the name call, both stock icons and hair colors after respawn. The offline match check reached a clean forward release against Kirby. Project64 and physical N64 remain open.
 
-**Separate fighter test · [Blitz B06](../artifacts/blitz/finish/B06/BLITZ-B06-SRAM32.z64)** · [Compare smashes and passes with B04](../artifacts/blitz/finish/B06/index.html) · [Checks and playtest](../docs/blitz-finish.md)
+**Separate fighter test · [Blitz B08](../artifacts/blitz/finish/B08/BLITZ-B08-SRAM32.z64)** · [Compare 24 moves with B06](../artifacts/blitz/finish/B08/index.html) · [Checks and playtest](../docs/blitz-finish.md)
 
-Cold boot with fresh **SRAM32** and select Blitz **0x4D**. Try the angled stiff-arm, swat a jumping opponent and down smash with P2 behind you. Throw from the ground and a short hop into a shield. The football doubled in size and its collision radius grew with it. Project64 and N64 play are open.
+Cold boot with 8 MB of RDRAM and fresh **SRAM32**. Select Blitz **0x4D**. Compare the short forward tilt with the two-hand smash. Try the low sweep with P2 behind Blitz, then short-hop forward air and land down air on a platform. Project64 and N64 play are open.
 
 **Separate fighter test · [Zangief Z10b](../artifacts/zangief/cyclone/Z10b/ZANGIEF-Z10b-SRAM32.z64)** · [Moves and review](../docs/zangief-cyclone.md) · [Compare all five changes](../artifacts/zangief/cyclone/Z10b/Playtest.html)
 
@@ -135,7 +135,7 @@ The [four-player Tag Team loading and Hyrule Castle fixes](../docs/cu-fall-r38.m
 
 | Pass | Last checkpoint | Next stopping point |
 | --- | --- | --- |
-| Blitz | [B06](../docs/blitz-finish.md) only. Revised smashes and a larger football. | Try a rear sweep and throw into a shield from the ground and a short hop. |
+| Blitz | [B08](../docs/blitz-finish.md) only. Revised tilts, smashes, all five aerials and their landings. | Check the rear sweep, the wrap tackle and the first step after down air. |
 | Rodman | [P5](../docs/rodman-rebound.md) only. A missed dunk can bounce once. | Compare a clean dunk and a miss, then try to block the rebound. |
 | Zangief | [Z10b](../docs/zangief-cyclone.md) only. Steerable Down B, clearer missed grip, closer boots, revised sweep and neutral air. | Reverse the spin, then compare a missed B with a close catch. |
 | Gyarados | [G5](../docs/gyarados-stadium.md) standalone. Faster jet, wider vortex, curling spray, corrected tail joints and larger attacks. | Check idle after a dash and a rematch. Test two overlapping sprays for slowdown. |
