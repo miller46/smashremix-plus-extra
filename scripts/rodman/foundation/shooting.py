@@ -45,7 +45,7 @@ SLAM=[(0,-.37,-.39,1.12),(3,-.18,-.474,1.1),(5,-.125,-.51,1.03),
       (17,-.248,-.167,2.25),(19,-.161,-.549,1.996),(20,-.132,-.703,1.751),
       (22,-.109,-.889,1.236),(25,-.074,-.693,.971),(30,-.21,-.45,1.13)]
 
-def play(rest,key,t,duration,start,finish):
+def play(rest,key,t,duration,start,finish,*,grip=GRIP,spacing=0):
     if t==0:return start
     if t==duration:return finish
     dunk=key.startswith('DUNK')
@@ -74,6 +74,7 @@ def play(rest,key,t,duration,start,finish):
         turn=-.43+.39*ramp(0,6)+.105*drive
         ball=path(t,CHEST)
         if air:ball.z+=.102*(1-ramp(8,14))
+    ball.y-=spacing*(1-drive if dunk else 1-.58*drive)
     delta=V((.015*load,.012+.057*load-.083*drive if not dunk else .016-.065*chop,-lower))
     hip=rest['pelvis']
     center=hip+delta
@@ -103,7 +104,7 @@ def play(rest,key,t,duration,start,finish):
             wrap=1.21-.68*drive-.81*chop
             roll=1.39-.96*drive-.84*chop
         handrot=yaw(-sign*wrap)@pitch(.27*chop-.28*drive if dunk else -.078)@rot((0,1,0),-sign*roll)
-        wrist=ball-handrot@GRIP
+        wrist=ball-handrot@grip
         if dunk and sign==1:
             separate=ramp(6,12)
             off=path(t,[(6,.04,-.48,1.21),(10,.355,-.641,1.603),(15,.584,-.481,1.57),

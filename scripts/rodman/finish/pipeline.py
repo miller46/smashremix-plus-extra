@@ -10,9 +10,10 @@ P5=ROOT/'extra_characters/_RodmanRebound/Rodman'
 FINAL=ROOT/'extra_characters/_RodmanFinal/Rodman'
 RULES=ROOT/'extra_characters/_BaseHuman/rules'
 
-def create(out,level,verify):
+def create(out,level,verify,source=None):
     pkg=out/'Rodman'
-    src=FINAL if verify else P5
+    src=(ROOT/'extra_characters/_RodmanCourt/Rodman' if verify else FINAL) if level==6 else (FINAL if verify else P5)
+    if source is not None:src=source
     assert json.loads((src.parent/'package.json').read_bytes())=={
         p.relative_to(src).as_posix():sha(p) for p in src.rglob('*') if p.is_file()}
     shutil.copytree(src,pkg)
@@ -32,6 +33,12 @@ def create(out,level,verify):
     mode='verify' if verify else 'author'
     run(out,mode,[blender,'-t','2','--background','--disable-autoexec','--python-exit-code','1',
                    '--python',str(HERE/'bake.py'),'--',str(out),str(level),mode])
+    if level==6:
+        from scripts.rodman.polish import install
+        install.files(pkg,FINAL,verify)
+        if verify:
+            assert R.read(src.parent/'package.json')=={p.relative_to(pkg).as_posix():sha(p) for p in pkg.rglob('*') if p.is_file()}
+        return
     text=(P5/'main.asm').read_text()+'\n// Court movement, preserving native events.\n'
     for rule in ['HumanoidMotions','HumanoidAirMotions']:
         for line in (RULES/(rule+'.asm')).read_text().splitlines():
@@ -53,6 +60,9 @@ def create(out,level,verify):
 def review(out):
     pkg=out/'Rodman'
     a,checks=R.avatar(pkg,bodies=out/'bodies')
+    if R.read(pkg/'court.json')['phase']==6:
+        from scripts.rodman.polish import review
+        return review.make(out,a,checks)
     actors=[R.avatar(P5)[0],a,R.avatar(P5,True)[0],R.avatar(pkg,True)[0]]
     data=dict(actors=actors,width=400,height=376,ground=340,scale=.43)
     (out/'actors.json').write_text(json.dumps(data,separators=(',',':')))
@@ -91,6 +101,9 @@ if __name__=='__main__':
         if 'check' in ops or 'match' in ops:
             from scripts.rodman.finish import match
             match.check(out)
-        if 'check' in ops or 'publish' in ops:
+        if int(phase)==6 and ('check' in ops or 'publish' in ops):
+            from scripts.rodman.polish import review
+            review.publish(out)
+        elif 'check' in ops or 'publish' in ops:
             from scripts.rodman.finish import publish
             publish.publish(out)

@@ -69,7 +69,10 @@ def publish(out):
     actors=data['actors']
     from scripts.rodman.finish.reel import make
     make(out,actors)
-    comparison_data=comparison(data,pkg)
+    data['phase']=R.read(pkg/'court.json')['phase']
+    live=data['phase']==6
+    data['control']='P8b' if live else 'P5'
+    comparison_data=sorted(actors[0]['clips']) if live else comparison(data,pkg)
     A.write(out/'comparison.json',comparison_data)
     heads=R.read(out/'heads.json')
     data.update(width=440,height=404,ground=359,scale=.39,colors=COLORS,version=out.name,
@@ -87,6 +90,10 @@ def publish(out):
     data['arc']=R.read(out/'arc.json')
     actors.append(R.read(out/'pair.json'))
     page=(HERE/'player.html').read_text(encoding='utf-8-sig')
+    if live:
+        page=page.replace('>P5<','>P8b<').replace('<a href="comparison.png">P5 comparison</a><a href="paint.png">Contact sheets</a>',
+            '<a href="slam.png">Down B</a><a href="grip.png">Ball</a><a href="jab.png">Jabs</a>'
+            '<a href="fall.png">Descent</a><a href="lettering.png">Old name</a><a href="names.png">Roster names</a>')
     render_page(out,page,data,len(comparison_data))
 
 def sheets(out,actors,roster):
@@ -102,11 +109,15 @@ def sheets(out,actors,roster):
         sheet.paste(icon,(x,268),icon)
     sheet.save(out/'roster.png')
     selections=[('RUN',5),('DASH_ATTACK',8),('USMASH',15),('FAIR',12),('TAUNT',19)]
+    control='P5'
+    if R.read(pkg/'court.json')['phase']==6:
+        control='P8b'
+        selections=[('JAB_1',5),('JAB_3',10),('JUMP_F',17),('FALL',9),('FALL_SPECIAL',12)]
     shots=[(i,k,min(t,actors[i]['clips'][k]['n']-1),-70) for i in (0,1) for k,t in selections]
     imgs=R.render(actors,shots,212,248,.232,224)
     strip=Image.new('RGB',(1060,496),'#101822')
     for i,(img,shot) in enumerate(zip(imgs,shots)):
-        ImageDraw.Draw(img).text((8,7),f"{'P5' if not shot[0] else out.name}    {shot[1]}    {shot[2]}",fill='#C8F1CA')
+        ImageDraw.Draw(img).text((8,7),f"{control if not shot[0] else out.name}    {shot[1]}    {shot[2]}",fill='#C8F1CA')
         strip.paste(img,(212*(i%5),248*(i//5)))
     strip.save(out/'comparison.png')
 

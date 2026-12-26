@@ -1,5 +1,7 @@
 # Dennis Rodman • Keep the basketball, rebuild the stance
 
+**P10 polish** · [Play the ROM](../artifacts/rodman/foundation/P10/RODMAN-P10-SRAM32.z64) · [Compare with P8b](../artifacts/rodman/foundation/P10/index.html) · [Review and test coverage](rodman-polish.md). A larger ball, Down B slam, three-tap jab, distinct falls, roster lettering and the original game recording are ready for a match.
+
 **Phase 3 through presentation** · [Play Rodman P8b](../artifacts/rodman/foundation/P8b/RODMAN-P8b-SRAM32.z64) · [Compare P5 and P8b](../artifacts/rodman/foundation/P8b/index.html) · [Moves, review and tests](rodman-court.md). Jack kept the rebound. The scoped build is ready for two-player testing.
 
 **Phase 2** · [Rodman P5](rodman-rebound.md) · [Compare the pass and dunk](../artifacts/rodman/foundation/P5/index.html). Try the one-bounce rule in a match before adopting it.

@@ -6,13 +6,20 @@ def make(out,actors):
     plan=[('IDLE',-48,'Guard'),('DASH',-81,'First step'),('RUN',-81,'Pursuit'),('RUN',-81,'Pursuit'),
           ('DASH_ATTACK',-75,'Drive'),('USMASH',-44,'Rebound'),('DUNK_GROUND',-62,'Slam'),
           ('TAUNT',-18,'Louder'),('MENU_VICTORY_2',-8,'Check the hair')]
+    if 'BOXOUT_GROUND' in actors[0]['clips'] and 'DASH_ATTACK' in actors[0]['clips']:
+        plan=[('BOXOUT_GROUND',-65,'Floor slam'),('BOXOUT_AIR',-42,'Dive'),
+              ('JAB_1',-64,'Strip'),('JAB_2',-64,'Cross'),('JAB_3',-64,'Shove'),
+              ('PASS_GROUND',-58,'Pass'),('JUMP_F',-72,'Rise'),('FALL',-72,'Descent'),
+              ('DUNK_GROUND',-58,'Dunk'),('FALL_SPECIAL',-58,'Follow-through'),
+              ('LANDING_SPECIAL',-58,'Stick the landing')]
     title=ImageFont.truetype('arialbd.ttf',17)
     small=ImageFont.truetype('arialbd.ttf',12)
     frames=[]
     for k,angle,label in plan:
         clip=actors[1]['clips'][k]
         ticks=range(0,clip['n']-1,3)
-        images=render(actors,[(3 if k=='DUNK_GROUND' and 2<=t<20 else 1,k,t,angle)
+        end=19 if k.startswith('BOXOUT') else 20 if k.startswith('DUNK') else 12 if k.startswith('PASS') else 0
+        images=render(actors,[(3 if 2<=t<end else 1,k,t,angle)
                               for t in ticks],356,346,.337,314)
         for t,im in zip(ticks,images):
             card=Image.new('RGB',(356,386),'#0c131e')

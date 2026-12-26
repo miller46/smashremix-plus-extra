@@ -19,8 +19,12 @@ def tint(data,index):
         struct.pack_into('>H',out,i*2,((r*v)<<11)|((g*v)<<6)|((b*v)<<1)|(pixel&1))
     return bytes(out)
 
-def variants(model,profile):
-    assert hashlib.sha256(model).hexdigest()=='d14e98338328d02668acc958d8e787f6f8284726a711336a79d842716f153f83'
+def variants(model,profile,*,baseline=None):
+    if baseline is not None:
+        # Only the ball vertices and its placement are changing. The head lists must be exact.
+        assert len(model)==len(baseline) and model[HEAD:END]==baseline[HEAD:END]
+        assert all(model[m:m+2048]==baseline[m:m+2048] for m in MAPS)
+    assert hashlib.sha256(baseline if baseline is not None else model).hexdigest()=='d14e98338328d02668acc958d8e787f6f8284726a711336a79d842716f153f83'
     links=chain(model,profile['donor']['character']['table_head'])
     fields=[x for x in links if HEAD<=x<END]
     assert sorted(target(model,x) for x in fields if model[x-4]==0xfd)==MAPS

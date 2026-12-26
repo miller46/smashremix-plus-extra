@@ -63,4 +63,7 @@ def check(out):
     if (out/'heads.json').exists():
         from scripts.rodman.finish.confirm import inspect
         inspect(out,r,labels,ident)
+        if A.read(pkg/'court.json')['phase']==6:
+            from scripts.rodman.polish import tests
+            tests.check(out,r,labels,ident,table)
 if __name__=='__main__':check(A.D/sys.argv[1])

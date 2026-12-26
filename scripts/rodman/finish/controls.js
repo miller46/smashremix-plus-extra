@@ -12,6 +12,13 @@ const sets=[
  ['Reactions',Object.keys(clips).filter(k=>/^(TEETER|CLIFF|HURT)/.test(k))]
 ];
 const seen=new Set(), aliases={ARC:'Missed dunk • rebound test',FAIR:'Forward air • swat',BAIR:'Back air • denial',DAIR:'Down air • stomp',UAIR:'Up air • tip',NAIR:'Neutral air • clear space',DASH_ATTACK:'Dash attack • shoulder drive',USMASH:'Up smash • rebound',THROW_B:'Back throw • around the hip',TAUNT:'Taunt • louder',MENU_VICTORY_2:'Victory • check the hair'};
+if(pack.phase===6){
+ const focus=['BOXOUT_GROUND','BOXOUT_AIR','JAB_1','JAB_2','JAB_3','JUMP_F','FALL','FALL_AERIAL','FALL_SPECIAL','LANDING_SPECIAL','PASS_GROUND','DUNK_AIR'];
+ for(const group of sets)group[1]=group[1].filter(k=>!focus.includes(k));
+ sets[0][0]='Highlights';
+ sets.unshift(['New this build',focus]);
+ Object.assign(aliases,{BOXOUT_GROUND:'Down B • Floor slam',BOXOUT_AIR:'Air Down B • Dive',JAB_1:'Jab 1 • Strip',JAB_2:'Jab 2 • Cross',JAB_3:'Jab 3 • Shove',FALL:'After jump',FALL_AERIAL:'After double jump',FALL_SPECIAL:'After Up B',LANDING_SPECIAL:'Dunk landing',PASS_GROUND:'Neutral B • Pass',DUNK_AIR:'Up B • Dunk'});
+}
 for(const [name,keys] of sets){
  const group=document.createElement('optgroup');group.label=name;
  for(const key of keys){
@@ -37,10 +44,10 @@ function plot(ctx,time){
  const {points,touches}=pack.arc;
  ctx.fillStyle='#161f2d';ctx.fillRect(0,0,440,404);
  const xy=([x,y])=>[32+x*.55,346-y*.182];
- ctx.beginPath();ctx.strokeStyle='#8492a4';ctx.moveTo(0,354);ctx.lineTo(440,354);ctx.stroke();
+ ctx.beginPath();ctx.strokeStyle='#8492a4';ctx.moveTo(0,346);ctx.lineTo(440,346);ctx.stroke();
  points.forEach((q,i)=>{
    const [x,y]=xy(q);ctx.fillStyle=q[2]===12?'#ff9d49':'#b9f562';ctx.globalAlpha=i<=time?1:.21;
-   ctx.beginPath();ctx.arc(x,y,i===time?9:1.8,0,Math.PI*2);ctx.fill();
+   ctx.beginPath();ctx.arc(x,y,i===time?Math.round((pack.arc.clearance||42)*.182):1.8,0,Math.PI*2);ctx.fill();
  });
  ctx.globalAlpha=1;ctx.fillStyle='white';ctx.font='bold 18px system-ui';
  ctx.fillText(time>=touches[1]?'Second touch  /  removed':time>=touches[0]?'Live rebound  /  4%':'Downward shot  /  12%',128,64)
@@ -58,7 +65,7 @@ function show(){
   if(pair&&side){
     id=4;k='pair';at=(pair[0]+t)*2;view=angle+64
   }else{
-    const end=k.startsWith('DUNK')?20:k.startsWith('PASS')?12:k.startsWith('BOXOUT')?30:0;
+    const end=k.startsWith('DUNK')?20:k.startsWith('PASS')?12:k.startsWith('BOXOUT')?(side&&pack.phase===6?19:30):0;
     if(at>=2&&at<end)id+=2;
     if(side||!prior) for(const i of recolored) A[id].mesh.atlas[i]=tiles[color][i]
   }
@@ -66,7 +73,7 @@ function show(){
   el(side?'rt':'lt').textContent=pair&&side?'RELEASE STUDY':side?pack.colors[color].toUpperCase():'T '+at
  }
  if(arc)el('rt').textContent='FLAT FLOOR';
- el('before').textContent=arc?'RELEASE':prior?'P5  /  MATCHED PHASE':pack.version+'  /  SECOND ANGLE';
+ el('before').textContent=arc?'RELEASE':prior?pack.control+'  /  MATCHED PHASE':pack.version+'  /  SECOND ANGLE';
  el('tick').textContent=t+' / '+(n-1);el('scrub').value=t;
  [...el('swatches').children].forEach((b,i)=>b.classList.toggle('chosen',i===color));
 }
@@ -76,10 +83,19 @@ function select(){
  n=arc?pack.arc.points.length:pair?pair[1]:clips[key].n;
  t=0;elapsed=0;el('scrub').max=n-1;
  el('angle').value=/^MENU|TAUNT|ENTRY/.test(key)?'-15':'-64';
+ const hint=pack.phase===6?({
+  BOXOUT_GROUND:'Down B   /   13%   /   One floor hit on either side',
+  BOXOUT_AIR:'Air Down B   /   13%   /   Dive from tick 10. The ball spikes on the way down.',
+  JAB_1:'A   /   3%   /   Tap A again during recovery',
+  JAB_2:'A · A   /   3%   /   Tap A again to shove',
+  JAB_3:'A · A · A   /   6%   /   Rising finish',
+  DUNK_GROUND:'Up B   /   12%   /   A missed dunk can rebound once for 4%',
+  DUNK_AIR:'Up B   /   12%   /   A missed dunk can rebound once for 4%'
+ })[key]:null;
  const labels=Object.entries(pack.markers[key]||{}).map(([k,v])=>k.replaceAll('_',' ').toLowerCase()+' '+v);
  el('desc').textContent=arc?'One weak bounce on the first floor touch. The second touch ends the shot.':
  pair?'Second Rodman in red. The camera turns with the paired actors. The study ends at the release or the hold.':
- (labels.join('   •   ')||choice.selectedOptions[0].text)+'    /    '+(clips[key].loop?'Loop':'Single action')+'    /    60 Hz';
+ (hint?hint+'   •   ':'')+(labels.join('   •   ')||choice.selectedOptions[0].text)+'    /    '+(clips[key].loop?'Loop':'Single action')+'    /    60 Hz';
  show()
 }
 function play(x){playing=x;el('pause').textContent=x?'Pause':'Play'}

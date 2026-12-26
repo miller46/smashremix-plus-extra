@@ -21,6 +21,8 @@ BASE=ROOT/'extra_characters/Rodman'
 def read(p):return json.loads(p.read_bytes())
 
 def joins(dest):
+    info=read(dest/'Rodman/court.json') if (dest/'Rodman/court.json').exists() else {}
+    new=info.get('phase')==6
     checks=read(dest/'motion.json')
     data=read(dest/'actors.json')['actors'][1]['clips']
     clips={k:np.frombuffer(base64.b64decode(c['world']),dtype='<f4').reshape(c['n'],25,3,4)
@@ -36,7 +38,7 @@ def joins(dest):
                       ('LANDING_SPECIAL','IDLE')])
         for k in ('PASS_GROUND','LANDING_SPECIAL'):
             assert max(abs(x) for x in checks[k]['ground'])<1
-        grip=np.array([-5,-35,-11,1])
+        grip=np.array([*info.get('grip',[-5,-35,-11]),1])
         contact={}
         for k in ['DUNK_GROUND','DUNK_AIR','PASS_GROUND','PASS_AIR']:
             m=clips[k]
@@ -48,9 +50,21 @@ def joins(dest):
                 assert hand[20,2]-hand[peak,2]>180 and hand[19,1]>hand[20,1]
                 contact[k]=dict(peak=peak,release=20,drop=float(hand[peak,1]-hand[20,1]))
             else:
-                assert np.all((other[5:12]>32)&(other[5:12]<41))
+                lo,hi=(59,76) if new else (32,41)
+                assert np.all((other[5:12]>lo)&(other[5:12]<hi)),(k,other[5:12])
                 assert abs(hand[12,0])<6 and hand[12,2]-hand[8,2]>120
                 contact[k]=dict(support_distance=other[5:12].tolist(),release=12)
+        if new:
+            packed=(dest/'Rodman/basketball.bin').read_bytes()
+            base=-int.from_bytes(packed[0x20:0x22],'big',signed=True)
+            assert base==75
+            for k in ['BOXOUT_GROUND','BOXOUT_AIR']:
+                m=clips[k]
+                ball=m[:,12]@grip
+                hand=float(np.linalg.norm(m[16,6,:,3]-ball[16]))
+                assert ball[2:19,1].argmin()+2==16 and abs(ball[16,1]-base)<2
+                assert 65<hand<75 and ball[10,1]-ball[16,1]>600
+                contact[k]=dict(floor=base,impact=ball[16].tolist(),other_wrist=hand)
         write(dest/'grip.json',contact)
     standard=len(edges)
     if (dest/'Rodman/court.json').exists():
@@ -67,6 +81,11 @@ def joins(dest):
                 edges.extend([('FALL',k),(k,'FALL'),('LANDING_'+k,'IDLE')])
         if 'TAUNT' in clips:
             edges.extend([('IDLE','TAUNT'),('TAUNT','IDLE'),('ENTRY_START','ENTRY_END'),('ENTRY_END','IDLE')])
+    if new:
+        for k in ('JAB_1','JAB_2','JAB_3','BOXOUT_GROUND'):
+            edges.extend([('IDLE',k),(k,'IDLE')])
+        edges.extend([('FALL','BOXOUT_AIR'),('FALL','PASS_AIR'),('FALL','DUNK_AIR'),
+                      ('PASS_AIR','FALL'),('BOXOUT_AIR','IDLE')])
     for k in sorted(names):
         if checks[k]['loop']:edges.append((k,k))
         assert max(abs(x) for x in checks[k]['ground'])<1 and checks[k]['max_step']<40,k
@@ -77,7 +96,9 @@ def joins(dest):
             exact.append((a,b))
         else:
             # Alternate Euler wraps can differ by one packed angle unit.
-            assert i>=standard and a!=b and delta[:,:,:3].max()<.004 and delta[:,:,3].max()<.5,(a,b,delta.max())
+            # The revised dunk and landing now traverse a different Euler wrap too.
+            revised=new and a in ('DUNK_GROUND','DUNK_AIR','LANDING_SPECIAL')
+            assert (i>=standard or revised) and a!=b and delta[:,:,:3].max()<.004 and delta[:,:,3].max()<.5,(a,b,delta.max())
             rounded.append((a,b,float(delta.max())))
     return dict(equal_endpoints=exact,subunit_endpoints=rounded,ground_envelope={k:checks[k]['ground'] for k in sorted(names)})
 
@@ -159,6 +180,11 @@ def check(v):
     if finish:
         control=ROOT/'extra_characters/_RodmanRebound/Rodman'
         changed=set()
+    new=finish and finish['phase']==6
+    if new:
+        control=ROOT/'extra_characters/_RodmanFinal/Rodman'
+        changed=set(finish['changed'])
+        assert changed and changed<=slots.keys()
     for slot in slots:
         rel='animations/'+slot+'.bin'
         b=(pkg/rel).read_bytes()
@@ -169,10 +195,15 @@ def check(v):
         elif (control/rel).exists():
             assert b==(control/rel).read_bytes()
             kept.append(slot)
-    assert len(kept)==(21 if finish else 16 if shooting else 11)
+    assert len(kept)==(80-len(changed) if new else 21 if finish else 16 if shooting else 11)
     assert len(slots)==(finish['bindings'] if finish else 21)
     same=['basketball.bin','RodmanKit.asm','kit_data.asm','config.yaml','profile.json']
-    if finish:
+    if new:
+        same=['main.bin','profile.json','RodmanBasketball.asm','rebound.asm','portrait.png','grabs_data.asm']
+        for filename in ['kit_data.asm','RodmanKit.asm','character.bin','basketball.bin','moves_data.asm',
+                         'nameplate.png','nameplate_singleplayer.png','sounds/announcer.aifc']:
+            assert sha(pkg/filename)!=sha(control/filename),filename
+    elif finish:
         same+=['main.bin','moves_data.asm','portrait.png','rebound.asm','RodmanBasketball.asm']
         if finish['phase']<5:same.append('character.bin')
         else:same.remove('config.yaml')

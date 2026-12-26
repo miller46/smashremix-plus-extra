@@ -1,5 +1,5 @@
 """P5 projectile callbacks. Trap only stage geometry and named engine services."""
-import math
+import math,struct
 import json
 from tests.test_rodman_signatures import WP, WOBJ, FP, GOBJ, HAND, float_word
 
@@ -13,6 +13,11 @@ class Rebound:
         # Use the real constructor arguments, lifetime, gravity, spin, floor
         # switch and termination. Object allocation and a level floor are fixtures.
         c=self.fixture()
+        # Use the exported lower map extent of this dunk, including the larger court ball.
+        raw=(self.capture_dir/'Rodman/basketball.bin').read_bytes()
+        clearance=-struct.unpack_from('>h',raw,64+0x20)[0]
+        self.assertEqual(-struct.unpack_from('>h',raw,0x20)[0],clearance)
+        self.assertGreater(clearance,0)
         c.write(WP+0x18,1)
         def position(cpu):
             for offset,value in ((0,0),(4,1450),(8,0)):
@@ -33,19 +38,19 @@ class Rebound:
             if c.r[2]:break
             x+=c.float_at(WP+0x20)
             y+=c.float_at(WP+0x24)
-            floor=y<=42
-            y=max(y,42)
+            floor=y<=clearance
+            y=max(y,clearance)
             end=self.sweep(c,0x800 if floor else 0)
             points.append([x,y,c.read(WP+0x104)])
             if end:break
         self.assertTrue(end)
         self.assertLess(t,75)
-        touches=[i for i,(_,height,_) in enumerate(points) if height==42]
+        touches=[i for i,(_,height,_) in enumerate(points) if height==clearance]
         self.assertEqual(len(touches),2)
         self.assertEqual(touches[-1],t)
         self.assertTrue(all(damage==(12 if i<touches[0] else 4) for i,(_,_,damage) in enumerate(points)))
-        self.assertTrue(250<max(row[1] for row in points[touches[0]:])<280)
-        (self.capture_dir/'arc.json').write_text(json.dumps(dict(points=points,touches=touches,
+        self.assertTrue(208<max(row[1] for row in points[touches[0]:])-clearance<238)
+        (self.capture_dir/'arc.json').write_text(json.dumps(dict(points=points,touches=touches,clearance=clearance,
             fixture='1450-unit release over flat ground, horizontal origin at the ball'),indent=1))
 
     def seed(self,c,obj=WOBJ,wp=WP,vx=18,vy=-70,life=54):

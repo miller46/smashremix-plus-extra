@@ -30,14 +30,14 @@ R48 passed 24 offline checks. All 10 automated four-player Project64 matches acr
 
 Cold boot with 8 MB and a separate **SRAM32** save. Pick Mises (**0x4D**) against DK. Jump off a high platform, double jump, then try a high Up B. Watch the book rock overhead and fold on landing. Charge down smash on either side of DK to test the low book sweep. Project64 and N64 play remain open.
 
-[Blitz B08](../artifacts/blitz/finish/B08/BLITZ-B08-SRAM32.z64) reworks tilts, aerials, landings and smashes and keeps the larger football. [Rodman P8b](../artifacts/rodman/foundation/P8b/RODMAN-P8b-SRAM32.z64) keeps the missed-dunk rebound and adds basketball attacks, throws and six hair colors. [Gyarados G5](../artifacts/gyarados/stadium/G5/GYARADOS-G5-SRAM32.z64) speeds up Hydro Pump. [Zangief Z10b](../artifacts/zangief/cyclone/Z10b/ZANGIEF-Z10b-SRAM32.z64) adds lariat steering and revises four attacks. These changes are outside R48.
+[Blitz B08](../artifacts/blitz/finish/B08/BLITZ-B08-SRAM32.z64) reworks tilts, aerials, landings and smashes and keeps the larger football. [Rodman P10](../artifacts/rodman/foundation/P10/RODMAN-P10-SRAM32.z64) adds a larger ball, a floor slam and the original Hangtime name call. [Gyarados G5](../artifacts/gyarados/stadium/G5/GYARADOS-G5-SRAM32.z64) speeds up Hydro Pump. [Zangief Z10b](../artifacts/zangief/cyclone/Z10b/ZANGIEF-Z10b-SRAM32.z64) adds lariat steering and revises four attacks. These changes are outside R48.
 
 <details>
 <summary>Single-fighter matches, comparisons and checks</summary>
 
-**Separate fighter test · [Rodman P8b](../artifacts/rodman/foundation/P8b/RODMAN-P8b-SRAM32.z64)** · [Courtside player](../artifacts/rodman/foundation/P8b/index.html) · [Moves and checks](../docs/rodman-court.md) · [Earlier P5](../docs/rodman-rebound.md)
+**Separate fighter test · [Rodman P10](../artifacts/rodman/foundation/P10/RODMAN-P10-SRAM32.z64)** · [P8b comparison](../artifacts/rodman/foundation/P10/index.html) · [Name call](../artifacts/rodman/foundation/P10/announcer.wav) · [Moves and checks](../docs/rodman-polish.md)
 
-Cold boot with 8 MB and fresh **SRAM32**. Pick Rodman (**0x4D**) against Kirby on Dream Land. Try the low grab and both throws, then compare a 12% dunk with a single 4% rebound on a miss. Pick green and red Rodmans for the next game. Check the name call, both stock icons and hair colors after respawn. The offline match check reached a clean forward release against Kirby. Project64 and physical N64 remain open.
+Cold boot with 8 MB and fresh **SRAM32**. Pick Rodman (**0x4D**) against Kirby on Dream Land. Test the 13% Down B slam from both sides, then try its diving version over the stage. Tap A three times. Compare the fall after a jump with the fall after an Up B dunk. Check the label and name call on select and the call again on a win. The opening jab and ground slam both connected against Kirby in a four-player offline test. Project64 and physical N64 remain open.
 
 **Separate fighter test · [Blitz B08](../artifacts/blitz/finish/B08/BLITZ-B08-SRAM32.z64)** · [Compare 24 moves with B06](../artifacts/blitz/finish/B08/index.html) · [Checks and playtest](../docs/blitz-finish.md)
 
@@ -146,7 +146,7 @@ The [four-player Tag Team loading and Hyrule Castle fixes](../docs/cu-fall-r38.m
 | Pass | Last checkpoint | Next stopping point |
 | --- | --- | --- |
 | Blitz | [B08](../docs/blitz-finish.md) only. Revised tilts, smashes, all five aerials and their landings. | Check the rear sweep, the wrap tackle and the first step after down air. |
-| Rodman | [P5](../docs/rodman-rebound.md) only. A missed dunk can bounce once. | Compare a clean dunk and a miss, then try to block the rebound. |
+| Rodman | [P10](../docs/rodman-polish.md) only. The larger ball still rebounds once on a missed dunk. | Try Down B, three taps of A and a missed Up B. |
 | Zangief | [Z10b](../docs/zangief-cyclone.md) only. Steerable Down B, clearer missed grip, closer boots, revised sweep and neutral air. | Reverse the spin, then compare a missed B with a close catch. |
 | Gyarados | [G5](../docs/gyarados-stadium.md) standalone. Faster jet, wider vortex, curling spray, corrected tail joints and larger attacks. | Check idle after a dash and a rematch. Test two overlapping sprays for slowdown. |
 | Dragonite | D7 in R48 at **0x58**. Larger body, matching hip colors and a lower first hit on Up Smash. | Try a close Up Smash on Mundo and Stout. Check point-blank Hyper Beam, flight into Body Slam and the camera at the ledge. |

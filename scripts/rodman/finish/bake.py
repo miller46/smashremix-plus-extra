@@ -16,7 +16,9 @@ MIXED={'RUN_TURN','JUMP_B','DASH_ATTACK','ENTRY_START','ENTRY_END'}
 def run(dst,level,verify):
     assert os.environ['BLITZ_HEAVY_LOCK_HELD']=='1'
     pkg=dst/'Rodman'
-    original=P5/'rodman.blend'
+    polished=level==6
+    prior=ROOT/'extra_characters/_RodmanFinal/Rodman' if polished else P5
+    original=prior/'rodman.blend'
     source=pkg/'rodman.blend'
     rig=A.reopen(original)
     bones=A.rig_record(rig)
@@ -30,6 +32,10 @@ def run(dst,level,verify):
         sets.append((show.MOVES,show.LOOPS,show.pose,show.MARKERS))
     bindings=A.read(pkg/'animation_sources.json')['bindings']
     if not verify:
+        if polished:
+            from scripts.rodman.polish import plays
+            sets=[]
+            plays.author(rig,A.load_profile(pkg/'profile.json'),bindings)
         for group,loops,pose,marks in sets:
             for k,n in group.items():
                 loop=k in loops
@@ -67,10 +73,14 @@ def run(dst,level,verify):
         clips[k]=dict(action=a.name,report=detail,markers=[(m.name,m.frame) for m in a.pose_markers])
     outputs['moves_data.asm']=A.move_data(clips,report)
     for rel,data in outputs.items():
-        if (P5/rel).exists():assert data==(P5/rel).read_bytes(),rel
+        if polished:
+            if rel in ('main.bin','main_reqlist.txt') or (rel.startswith('animations/') and not
+                    bindings[Path(rel).stem]['action'].startswith('COURT_P9_')):
+                assert data==(prior/rel).read_bytes(),rel
+        elif (P5/rel).exists():assert data==(P5/rel).read_bytes(),rel
     if level>=5:
         from scripts.rodman.finish.colors import variants
-        outputs['character.bin'],heads=variants(model,profile)
+        outputs['character.bin'],heads=variants(model,profile,baseline=(P5/'character.bin').read_bytes() if polished else None)
         (dst/'heads.json').write_text(str(heads))
     for rel,data in outputs.items():
         if verify:assert (pkg/rel).read_bytes()==data,rel

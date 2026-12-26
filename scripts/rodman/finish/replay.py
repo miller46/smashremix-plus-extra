@@ -14,8 +14,7 @@ def verify(out):
     pipeline.write(replay/'package.json',expected)
     check=replay/'export'
     check.mkdir()
-    pipeline.FINAL=replay/'Rodman'
-    pipeline.create(check,5,True)
+    pipeline.create(check,pipeline.R.read(source/'court.json')['phase'],True,replay/'Rodman')
     assert (out/'heads.json').read_bytes()==(check/'heads.json').read_bytes()
     for f in (out/'bodies').glob('*.bin'):
         assert f.read_bytes()==(check/'bodies'/f.name).read_bytes()
@@ -25,5 +24,7 @@ if __name__=='__main__':
     target=pipeline.base.HOME/sys.argv[1]
     verify(target)
     if 'game' in sys.argv:
-        import scrimmage
+        if pipeline.R.read(target/'Rodman/court.json')['phase']==6:
+            from scripts.rodman.polish import scrimmage
+        else:import scrimmage
         scrimmage.run(target)
