@@ -43,11 +43,14 @@ class ScorpionGrabRuntimeTests(unittest.TestCase):
 
     def label(self,name,scope='ScorpionGrabs'):return special.ScorpionSpecialRuntimeTests.label(self,name,scope)
 
-    def fixture(self,*,facing=1,size=1.,port=0):
+    def fixture(self,*,facing=1,size=1.,port=0,common_kind=None):
         c=special.ScorpionSpecialRuntimeTests.fixture(self,0xA,facing=facing,port=port,size=size);c.rom=self.rom
         c.map(V,bytes(0x7000));c.map(THIRD,bytes(0x4000));c.damage=[];c.percent=[];c.statuses=[];c.matrix_nodes=[];c.loader_nodes=[];c.current_pose=('GRAB',0)
         self.assertEqual((self.rom.word(0x80130240),self.rom.word(0x80130244)),(0x3FC90FDB,0xBFC90FDB))
-        c.map(0x80130240,self.rom.block(0x80130240,8));cache=self.label('anchor_cache');c.map(cache,bytes(0x600))
+        c.map(0x80130240,self.rom.block(0x80130240,8))
+        kind_name=common_kind or 'SCORPION'
+        cache=self.label('anchor_cache') if common_kind is None else None
+        if cache is not None:c.map(cache,bytes(0x600))
         for actor,fp,top,kind,p in ((O,FP,TOP,self.own_id,port),(V,VFP,VTOP,0,1),(THIRD,TFP,TTOP,1,2)):
             c.write(actor,0x3E8);c.write(actor+0x84,fp);c.write(actor+0x74,top);c.write(fp+4,actor);c.write(fp+8,kind);c.write(fp+0xD,p,1)
             c.write(fp+0x44,(-facing if actor==V else facing)&0xFFFFFFFF);c.write(fp+0x12,9,1);c.write(fp+0x8E8,top)
@@ -71,15 +74,18 @@ class ScorpionGrabRuntimeTests(unittest.TestCase):
         def status(cpu):
             actor,action,start=cpu.r[4],cpu.r[5],cpu.r[6];fp=cpu.read(actor+0x84)
             if actor==O:
-                node=cpu.read(fp+0x95C);c.loader_nodes.append(node);self.assertNotEqual(node,HAND);self.assertFalse(cache<=node<cache+0x600)
+                node=cpu.read(fp+0x95C);c.loader_nodes.append(node);self.assertNotEqual(node,HAND)
+                if cache is not None:self.assertFalse(cache<=node<cache+0x600)
+                else:self.assertIn(node,(0,HEAVY))
             old=cpu.read(fp+0xA0C);cpu.write(fp+0x24,action) # actual NEWstatus-before-cleanup contract
             if old:cpu.run(old,a0=actor)
             cpu.run(0x800E8518,a0=actor);cpu.write(fp+0xA0C,0);cpu.write(actor+0x78,start)
-            record=0x80128DD8+action*20 if action<0xDC else self.labels['Character.SCORPION_action_array']+(action-0xDC)*20
+            record=0x80128DD8+action*20 if action<0xDC else self.labels['Character.'+kind_name+'_action_array']+(action-0xDC)*20
             motion=self.rom.word(record)>>22;cpu.write(fp+0x28,motion)
-            for i,off in enumerate((0x9D4,0x9D8,0x9E0,0x9E4),1):cpu.write(fp+off,self.rom.word(record+i*4))
+            cpu.write(fp+0x9D8,0)
+            for i,off in enumerate((0x9D4,0x9DC,0x9E0,0x9E4),1):cpu.write(fp+off,self.rom.word(record+i*4))
             if actor==O and motion!=0x3FE:
-                param=self.labels['Character.SCORPION_param_array']+motion*12;flags=self.rom.word(param+8)
+                param=self.labels['Character.'+kind_name+'_param_array']+motion*12;flags=self.rom.word(param+8)
                 cpu.write(FP+0x95C,HEAVY if flags&0x10000000 else 0);script=self.rom.word(param+4)
                 if action in (0xA6,0xA7,0xA9,0xAA):
                     slot={0xA6:'GRAB',0xA7:'GRAB_PULL',0xA9:'THROW_F',0xAA:'THROW_B'}[action];c.current_pose=(slot,max(0,min(GRABS[slot]['duration'],word_float(start))))
@@ -111,7 +117,7 @@ class ScorpionGrabRuntimeTests(unittest.TestCase):
                 w=self.actor_world(c,25);w[:3,:3]/=np.linalg.norm(w[:3,:3],axis=0)[None,:]
                 for r in range(4):
                     for col in range(4):cpu.float_at(cpu.r[4]+(col*4+r)*4,float(w[r,col]))
-            elif cache<=node<cache+0x600:
+            elif cache is not None and cache<=node<cache+0x600:
                 service=cpu.traps.pop(0x800C9A38)
                 try:cpu.run(0x800C9A38)
                 finally:cpu.traps[0x800C9A38]=service
@@ -214,7 +220,9 @@ class ScorpionGrabRuntimeTests(unittest.TestCase):
             for back in (False,True):
                 c=self.fixture(facing=facing);self.held(c);before=self.actor_world(c,12)[:3,3].copy();lr=c.read(FP+0x44)
                 c.write(FP+0xB18,5 if back else 0);c.write(FP+0x1C2,(-facing*80)&255,1);c.write(FP+0x1C4,0,1)
-                c.run(self.label('wait_interrupt_'),a0=O);slot='THROW_B'if back else 'THROW_F'
+                self.assertEqual(c.read(FP+0x9D8),0)
+                self.assertEqual(c.read(FP+0x9DC),self.label('wait_interrupt_'))
+                c.run(c.read(FP+0x9DC),a0=O);slot='THROW_B'if back else 'THROW_F'
                 self.assertEqual(c.read(FP+0x24),0xAA if back else 0xA9);self.assertEqual(c.read(FP+0x44),lr)
                 self.set_pose(c,slot,0);after=self.actor_world(c,12)[:3,3]
                 self.assertLess(float(np.linalg.norm(after-before)),.3);self.assertEqual(c.read(VFP+0x9E0),self.label('victim_physics_'))

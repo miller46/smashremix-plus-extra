@@ -1,0 +1,4409 @@
+{
+  "schema": "scorpion-arcade-v1",
+  "source": "scorpion.blend",
+  "rig": "HumanoidRig",
+  "previous_manifest_sha256": "646705690f5859559d4b71ad205d67235d8741fb3d3d33ac7254f5d27d97b7cf",
+  "source_assets": {
+    "source/mk4/Arm (1).png": "dcf271cc545de43e120ec97d3ddef19b6c833588e30645b0f3f90cd55e6d533f",
+    "source/mk4/Arm (2).png": "5dd3c841b45a4c0fcbe100f1f3947cd592aa449c397b6421752fd513b64e5817",
+    "source/mk4/Back.png": "1260c790bf1dd79136dd990ebb80dc4408e97a16710ab99e01dbf77d2b967a71",
+    "source/mk4/Bicep.png": "15ab22569960e1c7833fce87c63d7649211c4d3b70490e1b82d553cf1d372168",
+    "source/mk4/Body (1).png": "eb6f2b02603d69f9512b8536033ed017432ad46ac34f57f19821b415807830b7",
+    "source/mk4/Body (3).png": "63138c349a0e275aeade07000844df82cfa37eefe77e3bab157e5db3a510c479",
+    "source/mk4/Body2 (1).png": "d14887881bccb9e07588d45442df443e327db83ffc0ef5341e256e5e55a0303b",
+    "source/mk4/Cloth.png": "6d2950ec18a56bebb0c2a43a52e62e21056ef891c3747892eaadaf468743a665",
+    "source/mk4/Face.png": "8012027ac712dbf2af46ba6a072cef5c4a221a872149c53daea39960b7e61046",
+    "source/mk4/Foot (1).png": "ae42ccbecedcbc83540aea1ba5fcfd0635ee1ee323d0efba48e0a760c9e7e985",
+    "source/mk4/Foot (2).png": "dee486850aa366671f0a12812184d834a11955848cb47ae68af47180be059be7",
+    "source/mk4/Front.png": "7d5e583540b4893cd40f946b1c40df55800c58dbab26a611082e6e9bd070217e",
+    "source/mk4/Hand (1).png": "3cfb4d20656ad72c83f33455ef73468b656f408b3c31f1c074ce879b7a1538a6",
+    "source/mk4/Hand (2).png": "21f9abd32098dd9f6015f43bca9061b70487f1c86444f10dc0dc8d12f8f5d24d",
+    "source/mk4/Hip (1).png": "a415cd702ed2d7c095c65b1eb13d8a4625340073724e80dba5ea4fdd9beb33e4",
+    "source/mk4/Hip (2).png": "ea1caa719fd97b92ac60cfae0aeb309058233a8b32636f32b00df3bd713f70f9",
+    "source/mk4/Hip (3).png": "8e31316042db0693c202d45bae96c0ef780e6312c182c9a8b00a86bd802fcebc",
+    "source/mk4/Hip (4).png": "a7fb65029e361a9374aee2d213984ca43984920ce8887e03bf6032499fce1f69",
+    "source/mk4/Leg (1).png": "c897edc5cd1640d1deba3ccab17724588a5c8376a3045d7cbcc6200eeb87452d",
+    "source/mk4/Leg (2).png": "d687f3217d653adeb9220992cd54833c59bf64fac1ca71162760601ab8dd0744",
+    "source/mk4/Mask (1).png": "fbf2e069fd3845e86dbf165506f6f1fcdad555fee1027277aad857d386667cb7",
+    "source/mk4/Mask (2).png": "cf3e801033fe9c9f4994c02f40e35feb26aafaeda116c06cdea023f8606363af",
+    "source/mk4/Scorpion.mtl": "f8f4217730d4dbda77a7a2eaf2cf44dc5891c89bd040e23fa10a3ddbc8f722da",
+    "source/mk4/Scorpion.obj": "857e62dc8da80bee0c6f3b1ba2d15d0739bed835a46e53f77256c88d15866afb",
+    "source/mk4/Thigh (1).png": "029e8812de7935424c25d7a8deeae7d73918117b4d6e213e8bf4392ebdf72e24",
+    "source/mk4/Thigh (2).png": "6543d4ac583031bdd2d4cff9c1a8874de7c2dc3b1231df0858a243fa20d59e0a",
+    "textures/mk4/00_00.png": "5f292082af922dccca26b259b129cd0e1b452bfcb9d516d90ef8122c452d94b2",
+    "textures/mk4/00_32.png": "44cc19b7545a1ed174be407a2fd8614cdf579d17b15c04c0fe2773cb1db62536",
+    "textures/mk4/01_00.png": "3d051ec58159f0c5433eb1b973387e5abf1b9750858301834d8350e442e90cac",
+    "textures/mk4/01_32.png": "7f3ba907de219992efbe471191ffcbf802d911ce43321de7853a3a4ba7d74207",
+    "textures/mk4/02_00.png": "cabd52875a4787e3c8ce7659193b7f1fb3f941370380d7cb4773b4cbac2def2e",
+    "textures/mk4/02_32.png": "f1b33189b5ebdb1078311ef52e88a026584acc8f88839e249bf906f12faa5b26",
+    "textures/mk4/03_00.png": "3218aaabfa6ca3a5a9f8cc223c73c9da3c9cf71ae62a8861a72635f889ba2bfa",
+    "textures/mk4/03_32.png": "f599ac5bdc1eda88ed8a1ecc9acf4925989f667aeea5a1061204150481199465",
+    "textures/mk4/04_00.png": "5c1680f2430998958cc89116d38432275bbf1bfc0cfcaa6c602b4b61b62b462a",
+    "textures/mk4/04_32.png": "46944264894d0e5d1769cee6246782300c193ae61c890b81b328e4e16c0d002a",
+    "textures/mk4/05_00.png": "84a3f8bf49e4a401b1f65ed6aa4855f63b82708528b13019f1019b0d3b31249f",
+    "textures/mk4/06_00.png": "1070f8e739698711a05501a346a89d251b909f1c63fe58c196b46aafd22064e5",
+    "textures/mk4/06_32.png": "8c9d5ec0ef0e82155fc103b91eeea4f21973b43979a2c1521c902f174d9d43d8",
+    "textures/mk4/07_00.png": "1d8c81081f4ebc85362e24d2609b6754fd42d2f03fac9750594c06daa4cdbdf1",
+    "textures/mk4/07_32.png": "4e19d9779bcf94ea8b6936fbeacc97ffb8415b3fb98b0a528ef9d254ad2bb14d",
+    "textures/mk4/08_00.png": "2ba7f2979eb9536a4a38371d7b02b9c7ef09a2d280ac623a0b8d7e511adb168b",
+    "textures/mk4/08_32.png": "1a6bcd18dd18f598594bdc90e08bcf02c4d039d584bf925b87fe5659275a160b",
+    "textures/mk4/09_00.png": "f36482115d1bcf82ff78f95dc5a1fd94e33f44b6bdfd355bb1b94c379b698648",
+    "textures/mk4/10_00.png": "e13f9260f11818e2473bf41ca87759299cb2ef5ba219c8ea36362588090c156b",
+    "textures/mk4/10_32.png": "ffaeb2272448036ce1b8b32166cfeeeb1757f937b2abf183756da92cb5d5ac06",
+    "textures/mk4/11_00.png": "7f24b8999f705d08c8491458fb4c5b43286ed97ac34694076c3a0cde73a34e6c",
+    "textures/mk4/11_32.png": "947e595356b718a35123d199b3f3568f7ff6376e44d93283068662135981c020",
+    "textures/mk4/12_00.png": "05858b42ca3d68e3f82544605b3793d3f232f978710420550447463778d89b85",
+    "textures/mk4/12_32.png": "602599100cbbd6d0f9d00250059686a962014623297990acba82fd66c3b5b69c",
+    "textures/mk4/13_00.png": "8bf698f1adf7ff91df0df8706c3ed1e6641ea6414b4050a77ee6855b4cfeebc1",
+    "textures/mk4/13_32.png": "0a042034be4493175a10080e86b4c4b4f9583e5b15539f41e57eea8313046ec9",
+    "textures/mk4/14_00.png": "0a9598d9ae4b05578c43d0faea93f14bb146bfc2fbfbef76c8877ca8939cff56",
+    "textures/mk4/15_00.png": "249a0a1587c073061e8146c1bca1ef8601e8fe81a36993d826420415a4cd1800",
+    "textures/mk4/16_00.png": "946691c2770a718de9773ea19912a415c00d21f2bc0e1353fa1e73fa682275a3",
+    "textures/mk4/17_00.png": "f6cdbbd5259c2cab01654aee12ffbc040e9370fa4810cb7317fecd6efdb712eb",
+    "textures/mk4/17_32.png": "559664a10b073458ee408e439a67ea30593d04bfb9754059491d4549981df2ac",
+    "textures/mk4/18_00.png": "c5a526f6d906385ed77f272d74bea04eaa0c6250acae69b384ca968040e673d2",
+    "textures/mk4/18_32.png": "f56ecfb0c1a1cfa70e4ae8a1d262ec385cae385967509d9d65a2cb21a137fd6a",
+    "textures/mk4/19_00.png": "e52b49c1859b5fdb6f656ed340514d0ef591d555cc176993dc2563a716f66606",
+    "textures/mk4/20_00.png": "b15e08f8a0cf2d7cfbf511bf5caa82d62cbbe348eb14f172b426860445129dd0",
+    "textures/mk4/20_32.png": "e9a102aa16908a988d61a1b30196a600e23e97deffc5a5a26c5144100726a08c",
+    "textures/mk4/21_00.png": "8b337928857c5334efc44f9fd0ff3486cab7de2bdca2b6179e81c74265fb8782",
+    "textures/mk4/21_32.png": "d558b627cf337ec5dee2b98b04cdc5e1b6a03d12549473db42460dc279c0bd6f",
+    "textures/mk4/22_00.png": "8332eeb1f170bd93e32dd29d9c2ab5efef443bdf590b5627d555c1a1957859a5",
+    "textures/mk4/23_00.png": "93e7386d8862edddbdadc2e56e2372e23f725b9e22b941021235e1061cf56ee1",
+    "textures/mk4/23_32.png": "9e89e0bf8ba6202774bf148efbb323c9107ed43ecafe8f984d40277ee96183be",
+    "textures/mk4/textures.json": "add2f6c31ab078f21af6cbc5ab52594eabf06c0d30b4c880facdad76365de2a9",
+    "model_sources.json": "78068350a3533505663357e46534de24cf710d483fc4c19c45c4e4b0661c1997"
+  },
+  "source_fit": {
+    "triangles": 1184,
+    "vertices_uploaded": 1089,
+    "tiles": 21,
+    "bytes": 141152,
+    "original_triangles": 1184,
+    "displays": {
+      "1": 108600,
+      "2": 113464,
+      "4": 116888,
+      "5": 118664,
+      "6": 120264,
+      "7": 121504,
+      "8": 123128,
+      "10": 125432,
+      "11": 127208,
+      "12": 128808,
+      "14": 129712,
+      "16": 130928,
+      "17": 132816,
+      "19": 134832,
+      "21": 136512,
+      "22": 138400,
+      "24": 140416
+    }
+  },
+  "triangles": 1184,
+  "model_bytes": 141152,
+  "animations": {
+    "MENU_WAIT": {
+      "sha256": "694c2bbdad72f87758cc414c6abe59dc44a1caeb7b855fb8b749440c910a913e",
+      "duration_ticks": 275,
+      "markers": {
+        "START": 0,
+        "END": 275,
+        "LOOP_JOIN": 275
+      }
+    },
+    "IDLE": {
+      "sha256": "926220f75c77b097a03a6d6cfd5a093fa1d512ef50b2f2259f1e02c3207954ea",
+      "duration_ticks": 275,
+      "markers": {
+        "START": 0,
+        "END": 275,
+        "LOOP_JOIN": 275
+      }
+    },
+    "WALK_SLOW": {
+      "sha256": "8c8f5aae070d6e42a891143d8ad310f235df87af64506a27bec1dab52f0e660e",
+      "duration_ticks": 85,
+      "markers": {
+        "START": 0,
+        "END": 85,
+        "LEFT_SWING": 21,
+        "LEFT_PLANT": 42,
+        "RIGHT_SWING": 63,
+        "LOOP_JOIN": 85
+      }
+    },
+    "WALK_MEDIUM": {
+      "sha256": "f8f4f8209e71c53148ac595bf6d590bbdf0d57ccdfd6ec04c19d58026afad935",
+      "duration_ticks": 95,
+      "markers": {
+        "START": 0,
+        "END": 95,
+        "LEFT_SWING": 23,
+        "LEFT_PLANT": 47,
+        "RIGHT_SWING": 71,
+        "LOOP_JOIN": 95
+      }
+    },
+    "WALK_FAST": {
+      "sha256": "69f9a777d151d91d6c63eb3fac97bc4126048536994acb401413071d8660b4bc",
+      "duration_ticks": 64,
+      "markers": {
+        "START": 0,
+        "END": 64,
+        "LEFT_SWING": 16,
+        "LEFT_PLANT": 32,
+        "RIGHT_SWING": 48,
+        "LOOP_JOIN": 64
+      }
+    },
+    "CROUCH": {
+      "sha256": "365245bf05aa0bab219e4e6d5ffd6ca50ae488f13d320d3735a7952dcfe454d2",
+      "duration_ticks": 7,
+      "markers": {
+        "START": 0,
+        "END": 7
+      }
+    },
+    "CROUCH_IDLE": {
+      "sha256": "b9f8d25439d745c0222ef096332ce47233794cf9282c4b85eb363ffd4c4d48c1",
+      "duration_ticks": 84,
+      "markers": {
+        "START": 0,
+        "END": 84
+      }
+    },
+    "CROUCH_END": {
+      "sha256": "0eca8cbfca76ec6346fc7541e468a1d523881b5f9be05da415e45d436dc443fe",
+      "duration_ticks": 7,
+      "markers": {
+        "START": 0,
+        "END": 7
+      }
+    },
+    "NSP_GROUND": {
+      "sha256": "6ebf4408633a728a2dd92ddc2ea9056040827805163d52565253cdc8fadd051b",
+      "duration_ticks": 56,
+      "markers": {
+        "SPEAR_RELEASE": 12,
+        "SPEAR_RETRACT": 28,
+        "RECOVER_END": 56
+      }
+    },
+    "NSP_AIR": {
+      "sha256": "aa8291d61cfd838216c146832f6ab94570727c68b6d52d62777cb3f11620572d",
+      "duration_ticks": 56,
+      "markers": {
+        "SPEAR_RELEASE": 12,
+        "SPEAR_RETRACT": 28,
+        "RECOVER_END": 56
+      }
+    },
+    "USP_GROUND": {
+      "markers": {
+        "VANISH": 12,
+        "REAPPEAR": 24,
+        "PUNCH_ON": 28,
+        "PUNCH_OFF": 32
+      },
+      "duration_ticks": 44,
+      "sha256": "abb2a4eb301b841b52d561b4eab44e14a522b7e92ab61fe5144668ca2ac63abc"
+    },
+    "USP_AIR": {
+      "markers": {
+        "VANISH": 12,
+        "REAPPEAR": 24,
+        "PUNCH_ON": 28,
+        "PUNCH_OFF": 32
+      },
+      "duration_ticks": 44,
+      "sha256": "896164d27feaac5826ae638e6e6ce95753254860aa06b31a2dec41b98bb72b32"
+    },
+    "DSP_GROUND": {
+      "sha256": "7711808af51a6273e1dbd9737e8868be176c74413fee943d4298e6d9553b2d28",
+      "duration_ticks": 48,
+      "markers": {
+        "FLAME_BEGIN": 12,
+        "FLAME_LAST": 24,
+        "FLAME_END": 36
+      }
+    },
+    "DSP_AIR": {
+      "sha256": "4ef937b619c846ee341e84c45b01a3f92ca1afa758644ad10402e01bb4f9f7d5",
+      "duration_ticks": 48,
+      "markers": {
+        "FLAME_BEGIN": 12,
+        "FLAME_LAST": 24,
+        "FLAME_END": 36
+      }
+    },
+    "FALL_SPECIAL": {
+      "markers": {
+        "OPEN": 0,
+        "TRAIL": 10,
+        "REACH": 20,
+        "END": 40
+      },
+      "duration_ticks": 40,
+      "sha256": "99c85775ddb43477561c835d8bedc9a925503aeffd4542fa822cab01d7a3722a"
+    },
+    "LANDING_SPECIAL": {
+      "markers": {},
+      "duration_ticks": 20,
+      "sha256": "dd9124c792d85afa1e5979899c4150c4699f97d55caca725989776b566f6e2e3"
+    },
+    "JAB_1": {
+      "markers": {
+        "HIT_ON": 4,
+        "HIT_OFF": 7,
+        "COMBO_ON": 10
+      },
+      "duration_ticks": 16,
+      "sha256": "dda72e0d5e8f059107c2eb31e93ad9e52008d705261294254d00bd296cb45cd8"
+    },
+    "JAB_2": {
+      "markers": {
+        "HIT_ON": 4,
+        "HIT_OFF": 7,
+        "REPEAT_ON": 10
+      },
+      "duration_ticks": 16,
+      "sha256": "11838986fcff1dd87fa978f9e49124e7cb5e4985854917db4801a6c097d568fa"
+    },
+    "FTILT_HIGH": {
+      "markers": {
+        "HIT_ON": 10,
+        "HIT_OFF": 14,
+        "KICK_CONTACT": 10
+      },
+      "duration_ticks": 32,
+      "sha256": "8beaba45df54d7f5f41e298342258742c87446d380a8c9300f2344074a375f73"
+    },
+    "FTILT": {
+      "markers": {
+        "HIT_ON": 10,
+        "HIT_OFF": 14,
+        "KICK_CONTACT": 10
+      },
+      "duration_ticks": 32,
+      "sha256": "a657720e1ba3f64cf30ab592eb1f424b980a7230198d81a547901bfef5e930b7"
+    },
+    "FTILT_LOW": {
+      "markers": {
+        "HIT_ON": 10,
+        "HIT_OFF": 14,
+        "KICK_CONTACT": 10
+      },
+      "duration_ticks": 32,
+      "sha256": "9dfc06b89bb766b59dab7ab9f877e608f19757ec2de75c0950573f5fb54d543e"
+    },
+    "UTILT": {
+      "markers": {
+        "HIT_ON": 8,
+        "HIT_OFF": 13,
+        "ELBOW_CONTACT": 8
+      },
+      "duration_ticks": 32,
+      "sha256": "3dc74f9d1162001e73a1716e705621d0d3b8c093cb4587aaae78b20d1c0159b5"
+    },
+    "DTILT": {
+      "markers": {
+        "HIT_ON": 10,
+        "HIT_OFF": 14,
+        "KICK_CONTACT": 10
+      },
+      "duration_ticks": 34,
+      "sha256": "831ee603ec090e6b22cd551349cbfb268547c76be93337f2337a997452568014"
+    },
+    "FSMASH": {
+      "markers": {
+        "CHARGE_READY": 10,
+        "HIT_ON": 14,
+        "HIT_OFF": 18
+      },
+      "duration_ticks": 44,
+      "sha256": "9bdf79299a4bc30b4ae0af3c92f6e803de98be69a87387f4cebc6d9a44649381"
+    },
+    "USMASH": {
+      "markers": {
+        "CHARGE_READY": 8,
+        "HIT_ON": 12,
+        "HIT_OFF": 17
+      },
+      "duration_ticks": 42,
+      "sha256": "f0da92d1401ed0b0d3459f38d2bb74433fcc29f914730b664378f1abaf0b223c"
+    },
+    "DSMASH": {
+      "markers": {
+        "CHARGE_READY": 8,
+        "HIT_ON": 12,
+        "HIT_OFF": 16,
+        "HIT_2_ON": 24,
+        "HIT_2_OFF": 28
+      },
+      "duration_ticks": 48,
+      "sha256": "2c4b2daa21581489b2715ac7b3765c0a20432096836d05755b44147d4538b257"
+    },
+    "NAIR": {
+      "markers": {
+        "HIT_ON": 6,
+        "HIT_OFF": 12,
+        "AUTO_CANCEL_OFF": 3,
+        "AUTO_CANCEL_ON": 24
+      },
+      "duration_ticks": 36,
+      "sha256": "0c74f08d19012c45a5eb222d5bcaced28d3ec37ada1c4722ccaf876d38013d2e"
+    },
+    "FAIR": {
+      "markers": {
+        "HIT_ON": 8,
+        "HIT_OFF": 14,
+        "AUTO_CANCEL_OFF": 4,
+        "AUTO_CANCEL_ON": 28
+      },
+      "duration_ticks": 40,
+      "sha256": "2797afa087916bdd5031c5692ae0c98f7b6f25f13badc514204e7ae26952b0b7"
+    },
+    "BAIR": {
+      "markers": {
+        "HIT_ON": 7,
+        "HIT_OFF": 13,
+        "AUTO_CANCEL_OFF": 4,
+        "AUTO_CANCEL_ON": 28
+      },
+      "duration_ticks": 40,
+      "sha256": "67a53cf4fd25918d1b87dbe38820fd1282ba39176f4df03b5c952057e66f00a2"
+    },
+    "UAIR": {
+      "markers": {
+        "HIT_ON": 6,
+        "HIT_OFF": 12,
+        "AUTO_CANCEL_OFF": 3,
+        "AUTO_CANCEL_ON": 23
+      },
+      "duration_ticks": 34,
+      "sha256": "031c20a89b83d104b9e63cd5b4ca9cf849911ed2dacca8b29b4d82c8b2232b6e"
+    },
+    "DAIR": {
+      "markers": {
+        "HIT_ON": 10,
+        "HIT_OFF": 17,
+        "AUTO_CANCEL_OFF": 6,
+        "AUTO_CANCEL_ON": 32
+      },
+      "duration_ticks": 44,
+      "sha256": "c1e4b779fb21a65b5a7b388a7cafeedbf9baca0452cb013658a0b424d77fa22e"
+    },
+    "LANDING_NAIR": {
+      "markers": {
+        "CONTACT": 0,
+        "RECOVER": 12
+      },
+      "duration_ticks": 12,
+      "sha256": "28b4d50ba03370e6fd5cc3b9788a660ef6b5c8aee0e19727098682f2bfa8ac48"
+    },
+    "LANDING_FAIR": {
+      "markers": {
+        "CONTACT": 0,
+        "RECOVER": 14
+      },
+      "duration_ticks": 14,
+      "sha256": "0378bb4842545c10ed4249a5bbb40831caf395ae8681ff8a918e08e6bc3dd4c8"
+    },
+    "LANDING_BAIR": {
+      "markers": {
+        "CONTACT": 0,
+        "RECOVER": 14
+      },
+      "duration_ticks": 14,
+      "sha256": "497e33c7cbb8bda23d57d9e5214f78a8c54a714bd708b7813a22cb631fcf4b0d"
+    },
+    "LANDING_UAIR": {
+      "markers": {
+        "CONTACT": 0,
+        "RECOVER": 12
+      },
+      "duration_ticks": 12,
+      "sha256": "9a2555b764b14c80063b198b1b22fe11e245cf4a13ab3f69e13a54af66e652fc"
+    },
+    "LANDING_DAIR": {
+      "markers": {
+        "CONTACT": 0,
+        "RECOVER": 18
+      },
+      "duration_ticks": 18,
+      "sha256": "070a3538b80d90cab3bb96540637e8e4f5afcd7d93b7635ec7932ee3194ca2fb"
+    },
+    "GRAB": {
+      "markers": {
+        "END": 24,
+        "SEARCH_ON": 7,
+        "SEARCH_OFF": 10
+      },
+      "duration_ticks": 24,
+      "sha256": "2b9f5f2119796b07c1158a94b4bb15814cee826341244840d6ea2e6358963b56"
+    },
+    "GRAB_PULL": {
+      "markers": {
+        "END": 14,
+        "HELD_TERMINAL_POSE": 14
+      },
+      "duration_ticks": 14,
+      "sha256": "0bde8c158e5c375bff5a847aec749cba9a7cb0466e8ba944e0e92d70691758ff"
+    },
+    "THROW_F": {
+      "markers": {
+        "END": 36,
+        "RELEASE": 16
+      },
+      "duration_ticks": 36,
+      "sha256": "35e28d79952a2c6e9dcc02161408dfc988fcbd4895faa41006e14bff0de99e86"
+    },
+    "THROW_B": {
+      "markers": {
+        "END": 40,
+        "RELEASE": 18
+      },
+      "duration_ticks": 40,
+      "sha256": "e0e26a1ceecd890cdb68ca9067f58dbdea61db9113ad4802a1ce269d22622007"
+    },
+    "DASH_ATTACK": {
+      "markers": {
+        "HIT_ON": 8,
+        "HIT_OFF": 14,
+        "KNEE_CONTACT": 8,
+        "END": 40,
+        "INHERITED_ROOT_END": 40
+      },
+      "duration_ticks": 40,
+      "sha256": "40d1a1b4fd43455963bc285e6f941758351b35952cb5abb3b47c341283893574"
+    },
+    "DASH": {
+      "sha256": "e0b61d2bca736667f138da2df8352cfb69f2b9e07ad04d626adf38f4714dacc6",
+      "duration_ticks": 29,
+      "markers": {
+        "START": 0,
+        "DRIVE_PEAK": 8,
+        "NATIVE_RUN_JOIN": 16,
+        "NATIVE_RUN_JOIN_END": 17,
+        "COAST_BRACE": 23,
+        "END": 29
+      }
+    },
+    "RUN": {
+      "sha256": "d5c65317769f0ce5c8079fd6b12017b1333f54314ea28bc34e0f3b7f2817ad48",
+      "duration_ticks": 20,
+      "markers": {
+        "START": 0,
+        "LEFT_CONTACT": 0,
+        "LEFT_TOE_OFF": 2,
+        "FLIGHT_1_START": 3,
+        "RIGHT_CONTACT": 10,
+        "RIGHT_TOE_OFF": 12,
+        "FLIGHT_2_START": 13,
+        "LOOP_JOIN": 20,
+        "END": 20
+      }
+    },
+    "RUN_BRAKE": {
+      "sha256": "8d9680de2bafb8ef315182a651258d099ad1e33181b87e6fa5f2febb29b60f29",
+      "duration_ticks": 30,
+      "markers": {
+        "START": 0,
+        "END": 30,
+        "NEUTRAL_JOIN": 30
+      }
+    },
+    "TURN": {
+      "sha256": "d29b92e0372b5ee13679ff8fdb00a5d77b84006041cf1bb7f7ccd8d7e0e37dd4",
+      "duration_ticks": 12,
+      "markers": {
+        "START": 0,
+        "END": 12,
+        "NEUTRAL_JOIN": 12
+      }
+    },
+    "RUN_TURN": {
+      "sha256": "899ffce82a70fb8eed010321102c845ddc722bc065121085ae2d7e41e03f4595",
+      "duration_ticks": 28,
+      "markers": {
+        "END": 28,
+        "INHERITED_LR_FLIP": 19,
+        "NATIVE_RUN_NEXT": 28
+      }
+    },
+    "JUMP_SQUAT": {
+      "sha256": "94b705b16ab14f0f3bc79b4004abaeb7d5e53ed619666bd7928927f0d7f36865",
+      "duration_ticks": 11,
+      "markers": {
+        "END": 11,
+        "NATIVE_KNEE_PRIVATE_LAUNCH": 4,
+        "UNUSED_NATIVE_KNEE_TAIL": 5
+      }
+    },
+    "JUMP_F": {
+      "markers": {
+        "TAKEOFF": 0,
+        "TUCK": 8,
+        "OPEN": 18,
+        "END": 35
+      },
+      "duration_ticks": 35,
+      "sha256": "1e2b9a84a7f0dbdeabd17c7abb0b7fb1e870d3b3a4aac8cf33085bde24f3c4cb"
+    },
+    "JUMP_B": {
+      "markers": {
+        "TAKEOFF": 0,
+        "TUCK": 8,
+        "OPEN": 18,
+        "END": 40
+      },
+      "duration_ticks": 40,
+      "sha256": "d05c73396ca00d9cd4fffda79230c497701e9159cfccb5decb6494ec03b339e1"
+    },
+    "AIR_JUMP_F": {
+      "markers": {
+        "TAKEOFF": 0,
+        "TUCK": 8,
+        "OPEN": 18,
+        "END": 50
+      },
+      "duration_ticks": 50,
+      "sha256": "58bce05e240a7f94a4c97b97e95580698ea1835ac6c5674ada87da6e8dfa2ace"
+    },
+    "AIR_JUMP_B": {
+      "markers": {
+        "TAKEOFF": 0,
+        "TUCK": 8,
+        "OPEN": 18,
+        "END": 35
+      },
+      "duration_ticks": 35,
+      "sha256": "9b5db7a2bd3333648903fb0434eed945e75170d845c661bd54aecc8b8605d6b5"
+    },
+    "FALL": {
+      "markers": {
+        "OPEN": 0,
+        "TRAIL": 9,
+        "REACH": 18,
+        "END": 36
+      },
+      "duration_ticks": 36,
+      "sha256": "899e33230cdd90e2a26cc6c20451097105189314bf3e76ca4990c4756394164e"
+    },
+    "FALL_AERIAL": {
+      "markers": {
+        "OPEN": 0,
+        "TRAIL": 9,
+        "REACH": 18,
+        "END": 36
+      },
+      "duration_ticks": 36,
+      "sha256": "960aec2c51c5b33e4dcf75b2ea610eae8ab8484c94d41dbf039ea7728028b36c"
+    },
+    "LANDING_LIGHT": {
+      "markers": {
+        "END": 11,
+        "CONTACT": 0,
+        "NATIVE_INITIALIZER_CONTROLS_RATE": 0
+      },
+      "duration_ticks": 11,
+      "sha256": "d90fda38da7f9710ecaf8c44fce373c427305cb1c51fde96a8b2366cc4cf7045"
+    },
+    "LANDING_HEAVY": {
+      "markers": {
+        "END": 11,
+        "CONTACT": 0,
+        "NATIVE_INITIALIZER_CONTROLS_RATE": 0
+      },
+      "duration_ticks": 11,
+      "sha256": "2bd6b75eda3d95a04e80b931ba546a8e7541f3984af39a72d3202e50020e162d"
+    },
+    "TAUNT": {
+      "markers": {
+        "VOICE": 12,
+        "CHALLENGE": 18,
+        "PULL_1": 28,
+        "REACH_2": 34,
+        "PULL_2": 42,
+        "NEUTRAL": 54,
+        "CANCEL": 60
+      },
+      "duration_ticks": 60,
+      "sha256": "13fbc59af53fde460ae60fb37481e61e64e22133b1bc5b2db086d75bbab81982"
+    },
+    "MENU_VICTORY_1": {
+      "sha256": "4c849218c50ecd781c0bc09fe78feb987c618e6d62d104562ed6e875675c9d2f",
+      "duration_ticks": 120,
+      "markers": {
+        "START": 0,
+        "ACKNOWLEDGE": 32,
+        "NEUTRAL": 100,
+        "END": 120
+      }
+    },
+    "MENU_VICTORY_2": {
+      "sha256": "8697b32fa780397b6272c11d6ede1714a8fb1e6e6d81da36293ce906553e12f9",
+      "duration_ticks": 120,
+      "markers": {
+        "START": 0,
+        "ACKNOWLEDGE": 38,
+        "NEUTRAL": 108,
+        "END": 120
+      }
+    },
+    "MENU_SELECTED": {
+      "markers": {
+        "START": 0,
+        "SALUTE": 17,
+        "GUARD": 50,
+        "HOLD": 120
+      },
+      "duration_ticks": 120,
+      "sha256": "8116766887f772f5b9018eac06f7435acafd1f9109c070dd4282e7bdf4eff5ce"
+    },
+    "MENU_LOSE": {
+      "sha256": "afe6ae50b953f41d72a302e021e2162995b7b0f9e1b2606ebf12372ce0a78164",
+      "duration_ticks": 36,
+      "markers": {
+        "START": 0,
+        "BREATH": 18,
+        "LOOP_JOIN": 36,
+        "END": 36
+      }
+    },
+    "ENTRY_START": {
+      "sha256": "7d7bdce524ba5a5ca897443961985ce483d42f10493621c3d8dbfdb5f57b4fdc",
+      "duration_ticks": 90,
+      "markers": {
+        "START": 0,
+        "GATHER": 20,
+        "ACKNOWLEDGE": 30,
+        "GUARD_HOLD": 60,
+        "END": 90
+      }
+    },
+    "ENTRY_END": {
+      "sha256": "dbd70dd642981b5e46f61103970ff5c2e7688e2f437f61b4243eb1cf6bbb6d30",
+      "duration_ticks": 30,
+      "markers": {
+        "START": 0,
+        "SETTLE": 18,
+        "OWNED_IDLE": 30,
+        "END": 30
+      }
+    }
+  },
+  "signature_contract": {
+    "schema": "scorpion-matched-specials-v1",
+    "adaptation": "Original Smash acting/tuning using named MK4 moves; no imported game animation",
+    "implemented": [
+      "spear_rope",
+      "teleport_punch_recovery",
+      "finite_flame_breath"
+    ],
+    "live_gameplay_verified": false,
+    "teleport": {
+      "duration": 44,
+      "transport_begin": 12,
+      "reappear": 24,
+      "punch_active": [
+        28,
+        32
+      ],
+      "speed_native": 96,
+      "maximum_default_transport_native": 1152,
+      "default_direction": "up",
+      "stick_deadzone": 11,
+      "stage_collision": "native swept fighter map pass every update; wall/ceiling stops transport",
+      "raw_position_warp": false,
+      "helpless_drift": 0.65,
+      "landing_ticks": 20,
+      "punch_damage": 9,
+      "punch": {
+        "engine_joint": 16,
+        "local_center": [
+          18,
+          0,
+          4
+        ],
+        "radius": 52,
+        "actual_native_hand_vertex_count": 28,
+        "actual_default_baked_once": true,
+        "minimum_forward_torso_clearance_native": 220.76345071136282
+      },
+      "cues": {
+        "vanish_smoke": 12,
+        "fist_spark": 24
+      }
+    },
+    "flame": {
+      "radius": 124,
+      "maximum_vertex_radius": 121.24768039018313,
+      "coverage_margin": 2.7523196098168654,
+      "attribute_fields": {
+        "size": 248,
+        "angle": 35,
+        "knockback_scale": 30,
+        "damage": 3,
+        "element": 1,
+        "knockback_weight": 0,
+        "shield_damage": 0,
+        "attack_count": 1,
+        "can_setoff": 1,
+        "sfx": 28,
+        "priority": 1,
+        "can_rehit_item": 0,
+        "can_rehit_fighter": 0,
+        "can_hop": 0,
+        "can_reflect": 1,
+        "can_absorb": 1,
+        "can_shield": 1,
+        "unused_0x2F_b6": 0,
+        "unused_0x2F_b7": 0,
+        "knockback_base": 20
+      },
+      "emission_frames": [
+        12,
+        18,
+        24
+      ],
+      "lifetime": 12,
+      "speed_native_world": 36.0,
+      "source_faces": 38,
+      "source_vertices": 44,
+      "actor_default_baked_once": true,
+      "geometry": {
+        "outer": {
+          "vertices": [
+            [
+              -109,
+              48,
+              0
+            ],
+            [
+              -53,
+              13,
+              0
+            ],
+            [
+              -82,
+              4,
+              0
+            ],
+            [
+              -24,
+              -6,
+              0
+            ],
+            [
+              -51,
+              -27,
+              0
+            ],
+            [
+              22,
+              -28,
+              0
+            ],
+            [
+              4,
+              -62,
+              0
+            ],
+            [
+              51,
+              -50,
+              0
+            ],
+            [
+              77,
+              -73,
+              0
+            ],
+            [
+              110,
+              -51,
+              0
+            ],
+            [
+              102,
+              -13,
+              0
+            ],
+            [
+              64,
+              12,
+              0
+            ],
+            [
+              34,
+              44,
+              0
+            ],
+            [
+              30,
+              17,
+              0
+            ],
+            [
+              -16,
+              41,
+              0
+            ],
+            [
+              -8,
+              21,
+              0
+            ],
+            [
+              -65,
+              69,
+              0
+            ],
+            [
+              -44,
+              37,
+              0
+            ]
+          ],
+          "faces": [
+            [
+              15,
+              16,
+              17
+            ],
+            [
+              17,
+              0,
+              1
+            ],
+            [
+              11,
+              12,
+              13
+            ],
+            [
+              13,
+              14,
+              15
+            ],
+            [
+              15,
+              17,
+              1
+            ],
+            [
+              13,
+              15,
+              1
+            ],
+            [
+              11,
+              13,
+              1
+            ],
+            [
+              11,
+              1,
+              2
+            ],
+            [
+              10,
+              11,
+              2
+            ],
+            [
+              10,
+              2,
+              3
+            ],
+            [
+              10,
+              3,
+              4
+            ],
+            [
+              9,
+              10,
+              5
+            ],
+            [
+              5,
+              10,
+              4
+            ],
+            [
+              9,
+              5,
+              7
+            ],
+            [
+              7,
+              5,
+              6
+            ],
+            [
+              9,
+              7,
+              8
+            ]
+          ],
+          "color": [
+            255,
+            46,
+            4,
+            255
+          ]
+        },
+        "core": {
+          "vertices": [
+            [
+              -81,
+              36,
+              -4
+            ],
+            [
+              -10,
+              -1,
+              -4
+            ],
+            [
+              -32,
+              -11,
+              -4
+            ],
+            [
+              36,
+              -18,
+              -4
+            ],
+            [
+              25,
+              -43,
+              -4
+            ],
+            [
+              71,
+              -40,
+              -4
+            ],
+            [
+              91,
+              -44,
+              -4
+            ],
+            [
+              77,
+              -15,
+              -4
+            ],
+            [
+              54,
+              -10,
+              -4
+            ],
+            [
+              39,
+              14,
+              -4
+            ],
+            [
+              28,
+              4,
+              -4
+            ],
+            [
+              -2,
+              14,
+              -4
+            ],
+            [
+              6,
+              5,
+              -4
+            ],
+            [
+              -81,
+              36,
+              4
+            ],
+            [
+              -10,
+              -1,
+              4
+            ],
+            [
+              -32,
+              -11,
+              4
+            ],
+            [
+              36,
+              -18,
+              4
+            ],
+            [
+              25,
+              -43,
+              4
+            ],
+            [
+              71,
+              -40,
+              4
+            ],
+            [
+              91,
+              -44,
+              4
+            ],
+            [
+              77,
+              -15,
+              4
+            ],
+            [
+              54,
+              -10,
+              4
+            ],
+            [
+              39,
+              14,
+              4
+            ],
+            [
+              28,
+              4,
+              4
+            ],
+            [
+              -2,
+              14,
+              4
+            ],
+            [
+              6,
+              5,
+              4
+            ]
+          ],
+          "faces": [
+            [
+              12,
+              0,
+              1
+            ],
+            [
+              8,
+              9,
+              10
+            ],
+            [
+              10,
+              11,
+              12
+            ],
+            [
+              10,
+              12,
+              1
+            ],
+            [
+              8,
+              10,
+              1
+            ],
+            [
+              8,
+              1,
+              2
+            ],
+            [
+              7,
+              8,
+              2
+            ],
+            [
+              7,
+              2,
+              3
+            ],
+            [
+              6,
+              7,
+              3
+            ],
+            [
+              6,
+              3,
+              5
+            ],
+            [
+              5,
+              3,
+              4
+            ],
+            [
+              25,
+              13,
+              14
+            ],
+            [
+              21,
+              22,
+              23
+            ],
+            [
+              23,
+              24,
+              25
+            ],
+            [
+              23,
+              25,
+              14
+            ],
+            [
+              21,
+              23,
+              14
+            ],
+            [
+              21,
+              14,
+              15
+            ],
+            [
+              20,
+              21,
+              15
+            ],
+            [
+              20,
+              15,
+              16
+            ],
+            [
+              19,
+              20,
+              16
+            ],
+            [
+              19,
+              16,
+              18
+            ],
+            [
+              18,
+              16,
+              17
+            ]
+          ],
+          "color": [
+            255,
+            209,
+            15,
+            255
+          ]
+        }
+      },
+      "vertical_speed_ground": -12,
+      "vertical_speed_air": -8
+    },
+    "mouth": {
+      "engine_joint": 12,
+      "local_native": [
+        11.317967414855957,
+        20.90887451171875,
+        69.08602905273438
+      ],
+      "source_bounds": [
+        [
+          -0.07030125707387924,
+          -0.12025808542966843,
+          1.6592915058135986
+        ],
+        [
+          0.13820905983448029,
+          0.06141594797372818,
+          1.938209056854248
+        ]
+      ],
+      "method": "Actual head front bound, lower35percent; visual calibration candidate"
+    },
+    "pending": [
+      "taunt_presentation",
+      "manual_gameplay_balance"
+    ],
+    "attacks": {
+      "original_smash_acting": true,
+      "finite_two_jab_chain": true,
+      "third_and_rapid_jab_disabled": true,
+      "attack_tuning": {
+        "JAB_1": {
+          "duration": 20,
+          "on": 4,
+          "off": 7,
+          "combo": 12,
+          "limb": "hand.L",
+          "damage": 3,
+          "angle": 70,
+          "bkb": 12,
+          "kbg": 35
+        },
+        "JAB_2": {
+          "duration": 26,
+          "on": 6,
+          "off": 10,
+          "limb": "hand.R",
+          "damage": 5,
+          "angle": 45,
+          "bkb": 22,
+          "kbg": 75
+        },
+        "FTILT_HIGH": {
+          "duration": 32,
+          "on": 10,
+          "off": 14,
+          "limb": "foot.R",
+          "damage": 8,
+          "angle": 45,
+          "bkb": 24,
+          "kbg": 90,
+          "height": 1.52
+        },
+        "FTILT": {
+          "duration": 32,
+          "on": 10,
+          "off": 14,
+          "limb": "foot.R",
+          "damage": 8,
+          "angle": 35,
+          "bkb": 24,
+          "kbg": 90,
+          "height": 1.28
+        },
+        "FTILT_LOW": {
+          "duration": 32,
+          "on": 10,
+          "off": 14,
+          "limb": "foot.R",
+          "damage": 8,
+          "angle": 25,
+          "bkb": 24,
+          "kbg": 90,
+          "height": 1.0
+        },
+        "UTILT": {
+          "duration": 32,
+          "on": 8,
+          "off": 13,
+          "limb": "hand.R",
+          "damage": 10,
+          "angle": 88,
+          "bkb": 28,
+          "kbg": 90
+        },
+        "DTILT": {
+          "duration": 34,
+          "on": 10,
+          "off": 14,
+          "limb": "foot.R",
+          "damage": 7,
+          "angle": 75,
+          "bkb": 22,
+          "kbg": 70
+        }
+      },
+      "physical_bounds": {
+        "hand.L": {
+          "joint_index": 6,
+          "engine_joint": 10,
+          "center_local_native": [
+            18.0,
+            -4.0,
+            2.0
+          ],
+          "radius_native": 35,
+          "actual_native_vertices": 28,
+          "default_actor_size_baked_into_radius_once": true,
+          "center_is_unscaled_hand_or_boot_local": true,
+          "minimum_native_margin": 4.172173062589383
+        },
+        "foot.R": {
+          "joint_index": 24,
+          "engine_joint": 28,
+          "center_local_native": [
+            28.0,
+            -2.0,
+            -2.0
+          ],
+          "radius_native": 55,
+          "actual_native_vertices": 11,
+          "default_actor_size_baked_into_radius_once": true,
+          "center_is_unscaled_hand_or_boot_local": true,
+          "minimum_native_margin": 4.5344199608654066
+        },
+        "hand.R": {
+          "joint_index": 12,
+          "engine_joint": 16,
+          "center_local_native": [
+            18.0,
+            -4.0,
+            4.0
+          ],
+          "radius_native": 34,
+          "actual_native_vertices": 28,
+          "default_actor_size_baked_into_radius_once": true,
+          "center_is_unscaled_hand_or_boot_local": true,
+          "minimum_native_margin": 4.245883989085613
+        }
+      },
+      "manual": {
+        "url": "https://oldgamesdownload.com/wp-content/uploads/manuals/mortal-kombat-4_ps1_manual_en_o4j.pdf",
+        "pdf_sha256": "9ed46002284144b772aaef94af8a2f40fb75438f1ca8048b0c15ec3c9d7e5929",
+        "printed_pages": [
+          14,
+          16
+        ],
+        "pdf_pages": [
+          8,
+          9
+        ],
+        "names": [
+          "High/low punch",
+          "Roundhouse",
+          "Uppercut",
+          "Footsweep"
+        ]
+      },
+      "live_gameplay_verified": false
+    },
+    "power_and_air": {
+      "original_smash_acting": true,
+      "combat_tuning": {
+        "FSMASH": {
+          "duration": 44,
+          "windows": [
+            [
+              14,
+              18
+            ]
+          ],
+          "limbs": [
+            "foot.R"
+          ],
+          "damage": 14,
+          "angle": 40,
+          "bkb": 30,
+          "kbg": 95,
+          "charge": 10
+        },
+        "USMASH": {
+          "duration": 42,
+          "windows": [
+            [
+              12,
+              17
+            ]
+          ],
+          "limbs": [
+            "hand.R"
+          ],
+          "damage": 14,
+          "angle": 90,
+          "bkb": 30,
+          "kbg": 95,
+          "charge": 8
+        },
+        "DSMASH": {
+          "duration": 48,
+          "windows": [
+            [
+              12,
+              16
+            ],
+            [
+              24,
+              28
+            ]
+          ],
+          "limbs": [
+            "foot.R",
+            "foot.L"
+          ],
+          "damage": 11,
+          "angle": 45,
+          "phase_angles": [
+            45,
+            135
+          ],
+          "sequential_phase_policy": "Separate END_HITBOXES windows, same hit group0; one hit per phase, possible second hit after reset",
+          "bkb": 25,
+          "kbg": 90,
+          "charge": 8
+        },
+        "NAIR": {
+          "duration": 36,
+          "windows": [
+            [
+              6,
+              12
+            ]
+          ],
+          "limbs": [
+            "foot.R",
+            "foot.L"
+          ],
+          "damage": 7,
+          "angle": 50,
+          "bkb": 20,
+          "kbg": 80,
+          "lag_on": 3,
+          "lag_off": 24
+        },
+        "FAIR": {
+          "duration": 40,
+          "windows": [
+            [
+              8,
+              14
+            ]
+          ],
+          "limbs": [
+            "foot.R"
+          ],
+          "damage": 10,
+          "angle": 40,
+          "bkb": 24,
+          "kbg": 90,
+          "lag_on": 4,
+          "lag_off": 28
+        },
+        "BAIR": {
+          "duration": 40,
+          "windows": [
+            [
+              7,
+              13
+            ]
+          ],
+          "limbs": [
+            "foot.L"
+          ],
+          "damage": 11,
+          "angle": 35,
+          "bkb": 25,
+          "kbg": 90,
+          "lag_on": 4,
+          "lag_off": 28
+        },
+        "UAIR": {
+          "duration": 34,
+          "windows": [
+            [
+              6,
+              12
+            ]
+          ],
+          "limbs": [
+            "hand.R"
+          ],
+          "damage": 8,
+          "angle": 85,
+          "bkb": 22,
+          "kbg": 85,
+          "lag_on": 3,
+          "lag_off": 23
+        },
+        "DAIR": {
+          "duration": 44,
+          "windows": [
+            [
+              10,
+              17
+            ]
+          ],
+          "limbs": [
+            "foot.R"
+          ],
+          "damage": 11,
+          "angle": 270,
+          "bkb": 20,
+          "kbg": 75,
+          "lag_on": 6,
+          "lag_off": 32
+        },
+        "LANDING_NAIR": {
+          "duration": 12,
+          "windows": [],
+          "limbs": []
+        },
+        "LANDING_FAIR": {
+          "duration": 14,
+          "windows": [],
+          "limbs": []
+        },
+        "LANDING_BAIR": {
+          "duration": 14,
+          "windows": [],
+          "limbs": []
+        },
+        "LANDING_UAIR": {
+          "duration": 12,
+          "windows": [],
+          "limbs": []
+        },
+        "LANDING_DAIR": {
+          "duration": 18,
+          "windows": [],
+          "limbs": []
+        }
+      },
+      "physical_bounds": {
+        "foot.L": {
+          "joint_index": 19,
+          "engine_joint": 23,
+          "center_local_native": [
+            28.0,
+            -2.0,
+            5.0
+          ],
+          "radius_native": 55,
+          "actual_native_vertices": 11,
+          "default_actor_size_baked_into_radius_once": true,
+          "minimum_native_margin": 4.240348051009711
+        },
+        "foot.R": {
+          "joint_index": 24,
+          "engine_joint": 28,
+          "center_local_native": [
+            28.0,
+            -2.0,
+            -2.0
+          ],
+          "radius_native": 55,
+          "actual_native_vertices": 11,
+          "default_actor_size_baked_into_radius_once": true,
+          "minimum_native_margin": 4.5344199608654066
+        },
+        "hand.L": {
+          "joint_index": 6,
+          "engine_joint": 10,
+          "center_local_native": [
+            18.0,
+            -4.0,
+            2.0
+          ],
+          "radius_native": 35,
+          "actual_native_vertices": 28,
+          "default_actor_size_baked_into_radius_once": true,
+          "minimum_native_margin": 4.172173062589383
+        },
+        "hand.R": {
+          "joint_index": 12,
+          "engine_joint": 16,
+          "center_local_native": [
+            18.0,
+            -4.0,
+            4.0
+          ],
+          "radius_native": 34,
+          "actual_native_vertices": 28,
+          "default_actor_size_baked_into_radius_once": true,
+          "minimum_native_margin": 4.245883989085613
+        }
+      },
+      "manual": {
+        "url": "https://oldgamesdownload.com/wp-content/uploads/manuals/mortal-kombat-4_ps1_manual_en_o4j.pdf",
+        "pdf_sha256": "9ed46002284144b772aaef94af8a2f40fb75438f1ca8048b0c15ec3c9d7e5929",
+        "printed_pages": [
+          14,
+          16,
+          17
+        ],
+        "pdf_pages": [
+          8,
+          9,
+          10
+        ]
+      },
+      "charge": "Existing optional native charge: readyF10/U8/D8, maximum60 hold ticks; native damage factor once",
+      "landing": "Existing native aerial flag1: early/late autocancel, finite owned five landing motions; no new physics/status callbacks",
+      "live_gameplay_verified": false
+    },
+    "grabs": {
+      "original_smash_acting": true,
+      "grab_tuning": {
+        "GRAB": {
+          "duration": 24,
+          "on": 7,
+          "off": 10
+        },
+        "GRAB_PULL": {
+          "duration": 14
+        },
+        "THROW_F": {
+          "duration": 36,
+          "release": 16,
+          "damage": 8,
+          "angle": 45,
+          "kbg": 85,
+          "bkb": 45,
+          "direction": 1
+        },
+        "THROW_B": {
+          "duration": 40,
+          "release": 18,
+          "damage": 9,
+          "angle": 45,
+          "kbg": 90,
+          "bkb": 45,
+          "direction": 2
+        }
+      },
+      "physical_bound": {
+        "joint_index": 12,
+        "engine_joint": 16,
+        "center_local_native": [
+          18.0,
+          -4.0,
+          4.0
+        ],
+        "radius_native": 34,
+        "actual_native_vertices": 28,
+        "default_actor_size_baked_into_radius_once": true,
+        "minimum_native_margin": 4.245883989085613
+      },
+      "manual": {
+        "url": "https://oldgamesdownload.com/wp-content/uploads/manuals/mortal-kombat-4_ps1_manual_en_o4j.pdf",
+        "pdf_sha256": "9ed46002284144b772aaef94af8a2f40fb75438f1ca8048b0c15ec3c9d7e5929",
+        "printed_pages": [
+          15
+        ],
+        "pdf_pages": [
+          9
+        ]
+      },
+      "native_flags": 268435457,
+      "attachment": "Synchronous native victim physics follows actual right-hand16; original hidden29 restored for release/status/services; live reciprocal ownership and original FP tokens required",
+      "wait": "Native A8 sentinel3FE holds terminal Pull; no extra wait animation binding",
+      "live_gameplay_verified": false
+    },
+    "spear": {
+      "speed": 130,
+      "arrival_gap": 160,
+      "follow_up_ticks": 28,
+      "damage": 5
+    }
+  },
+  "matched_outputs": {
+    ".gitattributes": {
+      "bytes": 306,
+      "sha256": "b338b1a4dcfd9d36011587e2dab0b90d0c28fdbe46582a282247d1b2aff991b0",
+      "raw_stage_sha256": "b338b1a4dcfd9d36011587e2dab0b90d0c28fdbe46582a282247d1b2aff991b0"
+    },
+    "air-source.json": {
+      "bytes": 2449681,
+      "sha256": "0bb98c1ba75b7043f8dbd1de47cc03062f25367fe4644acf195e1e05a21cb307",
+      "raw_stage_sha256": "0bb98c1ba75b7043f8dbd1de47cc03062f25367fe4644acf195e1e05a21cb307"
+    },
+    "animation_sources.json": {
+      "bytes": 26067,
+      "sha256": "a806c379f08aa8fe76e156416a4bf9cab2cd26b00d73a25df29735375e9c8b29",
+      "raw_stage_sha256": "a806c379f08aa8fe76e156416a4bf9cab2cd26b00d73a25df29735375e9c8b29"
+    },
+    "attack-source.json": {
+      "bytes": 280783,
+      "sha256": "6087dd096bdbcbd677ce40e25fce29e6e12635266a9cee8d6c5a9a8a1cb2106b",
+      "raw_stage_sha256": "99cbf13909d911ee5be0713ea06ca1fbaf8ef2bfcf6514f026203fa5af961c14"
+    },
+    "attacks_data.asm": {
+      "bytes": 1734,
+      "sha256": "9c644420fab5208a640cf8db4165f0443ab91ec8ef6c4f41605402ff75508f4e",
+      "raw_stage_sha256": "9c644420fab5208a640cf8db4165f0443ab91ec8ef6c4f41605402ff75508f4e"
+    },
+    "audio_sources.json": {
+      "bytes": 1021,
+      "sha256": "ced0845c2a5b75a68cc7cc8cf8009fe9ff2dd5a73c6fe38d34eed225a8375172",
+      "raw_stage_sha256": "b6e4643530baf684ebdd386d32e57d447420f5f3c8e3df4c4868564ca91be648"
+    },
+    "character.bin": {
+      "bytes": 141152,
+      "sha256": "6e0d7fdd5a058bbdb639ff5d912c1b2bd3e33ea90b938bcfea9a39293fc75eea",
+      "raw_stage_sha256": "6e0d7fdd5a058bbdb639ff5d912c1b2bd3e33ea90b938bcfea9a39293fc75eea"
+    },
+    "character_reqlist.txt": {
+      "bytes": 129,
+      "sha256": "786788896213a182110914731be3a5bf812a894cc8b095098930bf0f05a3fbd7",
+      "raw_stage_sha256": "d1f3444e978fd732b057e0a28d7a18620c6f2fc0faaaf7ebb70d73127960ea4e"
+    },
+    "combat-source.json": {
+      "bytes": 459149,
+      "sha256": "05173060c2a308209fcb20f3bdfd12be6926f21d155f32df3091f1b7f305bfd9",
+      "raw_stage_sha256": "cb6e3c22bc75aa067bcdc81cfffdf01eabbc59fd25ace3bec45abb83d5f7f234"
+    },
+    "combat_data.asm": {
+      "bytes": 3173,
+      "sha256": "8e5ac9668995f6bcf6b0bed871e69ff1e8ded4786dc9c7480ab41110a3270940",
+      "raw_stage_sha256": "8e5ac9668995f6bcf6b0bed871e69ff1e8ded4786dc9c7480ab41110a3270940"
+    },
+    "config.yaml": {
+      "bytes": 882,
+      "sha256": "349f79dfb9fccc32d52b910fd6086cf293e2516b4bcc9352bc172d0e10917f45",
+      "raw_stage_sha256": "349f79dfb9fccc32d52b910fd6086cf293e2516b4bcc9352bc172d0e10917f45"
+    },
+    "continuity-source.json": {
+      "bytes": 525405,
+      "sha256": "30c45533992c886738fc1c0b1167382115bbe4748411af144d40624a47d44712",
+      "raw_stage_sha256": "30c45533992c886738fc1c0b1167382115bbe4748411af144d40624a47d44712"
+    },
+    "dash-source.json": {
+      "bytes": 219437,
+      "sha256": "f813b9ffb2e7c9a8f85fbe75e65251d54ec6c0ba8cd1cd65931e7f620e113dcd",
+      "raw_stage_sha256": "416d87fdd4a5dc6cdb253a813f3ca93f443b8a27927c7732595e083d264c390d"
+    },
+    "dash_data.asm": {
+      "bytes": 303,
+      "sha256": "f5c453b74c29b82d7ae55d0ddfea7c7776a8c534aea1486d7529a34f357eb608",
+      "raw_stage_sha256": "f5c453b74c29b82d7ae55d0ddfea7c7776a8c534aea1486d7529a34f357eb608"
+    },
+    "entrance-source.json": {
+      "bytes": 2014053,
+      "sha256": "d446cb261d2703cf5ff47ebb270e8c867d73fc3d211a1f04967a6ac7bf6a5443",
+      "raw_stage_sha256": "d446cb261d2703cf5ff47ebb270e8c867d73fc3d211a1f04967a6ac7bf6a5443"
+    },
+    "falcon_runtime.asm": {
+      "bytes": 2184,
+      "sha256": "f0c79592f3b7c45503117c9a944bd1bd0e3039cfb81bd4cf6d6e4c3b6313d6bf",
+      "raw_stage_sha256": "44f17450702ab267918fbccd2c531964fe2798383f6564ade726b239306e88f1"
+    },
+    "flame_data.asm": {
+      "bytes": 3654,
+      "sha256": "3e8093ed04b55bb01b062cf5eb62937ec6bd1e17dafcda72aaa6a598820bd93f",
+      "raw_stage_sha256": "3e8093ed04b55bb01b062cf5eb62937ec6bd1e17dafcda72aaa6a598820bd93f"
+    },
+    "grab-source.json": {
+      "bytes": 183514,
+      "sha256": "760c711f9020e844e7ebf3c0b0426b6eda18b54168853193fa531f1947268c31",
+      "raw_stage_sha256": "a6ff4d92401d1b22da20db1a0271bb4a66836aa76ef853c3a5b25ab0ffab26d8"
+    },
+    "grabs_data.asm": {
+      "bytes": 1077,
+      "sha256": "cdb98e8749d4cea85b5b62318867dd05ea772d6346a61adb1ec1b9dcc827cd93",
+      "raw_stage_sha256": "cdb98e8749d4cea85b5b62318867dd05ea772d6346a61adb1ec1b9dcc827cd93"
+    },
+    "hud.png": {
+      "bytes": 928,
+      "sha256": "aaabf7035908a94ca2ce0e6d93148f061446366a9ab623b11d1556734f5d4b02",
+      "raw_stage_sha256": "aaabf7035908a94ca2ce0e6d93148f061446366a9ab623b11d1556734f5d4b02"
+    },
+    "main.asm": {
+      "bytes": 3354,
+      "sha256": "b0fbab339dc8639b0a535dc190dc467640e30c510f9e1e14a45755fc0e098d40",
+      "raw_stage_sha256": "b0fbab339dc8639b0a535dc190dc467640e30c510f9e1e14a45755fc0e098d40"
+    },
+    "main.bin": {
+      "bytes": 2000,
+      "sha256": "f354159b4144c9275f1dea14283281685fadd6d9ba358f483c10070bcdad80b1",
+      "raw_stage_sha256": "f354159b4144c9275f1dea14283281685fadd6d9ba358f483c10070bcdad80b1"
+    },
+    "main_reqlist.txt": {
+      "bytes": 1263,
+      "sha256": "a6d9d54aee56be4ef8a22299b40a8f58d5716292bbc381eeb87513a50f40d90d",
+      "raw_stage_sha256": "460f72723db3d84b7bc99ae34fbe9d2a1ea05eeb86b3930596f5dfdb9d861be5"
+    },
+    "menu-source.json": {
+      "bytes": 2935465,
+      "sha256": "2ba42a4bb50983d36e30909a7513cb15220c7a86dbface53f61923d911bdca08",
+      "raw_stage_sha256": "2ba42a4bb50983d36e30909a7513cb15220c7a86dbface53f61923d911bdca08"
+    },
+    "menus_data.asm": {
+      "bytes": 793,
+      "sha256": "c68cefa30fd09622a7485e67fd419bf88a11ce673a2f0d9d027c3e43bc2cf135",
+      "raw_stage_sha256": "c68cefa30fd09622a7485e67fd419bf88a11ce673a2f0d9d027c3e43bc2cf135"
+    },
+    "model_sources.json": {
+      "bytes": 5222,
+      "sha256": "859897ed2bdfea2476315832844e6cb2522cf51467a1a0a6549118365dba8e1b",
+      "raw_stage_sha256": "78068350a3533505663357e46534de24cf710d483fc4c19c45c4e4b0661c1997"
+    },
+    "motion-source.json": {
+      "bytes": 1655270,
+      "sha256": "7b511a83201a45db2b7822be038d6675111a3b1e2303ff6c0c315f166b17cfd9",
+      "raw_stage_sha256": "7b511a83201a45db2b7822be038d6675111a3b1e2303ff6c0c315f166b17cfd9"
+    },
+    "moves_data.asm": {
+      "bytes": 451,
+      "sha256": "2f0c6df3e44877650dc03b784abb590b6e1cdfe812e6909fc3d71fccfb6a236d",
+      "raw_stage_sha256": "2f0c6df3e44877650dc03b784abb590b6e1cdfe812e6909fc3d71fccfb6a236d"
+    },
+    "portrait-source.json": {
+      "bytes": 170270,
+      "sha256": "2e74f2589c7e77fe20149f14028989f77fbd040c358b127b5a6760496a3bc27b",
+      "raw_stage_sha256": "2e74f2589c7e77fe20149f14028989f77fbd040c358b127b5a6760496a3bc27b"
+    },
+    "portrait.png": {
+      "bytes": 1798,
+      "sha256": "06f3c94af7f8834efd0fd99fac75a2b517c86b7abd0225dbe49a3f50274b4acc",
+      "raw_stage_sha256": "06f3c94af7f8834efd0fd99fac75a2b517c86b7abd0225dbe49a3f50274b4acc"
+    },
+    "portrait_flash.png": {
+      "bytes": 1798,
+      "sha256": "06f3c94af7f8834efd0fd99fac75a2b517c86b7abd0225dbe49a3f50274b4acc",
+      "raw_stage_sha256": "06f3c94af7f8834efd0fd99fac75a2b517c86b7abd0225dbe49a3f50274b4acc"
+    },
+    "profile.json": {
+      "bytes": 24863,
+      "sha256": "199fb251dddb18fae7eb370d3293eac48b7a5b2c2723420fc84ba644ced5e84b",
+      "raw_stage_sha256": "199fb251dddb18fae7eb370d3293eac48b7a5b2c2723420fc84ba644ced5e84b"
+    },
+    "projectile_data.asm": {
+      "bytes": 3334,
+      "sha256": "cfe1d1a7ace4b7232fd502beaab87397116b9455f12398725ac90eb378503e4e",
+      "raw_stage_sha256": "cfe1d1a7ace4b7232fd502beaab87397116b9455f12398725ac90eb378503e4e"
+    },
+    "README.md": {
+      "bytes": 9760,
+      "sha256": "2b5e6368b3006e49cdac65c327d7506891a5e228c843c2fa67661f6ee2a9f844",
+      "raw_stage_sha256": "2b5e6368b3006e49cdac65c327d7506891a5e228c843c2fa67661f6ee2a9f844"
+    },
+    "scorpion.blend": {
+      "bytes": 3636791,
+      "sha256": "587f819a38541859602384b420427bb667e7adef03991ce963bdf74ac5f62cc0",
+      "raw_stage_sha256": "587f819a38541859602384b420427bb667e7adef03991ce963bdf74ac5f62cc0"
+    },
+    "ScorpionAirMotions.asm": {
+      "bytes": 1275,
+      "sha256": "0e553d01f98ed0f202fb278b5f56f9e1da891d3f069f7d049b5129a872269d88",
+      "raw_stage_sha256": "0e553d01f98ed0f202fb278b5f56f9e1da891d3f069f7d049b5129a872269d88"
+    },
+    "ScorpionAttacks.asm": {
+      "bytes": 3732,
+      "sha256": "48723a1400641643e6e51cf7a8d6899591eb342e82fbbe739a41cd3ebf2b591e",
+      "raw_stage_sha256": "48723a1400641643e6e51cf7a8d6899591eb342e82fbbe739a41cd3ebf2b591e"
+    },
+    "ScorpionCombat.asm": {
+      "bytes": 2301,
+      "sha256": "59a3ba784badd553d4936da71302c6291f1e8991a61de67bc228f88d9ffa0445",
+      "raw_stage_sha256": "59a3ba784badd553d4936da71302c6291f1e8991a61de67bc228f88d9ffa0445"
+    },
+    "ScorpionDash.asm": {
+      "bytes": 222,
+      "sha256": "59efd8d17357a48905b4a1967be361188281ecf3d82cf86f5c8375a661fc8808",
+      "raw_stage_sha256": "59efd8d17357a48905b4a1967be361188281ecf3d82cf86f5c8375a661fc8808"
+    },
+    "ScorpionEntrance.asm": {
+      "bytes": 1482,
+      "sha256": "64023d7dea9aaf01490eab25feecf977a54c2849be461dba9522bff823c2b7b8",
+      "raw_stage_sha256": "64023d7dea9aaf01490eab25feecf977a54c2849be461dba9522bff823c2b7b8"
+    },
+    "ScorpionFlame.asm": {
+      "bytes": 6094,
+      "sha256": "6d63aeebec34ed26abaaf78c9b9127f6a9f6e29bf26781c1ceff81df04d78454",
+      "raw_stage_sha256": "6d63aeebec34ed26abaaf78c9b9127f6a9f6e29bf26781c1ceff81df04d78454"
+    },
+    "ScorpionGrabs.asm": {
+      "bytes": 89494,
+      "sha256": "5c4a2b153ae4f181b7bc822f73c7bb17561693466fdb93e9056efd98592d0060",
+      "raw_stage_sha256": "5c4a2b153ae4f181b7bc822f73c7bb17561693466fdb93e9056efd98592d0060"
+    },
+    "ScorpionMotions.asm": {
+      "bytes": 1067,
+      "sha256": "787867ed348840552ca23967979fc347a1c8b92e35bec82c5b6f6ef6e6029342",
+      "raw_stage_sha256": "787867ed348840552ca23967979fc347a1c8b92e35bec82c5b6f6ef6e6029342"
+    },
+    "ScorpionSpear.asm": {
+      "bytes": 23635,
+      "sha256": "236071c885353b4f2688453e262c0825e006192a1beb999084c73c2a873566a6",
+      "raw_stage_sha256": "236071c885353b4f2688453e262c0825e006192a1beb999084c73c2a873566a6"
+    },
+    "ScorpionSpecial.asm": {
+      "bytes": 16710,
+      "sha256": "6d06981af0f790827fce1a0f0cfa52d054735d7f3b26dded85dbdd32cf0fa19a",
+      "raw_stage_sha256": "6d06981af0f790827fce1a0f0cfa52d054735d7f3b26dded85dbdd32cf0fa19a"
+    },
+    "ScorpionTaunt.asm": {
+      "bytes": 460,
+      "sha256": "a2f621e39c393a1530887edbc95f6fc4da976595a071a41f1d219dc6aab5a748",
+      "raw_stage_sha256": "a2f621e39c393a1530887edbc95f6fc4da976595a071a41f1d219dc6aab5a748"
+    },
+    "signature-contract.json": {
+      "bytes": 19123,
+      "sha256": "dcea337c2f5fda06d1fa68febab7e2228b359b7d41debee58b096f3e76077a92",
+      "raw_stage_sha256": "dcea337c2f5fda06d1fa68febab7e2228b359b7d41debee58b096f3e76077a92"
+    },
+    "special-source.json": {
+      "bytes": 254480,
+      "sha256": "688649d9415bb5465da2cead01695f26f34a86336f19a89bda16abcf75bb2ce5",
+      "raw_stage_sha256": "488b41d4a5518013ab36def928f0b081b364b812cae84b84b0361c50204f7bed"
+    },
+    "specials_data.asm": {
+      "bytes": 1161,
+      "sha256": "52274f4db40356d75756933b849c7a439b7bb798088da75d8a617d4a1223ffd2",
+      "raw_stage_sha256": "52274f4db40356d75756933b849c7a439b7bb798088da75d8a617d4a1223ffd2"
+    },
+    "stock-hud-source.json": {
+      "bytes": 480310,
+      "sha256": "a0aa3c861574e5c7fa9b631e7ba4046acb15245d8f187f2d7af5aa433e29a4ea",
+      "raw_stage_sha256": "a0aa3c861574e5c7fa9b631e7ba4046acb15245d8f187f2d7af5aa433e29a4ea"
+    },
+    "stock_icon_0.png": {
+      "bytes": 221,
+      "sha256": "f71191b687a9b21895c6c9642406c5877253ad2cbcd465b3df9b16233bc98c6e",
+      "raw_stage_sha256": "f71191b687a9b21895c6c9642406c5877253ad2cbcd465b3df9b16233bc98c6e"
+    },
+    "taunt-source.json": {
+      "bytes": 498235,
+      "sha256": "684f0b2e3c96754edb70953dfef377b4bb1cb17c7da51acaea35ce89128f1824",
+      "raw_stage_sha256": "684f0b2e3c96754edb70953dfef377b4bb1cb17c7da51acaea35ce89128f1824"
+    },
+    "additions/falcon_runtime.yaml": {
+      "bytes": 1945,
+      "sha256": "e8272bfb808a68ceb1565cecbfe86f5a93047532a9925b213f32e949362c5361",
+      "raw_stage_sha256": "b658c27f614e4d64e6dced7530f065c4f27f9847a8b4ee246caa3752ae0fb49e"
+    },
+    "animations/AIR_JUMP_B.bin": {
+      "bytes": 5180,
+      "sha256": "9b5db7a2bd3333648903fb0434eed945e75170d845c661bd54aecc8b8605d6b5",
+      "raw_stage_sha256": "9b5db7a2bd3333648903fb0434eed945e75170d845c661bd54aecc8b8605d6b5"
+    },
+    "animations/AIR_JUMP_F.bin": {
+      "bytes": 6460,
+      "sha256": "58bce05e240a7f94a4c97b97e95580698ea1835ac6c5674ada87da6e8dfa2ace",
+      "raw_stage_sha256": "58bce05e240a7f94a4c97b97e95580698ea1835ac6c5674ada87da6e8dfa2ace"
+    },
+    "animations/BAIR.bin": {
+      "bytes": 6280,
+      "sha256": "67a53cf4fd25918d1b87dbe38820fd1282ba39176f4df03b5c952057e66f00a2",
+      "raw_stage_sha256": "67a53cf4fd25918d1b87dbe38820fd1282ba39176f4df03b5c952057e66f00a2"
+    },
+    "animations/CROUCH.bin": {
+      "bytes": 1684,
+      "sha256": "365245bf05aa0bab219e4e6d5ffd6ca50ae488f13d320d3735a7952dcfe454d2",
+      "raw_stage_sha256": "365245bf05aa0bab219e4e6d5ffd6ca50ae488f13d320d3735a7952dcfe454d2"
+    },
+    "animations/CROUCH_END.bin": {
+      "bytes": 1684,
+      "sha256": "0eca8cbfca76ec6346fc7541e468a1d523881b5f9be05da415e45d436dc443fe",
+      "raw_stage_sha256": "0eca8cbfca76ec6346fc7541e468a1d523881b5f9be05da415e45d436dc443fe"
+    },
+    "animations/CROUCH_IDLE.bin": {
+      "bytes": 4424,
+      "sha256": "b9f8d25439d745c0222ef096332ce47233794cf9282c4b85eb363ffd4c4d48c1",
+      "raw_stage_sha256": "b9f8d25439d745c0222ef096332ce47233794cf9282c4b85eb363ffd4c4d48c1"
+    },
+    "animations/DAIR.bin": {
+      "bytes": 6348,
+      "sha256": "c1e4b779fb21a65b5a7b388a7cafeedbf9baca0452cb013658a0b424d77fa22e",
+      "raw_stage_sha256": "c1e4b779fb21a65b5a7b388a7cafeedbf9baca0452cb013658a0b424d77fa22e"
+    },
+    "animations/DASH.bin": {
+      "bytes": 4764,
+      "sha256": "e0b61d2bca736667f138da2df8352cfb69f2b9e07ad04d626adf38f4714dacc6",
+      "raw_stage_sha256": "e0b61d2bca736667f138da2df8352cfb69f2b9e07ad04d626adf38f4714dacc6"
+    },
+    "animations/DASH_ATTACK.bin": {
+      "bytes": 6540,
+      "sha256": "40d1a1b4fd43455963bc285e6f941758351b35952cb5abb3b47c341283893574",
+      "raw_stage_sha256": "40d1a1b4fd43455963bc285e6f941758351b35952cb5abb3b47c341283893574"
+    },
+    "animations/DSMASH.bin": {
+      "bytes": 6888,
+      "sha256": "2c4b2daa21581489b2715ac7b3765c0a20432096836d05755b44147d4538b257",
+      "raw_stage_sha256": "2c4b2daa21581489b2715ac7b3765c0a20432096836d05755b44147d4538b257"
+    },
+    "animations/DSP_AIR.bin": {
+      "bytes": 8160,
+      "sha256": "4ef937b619c846ee341e84c45b01a3f92ca1afa758644ad10402e01bb4f9f7d5",
+      "raw_stage_sha256": "4ef937b619c846ee341e84c45b01a3f92ca1afa758644ad10402e01bb4f9f7d5"
+    },
+    "animations/DSP_GROUND.bin": {
+      "bytes": 8140,
+      "sha256": "7711808af51a6273e1dbd9737e8868be176c74413fee943d4298e6d9553b2d28",
+      "raw_stage_sha256": "7711808af51a6273e1dbd9737e8868be176c74413fee943d4298e6d9553b2d28"
+    },
+    "animations/DTILT.bin": {
+      "bytes": 5544,
+      "sha256": "831ee603ec090e6b22cd551349cbfb268547c76be93337f2337a997452568014",
+      "raw_stage_sha256": "831ee603ec090e6b22cd551349cbfb268547c76be93337f2337a997452568014"
+    },
+    "animations/ENTRY_END.bin": {
+      "bytes": 4608,
+      "sha256": "dbd70dd642981b5e46f61103970ff5c2e7688e2f437f61b4243eb1cf6bbb6d30",
+      "raw_stage_sha256": "dbd70dd642981b5e46f61103970ff5c2e7688e2f437f61b4243eb1cf6bbb6d30"
+    },
+    "animations/ENTRY_START.bin": {
+      "bytes": 12296,
+      "sha256": "7d7bdce524ba5a5ca897443961985ce483d42f10493621c3d8dbfdb5f57b4fdc",
+      "raw_stage_sha256": "7d7bdce524ba5a5ca897443961985ce483d42f10493621c3d8dbfdb5f57b4fdc"
+    },
+    "animations/FAIR.bin": {
+      "bytes": 6272,
+      "sha256": "2797afa087916bdd5031c5692ae0c98f7b6f25f13badc514204e7ae26952b0b7",
+      "raw_stage_sha256": "2797afa087916bdd5031c5692ae0c98f7b6f25f13badc514204e7ae26952b0b7"
+    },
+    "animations/FALL.bin": {
+      "bytes": 5016,
+      "sha256": "899e33230cdd90e2a26cc6c20451097105189314bf3e76ca4990c4756394164e",
+      "raw_stage_sha256": "899e33230cdd90e2a26cc6c20451097105189314bf3e76ca4990c4756394164e"
+    },
+    "animations/FALL_AERIAL.bin": {
+      "bytes": 5064,
+      "sha256": "960aec2c51c5b33e4dcf75b2ea610eae8ab8484c94d41dbf039ea7728028b36c",
+      "raw_stage_sha256": "960aec2c51c5b33e4dcf75b2ea610eae8ab8484c94d41dbf039ea7728028b36c"
+    },
+    "animations/FALL_SPECIAL.bin": {
+      "bytes": 5424,
+      "sha256": "99c85775ddb43477561c835d8bedc9a925503aeffd4542fa822cab01d7a3722a",
+      "raw_stage_sha256": "99c85775ddb43477561c835d8bedc9a925503aeffd4542fa822cab01d7a3722a"
+    },
+    "animations/FSMASH.bin": {
+      "bytes": 6660,
+      "sha256": "9bdf79299a4bc30b4ae0af3c92f6e803de98be69a87387f4cebc6d9a44649381",
+      "raw_stage_sha256": "9bdf79299a4bc30b4ae0af3c92f6e803de98be69a87387f4cebc6d9a44649381"
+    },
+    "animations/FTILT.bin": {
+      "bytes": 5308,
+      "sha256": "a657720e1ba3f64cf30ab592eb1f424b980a7230198d81a547901bfef5e930b7",
+      "raw_stage_sha256": "a657720e1ba3f64cf30ab592eb1f424b980a7230198d81a547901bfef5e930b7"
+    },
+    "animations/FTILT_HIGH.bin": {
+      "bytes": 5276,
+      "sha256": "8beaba45df54d7f5f41e298342258742c87446d380a8c9300f2344074a375f73",
+      "raw_stage_sha256": "8beaba45df54d7f5f41e298342258742c87446d380a8c9300f2344074a375f73"
+    },
+    "animations/FTILT_LOW.bin": {
+      "bytes": 5288,
+      "sha256": "9dfc06b89bb766b59dab7ab9f877e608f19757ec2de75c0950573f5fb54d543e",
+      "raw_stage_sha256": "9dfc06b89bb766b59dab7ab9f877e608f19757ec2de75c0950573f5fb54d543e"
+    },
+    "animations/GRAB.bin": {
+      "bytes": 3904,
+      "sha256": "2b9f5f2119796b07c1158a94b4bb15814cee826341244840d6ea2e6358963b56",
+      "raw_stage_sha256": "2b9f5f2119796b07c1158a94b4bb15814cee826341244840d6ea2e6358963b56"
+    },
+    "animations/GRAB_PULL.bin": {
+      "bytes": 2240,
+      "sha256": "0bde8c158e5c375bff5a847aec749cba9a7cb0466e8ba944e0e92d70691758ff",
+      "raw_stage_sha256": "0bde8c158e5c375bff5a847aec749cba9a7cb0466e8ba944e0e92d70691758ff"
+    },
+    "animations/IDLE.bin": {
+      "bytes": 10888,
+      "sha256": "926220f75c77b097a03a6d6cfd5a093fa1d512ef50b2f2259f1e02c3207954ea",
+      "raw_stage_sha256": "926220f75c77b097a03a6d6cfd5a093fa1d512ef50b2f2259f1e02c3207954ea"
+    },
+    "animations/JAB_1.bin": {
+      "bytes": 2992,
+      "sha256": "dda72e0d5e8f059107c2eb31e93ad9e52008d705261294254d00bd296cb45cd8",
+      "raw_stage_sha256": "dda72e0d5e8f059107c2eb31e93ad9e52008d705261294254d00bd296cb45cd8"
+    },
+    "animations/JAB_2.bin": {
+      "bytes": 2920,
+      "sha256": "11838986fcff1dd87fa978f9e49124e7cb5e4985854917db4801a6c097d568fa",
+      "raw_stage_sha256": "11838986fcff1dd87fa978f9e49124e7cb5e4985854917db4801a6c097d568fa"
+    },
+    "animations/JUMP_B.bin": {
+      "bytes": 5792,
+      "sha256": "d05c73396ca00d9cd4fffda79230c497701e9159cfccb5decb6494ec03b339e1",
+      "raw_stage_sha256": "d05c73396ca00d9cd4fffda79230c497701e9159cfccb5decb6494ec03b339e1"
+    },
+    "animations/JUMP_F.bin": {
+      "bytes": 5132,
+      "sha256": "1e2b9a84a7f0dbdeabd17c7abb0b7fb1e870d3b3a4aac8cf33085bde24f3c4cb",
+      "raw_stage_sha256": "1e2b9a84a7f0dbdeabd17c7abb0b7fb1e870d3b3a4aac8cf33085bde24f3c4cb"
+    },
+    "animations/JUMP_SQUAT.bin": {
+      "bytes": 1420,
+      "sha256": "94b705b16ab14f0f3bc79b4004abaeb7d5e53ed619666bd7928927f0d7f36865",
+      "raw_stage_sha256": "94b705b16ab14f0f3bc79b4004abaeb7d5e53ed619666bd7928927f0d7f36865"
+    },
+    "animations/LANDING_BAIR.bin": {
+      "bytes": 2596,
+      "sha256": "497e33c7cbb8bda23d57d9e5214f78a8c54a714bd708b7813a22cb631fcf4b0d",
+      "raw_stage_sha256": "497e33c7cbb8bda23d57d9e5214f78a8c54a714bd708b7813a22cb631fcf4b0d"
+    },
+    "animations/LANDING_DAIR.bin": {
+      "bytes": 3208,
+      "sha256": "070a3538b80d90cab3bb96540637e8e4f5afcd7d93b7635ec7932ee3194ca2fb",
+      "raw_stage_sha256": "070a3538b80d90cab3bb96540637e8e4f5afcd7d93b7635ec7932ee3194ca2fb"
+    },
+    "animations/LANDING_FAIR.bin": {
+      "bytes": 2776,
+      "sha256": "0378bb4842545c10ed4249a5bbb40831caf395ae8681ff8a918e08e6bc3dd4c8",
+      "raw_stage_sha256": "0378bb4842545c10ed4249a5bbb40831caf395ae8681ff8a918e08e6bc3dd4c8"
+    },
+    "animations/LANDING_HEAVY.bin": {
+      "bytes": 2280,
+      "sha256": "2bd6b75eda3d95a04e80b931ba546a8e7541f3984af39a72d3202e50020e162d",
+      "raw_stage_sha256": "2bd6b75eda3d95a04e80b931ba546a8e7541f3984af39a72d3202e50020e162d"
+    },
+    "animations/LANDING_LIGHT.bin": {
+      "bytes": 2268,
+      "sha256": "d90fda38da7f9710ecaf8c44fce373c427305cb1c51fde96a8b2366cc4cf7045",
+      "raw_stage_sha256": "d90fda38da7f9710ecaf8c44fce373c427305cb1c51fde96a8b2366cc4cf7045"
+    },
+    "animations/LANDING_NAIR.bin": {
+      "bytes": 2524,
+      "sha256": "28b4d50ba03370e6fd5cc3b9788a660ef6b5c8aee0e19727098682f2bfa8ac48",
+      "raw_stage_sha256": "28b4d50ba03370e6fd5cc3b9788a660ef6b5c8aee0e19727098682f2bfa8ac48"
+    },
+    "animations/LANDING_SPECIAL.bin": {
+      "bytes": 3392,
+      "sha256": "dd9124c792d85afa1e5979899c4150c4699f97d55caca725989776b566f6e2e3",
+      "raw_stage_sha256": "dd9124c792d85afa1e5979899c4150c4699f97d55caca725989776b566f6e2e3"
+    },
+    "animations/LANDING_UAIR.bin": {
+      "bytes": 2516,
+      "sha256": "9a2555b764b14c80063b198b1b22fe11e245cf4a13ab3f69e13a54af66e652fc",
+      "raw_stage_sha256": "9a2555b764b14c80063b198b1b22fe11e245cf4a13ab3f69e13a54af66e652fc"
+    },
+    "animations/MENU_LOSE.bin": {
+      "bytes": 5928,
+      "sha256": "afe6ae50b953f41d72a302e021e2162995b7b0f9e1b2606ebf12372ce0a78164",
+      "raw_stage_sha256": "afe6ae50b953f41d72a302e021e2162995b7b0f9e1b2606ebf12372ce0a78164"
+    },
+    "animations/MENU_SELECTED.bin": {
+      "bytes": 10420,
+      "sha256": "8116766887f772f5b9018eac06f7435acafd1f9109c070dd4282e7bdf4eff5ce",
+      "raw_stage_sha256": "8116766887f772f5b9018eac06f7435acafd1f9109c070dd4282e7bdf4eff5ce"
+    },
+    "animations/MENU_VICTORY_1.bin": {
+      "bytes": 7936,
+      "sha256": "4c849218c50ecd781c0bc09fe78feb987c618e6d62d104562ed6e875675c9d2f",
+      "raw_stage_sha256": "4c849218c50ecd781c0bc09fe78feb987c618e6d62d104562ed6e875675c9d2f"
+    },
+    "animations/MENU_VICTORY_2.bin": {
+      "bytes": 8156,
+      "sha256": "8697b32fa780397b6272c11d6ede1714a8fb1e6e6d81da36293ce906553e12f9",
+      "raw_stage_sha256": "8697b32fa780397b6272c11d6ede1714a8fb1e6e6d81da36293ce906553e12f9"
+    },
+    "animations/MENU_WAIT.bin": {
+      "bytes": 8660,
+      "sha256": "694c2bbdad72f87758cc414c6abe59dc44a1caeb7b855fb8b749440c910a913e",
+      "raw_stage_sha256": "694c2bbdad72f87758cc414c6abe59dc44a1caeb7b855fb8b749440c910a913e"
+    },
+    "animations/NAIR.bin": {
+      "bytes": 5460,
+      "sha256": "0c74f08d19012c45a5eb222d5bcaced28d3ec37ada1c4722ccaf876d38013d2e",
+      "raw_stage_sha256": "0c74f08d19012c45a5eb222d5bcaced28d3ec37ada1c4722ccaf876d38013d2e"
+    },
+    "animations/NSP_AIR.bin": {
+      "bytes": 8592,
+      "sha256": "aa8291d61cfd838216c146832f6ab94570727c68b6d52d62777cb3f11620572d",
+      "raw_stage_sha256": "aa8291d61cfd838216c146832f6ab94570727c68b6d52d62777cb3f11620572d"
+    },
+    "animations/NSP_GROUND.bin": {
+      "bytes": 7480,
+      "sha256": "6ebf4408633a728a2dd92ddc2ea9056040827805163d52565253cdc8fadd051b",
+      "raw_stage_sha256": "6ebf4408633a728a2dd92ddc2ea9056040827805163d52565253cdc8fadd051b"
+    },
+    "animations/RUN.bin": {
+      "bytes": 3308,
+      "sha256": "d5c65317769f0ce5c8079fd6b12017b1333f54314ea28bc34e0f3b7f2817ad48",
+      "raw_stage_sha256": "d5c65317769f0ce5c8079fd6b12017b1333f54314ea28bc34e0f3b7f2817ad48"
+    },
+    "animations/RUN_BRAKE.bin": {
+      "bytes": 4784,
+      "sha256": "8d9680de2bafb8ef315182a651258d099ad1e33181b87e6fa5f2febb29b60f29",
+      "raw_stage_sha256": "8d9680de2bafb8ef315182a651258d099ad1e33181b87e6fa5f2febb29b60f29"
+    },
+    "animations/RUN_TURN.bin": {
+      "bytes": 4312,
+      "sha256": "899ffce82a70fb8eed010321102c845ddc722bc065121085ae2d7e41e03f4595",
+      "raw_stage_sha256": "899ffce82a70fb8eed010321102c845ddc722bc065121085ae2d7e41e03f4595"
+    },
+    "animations/TAUNT.bin": {
+      "bytes": 7736,
+      "sha256": "13fbc59af53fde460ae60fb37481e61e64e22133b1bc5b2db086d75bbab81982",
+      "raw_stage_sha256": "13fbc59af53fde460ae60fb37481e61e64e22133b1bc5b2db086d75bbab81982"
+    },
+    "animations/THROW_B.bin": {
+      "bytes": 6236,
+      "sha256": "e0e26a1ceecd890cdb68ca9067f58dbdea61db9113ad4802a1ce269d22622007",
+      "raw_stage_sha256": "e0e26a1ceecd890cdb68ca9067f58dbdea61db9113ad4802a1ce269d22622007"
+    },
+    "animations/THROW_F.bin": {
+      "bytes": 5856,
+      "sha256": "35e28d79952a2c6e9dcc02161408dfc988fcbd4895faa41006e14bff0de99e86",
+      "raw_stage_sha256": "35e28d79952a2c6e9dcc02161408dfc988fcbd4895faa41006e14bff0de99e86"
+    },
+    "animations/TURN.bin": {
+      "bytes": 2440,
+      "sha256": "d29b92e0372b5ee13679ff8fdb00a5d77b84006041cf1bb7f7ccd8d7e0e37dd4",
+      "raw_stage_sha256": "d29b92e0372b5ee13679ff8fdb00a5d77b84006041cf1bb7f7ccd8d7e0e37dd4"
+    },
+    "animations/UAIR.bin": {
+      "bytes": 5352,
+      "sha256": "031c20a89b83d104b9e63cd5b4ca9cf849911ed2dacca8b29b4d82c8b2232b6e",
+      "raw_stage_sha256": "031c20a89b83d104b9e63cd5b4ca9cf849911ed2dacca8b29b4d82c8b2232b6e"
+    },
+    "animations/USMASH.bin": {
+      "bytes": 6720,
+      "sha256": "f0da92d1401ed0b0d3459f38d2bb74433fcc29f914730b664378f1abaf0b223c",
+      "raw_stage_sha256": "f0da92d1401ed0b0d3459f38d2bb74433fcc29f914730b664378f1abaf0b223c"
+    },
+    "animations/USP_AIR.bin": {
+      "bytes": 7932,
+      "sha256": "896164d27feaac5826ae638e6e6ce95753254860aa06b31a2dec41b98bb72b32",
+      "raw_stage_sha256": "896164d27feaac5826ae638e6e6ce95753254860aa06b31a2dec41b98bb72b32"
+    },
+    "animations/USP_GROUND.bin": {
+      "bytes": 7396,
+      "sha256": "abb2a4eb301b841b52d561b4eab44e14a522b7e92ab61fe5144668ca2ac63abc",
+      "raw_stage_sha256": "abb2a4eb301b841b52d561b4eab44e14a522b7e92ab61fe5144668ca2ac63abc"
+    },
+    "animations/UTILT.bin": {
+      "bytes": 5140,
+      "sha256": "3dc74f9d1162001e73a1716e705621d0d3b8c093cb4587aaae78b20d1c0159b5",
+      "raw_stage_sha256": "3dc74f9d1162001e73a1716e705621d0d3b8c093cb4587aaae78b20d1c0159b5"
+    },
+    "animations/WALK_FAST.bin": {
+      "bytes": 8312,
+      "sha256": "69f9a777d151d91d6c63eb3fac97bc4126048536994acb401413071d8660b4bc",
+      "raw_stage_sha256": "69f9a777d151d91d6c63eb3fac97bc4126048536994acb401413071d8660b4bc"
+    },
+    "animations/WALK_MEDIUM.bin": {
+      "bytes": 11564,
+      "sha256": "f8f4f8209e71c53148ac595bf6d590bbdf0d57ccdfd6ec04c19d58026afad935",
+      "raw_stage_sha256": "f8f4f8209e71c53148ac595bf6d590bbdf0d57ccdfd6ec04c19d58026afad935"
+    },
+    "animations/WALK_SLOW.bin": {
+      "bytes": 10448,
+      "sha256": "8c8f5aae070d6e42a891143d8ad310f235df87af64506a27bec1dab52f0e660e",
+      "raw_stage_sha256": "8c8f5aae070d6e42a891143d8ad310f235df87af64506a27bec1dab52f0e660e"
+    },
+    "render_source/alpha-edge-profile.json": {
+      "bytes": 352617,
+      "sha256": "fe4441736f5b28f9dceecc821a93f3c430509130bf43cb367ca558a8098ae835",
+      "raw_stage_sha256": "fe4441736f5b28f9dceecc821a93f3c430509130bf43cb367ca558a8098ae835"
+    },
+    "sounds/get_over_here.wav": {
+      "bytes": 124040,
+      "sha256": "e4d61f957e2aac6998c72465f89ec3e107cd7a017f9b99c8bc458595ad606f77",
+      "raw_stage_sha256": "e4d61f957e2aac6998c72465f89ec3e107cd7a017f9b99c8bc458595ad606f77"
+    },
+    "textures/mk4/00_00.png": {
+      "bytes": 1604,
+      "sha256": "5f292082af922dccca26b259b129cd0e1b452bfcb9d516d90ef8122c452d94b2",
+      "raw_stage_sha256": "5f292082af922dccca26b259b129cd0e1b452bfcb9d516d90ef8122c452d94b2"
+    },
+    "textures/mk4/00_32.png": {
+      "bytes": 1326,
+      "sha256": "44cc19b7545a1ed174be407a2fd8614cdf579d17b15c04c0fe2773cb1db62536",
+      "raw_stage_sha256": "44cc19b7545a1ed174be407a2fd8614cdf579d17b15c04c0fe2773cb1db62536"
+    },
+    "textures/mk4/01_00.png": {
+      "bytes": 1601,
+      "sha256": "3d051ec58159f0c5433eb1b973387e5abf1b9750858301834d8350e442e90cac",
+      "raw_stage_sha256": "3d051ec58159f0c5433eb1b973387e5abf1b9750858301834d8350e442e90cac"
+    },
+    "textures/mk4/01_32.png": {
+      "bytes": 2313,
+      "sha256": "7f3ba907de219992efbe471191ffcbf802d911ce43321de7853a3a4ba7d74207",
+      "raw_stage_sha256": "7f3ba907de219992efbe471191ffcbf802d911ce43321de7853a3a4ba7d74207"
+    },
+    "textures/mk4/02_00.png": {
+      "bytes": 1652,
+      "sha256": "cabd52875a4787e3c8ce7659193b7f1fb3f941370380d7cb4773b4cbac2def2e",
+      "raw_stage_sha256": "cabd52875a4787e3c8ce7659193b7f1fb3f941370380d7cb4773b4cbac2def2e"
+    },
+    "textures/mk4/02_32.png": {
+      "bytes": 1280,
+      "sha256": "f1b33189b5ebdb1078311ef52e88a026584acc8f88839e249bf906f12faa5b26",
+      "raw_stage_sha256": "f1b33189b5ebdb1078311ef52e88a026584acc8f88839e249bf906f12faa5b26"
+    },
+    "textures/mk4/03_00.png": {
+      "bytes": 1706,
+      "sha256": "3218aaabfa6ca3a5a9f8cc223c73c9da3c9cf71ae62a8861a72635f889ba2bfa",
+      "raw_stage_sha256": "3218aaabfa6ca3a5a9f8cc223c73c9da3c9cf71ae62a8861a72635f889ba2bfa"
+    },
+    "textures/mk4/03_32.png": {
+      "bytes": 1583,
+      "sha256": "f599ac5bdc1eda88ed8a1ecc9acf4925989f667aeea5a1061204150481199465",
+      "raw_stage_sha256": "f599ac5bdc1eda88ed8a1ecc9acf4925989f667aeea5a1061204150481199465"
+    },
+    "textures/mk4/04_00.png": {
+      "bytes": 1791,
+      "sha256": "5c1680f2430998958cc89116d38432275bbf1bfc0cfcaa6c602b4b61b62b462a",
+      "raw_stage_sha256": "5c1680f2430998958cc89116d38432275bbf1bfc0cfcaa6c602b4b61b62b462a"
+    },
+    "textures/mk4/04_32.png": {
+      "bytes": 1714,
+      "sha256": "46944264894d0e5d1769cee6246782300c193ae61c890b81b328e4e16c0d002a",
+      "raw_stage_sha256": "46944264894d0e5d1769cee6246782300c193ae61c890b81b328e4e16c0d002a"
+    },
+    "textures/mk4/05_00.png": {
+      "bytes": 816,
+      "sha256": "84a3f8bf49e4a401b1f65ed6aa4855f63b82708528b13019f1019b0d3b31249f",
+      "raw_stage_sha256": "84a3f8bf49e4a401b1f65ed6aa4855f63b82708528b13019f1019b0d3b31249f"
+    },
+    "textures/mk4/06_00.png": {
+      "bytes": 1450,
+      "sha256": "1070f8e739698711a05501a346a89d251b909f1c63fe58c196b46aafd22064e5",
+      "raw_stage_sha256": "1070f8e739698711a05501a346a89d251b909f1c63fe58c196b46aafd22064e5"
+    },
+    "textures/mk4/06_32.png": {
+      "bytes": 1130,
+      "sha256": "8c9d5ec0ef0e82155fc103b91eeea4f21973b43979a2c1521c902f174d9d43d8",
+      "raw_stage_sha256": "8c9d5ec0ef0e82155fc103b91eeea4f21973b43979a2c1521c902f174d9d43d8"
+    },
+    "textures/mk4/07_00.png": {
+      "bytes": 1273,
+      "sha256": "1d8c81081f4ebc85362e24d2609b6754fd42d2f03fac9750594c06daa4cdbdf1",
+      "raw_stage_sha256": "1d8c81081f4ebc85362e24d2609b6754fd42d2f03fac9750594c06daa4cdbdf1"
+    },
+    "textures/mk4/07_32.png": {
+      "bytes": 1175,
+      "sha256": "4e19d9779bcf94ea8b6936fbeacc97ffb8415b3fb98b0a528ef9d254ad2bb14d",
+      "raw_stage_sha256": "4e19d9779bcf94ea8b6936fbeacc97ffb8415b3fb98b0a528ef9d254ad2bb14d"
+    },
+    "textures/mk4/08_00.png": {
+      "bytes": 1653,
+      "sha256": "2ba7f2979eb9536a4a38371d7b02b9c7ef09a2d280ac623a0b8d7e511adb168b",
+      "raw_stage_sha256": "2ba7f2979eb9536a4a38371d7b02b9c7ef09a2d280ac623a0b8d7e511adb168b"
+    },
+    "textures/mk4/08_32.png": {
+      "bytes": 1515,
+      "sha256": "1a6bcd18dd18f598594bdc90e08bcf02c4d039d584bf925b87fe5659275a160b",
+      "raw_stage_sha256": "1a6bcd18dd18f598594bdc90e08bcf02c4d039d584bf925b87fe5659275a160b"
+    },
+    "textures/mk4/09_00.png": {
+      "bytes": 2268,
+      "sha256": "f36482115d1bcf82ff78f95dc5a1fd94e33f44b6bdfd355bb1b94c379b698648",
+      "raw_stage_sha256": "f36482115d1bcf82ff78f95dc5a1fd94e33f44b6bdfd355bb1b94c379b698648"
+    },
+    "textures/mk4/10_00.png": {
+      "bytes": 1616,
+      "sha256": "e13f9260f11818e2473bf41ca87759299cb2ef5ba219c8ea36362588090c156b",
+      "raw_stage_sha256": "e13f9260f11818e2473bf41ca87759299cb2ef5ba219c8ea36362588090c156b"
+    },
+    "textures/mk4/10_32.png": {
+      "bytes": 1467,
+      "sha256": "ffaeb2272448036ce1b8b32166cfeeeb1757f937b2abf183756da92cb5d5ac06",
+      "raw_stage_sha256": "ffaeb2272448036ce1b8b32166cfeeeb1757f937b2abf183756da92cb5d5ac06"
+    },
+    "textures/mk4/11_00.png": {
+      "bytes": 1229,
+      "sha256": "7f24b8999f705d08c8491458fb4c5b43286ed97ac34694076c3a0cde73a34e6c",
+      "raw_stage_sha256": "7f24b8999f705d08c8491458fb4c5b43286ed97ac34694076c3a0cde73a34e6c"
+    },
+    "textures/mk4/11_32.png": {
+      "bytes": 1179,
+      "sha256": "947e595356b718a35123d199b3f3568f7ff6376e44d93283068662135981c020",
+      "raw_stage_sha256": "947e595356b718a35123d199b3f3568f7ff6376e44d93283068662135981c020"
+    },
+    "textures/mk4/12_00.png": {
+      "bytes": 1196,
+      "sha256": "05858b42ca3d68e3f82544605b3793d3f232f978710420550447463778d89b85",
+      "raw_stage_sha256": "05858b42ca3d68e3f82544605b3793d3f232f978710420550447463778d89b85"
+    },
+    "textures/mk4/12_32.png": {
+      "bytes": 987,
+      "sha256": "602599100cbbd6d0f9d00250059686a962014623297990acba82fd66c3b5b69c",
+      "raw_stage_sha256": "602599100cbbd6d0f9d00250059686a962014623297990acba82fd66c3b5b69c"
+    },
+    "textures/mk4/13_00.png": {
+      "bytes": 1681,
+      "sha256": "8bf698f1adf7ff91df0df8706c3ed1e6641ea6414b4050a77ee6855b4cfeebc1",
+      "raw_stage_sha256": "8bf698f1adf7ff91df0df8706c3ed1e6641ea6414b4050a77ee6855b4cfeebc1"
+    },
+    "textures/mk4/13_32.png": {
+      "bytes": 2382,
+      "sha256": "0a042034be4493175a10080e86b4c4b4f9583e5b15539f41e57eea8313046ec9",
+      "raw_stage_sha256": "0a042034be4493175a10080e86b4c4b4f9583e5b15539f41e57eea8313046ec9"
+    },
+    "textures/mk4/14_00.png": {
+      "bytes": 1444,
+      "sha256": "0a9598d9ae4b05578c43d0faea93f14bb146bfc2fbfbef76c8877ca8939cff56",
+      "raw_stage_sha256": "0a9598d9ae4b05578c43d0faea93f14bb146bfc2fbfbef76c8877ca8939cff56"
+    },
+    "textures/mk4/15_00.png": {
+      "bytes": 1826,
+      "sha256": "249a0a1587c073061e8146c1bca1ef8601e8fe81a36993d826420415a4cd1800",
+      "raw_stage_sha256": "249a0a1587c073061e8146c1bca1ef8601e8fe81a36993d826420415a4cd1800"
+    },
+    "textures/mk4/16_00.png": {
+      "bytes": 795,
+      "sha256": "946691c2770a718de9773ea19912a415c00d21f2bc0e1353fa1e73fa682275a3",
+      "raw_stage_sha256": "946691c2770a718de9773ea19912a415c00d21f2bc0e1353fa1e73fa682275a3"
+    },
+    "textures/mk4/17_00.png": {
+      "bytes": 1664,
+      "sha256": "f6cdbbd5259c2cab01654aee12ffbc040e9370fa4810cb7317fecd6efdb712eb",
+      "raw_stage_sha256": "f6cdbbd5259c2cab01654aee12ffbc040e9370fa4810cb7317fecd6efdb712eb"
+    },
+    "textures/mk4/17_32.png": {
+      "bytes": 2226,
+      "sha256": "559664a10b073458ee408e439a67ea30593d04bfb9754059491d4549981df2ac",
+      "raw_stage_sha256": "559664a10b073458ee408e439a67ea30593d04bfb9754059491d4549981df2ac"
+    },
+    "textures/mk4/18_00.png": {
+      "bytes": 2162,
+      "sha256": "c5a526f6d906385ed77f272d74bea04eaa0c6250acae69b384ca968040e673d2",
+      "raw_stage_sha256": "c5a526f6d906385ed77f272d74bea04eaa0c6250acae69b384ca968040e673d2"
+    },
+    "textures/mk4/18_32.png": {
+      "bytes": 1063,
+      "sha256": "f56ecfb0c1a1cfa70e4ae8a1d262ec385cae385967509d9d65a2cb21a137fd6a",
+      "raw_stage_sha256": "f56ecfb0c1a1cfa70e4ae8a1d262ec385cae385967509d9d65a2cb21a137fd6a"
+    },
+    "textures/mk4/19_00.png": {
+      "bytes": 1673,
+      "sha256": "e52b49c1859b5fdb6f656ed340514d0ef591d555cc176993dc2563a716f66606",
+      "raw_stage_sha256": "e52b49c1859b5fdb6f656ed340514d0ef591d555cc176993dc2563a716f66606"
+    },
+    "textures/mk4/20_00.png": {
+      "bytes": 1625,
+      "sha256": "b15e08f8a0cf2d7cfbf511bf5caa82d62cbbe348eb14f172b426860445129dd0",
+      "raw_stage_sha256": "b15e08f8a0cf2d7cfbf511bf5caa82d62cbbe348eb14f172b426860445129dd0"
+    },
+    "textures/mk4/20_32.png": {
+      "bytes": 2303,
+      "sha256": "e9a102aa16908a988d61a1b30196a600e23e97deffc5a5a26c5144100726a08c",
+      "raw_stage_sha256": "e9a102aa16908a988d61a1b30196a600e23e97deffc5a5a26c5144100726a08c"
+    },
+    "textures/mk4/21_00.png": {
+      "bytes": 2039,
+      "sha256": "8b337928857c5334efc44f9fd0ff3486cab7de2bdca2b6179e81c74265fb8782",
+      "raw_stage_sha256": "8b337928857c5334efc44f9fd0ff3486cab7de2bdca2b6179e81c74265fb8782"
+    },
+    "textures/mk4/21_32.png": {
+      "bytes": 941,
+      "sha256": "d558b627cf337ec5dee2b98b04cdc5e1b6a03d12549473db42460dc279c0bd6f",
+      "raw_stage_sha256": "d558b627cf337ec5dee2b98b04cdc5e1b6a03d12549473db42460dc279c0bd6f"
+    },
+    "textures/mk4/22_00.png": {
+      "bytes": 1602,
+      "sha256": "8332eeb1f170bd93e32dd29d9c2ab5efef443bdf590b5627d555c1a1957859a5",
+      "raw_stage_sha256": "8332eeb1f170bd93e32dd29d9c2ab5efef443bdf590b5627d555c1a1957859a5"
+    },
+    "textures/mk4/23_00.png": {
+      "bytes": 1616,
+      "sha256": "93e7386d8862edddbdadc2e56e2372e23f725b9e22b941021235e1061cf56ee1",
+      "raw_stage_sha256": "93e7386d8862edddbdadc2e56e2372e23f725b9e22b941021235e1061cf56ee1"
+    },
+    "textures/mk4/23_32.png": {
+      "bytes": 1555,
+      "sha256": "9e89e0bf8ba6202774bf148efbb323c9107ed43ecafe8f984d40277ee96183be",
+      "raw_stage_sha256": "9e89e0bf8ba6202774bf148efbb323c9107ed43ecafe8f984d40277ee96183be"
+    },
+    "textures/mk4/textures.json": {
+      "bytes": 20126,
+      "sha256": "2ca57bb61d427849d66cf20ffc1455952fb2f43763e85711e1ce07ff8425a055",
+      "raw_stage_sha256": "add2f6c31ab078f21af6cbc5ab52594eabf06c0d30b4c880facdad76365de2a9"
+    },
+    "source/mk4/Arm (1).png": {
+      "bytes": 2375,
+      "sha256": "dcf271cc545de43e120ec97d3ddef19b6c833588e30645b0f3f90cd55e6d533f",
+      "raw_stage_sha256": "dcf271cc545de43e120ec97d3ddef19b6c833588e30645b0f3f90cd55e6d533f"
+    },
+    "source/mk4/Arm (2).png": {
+      "bytes": 2469,
+      "sha256": "5dd3c841b45a4c0fcbe100f1f3947cd592aa449c397b6421752fd513b64e5817",
+      "raw_stage_sha256": "5dd3c841b45a4c0fcbe100f1f3947cd592aa449c397b6421752fd513b64e5817"
+    },
+    "source/mk4/Back.png": {
+      "bytes": 2630,
+      "sha256": "1260c790bf1dd79136dd990ebb80dc4408e97a16710ab99e01dbf77d2b967a71",
+      "raw_stage_sha256": "1260c790bf1dd79136dd990ebb80dc4408e97a16710ab99e01dbf77d2b967a71"
+    },
+    "source/mk4/Bicep.png": {
+      "bytes": 1850,
+      "sha256": "15ab22569960e1c7833fce87c63d7649211c4d3b70490e1b82d553cf1d372168",
+      "raw_stage_sha256": "15ab22569960e1c7833fce87c63d7649211c4d3b70490e1b82d553cf1d372168"
+    },
+    "source/mk4/Body (1).png": {
+      "bytes": 3146,
+      "sha256": "eb6f2b02603d69f9512b8536033ed017432ad46ac34f57f19821b415807830b7",
+      "raw_stage_sha256": "eb6f2b02603d69f9512b8536033ed017432ad46ac34f57f19821b415807830b7"
+    },
+    "source/mk4/Body (3).png": {
+      "bytes": 3032,
+      "sha256": "63138c349a0e275aeade07000844df82cfa37eefe77e3bab157e5db3a510c479",
+      "raw_stage_sha256": "63138c349a0e275aeade07000844df82cfa37eefe77e3bab157e5db3a510c479"
+    },
+    "source/mk4/Body2 (1).png": {
+      "bytes": 3733,
+      "sha256": "d14887881bccb9e07588d45442df443e327db83ffc0ef5341e256e5e55a0303b",
+      "raw_stage_sha256": "d14887881bccb9e07588d45442df443e327db83ffc0ef5341e256e5e55a0303b"
+    },
+    "source/mk4/Cloth.png": {
+      "bytes": 1610,
+      "sha256": "6d2950ec18a56bebb0c2a43a52e62e21056ef891c3747892eaadaf468743a665",
+      "raw_stage_sha256": "6d2950ec18a56bebb0c2a43a52e62e21056ef891c3747892eaadaf468743a665"
+    },
+    "source/mk4/Face.png": {
+      "bytes": 2143,
+      "sha256": "8012027ac712dbf2af46ba6a072cef5c4a221a872149c53daea39960b7e61046",
+      "raw_stage_sha256": "8012027ac712dbf2af46ba6a072cef5c4a221a872149c53daea39960b7e61046"
+    },
+    "source/mk4/Foot (1).png": {
+      "bytes": 798,
+      "sha256": "ae42ccbecedcbc83540aea1ba5fcfd0635ee1ee323d0efba48e0a760c9e7e985",
+      "raw_stage_sha256": "ae42ccbecedcbc83540aea1ba5fcfd0635ee1ee323d0efba48e0a760c9e7e985"
+    },
+    "source/mk4/Foot (2).png": {
+      "bytes": 873,
+      "sha256": "dee486850aa366671f0a12812184d834a11955848cb47ae68af47180be059be7",
+      "raw_stage_sha256": "dee486850aa366671f0a12812184d834a11955848cb47ae68af47180be059be7"
+    },
+    "source/mk4/Front.png": {
+      "bytes": 2841,
+      "sha256": "7d5e583540b4893cd40f946b1c40df55800c58dbab26a611082e6e9bd070217e",
+      "raw_stage_sha256": "7d5e583540b4893cd40f946b1c40df55800c58dbab26a611082e6e9bd070217e"
+    },
+    "source/mk4/Hand (1).png": {
+      "bytes": 3077,
+      "sha256": "3cfb4d20656ad72c83f33455ef73468b656f408b3c31f1c074ce879b7a1538a6",
+      "raw_stage_sha256": "3cfb4d20656ad72c83f33455ef73468b656f408b3c31f1c074ce879b7a1538a6"
+    },
+    "source/mk4/Hand (2).png": {
+      "bytes": 2956,
+      "sha256": "21f9abd32098dd9f6015f43bca9061b70487f1c86444f10dc0dc8d12f8f5d24d",
+      "raw_stage_sha256": "21f9abd32098dd9f6015f43bca9061b70487f1c86444f10dc0dc8d12f8f5d24d"
+    },
+    "source/mk4/Hip (1).png": {
+      "bytes": 4445,
+      "sha256": "a415cd702ed2d7c095c65b1eb13d8a4625340073724e80dba5ea4fdd9beb33e4",
+      "raw_stage_sha256": "a415cd702ed2d7c095c65b1eb13d8a4625340073724e80dba5ea4fdd9beb33e4"
+    },
+    "source/mk4/Hip (2).png": {
+      "bytes": 4554,
+      "sha256": "ea1caa719fd97b92ac60cfae0aeb309058233a8b32636f32b00df3bd713f70f9",
+      "raw_stage_sha256": "ea1caa719fd97b92ac60cfae0aeb309058233a8b32636f32b00df3bd713f70f9"
+    },
+    "source/mk4/Hip (3).png": {
+      "bytes": 4184,
+      "sha256": "8e31316042db0693c202d45bae96c0ef780e6312c182c9a8b00a86bd802fcebc",
+      "raw_stage_sha256": "8e31316042db0693c202d45bae96c0ef780e6312c182c9a8b00a86bd802fcebc"
+    },
+    "source/mk4/Hip (4).png": {
+      "bytes": 4134,
+      "sha256": "a7fb65029e361a9374aee2d213984ca43984920ce8887e03bf6032499fce1f69",
+      "raw_stage_sha256": "a7fb65029e361a9374aee2d213984ca43984920ce8887e03bf6032499fce1f69"
+    },
+    "source/mk4/Leg (1).png": {
+      "bytes": 1993,
+      "sha256": "c897edc5cd1640d1deba3ccab17724588a5c8376a3045d7cbcc6200eeb87452d",
+      "raw_stage_sha256": "c897edc5cd1640d1deba3ccab17724588a5c8376a3045d7cbcc6200eeb87452d"
+    },
+    "source/mk4/Leg (2).png": {
+      "bytes": 2453,
+      "sha256": "d687f3217d653adeb9220992cd54833c59bf64fac1ca71162760601ab8dd0744",
+      "raw_stage_sha256": "d687f3217d653adeb9220992cd54833c59bf64fac1ca71162760601ab8dd0744"
+    },
+    "source/mk4/Mask (1).png": {
+      "bytes": 1496,
+      "sha256": "fbf2e069fd3845e86dbf165506f6f1fcdad555fee1027277aad857d386667cb7",
+      "raw_stage_sha256": "fbf2e069fd3845e86dbf165506f6f1fcdad555fee1027277aad857d386667cb7"
+    },
+    "source/mk4/Mask (2).png": {
+      "bytes": 1963,
+      "sha256": "cf3e801033fe9c9f4994c02f40e35feb26aafaeda116c06cdea023f8606363af",
+      "raw_stage_sha256": "cf3e801033fe9c9f4994c02f40e35feb26aafaeda116c06cdea023f8606363af"
+    },
+    "source/mk4/Scorpion.mtl": {
+      "bytes": 5169,
+      "sha256": "f8f4217730d4dbda77a7a2eaf2cf44dc5891c89bd040e23fa10a3ddbc8f722da",
+      "raw_stage_sha256": "f8f4217730d4dbda77a7a2eaf2cf44dc5891c89bd040e23fa10a3ddbc8f722da"
+    },
+    "source/mk4/Scorpion.obj": {
+      "bytes": 57769,
+      "sha256": "857e62dc8da80bee0c6f3b1ba2d15d0739bed835a46e53f77256c88d15866afb",
+      "raw_stage_sha256": "857e62dc8da80bee0c6f3b1ba2d15d0739bed835a46e53f77256c88d15866afb"
+    },
+    "source/mk4/Thigh (1).png": {
+      "bytes": 3178,
+      "sha256": "029e8812de7935424c25d7a8deeae7d73918117b4d6e213e8bf4392ebdf72e24",
+      "raw_stage_sha256": "029e8812de7935424c25d7a8deeae7d73918117b4d6e213e8bf4392ebdf72e24"
+    },
+    "source/mk4/Thigh (2).png": {
+      "bytes": 3054,
+      "sha256": "6543d4ac583031bdd2d4cff9c1a8874de7c2dc3b1231df0858a243fa20d59e0a",
+      "raw_stage_sha256": "6543d4ac583031bdd2d4cff9c1a8874de7c2dc3b1231df0858a243fa20d59e0a"
+    },
+    "sounds/announcer.aifc": {
+      "bytes": 10922,
+      "sha256": "1a1d527ac15f2180d56df46077be19e8d3c3761f45f8d4e09c342eb3df5ca41e",
+      "raw_stage_sha256": "1a1d527ac15f2180d56df46077be19e8d3c3761f45f8d4e09c342eb3df5ca41e"
+    }
+  },
+  "live_gameplay_verified": false,
+  "phase_one": [
+    "MENU_WAIT",
+    "IDLE",
+    "WALK_SLOW",
+    "WALK_MEDIUM",
+    "WALK_FAST",
+    "CROUCH",
+    "CROUCH_IDLE",
+    "CROUCH_END"
+  ],
+  "compatibility": [
+    "NSP_GROUND",
+    "NSP_AIR",
+    "USP_GROUND",
+    "USP_AIR",
+    "DSP_GROUND",
+    "DSP_AIR",
+    "GRAB",
+    "GRAB_PULL",
+    "THROW_F",
+    "THROW_B",
+    "TAUNT",
+    "MENU_VICTORY_1",
+    "MENU_VICTORY_2",
+    "MENU_SELECTED",
+    "MENU_LOSE",
+    "ENTRY_START",
+    "ENTRY_END"
+  ],
+  "reports": {
+    "MENU_WAIT": {
+      "action": "SCORPION_NATIVE_MENU_WAIT",
+      "source_start": 0.0,
+      "source_end": 275.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 275,
+      "source_duration_ticks": 275.0,
+      "retimed": false,
+      "samples": 276,
+      "loop": true,
+      "pointer_count": 26,
+      "bytes": 8660,
+      "sha256": "694c2bbdad72f87758cc414c6abe59dc44a1caeb7b855fb8b749440c910a913e",
+      "maximum_local_rotation_error_radians": 0.0015440809074789286,
+      "maximum_local_translation_error_runtime_units": 0.124725341796875,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "START": 0,
+        "END": 275,
+        "LOOP_JOIN": 275
+      }
+    },
+    "IDLE": {
+      "action": "SCORPION_NATIVE_IDLE",
+      "source_start": 0.0,
+      "source_end": 275.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 275,
+      "source_duration_ticks": 275.0,
+      "retimed": false,
+      "samples": 276,
+      "loop": true,
+      "pointer_count": 26,
+      "bytes": 10888,
+      "sha256": "926220f75c77b097a03a6d6cfd5a093fa1d512ef50b2f2259f1e02c3207954ea",
+      "maximum_local_rotation_error_radians": 0.0018269811989739537,
+      "maximum_local_translation_error_runtime_units": 0.12429356575012207,
+      "linear_tolerance_packed": 0.8,
+      "markers": {
+        "START": 0,
+        "END": 275,
+        "LOOP_JOIN": 275
+      }
+    },
+    "WALK_SLOW": {
+      "action": "SCORPION_NATIVE_WALK_SLOW",
+      "source_start": 0.0,
+      "source_end": 85.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 85,
+      "source_duration_ticks": 85.0,
+      "retimed": false,
+      "samples": 86,
+      "loop": true,
+      "pointer_count": 26,
+      "bytes": 10448,
+      "sha256": "8c8f5aae070d6e42a891143d8ad310f235df87af64506a27bec1dab52f0e660e",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.12471437454223633,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "START": 0,
+        "END": 85,
+        "LEFT_SWING": 21,
+        "LEFT_PLANT": 42,
+        "RIGHT_SWING": 63,
+        "LOOP_JOIN": 85
+      }
+    },
+    "WALK_MEDIUM": {
+      "action": "SCORPION_NATIVE_WALK_MEDIUM",
+      "source_start": 0.0,
+      "source_end": 95.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 95,
+      "source_duration_ticks": 95.0,
+      "retimed": false,
+      "samples": 96,
+      "loop": true,
+      "pointer_count": 26,
+      "bytes": 11564,
+      "sha256": "f8f4f8209e71c53148ac595bf6d590bbdf0d57ccdfd6ec04c19d58026afad935",
+      "maximum_local_rotation_error_radians": 0.0018269811989739537,
+      "maximum_local_translation_error_runtime_units": 0.12457275390625,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "START": 0,
+        "END": 95,
+        "LEFT_SWING": 23,
+        "LEFT_PLANT": 47,
+        "RIGHT_SWING": 71,
+        "LOOP_JOIN": 95
+      }
+    },
+    "WALK_FAST": {
+      "action": "SCORPION_NATIVE_WALK_FAST",
+      "source_start": 0.0,
+      "source_end": 64.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 64,
+      "source_duration_ticks": 64.0,
+      "retimed": false,
+      "samples": 65,
+      "loop": true,
+      "pointer_count": 26,
+      "bytes": 8312,
+      "sha256": "69f9a777d151d91d6c63eb3fac97bc4126048536994acb401413071d8660b4bc",
+      "maximum_local_rotation_error_radians": 0.00207160203717649,
+      "maximum_local_translation_error_runtime_units": 0.11517333984375,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "START": 0,
+        "END": 64,
+        "LEFT_SWING": 16,
+        "LEFT_PLANT": 32,
+        "RIGHT_SWING": 48,
+        "LOOP_JOIN": 64
+      }
+    },
+    "CROUCH": {
+      "action": "SCORPION_NATIVE_CROUCH",
+      "source_start": 0.0,
+      "source_end": 7.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 7,
+      "source_duration_ticks": 7.0,
+      "retimed": false,
+      "samples": 8,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 1684,
+      "sha256": "365245bf05aa0bab219e4e6d5ffd6ca50ae488f13d320d3735a7952dcfe454d2",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.1200408935546875,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "START": 0,
+        "END": 7
+      }
+    },
+    "CROUCH_IDLE": {
+      "action": "SCORPION_NATIVE_CROUCH_IDLE",
+      "source_start": 0.0,
+      "source_end": 84.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 84,
+      "source_duration_ticks": 84.0,
+      "retimed": false,
+      "samples": 85,
+      "loop": true,
+      "pointer_count": 26,
+      "bytes": 4424,
+      "sha256": "b9f8d25439d745c0222ef096332ce47233794cf9282c4b85eb363ffd4c4d48c1",
+      "maximum_local_rotation_error_radians": 0.0015440809074789286,
+      "maximum_local_translation_error_runtime_units": 0.0999908447265625,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "START": 0,
+        "END": 84
+      }
+    },
+    "CROUCH_END": {
+      "action": "SCORPION_NATIVE_CROUCH_END",
+      "source_start": 0.0,
+      "source_end": 7.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 7,
+      "source_duration_ticks": 7.0,
+      "retimed": false,
+      "samples": 8,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 1684,
+      "sha256": "0eca8cbfca76ec6346fc7541e468a1d523881b5f9be05da415e45d436dc443fe",
+      "maximum_local_rotation_error_radians": 0.0015440809074789286,
+      "maximum_local_translation_error_runtime_units": 0.1172637939453125,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "START": 0,
+        "END": 7
+      }
+    },
+    "NSP_GROUND": {
+      "action": "SCORPION_NATIVE_NSP_GROUND",
+      "source_start": 0.0,
+      "source_end": 56.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 56,
+      "source_duration_ticks": 56.0,
+      "retimed": false,
+      "samples": 57,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 7480,
+      "sha256": "6ebf4408633a728a2dd92ddc2ea9056040827805163d52565253cdc8fadd051b",
+      "maximum_local_rotation_error_radians": 0.0013810679083690047,
+      "maximum_local_translation_error_runtime_units": 0.1246337890625,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "SPEAR_RELEASE": 12,
+        "SPEAR_RETRACT": 28,
+        "RECOVER_END": 56
+      }
+    },
+    "NSP_AIR": {
+      "action": "SCORPION_NATIVE_NSP_AIR",
+      "source_start": 0.0,
+      "source_end": 56.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 56,
+      "source_duration_ticks": 56.0,
+      "retimed": false,
+      "samples": 57,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 8592,
+      "sha256": "aa8291d61cfd838216c146832f6ab94570727c68b6d52d62777cb3f11620572d",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.12443974614143372,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "SPEAR_RELEASE": 12,
+        "SPEAR_RETRACT": 28,
+        "RECOVER_END": 56
+      }
+    },
+    "USP_GROUND": {
+      "action": "SCORPION_NATIVE_USP_GROUND",
+      "source_start": 0.0,
+      "source_end": 44.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 44,
+      "source_duration_ticks": 44.0,
+      "retimed": false,
+      "samples": 45,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 7396,
+      "sha256": "abb2a4eb301b841b52d561b4eab44e14a522b7e92ab61fe5144668ca2ac63abc",
+      "maximum_local_rotation_error_radians": 0.0015440809074789286,
+      "maximum_local_translation_error_runtime_units": 0.12499997019767761,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "VANISH": 12,
+        "REAPPEAR": 24,
+        "PUNCH_ON": 28,
+        "PUNCH_OFF": 32
+      }
+    },
+    "USP_AIR": {
+      "action": "SCORPION_NATIVE_USP_AIR",
+      "source_start": 0.0,
+      "source_end": 44.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 44,
+      "source_duration_ticks": 44.0,
+      "retimed": false,
+      "samples": 45,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 7932,
+      "sha256": "896164d27feaac5826ae638e6e6ce95753254860aa06b31a2dec41b98bb72b32",
+      "maximum_local_rotation_error_radians": 0.0015440809074789286,
+      "maximum_local_translation_error_runtime_units": 0.12499997019767761,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "VANISH": 12,
+        "REAPPEAR": 24,
+        "PUNCH_ON": 28,
+        "PUNCH_OFF": 32
+      }
+    },
+    "DSP_GROUND": {
+      "action": "SCORPION_NATIVE_DSP_GROUND",
+      "source_start": 0.0,
+      "source_end": 48.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 48,
+      "source_duration_ticks": 48.0,
+      "retimed": false,
+      "samples": 49,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 8140,
+      "sha256": "7711808af51a6273e1dbd9737e8868be176c74413fee943d4298e6d9553b2d28",
+      "maximum_local_rotation_error_radians": 0.0015440809074789286,
+      "maximum_local_translation_error_runtime_units": 0.124908447265625,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "FLAME_BEGIN": 12,
+        "FLAME_LAST": 24,
+        "FLAME_END": 36
+      }
+    },
+    "DSP_AIR": {
+      "action": "SCORPION_NATIVE_DSP_AIR",
+      "source_start": 0.0,
+      "source_end": 48.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 48,
+      "source_duration_ticks": 48.0,
+      "retimed": false,
+      "samples": 49,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 8160,
+      "sha256": "4ef937b619c846ee341e84c45b01a3f92ca1afa758644ad10402e01bb4f9f7d5",
+      "maximum_local_rotation_error_radians": 0.0015440809074789286,
+      "maximum_local_translation_error_runtime_units": 0.12443965673446655,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "FLAME_BEGIN": 12,
+        "FLAME_LAST": 24,
+        "FLAME_END": 36
+      }
+    },
+    "FALL_SPECIAL": {
+      "action": "SCORPION_NATIVE_FALL_SPECIAL",
+      "source_start": 0.0,
+      "source_end": 40.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 40,
+      "source_duration_ticks": 40.0,
+      "retimed": false,
+      "samples": 41,
+      "loop": true,
+      "pointer_count": 26,
+      "bytes": 5424,
+      "sha256": "99c85775ddb43477561c835d8bedc9a925503aeffd4542fa822cab01d7a3722a",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.12408447265625,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "OPEN": 0,
+        "TRAIL": 10,
+        "REACH": 20,
+        "END": 40
+      }
+    },
+    "LANDING_SPECIAL": {
+      "action": "SCORPION_NATIVE_LANDING_SPECIAL",
+      "source_start": 0.0,
+      "source_end": 20.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 20,
+      "source_duration_ticks": 20.0,
+      "retimed": false,
+      "samples": 21,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 3392,
+      "sha256": "dd9124c792d85afa1e5979899c4150c4699f97d55caca725989776b566f6e2e3",
+      "maximum_local_rotation_error_radians": 0.0015440809074789286,
+      "maximum_local_translation_error_runtime_units": 0.124267578125,
+      "linear_tolerance_packed": 0,
+      "markers": {}
+    },
+    "JAB_1": {
+      "action": "SCORPION_NATIVE_JAB_1",
+      "source_start": 0.0,
+      "source_end": 16.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 16,
+      "source_duration_ticks": 16.0,
+      "retimed": false,
+      "samples": 17,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 2992,
+      "sha256": "dda72e0d5e8f059107c2eb31e93ad9e52008d705261294254d00bd296cb45cd8",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.12139892578125,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "HIT_ON": 4,
+        "HIT_OFF": 7,
+        "COMBO_ON": 10
+      }
+    },
+    "JAB_2": {
+      "action": "SCORPION_NATIVE_JAB_2",
+      "source_start": 0.0,
+      "source_end": 16.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 16,
+      "source_duration_ticks": 16.0,
+      "retimed": false,
+      "samples": 17,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 2920,
+      "sha256": "11838986fcff1dd87fa978f9e49124e7cb5e4985854917db4801a6c097d568fa",
+      "maximum_local_rotation_error_radians": 0.0015440809074789286,
+      "maximum_local_translation_error_runtime_units": 0.1199951171875,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "HIT_ON": 4,
+        "HIT_OFF": 7,
+        "REPEAT_ON": 10
+      }
+    },
+    "FTILT_HIGH": {
+      "action": "SCORPION_NATIVE_FTILT_HIGH",
+      "source_start": 0.0,
+      "source_end": 32.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 32,
+      "source_duration_ticks": 32.0,
+      "retimed": false,
+      "samples": 33,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 5276,
+      "sha256": "8beaba45df54d7f5f41e298342258742c87446d380a8c9300f2344074a375f73",
+      "maximum_local_rotation_error_radians": 0.0015440809074789286,
+      "maximum_local_translation_error_runtime_units": 0.12454986572265625,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "HIT_ON": 10,
+        "HIT_OFF": 14,
+        "KICK_CONTACT": 10
+      }
+    },
+    "FTILT": {
+      "action": "SCORPION_NATIVE_FTILT",
+      "source_start": 0.0,
+      "source_end": 32.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 32,
+      "source_duration_ticks": 32.0,
+      "retimed": false,
+      "samples": 33,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 5308,
+      "sha256": "a657720e1ba3f64cf30ab592eb1f424b980a7230198d81a547901bfef5e930b7",
+      "maximum_local_rotation_error_radians": 0.0015440809074789286,
+      "maximum_local_translation_error_runtime_units": 0.12454986572265625,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "HIT_ON": 10,
+        "HIT_OFF": 14,
+        "KICK_CONTACT": 10
+      }
+    },
+    "FTILT_LOW": {
+      "action": "SCORPION_NATIVE_FTILT_LOW",
+      "source_start": 0.0,
+      "source_end": 32.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 32,
+      "source_duration_ticks": 32.0,
+      "retimed": false,
+      "samples": 33,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 5288,
+      "sha256": "9dfc06b89bb766b59dab7ab9f877e608f19757ec2de75c0950573f5fb54d543e",
+      "maximum_local_rotation_error_radians": 0.0015440809074789286,
+      "maximum_local_translation_error_runtime_units": 0.12454986572265625,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "HIT_ON": 10,
+        "HIT_OFF": 14,
+        "KICK_CONTACT": 10
+      }
+    },
+    "UTILT": {
+      "action": "SCORPION_NATIVE_UTILT",
+      "source_start": 0.0,
+      "source_end": 32.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 32,
+      "source_duration_ticks": 32.0,
+      "retimed": false,
+      "samples": 33,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 5140,
+      "sha256": "3dc74f9d1162001e73a1716e705621d0d3b8c093cb4587aaae78b20d1c0159b5",
+      "maximum_local_rotation_error_radians": 0.0018269811989739537,
+      "maximum_local_translation_error_runtime_units": 0.11966705322265625,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "HIT_ON": 8,
+        "HIT_OFF": 13,
+        "ELBOW_CONTACT": 8
+      }
+    },
+    "DTILT": {
+      "action": "SCORPION_NATIVE_DTILT",
+      "source_start": 0.0,
+      "source_end": 34.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 34,
+      "source_duration_ticks": 34.0,
+      "retimed": false,
+      "samples": 35,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 5544,
+      "sha256": "831ee603ec090e6b22cd551349cbfb268547c76be93337f2337a997452568014",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.12371963262557983,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "HIT_ON": 10,
+        "HIT_OFF": 14,
+        "KICK_CONTACT": 10
+      }
+    },
+    "FSMASH": {
+      "action": "SCORPION_NATIVE_FSMASH",
+      "source_start": 0.0,
+      "source_end": 44.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 44,
+      "source_duration_ticks": 44.0,
+      "retimed": false,
+      "samples": 45,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 6660,
+      "sha256": "9bdf79299a4bc30b4ae0af3c92f6e803de98be69a87387f4cebc6d9a44649381",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.12325920909643173,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "CHARGE_READY": 10,
+        "HIT_ON": 14,
+        "HIT_OFF": 18
+      }
+    },
+    "USMASH": {
+      "action": "SCORPION_NATIVE_USMASH",
+      "source_start": 0.0,
+      "source_end": 42.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 42,
+      "source_duration_ticks": 42.0,
+      "retimed": false,
+      "samples": 43,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 6720,
+      "sha256": "f0da92d1401ed0b0d3459f38d2bb74433fcc29f914730b664378f1abaf0b223c",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.12225341796875,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "CHARGE_READY": 8,
+        "HIT_ON": 12,
+        "HIT_OFF": 17
+      }
+    },
+    "DSMASH": {
+      "action": "SCORPION_NATIVE_DSMASH",
+      "source_start": 0.0,
+      "source_end": 48.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 48,
+      "source_duration_ticks": 48.0,
+      "retimed": false,
+      "samples": 49,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 6888,
+      "sha256": "2c4b2daa21581489b2715ac7b3765c0a20432096836d05755b44147d4538b257",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.1246795654296875,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "CHARGE_READY": 8,
+        "HIT_ON": 12,
+        "HIT_OFF": 16,
+        "HIT_2_ON": 24,
+        "HIT_2_OFF": 28
+      }
+    },
+    "NAIR": {
+      "action": "SCORPION_NATIVE_NAIR",
+      "source_start": 0.0,
+      "source_end": 36.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 36,
+      "source_duration_ticks": 36.0,
+      "retimed": false,
+      "samples": 37,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 5460,
+      "sha256": "0c74f08d19012c45a5eb222d5bcaced28d3ec37ada1c4722ccaf876d38013d2e",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.12000274658203125,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "HIT_ON": 6,
+        "HIT_OFF": 12,
+        "AUTO_CANCEL_OFF": 3,
+        "AUTO_CANCEL_ON": 24
+      }
+    },
+    "FAIR": {
+      "action": "SCORPION_NATIVE_FAIR",
+      "source_start": 0.0,
+      "source_end": 40.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 40,
+      "source_duration_ticks": 40.0,
+      "retimed": false,
+      "samples": 41,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 6272,
+      "sha256": "2797afa087916bdd5031c5692ae0c98f7b6f25f13badc514204e7ae26952b0b7",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.121856689453125,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "HIT_ON": 8,
+        "HIT_OFF": 14,
+        "AUTO_CANCEL_OFF": 4,
+        "AUTO_CANCEL_ON": 28
+      }
+    },
+    "BAIR": {
+      "action": "SCORPION_NATIVE_BAIR",
+      "source_start": 0.0,
+      "source_end": 40.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 40,
+      "source_duration_ticks": 40.0,
+      "retimed": false,
+      "samples": 41,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 6280,
+      "sha256": "67a53cf4fd25918d1b87dbe38820fd1282ba39176f4df03b5c952057e66f00a2",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.123779296875,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "HIT_ON": 7,
+        "HIT_OFF": 13,
+        "AUTO_CANCEL_OFF": 4,
+        "AUTO_CANCEL_ON": 28
+      }
+    },
+    "UAIR": {
+      "action": "SCORPION_NATIVE_UAIR",
+      "source_start": 0.0,
+      "source_end": 34.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 34,
+      "source_duration_ticks": 34.0,
+      "retimed": false,
+      "samples": 35,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 5352,
+      "sha256": "031c20a89b83d104b9e63cd5b4ca9cf849911ed2dacca8b29b4d82c8b2232b6e",
+      "maximum_local_rotation_error_radians": 0.0015443007098596695,
+      "maximum_local_translation_error_runtime_units": 0.12200117111206055,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "HIT_ON": 6,
+        "HIT_OFF": 12,
+        "AUTO_CANCEL_OFF": 3,
+        "AUTO_CANCEL_ON": 23
+      }
+    },
+    "DAIR": {
+      "action": "SCORPION_NATIVE_DAIR",
+      "source_start": 0.0,
+      "source_end": 44.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 44,
+      "source_duration_ticks": 44.0,
+      "retimed": false,
+      "samples": 45,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 6348,
+      "sha256": "c1e4b779fb21a65b5a7b388a7cafeedbf9baca0452cb013658a0b424d77fa22e",
+      "maximum_local_rotation_error_radians": 0.0015440809074789286,
+      "maximum_local_translation_error_runtime_units": 0.12169528007507324,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "HIT_ON": 10,
+        "HIT_OFF": 17,
+        "AUTO_CANCEL_OFF": 6,
+        "AUTO_CANCEL_ON": 32
+      }
+    },
+    "LANDING_NAIR": {
+      "action": "SCORPION_NATIVE_LANDING_NAIR",
+      "source_start": 0.0,
+      "source_end": 12.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 12,
+      "source_duration_ticks": 12.0,
+      "retimed": false,
+      "samples": 13,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 2524,
+      "sha256": "28b4d50ba03370e6fd5cc3b9788a660ef6b5c8aee0e19727098682f2bfa8ac48",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.11993408203125,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "CONTACT": 0,
+        "RECOVER": 12
+      }
+    },
+    "LANDING_FAIR": {
+      "action": "SCORPION_NATIVE_LANDING_FAIR",
+      "source_start": 0.0,
+      "source_end": 14.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 14,
+      "source_duration_ticks": 14.0,
+      "retimed": false,
+      "samples": 15,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 2776,
+      "sha256": "0378bb4842545c10ed4249a5bbb40831caf395ae8681ff8a918e08e6bc3dd4c8",
+      "maximum_local_rotation_error_radians": 0.0015440809074789286,
+      "maximum_local_translation_error_runtime_units": 0.12115478515625,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "CONTACT": 0,
+        "RECOVER": 14
+      }
+    },
+    "LANDING_BAIR": {
+      "action": "SCORPION_NATIVE_LANDING_BAIR",
+      "source_start": 0.0,
+      "source_end": 14.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 14,
+      "source_duration_ticks": 14.0,
+      "retimed": false,
+      "samples": 15,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 2596,
+      "sha256": "497e33c7cbb8bda23d57d9e5214f78a8c54a714bd708b7813a22cb631fcf4b0d",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.1245054304599762,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "CONTACT": 0,
+        "RECOVER": 14
+      }
+    },
+    "LANDING_UAIR": {
+      "action": "SCORPION_NATIVE_LANDING_UAIR",
+      "source_start": 0.0,
+      "source_end": 12.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 12,
+      "source_duration_ticks": 12.0,
+      "retimed": false,
+      "samples": 13,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 2516,
+      "sha256": "9a2555b764b14c80063b198b1b22fe11e245cf4a13ab3f69e13a54af66e652fc",
+      "maximum_local_rotation_error_radians": 0.0015440809074789286,
+      "maximum_local_translation_error_runtime_units": 0.11856937408447266,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "CONTACT": 0,
+        "RECOVER": 12
+      }
+    },
+    "LANDING_DAIR": {
+      "action": "SCORPION_NATIVE_LANDING_DAIR",
+      "source_start": 0.0,
+      "source_end": 18.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 18,
+      "source_duration_ticks": 18.0,
+      "retimed": false,
+      "samples": 19,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 3208,
+      "sha256": "070a3538b80d90cab3bb96540637e8e4f5afcd7d93b7635ec7932ee3194ca2fb",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.1187744140625,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "CONTACT": 0,
+        "RECOVER": 18
+      }
+    },
+    "GRAB": {
+      "action": "SCORPION_NATIVE_GRAB",
+      "source_start": 0.0,
+      "source_end": 24.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 24,
+      "source_duration_ticks": 24.0,
+      "retimed": false,
+      "samples": 25,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 3904,
+      "sha256": "2b9f5f2119796b07c1158a94b4bb15814cee826341244840d6ea2e6358963b56",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.12225341796875,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "END": 24,
+        "SEARCH_ON": 7,
+        "SEARCH_OFF": 10
+      }
+    },
+    "GRAB_PULL": {
+      "action": "SCORPION_NATIVE_GRAB_PULL",
+      "source_start": 0.0,
+      "source_end": 14.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 14,
+      "source_duration_ticks": 14.0,
+      "retimed": false,
+      "samples": 15,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 2240,
+      "sha256": "0bde8c158e5c375bff5a847aec749cba9a7cb0466e8ba944e0e92d70691758ff",
+      "maximum_local_rotation_error_radians": 0.0015440809074789286,
+      "maximum_local_translation_error_runtime_units": 0.11842155456542969,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "END": 14,
+        "HELD_TERMINAL_POSE": 14
+      }
+    },
+    "THROW_F": {
+      "action": "SCORPION_NATIVE_THROW_F",
+      "source_start": 0.0,
+      "source_end": 36.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 36,
+      "source_duration_ticks": 36.0,
+      "retimed": false,
+      "samples": 37,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 5856,
+      "sha256": "35e28d79952a2c6e9dcc02161408dfc988fcbd4895faa41006e14bff0de99e86",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.12026691436767578,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "END": 36,
+        "RELEASE": 16
+      }
+    },
+    "THROW_B": {
+      "action": "SCORPION_NATIVE_THROW_B",
+      "source_start": 0.0,
+      "source_end": 40.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 40,
+      "source_duration_ticks": 40.0,
+      "retimed": false,
+      "samples": 41,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 6236,
+      "sha256": "e0e26a1ceecd890cdb68ca9067f58dbdea61db9113ad4802a1ce269d22622007",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.12380599975585938,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "END": 40,
+        "RELEASE": 18
+      }
+    },
+    "DASH_ATTACK": {
+      "action": "SCORPION_NATIVE_DASH_ATTACK",
+      "source_start": 0.0,
+      "source_end": 40.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 40,
+      "source_duration_ticks": 40.0,
+      "retimed": false,
+      "samples": 41,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 6540,
+      "sha256": "40d1a1b4fd43455963bc285e6f941758351b35952cb5abb3b47c341283893574",
+      "maximum_local_rotation_error_radians": 0.0018269811989739537,
+      "maximum_local_translation_error_runtime_units": 0.12082672119140625,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "HIT_ON": 8,
+        "HIT_OFF": 14,
+        "KNEE_CONTACT": 8,
+        "END": 40,
+        "INHERITED_ROOT_END": 40
+      }
+    },
+    "DASH": {
+      "action": "SCORPION_NATIVE_DASH",
+      "source_start": 0.0,
+      "source_end": 29.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 29,
+      "source_duration_ticks": 29.0,
+      "retimed": false,
+      "samples": 30,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 4764,
+      "sha256": "e0b61d2bca736667f138da2df8352cfb69f2b9e07ad04d626adf38f4714dacc6",
+      "maximum_local_rotation_error_radians": 0.0015440809074789286,
+      "maximum_local_translation_error_runtime_units": 0.1236962080001831,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "START": 0,
+        "DRIVE_PEAK": 8,
+        "NATIVE_RUN_JOIN": 16,
+        "NATIVE_RUN_JOIN_END": 17,
+        "COAST_BRACE": 23,
+        "END": 29
+      }
+    },
+    "RUN": {
+      "action": "SCORPION_NATIVE_RUN",
+      "source_start": 0.0,
+      "source_end": 20.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 20,
+      "source_duration_ticks": 20.0,
+      "retimed": false,
+      "samples": 21,
+      "loop": true,
+      "pointer_count": 26,
+      "bytes": 3308,
+      "sha256": "d5c65317769f0ce5c8079fd6b12017b1333f54314ea28bc34e0f3b7f2817ad48",
+      "maximum_local_rotation_error_radians": 0.0015440809074789286,
+      "maximum_local_translation_error_runtime_units": 0.1236962080001831,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "START": 0,
+        "LEFT_CONTACT": 0,
+        "LEFT_TOE_OFF": 2,
+        "FLIGHT_1_START": 3,
+        "RIGHT_CONTACT": 10,
+        "RIGHT_TOE_OFF": 12,
+        "FLIGHT_2_START": 13,
+        "LOOP_JOIN": 20,
+        "END": 20
+      }
+    },
+    "RUN_BRAKE": {
+      "action": "SCORPION_NATIVE_RUN_BRAKE",
+      "source_start": 0.0,
+      "source_end": 30.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 30,
+      "source_duration_ticks": 30.0,
+      "retimed": false,
+      "samples": 31,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 4784,
+      "sha256": "8d9680de2bafb8ef315182a651258d099ad1e33181b87e6fa5f2febb29b60f29",
+      "maximum_local_rotation_error_radians": 0.0015440809074789286,
+      "maximum_local_translation_error_runtime_units": 0.12494754791259766,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "START": 0,
+        "END": 30,
+        "NEUTRAL_JOIN": 30
+      }
+    },
+    "TURN": {
+      "action": "SCORPION_NATIVE_TURN",
+      "source_start": 0.0,
+      "source_end": 12.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 12,
+      "source_duration_ticks": 12.0,
+      "retimed": false,
+      "samples": 13,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 2440,
+      "sha256": "d29b92e0372b5ee13679ff8fdb00a5d77b84006041cf1bb7f7ccd8d7e0e37dd4",
+      "maximum_local_rotation_error_radians": 0.0015440809074789286,
+      "maximum_local_translation_error_runtime_units": 0.12225341796875,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "START": 0,
+        "END": 12,
+        "NEUTRAL_JOIN": 12
+      }
+    },
+    "RUN_TURN": {
+      "action": "SCORPION_NATIVE_RUN_TURN",
+      "source_start": 0.0,
+      "source_end": 28.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 28,
+      "source_duration_ticks": 28.0,
+      "retimed": false,
+      "samples": 29,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 4312,
+      "sha256": "899ffce82a70fb8eed010321102c845ddc722bc065121085ae2d7e41e03f4595",
+      "maximum_local_rotation_error_radians": 0.0013810679083690047,
+      "maximum_local_translation_error_runtime_units": 0.122650146484375,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "END": 28,
+        "INHERITED_LR_FLIP": 19,
+        "NATIVE_RUN_NEXT": 28
+      }
+    },
+    "JUMP_SQUAT": {
+      "action": "SCORPION_NATIVE_JUMP_SQUAT",
+      "source_start": 0.0,
+      "source_end": 11.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 11,
+      "source_duration_ticks": 11.0,
+      "retimed": false,
+      "samples": 12,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 1420,
+      "sha256": "94b705b16ab14f0f3bc79b4004abaeb7d5e53ed619666bd7928927f0d7f36865",
+      "maximum_local_rotation_error_radians": 0.0015440809074789286,
+      "maximum_local_translation_error_runtime_units": 0.10003662109375,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "END": 11,
+        "NATIVE_KNEE_PRIVATE_LAUNCH": 4,
+        "UNUSED_NATIVE_KNEE_TAIL": 5
+      }
+    },
+    "JUMP_F": {
+      "action": "SCORPION_NATIVE_JUMP_F",
+      "source_start": 0.0,
+      "source_end": 35.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 35,
+      "source_duration_ticks": 35.0,
+      "retimed": false,
+      "samples": 36,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 5132,
+      "sha256": "1e2b9a84a7f0dbdeabd17c7abb0b7fb1e870d3b3a4aac8cf33085bde24f3c4cb",
+      "maximum_local_rotation_error_radians": 0.0015440809074789286,
+      "maximum_local_translation_error_runtime_units": 0.125,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "TAKEOFF": 0,
+        "TUCK": 8,
+        "OPEN": 18,
+        "END": 35
+      }
+    },
+    "JUMP_B": {
+      "action": "SCORPION_NATIVE_JUMP_B",
+      "source_start": 0.0,
+      "source_end": 40.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 40,
+      "source_duration_ticks": 40.0,
+      "retimed": false,
+      "samples": 41,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 5792,
+      "sha256": "d05c73396ca00d9cd4fffda79230c497701e9159cfccb5decb6494ec03b339e1",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.11766457557678223,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "TAKEOFF": 0,
+        "TUCK": 8,
+        "OPEN": 18,
+        "END": 40
+      }
+    },
+    "AIR_JUMP_F": {
+      "action": "SCORPION_NATIVE_AIR_JUMP_F",
+      "source_start": 0.0,
+      "source_end": 50.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 50,
+      "source_duration_ticks": 50.0,
+      "retimed": false,
+      "samples": 51,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 6460,
+      "sha256": "58bce05e240a7f94a4c97b97e95580698ea1835ac6c5674ada87da6e8dfa2ace",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.12103271484375,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "TAKEOFF": 0,
+        "TUCK": 8,
+        "OPEN": 18,
+        "END": 50
+      }
+    },
+    "AIR_JUMP_B": {
+      "action": "SCORPION_NATIVE_AIR_JUMP_B",
+      "source_start": 0.0,
+      "source_end": 35.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 35,
+      "source_duration_ticks": 35.0,
+      "retimed": false,
+      "samples": 36,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 5180,
+      "sha256": "9b5db7a2bd3333648903fb0434eed945e75170d845c661bd54aecc8b8605d6b5",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.11766457557678223,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "TAKEOFF": 0,
+        "TUCK": 8,
+        "OPEN": 18,
+        "END": 35
+      }
+    },
+    "FALL": {
+      "action": "SCORPION_NATIVE_FALL",
+      "source_start": 0.0,
+      "source_end": 36.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 36,
+      "source_duration_ticks": 36.0,
+      "retimed": false,
+      "samples": 37,
+      "loop": true,
+      "pointer_count": 26,
+      "bytes": 5016,
+      "sha256": "899e33230cdd90e2a26cc6c20451097105189314bf3e76ca4990c4756394164e",
+      "maximum_local_rotation_error_radians": 0.001953125,
+      "maximum_local_translation_error_runtime_units": 0.12408447265625,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "OPEN": 0,
+        "TRAIL": 9,
+        "REACH": 18,
+        "END": 36
+      }
+    },
+    "FALL_AERIAL": {
+      "action": "SCORPION_NATIVE_FALL_AERIAL",
+      "source_start": 0.0,
+      "source_end": 36.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 36,
+      "source_duration_ticks": 36.0,
+      "retimed": false,
+      "samples": 37,
+      "loop": true,
+      "pointer_count": 26,
+      "bytes": 5064,
+      "sha256": "960aec2c51c5b33e4dcf75b2ea610eae8ab8484c94d41dbf039ea7728028b36c",
+      "maximum_local_rotation_error_radians": 0.001953125,
+      "maximum_local_translation_error_runtime_units": 0.12408447265625,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "OPEN": 0,
+        "TRAIL": 9,
+        "REACH": 18,
+        "END": 36
+      }
+    },
+    "LANDING_LIGHT": {
+      "action": "SCORPION_NATIVE_LANDING_LIGHT",
+      "source_start": 0.0,
+      "source_end": 11.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 11,
+      "source_duration_ticks": 11.0,
+      "retimed": false,
+      "samples": 12,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 2268,
+      "sha256": "d90fda38da7f9710ecaf8c44fce373c427305cb1c51fde96a8b2366cc4cf7045",
+      "maximum_local_rotation_error_radians": 0.0015440809074789286,
+      "maximum_local_translation_error_runtime_units": 0.12107622623443604,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "END": 11,
+        "CONTACT": 0,
+        "NATIVE_INITIALIZER_CONTROLS_RATE": 0
+      }
+    },
+    "LANDING_HEAVY": {
+      "action": "SCORPION_NATIVE_LANDING_HEAVY",
+      "source_start": 0.0,
+      "source_end": 11.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 11,
+      "source_duration_ticks": 11.0,
+      "retimed": false,
+      "samples": 12,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 2280,
+      "sha256": "2bd6b75eda3d95a04e80b931ba546a8e7541f3984af39a72d3202e50020e162d",
+      "maximum_local_rotation_error_radians": 0.0015440809074789286,
+      "maximum_local_translation_error_runtime_units": 0.1248779296875,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "END": 11,
+        "CONTACT": 0,
+        "NATIVE_INITIALIZER_CONTROLS_RATE": 0
+      }
+    },
+    "TAUNT": {
+      "action": "SCORPION_NATIVE_TAUNT",
+      "source_start": 0.0,
+      "source_end": 60.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 60,
+      "source_duration_ticks": 60.0,
+      "retimed": false,
+      "samples": 61,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 7736,
+      "sha256": "13fbc59af53fde460ae60fb37481e61e64e22133b1bc5b2db086d75bbab81982",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.12387621402740479,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "VOICE": 12,
+        "CHALLENGE": 18,
+        "PULL_1": 28,
+        "REACH_2": 34,
+        "PULL_2": 42,
+        "NEUTRAL": 54,
+        "CANCEL": 60
+      }
+    },
+    "MENU_VICTORY_1": {
+      "action": "SCORPION_NATIVE_MENU_VICTORY_1",
+      "source_start": 0.0,
+      "source_end": 120.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 120,
+      "source_duration_ticks": 120.0,
+      "retimed": false,
+      "samples": 121,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 7936,
+      "sha256": "4c849218c50ecd781c0bc09fe78feb987c618e6d62d104562ed6e875675c9d2f",
+      "maximum_local_rotation_error_radians": 0.001953125,
+      "maximum_local_translation_error_runtime_units": 0.1248779296875,
+      "linear_tolerance_packed": 0.8,
+      "markers": {
+        "START": 0,
+        "ACKNOWLEDGE": 32,
+        "NEUTRAL": 100,
+        "END": 120
+      }
+    },
+    "MENU_VICTORY_2": {
+      "action": "SCORPION_NATIVE_MENU_VICTORY_2",
+      "source_start": 0.0,
+      "source_end": 120.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 120,
+      "source_duration_ticks": 120.0,
+      "retimed": false,
+      "samples": 121,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 8156,
+      "sha256": "8697b32fa780397b6272c11d6ede1714a8fb1e6e6d81da36293ce906553e12f9",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.124298095703125,
+      "linear_tolerance_packed": 0.8,
+      "markers": {
+        "START": 0,
+        "ACKNOWLEDGE": 38,
+        "NEUTRAL": 108,
+        "END": 120
+      }
+    },
+    "MENU_SELECTED": {
+      "action": "SCORPION_NATIVE_MENU_SELECTED",
+      "source_start": 0.0,
+      "source_end": 120.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 120,
+      "source_duration_ticks": 120.0,
+      "retimed": false,
+      "samples": 121,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 10420,
+      "sha256": "8116766887f772f5b9018eac06f7435acafd1f9109c070dd4282e7bdf4eff5ce",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.12152791023254395,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "START": 0,
+        "SALUTE": 17,
+        "GUARD": 50,
+        "HOLD": 120
+      }
+    },
+    "MENU_LOSE": {
+      "action": "SCORPION_NATIVE_MENU_LOSE",
+      "source_start": 0.0,
+      "source_end": 36.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 36,
+      "source_duration_ticks": 36.0,
+      "retimed": false,
+      "samples": 37,
+      "loop": true,
+      "pointer_count": 26,
+      "bytes": 5928,
+      "sha256": "afe6ae50b953f41d72a302e021e2162995b7b0f9e1b2606ebf12372ce0a78164",
+      "maximum_local_rotation_error_radians": 0.001691455952823162,
+      "maximum_local_translation_error_runtime_units": 0.123779296875,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "START": 0,
+        "BREATH": 18,
+        "LOOP_JOIN": 36,
+        "END": 36
+      }
+    },
+    "ENTRY_START": {
+      "action": "SCORPION_NATIVE_ENTRY_START",
+      "source_start": 0.0,
+      "source_end": 90.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 90,
+      "source_duration_ticks": 90.0,
+      "retimed": false,
+      "samples": 91,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 12296,
+      "sha256": "7d7bdce524ba5a5ca897443961985ce483d42f10493621c3d8dbfdb5f57b4fdc",
+      "maximum_local_rotation_error_radians": 0.00207160203717649,
+      "maximum_local_translation_error_runtime_units": 0.12493515014648438,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "START": 0,
+        "GATHER": 20,
+        "ACKNOWLEDGE": 30,
+        "GUARD_HOLD": 60,
+        "END": 90
+      }
+    },
+    "ENTRY_END": {
+      "action": "SCORPION_NATIVE_ENTRY_END",
+      "source_start": 0.0,
+      "source_end": 30.0,
+      "source_fps": 60.0,
+      "game_fps": 60,
+      "duration_ticks": 30,
+      "source_duration_ticks": 30.0,
+      "retimed": false,
+      "samples": 31,
+      "loop": false,
+      "pointer_count": 26,
+      "bytes": 4608,
+      "sha256": "dbd70dd642981b5e46f61103970ff5c2e7688e2f437f61b4243eb1cf6bbb6d30",
+      "maximum_local_rotation_error_radians": 0.0015440809074789286,
+      "maximum_local_translation_error_runtime_units": 0.123046875,
+      "linear_tolerance_packed": 0,
+      "markers": {
+        "START": 0,
+        "SETTLE": 18,
+        "OWNED_IDLE": 30,
+        "END": 30
+      }
+    }
+  },
+  "notes": "Guard and descent on the sprint rig. Entry and teleport keep their compatibility openings. Earlier source ledgers are historical.",
+  "main_sha256": "f354159b4144c9275f1dea14283281685fadd6d9ba358f483c10070bcdad80b1",
+  "character_sha256": "6e0d7fdd5a058bbdb639ff5d912c1b2bd3e33ea90b938bcfea9a39293fc75eea",
+  "profile_sha256": "199fb251dddb18fae7eb370d3293eac48b7a5b2c2723420fc84ba644ced5e84b",
+  "blend_sha256": "587f819a38541859602384b420427bb667e7adef03991ce963bdf74ac5f62cc0",
+  "bindings_sha256": "398196f6cf8432b860b3c611207cc94e3e3890abc35da507aa1bee44ede67f32",
+  "phase_two": [
+    "RUN",
+    "DASH",
+    "RUN_BRAKE",
+    "TURN",
+    "RUN_TURN",
+    "JUMP_SQUAT",
+    "JUMP_F",
+    "JUMP_B",
+    "AIR_JUMP_F",
+    "AIR_JUMP_B",
+    "FALL",
+    "FALL_AERIAL",
+    "LANDING_LIGHT",
+    "LANDING_HEAVY",
+    "LANDING_NAIR",
+    "LANDING_FAIR",
+    "LANDING_BAIR",
+    "LANDING_UAIR",
+    "LANDING_DAIR",
+    "JAB_1",
+    "JAB_2",
+    "FTILT",
+    "FTILT_HIGH",
+    "FTILT_LOW",
+    "UTILT",
+    "DTILT",
+    "FSMASH",
+    "USMASH",
+    "DSMASH",
+    "DASH_ATTACK",
+    "NAIR",
+    "FAIR",
+    "BAIR",
+    "UAIR",
+    "DAIR"
+  ],
+  "basic_attack_geometry": {
+    "physical_bounds": {
+      "hand.L": {
+        "engine_joint": 10,
+        "joint_index": 6,
+        "center_local_native": [
+          18,
+          0,
+          -4
+        ],
+        "radius_native": 38,
+        "actual_native_vertices": 28,
+        "default_actor_size_baked_into_radius_once": true,
+        "minimum_native_margin": 4.613964015434455
+      },
+      "forearm.R": {
+        "engine_joint": 15,
+        "joint_index": 11,
+        "center_local_native": [
+          42,
+          -1,
+          0
+        ],
+        "radius_native": 67,
+        "actual_native_vertices": 30,
+        "default_actor_size_baked_into_radius_once": true,
+        "minimum_native_margin": 4.978857228956265
+      },
+      "hand.R": {
+        "engine_joint": 16,
+        "joint_index": 12,
+        "center_local_native": [
+          18,
+          0,
+          4
+        ],
+        "radius_native": 38,
+        "actual_native_vertices": 28,
+        "default_actor_size_baked_into_radius_once": true,
+        "minimum_native_margin": 4.613964015434455
+      },
+      "foot.L": {
+        "engine_joint": 23,
+        "joint_index": 19,
+        "center_local_native": [
+          24,
+          7,
+          0
+        ],
+        "radius_native": 62,
+        "actual_native_vertices": 32,
+        "default_actor_size_baked_into_radius_once": true,
+        "minimum_native_margin": 4.479549728010113
+      },
+      "foot.R": {
+        "engine_joint": 28,
+        "joint_index": 24,
+        "center_local_native": [
+          24,
+          7,
+          0
+        ],
+        "radius_native": 62,
+        "actual_native_vertices": 32,
+        "default_actor_size_baked_into_radius_once": true,
+        "minimum_native_margin": 4.479549728010113
+      }
+    },
+    "default_actor_size": 1.0499999523162842
+  },
+  "sprint_revision": [
+    "RUN",
+    "DASH",
+    "RUN_BRAKE",
+    "RUN_TURN",
+    "DASH_ATTACK"
+  ],
+  "guard_revision": [
+    "IDLE",
+    "WALK_SLOW",
+    "WALK_MEDIUM",
+    "WALK_FAST",
+    "DASH",
+    "RUN_BRAKE",
+    "TURN",
+    "CROUCH",
+    "CROUCH_END",
+    "ENTRY_END",
+    "JUMP_SQUAT",
+    "JUMP_F",
+    "JUMP_B",
+    "AIR_JUMP_F",
+    "AIR_JUMP_B",
+    "FALL",
+    "FALL_AERIAL",
+    "LANDING_LIGHT",
+    "LANDING_HEAVY",
+    "LANDING_NAIR",
+    "LANDING_FAIR",
+    "LANDING_BAIR",
+    "LANDING_UAIR",
+    "LANDING_DAIR",
+    "JAB_1",
+    "JAB_2",
+    "FTILT",
+    "FTILT_HIGH",
+    "FTILT_LOW",
+    "UTILT",
+    "DTILT",
+    "FSMASH",
+    "USMASH",
+    "DSMASH",
+    "DASH_ATTACK",
+    "NAIR",
+    "FAIR",
+    "BAIR",
+    "UAIR",
+    "DAIR",
+    "USP_GROUND",
+    "USP_AIR",
+    "FALL_SPECIAL",
+    "LANDING_SPECIAL"
+  ],
+  "arcade_attacks": {
+    "actions": [
+      "JAB_1",
+      "JAB_2",
+      "USMASH",
+      "DSMASH",
+      "FSMASH"
+    ],
+    "controls": "Held attack repeats both jabs. Up, Down and Forward Smash use the right fist, sweeping boot and high kick.",
+    "previous": "1b31364d3ac857e938debdd246960613c2a52817232292c266841e7b759a2967",
+    "manual_match_verified": false
+  },
+  "punch_revision": {
+    "actions": [
+      "JAB_1",
+      "JAB_2",
+      "USMASH"
+    ],
+    "timing_and_commands_unchanged": true
+  },
+  "jump_attacks": {
+    "actions": [
+      "FAIR",
+      "NAIR",
+      "UAIR",
+      "LANDING_FAIR",
+      "LANDING_NAIR",
+      "LANDING_UAIR",
+      "AIR_JUMP_B"
+    ],
+    "previous": "994333bb7bd11ea95871dd779f26bff5ba68dcc27da733813071569058dd1c09",
+    "hidden_root": "Identity XRotN on AIR_JUMP_B, body in ordinary coordinates",
+    "manual_match_verified": false
+  },
+  "tilts_and_dash": {
+    "actions": [
+      "FTILT",
+      "FTILT_HIGH",
+      "FTILT_LOW",
+      "UTILT",
+      "DTILT",
+      "DASH_ATTACK"
+    ],
+    "previous": "d0651266453434bce6e95525490b7a328cb237ebeed18590d293c778553c722a",
+    "contact_joints": {
+      "FTILT": 28,
+      "UTILT": 15,
+      "DTILT": 23,
+      "DASH_ATTACK": 26
+    },
+    "native_travel_unchanged": true,
+    "manual_match_verified": false
+  },
+  "rear_and_down_air": {
+    "actions": [
+      "BAIR",
+      "DAIR",
+      "LANDING_BAIR",
+      "LANDING_DAIR"
+    ],
+    "previous": "0eba7d2a869ff97a243eef322b42fbfb2afd59a52144ec9bd899ece583b83d85",
+    "contact_joints": {
+      "BAIR": 28,
+      "DAIR": 16
+    },
+    "manual_match_verified": false
+  },
+  "air_continuity": {
+    "actions": [
+      "FALL",
+      "FALL_AERIAL",
+      "FALL_SPECIAL",
+      "JUMP_F",
+      "JUMP_B",
+      "AIR_JUMP_F",
+      "AIR_JUMP_B",
+      "LANDING_LIGHT",
+      "LANDING_HEAVY",
+      "LANDING_SPECIAL",
+      "LANDING_NAIR",
+      "LANDING_FAIR",
+      "LANDING_BAIR",
+      "LANDING_UAIR",
+      "LANDING_DAIR"
+    ],
+    "previous": "fc475ef3def97ab444a26e853704a3b1226ffdedaf207f2d261a20895abf26e0",
+    "landing_entry_ticks": 5,
+    "manual_match_verified": false
+  },
+  "ring": {
+    "previous": "e5887813b4f5885ec40597bad0cdf390d48759c423715e83afbc92f2a9b3473a",
+    "actions": [
+      "GRAB",
+      "GRAB_PULL",
+      "THROW_F",
+      "THROW_B",
+      "TAUNT",
+      "MENU_SELECTED"
+    ],
+    "manual_match_verified": false,
+    "selection": "MENU_SELECTED",
+    "anchor": "scripts/ninja_rebuild/ring_anchor.py",
+    "announcer": {
+      "source": "Microsoft David Desktop local synthesis",
+      "script": "scripts/ninja_rebuild/name_calls.py",
+      "sample_rate": 16000,
+      "sha256": "1a1d527ac15f2180d56df46077be19e8d3c3761f45f8d4e09c342eb3df5ca41e"
+    }
+  },
+  "elements": {
+    "previous": "c6294ec2909ff9f1a36dad494bbb46aa122692cdbc09468e77c21b7dd451b445",
+    "actions": [
+      "USP_GROUND",
+      "USP_AIR"
+    ],
+    "manual_match_verified": false,
+    "motion": "scripts/ninja_rebuild/element_author.py",
+    "runtime": "scripts/ninja_rebuild/element_runtime.py"
+  }
+}

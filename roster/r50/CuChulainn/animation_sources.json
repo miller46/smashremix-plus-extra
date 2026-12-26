@@ -1,0 +1,884 @@
+{
+  "IDLE": {
+    "action": "CU_WATCH_IDLE",
+    "markers": [
+      [
+        "INHALE",
+        37
+      ],
+      [
+        "SETTLE",
+        85
+      ],
+      [
+        "SIGHT",
+        119
+      ],
+      [
+        "TAKE_SLACK",
+        139
+      ],
+      [
+        "CATCH",
+        149
+      ],
+      [
+        "BRACE",
+        164
+      ]
+    ],
+    "duration_ticks": 216,
+    "loop": true
+  },
+  "MOUNT_START": {
+    "action": "CUCHULAINN_MOUNT_START",
+    "loop": false,
+    "markers": [
+      [
+        "VEHICLE_SHOW",
+        6
+      ]
+    ],
+    "duration_ticks": 20
+  },
+  "MOUNT_RUN": {
+    "action": "CUCHULAINN_MOUNT_RUN",
+    "loop": false,
+    "markers": [
+      [
+        "CHARGE_ON",
+        0
+      ],
+      [
+        "CHARGE_OFF",
+        36
+      ]
+    ],
+    "duration_ticks": 36
+  },
+  "MOUNT_END": {
+    "action": "CUCHULAINN_MOUNT_END",
+    "loop": false,
+    "markers": [
+      [
+        "VEHICLE_HIDE",
+        8
+      ]
+    ],
+    "duration_ticks": 24
+  },
+  "MOUNT_END_AIR": {
+    "action": "CUCHULAINN_MOUNT_END_AIR",
+    "loop": false,
+    "markers": [],
+    "duration_ticks": 24
+  },
+  "MOUNT_AIR_WHIFF": {
+    "action": "CUCHULAINN_MOUNT_AIR_WHIFF",
+    "loop": false,
+    "markers": [],
+    "duration_ticks": 20
+  },
+  "FALL_SPECIAL": {
+    "action": "CU_DESCENT_FALL_SPECIAL",
+    "markers": [
+      [
+        "OPEN",
+        17
+      ],
+      [
+        "TRAIL",
+        22
+      ],
+      [
+        "GATHER",
+        31
+      ]
+    ],
+    "loop": true,
+    "duration_ticks": 38
+  },
+  "LANDING_SPECIAL": {
+    "action": "CU_DESCENT_LANDING_SPECIAL",
+    "markers": [
+      [
+        "IMPACT",
+        3
+      ],
+      [
+        "GUARD",
+        14
+      ]
+    ],
+    "loop": false,
+    "duration_ticks": 14
+  },
+  "SPEAR_UP_TILT": {
+    "action": "CU_RISING_SPEAR_UP_TILT",
+    "loop": false,
+    "duration_ticks": 40,
+    "markers": [
+      [
+        "HIT_ON",
+        12
+      ],
+      [
+        "HIT_OFF",
+        18
+      ]
+    ]
+  },
+  "THRUST_WIND_GROUND": {
+    "action": "CU_CROSS_THRUST_WIND_GROUND",
+    "markers": [],
+    "loop": false,
+    "duration_ticks": 6
+  },
+  "THRUST_WIND_AIR": {
+    "action": "CU_CROSS_THRUST_WIND_AIR",
+    "markers": [],
+    "loop": false,
+    "duration_ticks": 6
+  },
+  "THRUST_HOLD_GROUND": {
+    "action": "CU_CROSS_THRUST_HOLD_GROUND",
+    "markers": [
+      [
+        "ARMED",
+        30
+      ]
+    ],
+    "loop": true,
+    "duration_ticks": 60
+  },
+  "THRUST_HOLD_AIR": {
+    "action": "CU_CROSS_THRUST_HOLD_AIR",
+    "markers": [
+      [
+        "ARMED",
+        30
+      ]
+    ],
+    "loop": true,
+    "duration_ticks": 60
+  },
+  "THRUST_TAP_GROUND": {
+    "action": "CU_CROSS_THRUST_TAP_GROUND",
+    "markers": [
+      [
+        "HIT",
+        4
+      ],
+      [
+        "CLEAR",
+        7
+      ]
+    ],
+    "loop": false,
+    "duration_ticks": 20
+  },
+  "THRUST_TAP_AIR": {
+    "action": "CU_CROSS_THRUST_TAP_AIR",
+    "markers": [
+      [
+        "HIT",
+        4
+      ],
+      [
+        "CLEAR",
+        7
+      ]
+    ],
+    "loop": false,
+    "duration_ticks": 20
+  },
+  "THRUST_FULL_GROUND": {
+    "action": "CU_CROSS_THRUST_FULL_GROUND",
+    "markers": [
+      [
+        "HIT",
+        6
+      ],
+      [
+        "CLEAR",
+        11
+      ]
+    ],
+    "loop": false,
+    "duration_ticks": 30
+  },
+  "THRUST_FULL_AIR": {
+    "action": "CU_CROSS_THRUST_FULL_AIR",
+    "markers": [
+      [
+        "HIT",
+        6
+      ],
+      [
+        "CLEAR",
+        11
+      ]
+    ],
+    "loop": false,
+    "duration_ticks": 30
+  },
+  "ASCENT_GROUND": {
+    "action": "CU_FORD_ASCENT_GROUND",
+    "markers": [
+      [
+        "LIFT",
+        5
+      ],
+      [
+        "HIT",
+        6
+      ],
+      [
+        "CLEAR",
+        16
+      ]
+    ],
+    "loop": false,
+    "duration_ticks": 36
+  },
+  "ASCENT_AIR": {
+    "action": "CU_FORD_ASCENT_AIR",
+    "markers": [
+      [
+        "LIFT",
+        5
+      ],
+      [
+        "HIT",
+        6
+      ],
+      [
+        "CLEAR",
+        16
+      ]
+    ],
+    "loop": false,
+    "duration_ticks": 36
+  },
+  "JAB_1": {
+    "action": "CU_SPEAR_JAB_1",
+    "markers": [
+      [
+        "HIT",
+        3
+      ],
+      [
+        "CLEAR",
+        6
+      ],
+      [
+        "CHAIN",
+        8
+      ]
+    ],
+    "duration_ticks": 13,
+    "loop": false
+  },
+  "JAB_2": {
+    "action": "CU_SPEAR_JAB_2",
+    "markers": [
+      [
+        "HIT",
+        3
+      ],
+      [
+        "CLEAR",
+        6
+      ],
+      [
+        "CHAIN",
+        8
+      ]
+    ],
+    "duration_ticks": 14,
+    "loop": false
+  },
+  "CHECK_HIGH": {
+    "action": "CU_DUBAN_CHECK_HIGH",
+    "markers": [
+      [
+        "HIT",
+        7
+      ],
+      [
+        "CLEAR",
+        10
+      ]
+    ],
+    "duration_ticks": 24,
+    "loop": false
+  },
+  "CHECK_MID": {
+    "action": "CU_DUBAN_CHECK_MID",
+    "markers": [
+      [
+        "HIT",
+        7
+      ],
+      [
+        "CLEAR",
+        10
+      ]
+    ],
+    "duration_ticks": 24,
+    "loop": false
+  },
+  "CHECK_LOW": {
+    "action": "CU_DUBAN_CHECK_LOW",
+    "markers": [
+      [
+        "HIT",
+        7
+      ],
+      [
+        "CLEAR",
+        10
+      ]
+    ],
+    "duration_ticks": 24,
+    "loop": false
+  },
+  "BASH_HIGH": {
+    "action": "CU_DUBAN_BASH_HIGH",
+    "markers": [
+      [
+        "HOLD",
+        8
+      ],
+      [
+        "HIT",
+        13
+      ],
+      [
+        "CLEAR",
+        17
+      ]
+    ],
+    "duration_ticks": 41,
+    "loop": false
+  },
+  "BASH_MID": {
+    "action": "CU_DUBAN_BASH_MID",
+    "markers": [
+      [
+        "HOLD",
+        8
+      ],
+      [
+        "HIT",
+        13
+      ],
+      [
+        "CLEAR",
+        17
+      ]
+    ],
+    "duration_ticks": 41,
+    "loop": false
+  },
+  "BASH_LOW": {
+    "action": "CU_DUBAN_BASH_LOW",
+    "markers": [
+      [
+        "HOLD",
+        8
+      ],
+      [
+        "HIT",
+        13
+      ],
+      [
+        "CLEAR",
+        17
+      ]
+    ],
+    "duration_ticks": 41,
+    "loop": false
+  },
+  "SKY_CUT": {
+    "action": "CU_DUBAN_SKY_CUT",
+    "markers": [
+      [
+        "HOLD",
+        7
+      ],
+      [
+        "HIT",
+        10
+      ],
+      [
+        "CLEAR",
+        16
+      ]
+    ],
+    "duration_ticks": 39,
+    "loop": false
+  },
+  "REAP": {
+    "action": "CU_DUBAN_REAP",
+    "markers": [
+      [
+        "HOLD",
+        7
+      ],
+      [
+        "HIT",
+        11
+      ],
+      [
+        "CLEAR",
+        15
+      ],
+      [
+        "BACK",
+        21
+      ],
+      [
+        "END_BACK",
+        25
+      ]
+    ],
+    "duration_ticks": 49,
+    "loop": false
+  },
+  "NAIR": {
+    "action": "CU_FLIGHT_NAIR",
+    "markers": [
+      [
+        "LAG_ON",
+        3
+      ],
+      [
+        "HIT",
+        4
+      ],
+      [
+        "CLEAR",
+        24
+      ],
+      [
+        "LAG_OFF",
+        27
+      ]
+    ],
+    "duration_ticks": 37,
+    "loop": false
+  },
+  "FAIR": {
+    "action": "CU_FLIGHT_FAIR",
+    "markers": [
+      [
+        "LAG_ON",
+        4
+      ],
+      [
+        "HIT",
+        7
+      ],
+      [
+        "CLEAR",
+        23
+      ],
+      [
+        "LAG_OFF",
+        29
+      ]
+    ],
+    "duration_ticks": 41,
+    "loop": false
+  },
+  "BAIR": {
+    "action": "CU_FLIGHT_BAIR",
+    "markers": [
+      [
+        "LAG_ON",
+        4
+      ],
+      [
+        "HIT",
+        6
+      ],
+      [
+        "CLEAR",
+        21
+      ],
+      [
+        "LAG_OFF",
+        26
+      ]
+    ],
+    "duration_ticks": 38,
+    "loop": false
+  },
+  "UAIR": {
+    "action": "CU_FLIGHT_UAIR",
+    "markers": [
+      [
+        "LAG_ON",
+        3
+      ],
+      [
+        "HIT",
+        5
+      ],
+      [
+        "CLEAR",
+        21
+      ],
+      [
+        "LAG_OFF",
+        25
+      ]
+    ],
+    "duration_ticks": 37,
+    "loop": false
+  },
+  "DAIR": {
+    "action": "CU_FLIGHT_DAIR",
+    "markers": [
+      [
+        "LAG_ON",
+        6
+      ],
+      [
+        "HIT",
+        10
+      ],
+      [
+        "CLEAR",
+        34
+      ],
+      [
+        "LAG_OFF",
+        40
+      ]
+    ],
+    "duration_ticks": 52,
+    "loop": false
+  },
+  "LANDING_NAIR": {
+    "action": "CU_FLIGHT_LANDING_NAIR",
+    "markers": [
+      [
+        "PLANT",
+        0
+      ],
+      [
+        "SETTLE",
+        10
+      ]
+    ],
+    "duration_ticks": 10,
+    "loop": false
+  },
+  "LANDING_FAIR": {
+    "action": "CU_FLIGHT_LANDING_FAIR",
+    "markers": [
+      [
+        "PLANT",
+        0
+      ],
+      [
+        "SETTLE",
+        13
+      ]
+    ],
+    "duration_ticks": 13,
+    "loop": false
+  },
+  "LANDING_BAIR": {
+    "action": "CU_FLIGHT_LANDING_BAIR",
+    "markers": [
+      [
+        "PLANT",
+        0
+      ],
+      [
+        "SETTLE",
+        12
+      ]
+    ],
+    "duration_ticks": 12,
+    "loop": false
+  },
+  "LANDING_UAIR": {
+    "action": "CU_FLIGHT_LANDING_UAIR",
+    "markers": [
+      [
+        "PLANT",
+        0
+      ],
+      [
+        "SETTLE",
+        11
+      ]
+    ],
+    "duration_ticks": 11,
+    "loop": false
+  },
+  "LANDING_DAIR": {
+    "action": "CU_FLIGHT_LANDING_DAIR",
+    "markers": [
+      [
+        "PLANT",
+        0
+      ],
+      [
+        "SETTLE",
+        17
+      ]
+    ],
+    "duration_ticks": 17,
+    "loop": false
+  },
+  "SELECT": {
+    "action": "CU_WATCH_SELECT",
+    "markers": [
+      [
+        "COIL",
+        7
+      ],
+      [
+        "SALUTE",
+        17
+      ],
+      [
+        "SET",
+        24
+      ],
+      [
+        "HOLD",
+        53
+      ]
+    ],
+    "duration_ticks": 56,
+    "loop": false
+  },
+  "TAUNT": {
+    "action": "CU_RIASTRAD_TAUNT",
+    "markers": [
+      [
+        "BRACE",
+        7
+      ],
+      [
+        "SCAOIL",
+        9
+      ],
+      [
+        "SWELL",
+        12
+      ],
+      [
+        "RELEASE",
+        19
+      ],
+      [
+        "CU",
+        23
+      ],
+      [
+        "HEAVE",
+        34
+      ],
+      [
+        "BREAK",
+        44
+      ],
+      [
+        "CATCH",
+        52
+      ],
+      [
+        "GUARD",
+        60
+      ]
+    ],
+    "duration_ticks": 60,
+    "loop": false
+  },
+  "RAPID_START": {
+    "action": "CU_SPEAR_RAPID_START",
+    "markers": [
+      [
+        "HIT",
+        2
+      ],
+      [
+        "CLEAR",
+        4
+      ]
+    ],
+    "duration_ticks": 5,
+    "loop": false
+  },
+  "RAPID_LOOP": {
+    "action": "CU_SPEAR_RAPID_LOOP",
+    "markers": [
+      [
+        "HIT",
+        2
+      ],
+      [
+        "CLEAR",
+        4
+      ]
+    ],
+    "duration_ticks": 5,
+    "loop": false
+  },
+  "RAPID_END": {
+    "action": "CU_SPEAR_RAPID_END",
+    "markers": [],
+    "duration_ticks": 8,
+    "loop": false
+  },
+  "ULSTER": {
+    "action": "CU_COURT_ULSTER",
+    "markers": [
+      [
+        "DIP",
+        15
+      ],
+      [
+        "LIFT",
+        42
+      ],
+      [
+        "NAME",
+        90
+      ],
+      [
+        "DRAW",
+        147
+      ],
+      [
+        "VOICE",
+        165
+      ],
+      [
+        "RAISE",
+        186
+      ],
+      [
+        "SET",
+        231
+      ]
+    ],
+    "duration_ticks": 243,
+    "loop": false
+  },
+  "OATH": {
+    "action": "CU_COURT_OATH",
+    "markers": [
+      [
+        "STAND",
+        21
+      ],
+      [
+        "OATH",
+        48
+      ],
+      [
+        "NAME",
+        90
+      ],
+      [
+        "DRAW",
+        147
+      ],
+      [
+        "VOICE",
+        165
+      ],
+      [
+        "POINT",
+        195
+      ],
+      [
+        "SET",
+        240
+      ]
+    ],
+    "duration_ticks": 249,
+    "loop": false
+  },
+  "TRIUMPH": {
+    "action": "CU_COURT_TRIUMPH",
+    "markers": [
+      [
+        "SALUTE",
+        24
+      ],
+      [
+        "OPEN",
+        51
+      ],
+      [
+        "NAME",
+        90
+      ],
+      [
+        "BOW",
+        150
+      ],
+      [
+        "VOICE",
+        165
+      ],
+      [
+        "OPEN_AGAIN",
+        183
+      ],
+      [
+        "SET",
+        231
+      ]
+    ],
+    "duration_ticks": 243,
+    "loop": false
+  },
+  "DEFEAT": {
+    "action": "CU_COURT_DEFEAT",
+    "markers": [
+      [
+        "RECOIL",
+        12
+      ],
+      [
+        "BOW",
+        42
+      ],
+      [
+        "RECOVER",
+        84
+      ],
+      [
+        "SET",
+        117
+      ]
+    ],
+    "duration_ticks": 120,
+    "loop": false
+  },
+  "FALL": {
+    "action": "CU_DESCENT_FALL",
+    "markers": [
+      [
+        "TUCK",
+        10
+      ],
+      [
+        "REACH",
+        27
+      ]
+    ],
+    "loop": true,
+    "duration_ticks": 32
+  }
+}

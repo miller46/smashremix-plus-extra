@@ -1,0 +1,76 @@
+// Alternating high punches with angled kicks, rising elbow and low front kick.
+scope ScorpionAttacksData {
+    jab_1:
+    Moveset.END_HITBOXES()
+    dw 0x58000000
+    Moveset.WAIT(4)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(10, 0, 0, 18, 0, -4, 82, 1, 1, 3, 0, 0, 1, 12, 0, 35, 65, 0, 1)
+    Moveset.HITBOX(10, 1, 0, -3, -71, 9, 93, 1, 1, 3, 0, 0, 1, 12, 0, 35, 65, 0, 1)
+    Moveset.WAIT(3)
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(3)
+    dw 0x58000001
+    Moveset.END()
+    jab_2:
+    Moveset.END_HITBOXES()
+    dw 0x58000000
+    Moveset.WAIT(4)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(16, 0, 0, 18, 0, 4, 82, 1, 1, 3, 0, 0, 1, 12, 0, 35, 65, 0, 1)
+    Moveset.HITBOX(16, 1, 0, -18, -70, 37, 93, 1, 1, 3, 0, 0, 1, 12, 0, 35, 65, 0, 1)
+    Moveset.WAIT(3)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    ftilt_high:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(10)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(28, 0, 0, 24, 7, 0, 90, 1, 1, 8, 0, 0, 1, 24, 0, 90, 45, 1, 1)
+    Moveset.HITBOX(0, 1, 0, 0, 390, 246, 119, 1, 1, 8, 0, 0, 1, 24, 0, 90, 45, 1, 1)
+    Moveset.HITBOX(0, 2, 0, 0, 470, 350, 121, 1, 1, 8, 0, 0, 1, 24, 0, 90, 45, 1, 1)
+    Moveset.WAIT(4)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    ftilt:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(10)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(28, 0, 0, 24, 7, 0, 90, 1, 1, 8, 0, 0, 1, 24, 0, 90, 35, 1, 1)
+    Moveset.HITBOX(0, 1, 0, 0, 295, 246, 119, 1, 1, 8, 0, 0, 1, 24, 0, 90, 35, 1, 1)
+    Moveset.HITBOX(0, 2, 0, 0, 354, 350, 121, 1, 1, 8, 0, 0, 1, 24, 0, 90, 35, 1, 1)
+    Moveset.WAIT(4)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    ftilt_low:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(10)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(28, 0, 0, 24, 7, 0, 90, 1, 1, 8, 0, 0, 1, 24, 0, 90, 25, 1, 1)
+    Moveset.HITBOX(0, 1, 0, 0, 196, 246, 119, 1, 1, 8, 0, 0, 1, 24, 0, 90, 25, 1, 1)
+    Moveset.HITBOX(0, 2, 0, 0, 232, 350, 121, 1, 1, 8, 0, 0, 1, 24, 0, 90, 25, 1, 1)
+    Moveset.WAIT(4)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    utilt:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(8)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(15, 0, 0, 0, 0, 0, 95, 1, 1, 10, 0, 0, 1, 28, 0, 90, 88, 0, 1)
+    Moveset.HITBOX(15, 1, 0, -65, -8, 73, 100, 1, 1, 10, 0, 0, 1, 28, 0, 90, 88, 0, 1)
+    Moveset.WAIT(5)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    dtilt:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(10)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(23, 0, 0, 24, 7, 0, 88, 1, 1, 7, 0, 0, 1, 22, 0, 70, 75, 1, 1)
+    Moveset.HITBOX(0, 1, 0, 0, 115, 242, 94, 1, 1, 7, 0, 0, 1, 22, 0, 70, 75, 1, 1)
+    Moveset.WAIT(4)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    inactive:
+    Moveset.END_HITBOXES()
+    Moveset.END()
+}

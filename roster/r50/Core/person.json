@@ -1,0 +1,15 @@
+{
+  "scale": 1.05,
+  "build": 1.0,
+  "waist": 1.0,
+  "head": 1.0,
+  "hair": "crop",
+  "jacket": false,
+  "glasses": false,
+  "skin": "edab72",
+  "hair_color": "382436",
+  "shirt": "e03d3a",
+  "trim": "fff1cc",
+  "pants": "29304c",
+  "overrides": {}
+}

@@ -1,0 +1,15 @@
+{
+  "scale": 0.92,
+  "build": 1.26,
+  "waist": 1.51,
+  "head": 1.14,
+  "hair": "bald",
+  "jacket": true,
+  "glasses": true,
+  "skin": "ffbb88",
+  "hair_color": "983d20",
+  "shirt": "3f66c6",
+  "trim": "ffd163",
+  "pants": "303047",
+  "overrides": {}
+}

@@ -1,0 +1,17 @@
+{
+  "scale": 1.16,
+  "build": 0.83,
+  "waist": 0.86,
+  "head": 0.96,
+  "hair": "curls",
+  "jacket": false,
+  "glasses": false,
+  "skin": "af6140",
+  "hair_color": "291d32",
+  "shirt": "079d91",
+  "trim": "ffd952",
+  "pants": "133454",
+  "overrides": {
+    "TAUNT": "SALUTE"
+  }
+}

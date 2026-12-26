@@ -1,6 +1,6 @@
 """Check the compiled back throw's shared motion, native release and attachment.
 
-Run explicitly with matching --rom and --symbols after a scoped build. These
+Run explicitly with matching --rom and --symbols after a scoped or full build. These
 bounded offline checks do not run an emulator or establish live presentation.
 """
 from __future__ import annotations
@@ -17,23 +17,39 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from skellington_mips import CompiledRom, Mips, float_word, word_float
 from test_skellington_humanoid_runtime import symbols
-from SSB import N64, SSBtbl
+from tests.css_native_files import compiled_file_table
 
 CONFIG = None
 GOBJ, PLAYER, HAND = 0x81000000, 0x81001000, 0x81003200
 TOP, ATTR, VICTIM = 0x81003400, 0x81003800, 0x81006000
 
 
+class ThrowRom(CompiledRom):
+    def __init__(self, path):
+        super().__init__(path)
+        load = struct.unpack_from('>I', self.data, 0x1040)[0]
+        if load >> 16 != 0x3C04:
+            raise ValueError('Missing custom code DMA source')
+        self.source = (load & 0xFFFF) << 16
+
+    def offset(self, address):
+        if 0x80400000 <= address < 0x80800000:
+            return self.source + address - 0x80400000
+        return super().offset(address)
+
+
 @unittest.skipUnless(CONFIG, 'Requires a freshly built ROM and matching symbols')
 class SkellingtonBackThrowTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.rom = CompiledRom(CONFIG.rom)
+        cls.rom = ThrowRom(CONFIG.rom)
         cls.labels = symbols(CONFIG.symbols)
         cls.own = cls.labels['Character.SKELLINGTON_character_struct']
         cls.own_id = cls.rom.fighter_id(cls.own)
         captured=CONFIG.rom.parent/'inputs/model_data.asm'
-        source = (captured if captured.is_file()else ROOT/'extra_characters/Skellington/model_data.asm').read_text()
+        staged = CONFIG.rom.parent.parent / 'workspace/extra_characters/Skellington/model_data.asm'
+        source = next(p for p in (captured, staged, ROOT/'extra_characters/Skellington/model_data.asm')
+                      if p.is_file()).read_text()
         cls.hand_offset = int(re.search(r'constant HAND_STRUCT_OFFSET\((0x[0-9A-Fa-f]+|\d+)\)', source)[1], 0)
 
     def fixture(self, action, facing=1):
@@ -76,7 +92,7 @@ class SkellingtonBackThrowTests(unittest.TestCase):
         self.assertEqual(struct.unpack('>7I', self.rom.block(f[1], 28)), (0x34, 10, 45, 70, 0, 55, 0))
 
     def test_captured_victim_pose_table_matches_for_forward_and_back(self):
-        table = SSBtbl.fromROM(N64(self.rom.data))
+        table = compiled_file_table(self.rom)
         main = bytes(table[self.rom.word(self.own)].extract('data'))
         attributes = self.rom.word(self.own+0x60)
         pointer = struct.unpack_from('>I', main, attributes+0x338)[0]

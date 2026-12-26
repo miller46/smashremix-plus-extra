@@ -1,0 +1,488 @@
+{
+  "IDLE": {
+    "action": "SUBZERO_GAIT_IDLE",
+    "loop": true
+  },
+  "ICE_SHOT_GROUND": {
+    "action": "SUBZERO_GAIT_ICE_SHOT_GROUND",
+    "loop": false
+  },
+  "ICE_SHOT_AIR": {
+    "action": "SUBZERO_GAIT_ICE_SHOT_AIR",
+    "loop": false
+  },
+  "_status": "Incremental source65 compact RUN arms and matched DASH/BRAKE. Source/visual, real Demo animationheap/AObj reuse and continuous native16 integer/quarter playback passed. Man input/physics, later motion events, full scene8Mi/four-player capacity, RSP/GPU and manual gameplay remain open.",
+  "SLIDE_GROUND": {
+    "action": "SUBZERO_GAIT_SLIDE_GROUND",
+    "loop": false
+  },
+  "SLIDE_AIR_WHIFF": {
+    "action": "SUBZERO_GAIT_SLIDE_AIR_WHIFF",
+    "loop": false
+  },
+  "USP_GROUND": {
+    "action": "SUBZERO_GAIT_USP_GROUND",
+    "loop": false
+  },
+  "USP_AIR": {
+    "action": "SUBZERO_GAIT_USP_AIR",
+    "loop": false
+  },
+  "FALL_SPECIAL": {
+    "action": "SUBZERO_GAIT_FALL_SPECIAL",
+    "loop": true
+  },
+  "LANDING_SPECIAL": {
+    "action": "SUBZERO_GAIT_LANDING_SPECIAL",
+    "loop": false
+  },
+  "JAB_1": {
+    "action": "SUBZERO_GAIT_JAB_1",
+    "loop": false
+  },
+  "JAB_2": {
+    "action": "SUBZERO_GAIT_JAB_2",
+    "loop": false
+  },
+  "FTILT_HIGH": {
+    "action": "SUBZERO_GAIT_FTILT_HIGH",
+    "loop": false
+  },
+  "FTILT": {
+    "action": "SUBZERO_GAIT_FTILT",
+    "loop": false
+  },
+  "FTILT_LOW": {
+    "action": "SUBZERO_GAIT_FTILT_LOW",
+    "loop": false
+  },
+  "UTILT": {
+    "action": "SUBZERO_GAIT_UTILT",
+    "loop": false
+  },
+  "DTILT": {
+    "action": "SUBZERO_GAIT_DTILT",
+    "loop": false
+  },
+  "FSMASH_HIGH": {
+    "action": "SUBZERO_GAIT_FSMASH_HIGH",
+    "loop": false
+  },
+  "FSMASH": {
+    "action": "SUBZERO_GAIT_FSMASH",
+    "loop": false
+  },
+  "FSMASH_LOW": {
+    "action": "SUBZERO_GAIT_FSMASH_LOW",
+    "loop": false
+  },
+  "USMASH": {
+    "action": "SUBZERO_GAIT_USMASH",
+    "loop": false
+  },
+  "DSMASH": {
+    "action": "SUBZERO_GAIT_DSMASH",
+    "loop": false
+  },
+  "NAIR": {
+    "action": "SUBZERO_GAIT_NAIR",
+    "loop": false
+  },
+  "FAIR": {
+    "action": "SUBZERO_GAIT_FAIR",
+    "loop": false
+  },
+  "BAIR": {
+    "action": "SUBZERO_GAIT_BAIR",
+    "loop": false
+  },
+  "UAIR": {
+    "action": "SUBZERO_GAIT_UAIR",
+    "loop": false
+  },
+  "DAIR": {
+    "action": "SUBZERO_GAIT_DAIR",
+    "loop": false
+  },
+  "LANDING_NAIR": {
+    "action": "SUBZERO_GAIT_LANDING_NAIR",
+    "loop": false
+  },
+  "LANDING_FAIR": {
+    "action": "SUBZERO_GAIT_LANDING_FAIR",
+    "loop": false
+  },
+  "LANDING_BAIR": {
+    "action": "SUBZERO_GAIT_LANDING_BAIR",
+    "loop": false
+  },
+  "LANDING_UAIR": {
+    "action": "SUBZERO_GAIT_LANDING_UAIR",
+    "loop": false
+  },
+  "LANDING_DAIR": {
+    "action": "SUBZERO_GAIT_LANDING_DAIR",
+    "loop": false
+  },
+  "GRAB": {
+    "action": "SUBZERO_GAIT_GRAB",
+    "loop": false,
+    "grab_anchor": "hand16_to_native29"
+  },
+  "GRAB_PULL": {
+    "action": "SUBZERO_GAIT_GRAB_PULL",
+    "loop": false,
+    "grab_anchor": "hand16_to_native29"
+  },
+  "THROW_F": {
+    "action": "SUBZERO_GAIT_THROW_F",
+    "loop": false,
+    "grab_anchor": "hand16_to_native29"
+  },
+  "THROW_B": {
+    "action": "SUBZERO_GAIT_THROW_B",
+    "loop": false,
+    "grab_anchor": "hand16_to_native29"
+  },
+  "DASH_ATTACK": {
+    "action": "SUBZERO_GAIT_DASH_ATTACK",
+    "loop": false
+  },
+  "WALK_SLOW": {
+    "action": "SUBZERO_GAIT_WALK_SLOW",
+    "loop": true
+  },
+  "WALK_MEDIUM": {
+    "action": "SUBZERO_GAIT_WALK_MEDIUM",
+    "loop": true
+  },
+  "WALK_FAST": {
+    "action": "SUBZERO_GAIT_WALK_FAST",
+    "loop": true
+  },
+  "DASH": {
+    "action": "SUBZERO_GAIT_DASH",
+    "loop": false
+  },
+  "RUN": {
+    "action": "SUBZERO_GAIT_RUN",
+    "loop": true
+  },
+  "RUN_BRAKE": {
+    "action": "SUBZERO_GAIT_RUN_BRAKE",
+    "loop": false
+  },
+  "TURN": {
+    "action": "SUBZERO_GAIT_TURN",
+    "loop": false
+  },
+  "RUN_TURN": {
+    "action": "SUBZERO_GAIT_RUN_TURN",
+    "loop": false
+  },
+  "JUMP_SQUAT": {
+    "action": "SUBZERO_GAIT_JUMP_SQUAT",
+    "loop": false
+  },
+  "JUMP_F": {
+    "action": "SUBZERO_GAIT_JUMP_F",
+    "loop": false
+  },
+  "JUMP_B": {
+    "action": "SUBZERO_GAIT_JUMP_B",
+    "loop": false
+  },
+  "AIR_JUMP_F": {
+    "action": "SUBZERO_GAIT_AIR_JUMP_F",
+    "loop": false
+  },
+  "AIR_JUMP_B": {
+    "action": "SUBZERO_GAIT_AIR_JUMP_B",
+    "loop": false
+  },
+  "FALL": {
+    "action": "SUBZERO_GAIT_FALL",
+    "loop": true
+  },
+  "FALL_AERIAL": {
+    "action": "SUBZERO_GAIT_FALL_AERIAL",
+    "loop": true
+  },
+  "LANDING_LIGHT": {
+    "action": "SUBZERO_GAIT_LANDING_LIGHT",
+    "loop": false
+  },
+  "LANDING_HEAVY": {
+    "action": "SUBZERO_GAIT_LANDING_HEAVY",
+    "loop": false
+  },
+  "TAUNT": {
+    "action": "SUBZERO_GAIT_TAUNT",
+    "loop": false,
+    "native_actions": [
+      189
+    ],
+    "native_flags": 1,
+    "native_roles": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "native_duration": 60,
+    "original_quiet_acting": true,
+    "no_recording_or_new_ice_effect": true
+  },
+  "MENU_WAIT": {
+    "action": "SUBZERO_GAIT_MENU_WAIT",
+    "loop": true,
+    "menu_slots": [
+      0
+    ],
+    "source_duration": 275,
+    "source_roles": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "original_finite_and_NULL_lifecycle": true
+  },
+  "MENU_WIN1": {
+    "action": "SUBZERO_GAIT_MENU_WIN1",
+    "loop": false,
+    "menu_slots": [
+      1
+    ],
+    "source_duration": 120,
+    "source_roles": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "original_finite_and_NULL_lifecycle": true
+  },
+  "MENU_WIN2": {
+    "action": "SUBZERO_GAIT_MENU_WIN2",
+    "loop": false,
+    "menu_slots": [
+      2
+    ],
+    "source_duration": 120,
+    "source_roles": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "original_finite_and_NULL_lifecycle": true
+  },
+  "MENU_WIN3": {
+    "action": "SUBZERO_GAIT_MENU_WIN3",
+    "loop": false,
+    "menu_slots": [
+      3,
+      4
+    ],
+    "source_duration": 120,
+    "source_roles": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "original_finite_and_NULL_lifecycle": true
+  },
+  "MENU_LOSE": {
+    "action": "SUBZERO_GAIT_MENU_LOSE",
+    "loop": true,
+    "menu_slots": [
+      5
+    ],
+    "source_duration": 36,
+    "source_roles": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "original_finite_and_NULL_lifecycle": true
+  },
+  "ENTRY_START": {
+    "action": "SUBZERO_GAIT_ENTRY_START",
+    "loop": false
+  },
+  "ENTRY_END": {
+    "action": "SUBZERO_GAIT_ENTRY_END",
+    "loop": false
+  },
+  "_entry_low_ready_private": {
+    "scene": "entry_source/subzero-entry-low-ready-source62-v1.blend",
+    "source_sha256": "5de13cafcf01de519e7171176ab9063377c18c250a1a5b6093031d44cac85adb",
+    "role_actions": {
+      "ENTRY_START": [
+        224,
+        225
+      ],
+      "ENTRY_END": [
+        226,
+        227
+      ]
+    },
+    "native_flags": 1,
+    "status": "Incremental low-ready no-vehicle entry. Reviewed source62 and compiled ordinary25 subsystem chains/sizing requests passed. Full SetStatus, actor/GC/File residency, terrain/scheduler, physical8Mi, graphics and manual gameplay remain open."
+  },
+  "own_ground_compact_private": {
+    "scene": "motion_source/subzero-run-transitions-source65-v3.blend",
+    "source_sha256": "3e60f78e6b5c6bd306f01f19a2873b0930b6b42f8ee246fa4270ceda67cf2d88",
+    "role_actions": {
+      "RUN": "SUBZERO_RUN_EXACT_PLANE_CUBIC_V6",
+      "DASH": "SUBZERO_DASH_CANONICAL_TAIL_CUBIC_V3",
+      "RUN_BRAKE": "SUBZERO_BRAKE_CANONICAL_TAIL_CUBIC_V3"
+    },
+    "native_flags": 1,
+    "predecessor102_metadata_historical_for_ground_roles": true,
+    "native_allocation_GPU_public_manual_accepted": false
+  },
+  "own_ground_compact_incremental": {
+    "profile": "motion_source/profile.json",
+    "scene": "motion_source/subzero-run-transitions-source65-v3.blend",
+    "source65_sha256": "3e60f78e6b5c6bd306f01f19a2873b0930b6b42f8ee246fa4270ceda67cf2d88",
+    "root_review_sha256": "d46c15c6a9489a281c386090ce71fce4697098d31d8900e12af79829320e5c40",
+    "private_compilation_pending_fields_are_historical": true,
+    "complete_acting_polish_RSP_GPU_or_manual_accepted": false
+  },
+  "_gait": {
+    "scene": "subzero.blend",
+    "version": "R42",
+    "prior_actions_preserved": true,
+    "prior_specialized_scene_references_are_historical": true
+  }
+}

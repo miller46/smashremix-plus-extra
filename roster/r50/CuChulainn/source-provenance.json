@@ -1,0 +1,148 @@
+{
+  "character": "Cu Chulainn",
+  "identity": "Mythological Irish hero; user's weapon-rich concept",
+  "source_kind": "Original supplied-reference Irish-warrior redesign with preserved actual CC0 horse/cart props",
+  "authorship": "Original fitted warrior, guard and special choreography with shaded chariot and new harness geometry",
+  "source_game": null,
+  "source_game_asset_obtained": false,
+  "external_geometry_or_textures_used": true,
+  "date": "2026-11-25",
+  "appearance_choice": "Hound of Ulster. Sculpted planes, gold mane, cobalt paint, winter pelt, red half cloak and split linen",
+  "appearance_status": "Ulster R18 with R19 shaded team",
+  "research": [
+    {
+      "url": "https://www.smitegame.com/gods/cu-chulainn/",
+      "result": "Official game reference opened; retrieved page did not expose a downloadable mesh archive. No asset obtained."
+    },
+    {
+      "url": "https://www.artstation.com/marketplace/p/369pW/ancient-warrior",
+      "result": "Search surfaced marketplace geometry listing; page could not be retrieved and no archive was acquired."
+    },
+    {
+      "url": "https://sketchfab.com/3d-models/gae-bolg-cu-chulainn-b92555eef0b2433d81e72ef8dd038c3d",
+      "result": "Search identifies a Fate/Stay Night spear adaptation; not used for the mythological fighter."
+    }
+  ],
+  "native_contract": {
+    "purpose": "Smash runtime skeleton/resource compatibility only; not the character's visual or moveset source",
+    "donor": "Locally owned native Falcon resources main 0xEC and model 0x14C",
+    "joint_count": 26
+  },
+  "visual_props": {
+    "spear": {
+      "mesh": "CuChulainnVisualSpear",
+      "joint": "hand.R",
+      "behavior": "Held on neutral and rising attacks. Throw resource retained for compatibility."
+    },
+    "mounted_lance": {
+      "mesh": "CuChulainnMountedLance",
+      "joint": "hand.R",
+      "behavior": "Charge-only same-surface axial1.3 derivative, stronger actual iron-head hitbox"
+    },
+    "sword": {
+      "mesh": "CuChulainnCruadin",
+      "joint": "hand.R",
+      "behavior": "Inactive source variant."
+    },
+    "shield": {
+      "mesh": "CuChulainnVisualShield",
+      "joint": "forearm.L",
+      "behavior": "Visual only; dedicated sweep/reflection remains pending"
+    },
+    "neutral_b": "Shaft-bound tidal knot, crest and gilt spray"
+  },
+  "required_next_mechanics": [],
+  "signature_spear_chariot": "implemented_offline_gameplay_unverified",
+  "baseline_combat": "R19 melee thrust, rising spear, two-horse charge, hurley and spear tilt",
+  "audio": "Battle voice muted; generic extra-character announcer; no external voice asset obtained",
+  "external_assets": {
+    "status": "actual horse/carriage acquired and source/fitted vehicle-v3 front-side/mounted study reviewed; original human baseline preserved",
+    "horse": {
+      "author": "Quaternius",
+      "source_page": "https://opengameart.org/content/lowpoly-animated-farm-animal-pack",
+      "official_page": "https://quaternius.com/packs/farmanimal.html",
+      "license": "CC0 1.0 Universal as included in this acquired archive",
+      "game": "Independent Farm Animals Pack, June2018; no game-rip claim"
+    },
+    "carriage": {
+      "author": "Lotnik",
+      "source_page": "https://opengameart.org/content/horse-drawn-carriage",
+      "license": "CC0 as primary author page states",
+      "game": "Independent carriage model2011; selected actual wheel/axle/board surfaces adapted into two-wheel open chariot",
+      "source_appearance": "Original wood images unavailable and some legacy image IDs have invalid encoding; no restored-texture claim",
+      "adapted_finish": "Explicit original flat wood/bronze materials; not recovered source pixels"
+    },
+    "files": {
+      "quaternius-farm-animals.zip": {
+        "bytes": 6965696,
+        "sha256": "9ff42b7e2445eaf259e4734c08172637db92e4b59a6145909ac56d946152c39b"
+      },
+      "lotnik-carriage.blend": {
+        "bytes": 767132,
+        "sha256": "abef9d7e1161dd29d47d43772b7ae00f0814b1716a3fdc42c07483e80d6fe8a4"
+      },
+      "farm\\Farm Animals by @Quaternius\\License.txt": {
+        "bytes": 581,
+        "sha256": "551ec32f604f57be7eca26fc6e6331b3c6d765804726ac259bc7891276634353"
+      },
+      "farm\\Farm Animals by @Quaternius\\Blends\\Horse.blend": {
+        "bytes": 975328,
+        "sha256": "decc922bd8d1c1a57d58b7cb3fcfa5a6138bebaab522b8dbc3ca750f7e9790ed"
+      },
+      "farm\\Farm Animals by @Quaternius\\OBJ\\Horse.obj": {
+        "bytes": 32780,
+        "sha256": "7502da70cd962bb421baee1584d2a648a856b24757b16b4a81f85dcbd67f0e4c"
+      },
+      "farm\\Farm Animals by @Quaternius\\OBJ\\Horse.mtl": {
+        "bytes": 424,
+        "sha256": "51e34e46f5444ac40357414c1a60e691d0c9f8c5dd31181330c37c44b37784f7"
+      }
+    },
+    "preserved_warrior_baseline": {
+      "cu_chulainn.blend": {
+        "bytes": 143352,
+        "sha256": "635c6d6c71ebbd74256ce5f41bea97b131e65d5e9821a2dfdd430718ff72607b"
+      },
+      "character.bin": {
+        "bytes": 77584,
+        "sha256": "a05cb78c6a563e3ef17ca0ed20b91f75cab32eb096896f71edb316d015e3ba8a"
+      },
+      "main.bin": {
+        "bytes": 2000,
+        "sha256": "1af0103edf4105379b4b641cd975fb2be7b19377d65e41970fbc225af24a2cf0"
+      },
+      "animations/IDLE.bin": {
+        "bytes": 1028,
+        "sha256": "e4d398a0bcb07600c83cd66eb2888940a0b102e37b7e9b3ccf95511207e36e24"
+      },
+      "profile.json": {
+        "bytes": 27244,
+        "sha256": "7694217a865aec564706d706de8b01bd9b87c3ef52c59ae7ee03d803b23a8eb5"
+      }
+    },
+    "selected_carriage_mesh_derivative": {
+      "path": "artifacts/cu_chulainn/source_props/lotnik-selected-parts.json",
+      "sha256": "71b4df5703c4fc870d03377cf2b5e458a13e92debe172e057ec95e92a8def8b3",
+      "source_saved": false
+    }
+  },
+  "visual_redesign": {
+    "date": "2026-12-16",
+    "design_document": "docs/cu-cross-r21.md",
+    "source_reference_role": "User-supplied JPG illustrations, inspiration only",
+    "native_actor_base_sha256": "78ae10d09344adc5480ef8c276fd0263416a4a293b4f6073c547b1dffdd80b08",
+    "preserved_signature_source_sha256": "5613f38ba16c4746473aeaf12cfae348ed7618046cf92436219c7d7aebc01e9b",
+    "all12_action_bytes_and_markers_exact": true,
+    "native_profile_rig_functional_props_and_source_prop_actions_exact": true,
+    "revision": 4,
+    "native_shading": "CuVertexRGBA corner attribute serialized into actual native vertex RGBA",
+    "previous_visual_base_sha256": "0526637e8c998e2620ee98d2088f31cdb0af9706cdaa1ab089ecd5a6ca23da0e",
+    "original_idle_retained_as_source": true,
+    "active_guard": {
+      "action": "CU_ULSTER_GUARD",
+      "markers": [],
+      "loop": true,
+      "duration_ticks": 96
+    }
+  }
+}

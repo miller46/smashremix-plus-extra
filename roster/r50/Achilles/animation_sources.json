@@ -1,0 +1,2377 @@
+{
+  "schema": "achilles-voice-a09",
+  "bindings": {
+    "IDLE": {
+      "action": "ACHILLES_IDLE",
+      "duration_ticks": 96,
+      "loop": true,
+      "markers": [],
+      "menu_actions": [
+        0
+      ],
+      "menu_flags": 1
+    },
+    "WALK_SLOW": {
+      "action": "ACHILLES_WALK_SLOW",
+      "duration_ticks": 85,
+      "loop": true,
+      "markers": [],
+      "native_actions": [
+        11
+      ],
+      "native_flags": 1
+    },
+    "WALK_MEDIUM": {
+      "action": "ACHILLES_WALK_MEDIUM",
+      "duration_ticks": 95,
+      "loop": true,
+      "markers": [],
+      "native_actions": [
+        12
+      ],
+      "native_flags": 1
+    },
+    "WALK_FAST": {
+      "action": "ACHILLES_WALK_FAST",
+      "duration_ticks": 64,
+      "loop": true,
+      "markers": [],
+      "native_actions": [
+        13
+      ],
+      "native_flags": 1
+    },
+    "DASH": {
+      "action": "ACHILLES_DASH",
+      "duration_ticks": 29,
+      "loop": false,
+      "markers": [],
+      "native_actions": [
+        15
+      ],
+      "native_flags": 1
+    },
+    "RUN": {
+      "action": "ACHILLES_RUN",
+      "duration_ticks": 20,
+      "loop": true,
+      "markers": [],
+      "native_actions": [
+        16
+      ],
+      "native_flags": 1
+    },
+    "RUN_BRAKE": {
+      "action": "ACHILLES_RUN_BRAKE",
+      "duration_ticks": 30,
+      "loop": false,
+      "markers": [],
+      "native_actions": [
+        17
+      ],
+      "native_flags": 1
+    },
+    "TURN": {
+      "action": "ACHILLES_TURN",
+      "duration_ticks": 12,
+      "loop": false,
+      "markers": [],
+      "native_actions": [
+        18
+      ],
+      "native_flags": 1
+    },
+    "RUN_TURN": {
+      "action": "ACHILLES_RUN_TURN",
+      "duration_ticks": 28,
+      "loop": false,
+      "markers": [],
+      "native_actions": [
+        19
+      ],
+      "native_flags": 1073741825
+    },
+    "JUMP_SQUAT": {
+      "action": "ACHILLES_JUMP_SQUAT",
+      "duration_ticks": 11,
+      "loop": false,
+      "markers": [],
+      "native_actions": [
+        20,
+        21
+      ],
+      "native_flags": 1
+    },
+    "JUMP_F": {
+      "action": "ACHILLES_JUMP_F",
+      "duration_ticks": 35,
+      "loop": false,
+      "markers": [],
+      "native_actions": [
+        22
+      ],
+      "native_flags": 1
+    },
+    "JUMP_B": {
+      "action": "ACHILLES_JUMP_B",
+      "duration_ticks": 40,
+      "loop": false,
+      "markers": [],
+      "native_actions": [
+        23
+      ],
+      "native_flags": 2147483649
+    },
+    "AIR_JUMP_F": {
+      "action": "ACHILLES_AIR_JUMP_F",
+      "duration_ticks": 50,
+      "loop": false,
+      "markers": [],
+      "native_actions": [
+        24
+      ],
+      "native_flags": 1
+    },
+    "AIR_JUMP_B": {
+      "action": "ACHILLES_AIR_JUMP_B",
+      "duration_ticks": 35,
+      "loop": false,
+      "markers": [],
+      "native_actions": [
+        25
+      ],
+      "native_flags": 2147483649
+    },
+    "FALL": {
+      "action": "ACHILLES_FALL",
+      "duration_ticks": 8,
+      "loop": false,
+      "markers": [],
+      "native_actions": [
+        26
+      ],
+      "native_flags": 1
+    },
+    "FALL_AERIAL": {
+      "action": "ACHILLES_FALL_AERIAL",
+      "duration_ticks": 24,
+      "loop": true,
+      "markers": [],
+      "native_actions": [
+        27
+      ],
+      "native_flags": 1
+    },
+    "LANDING_LIGHT": {
+      "action": "ACHILLES_LANDING_LIGHT",
+      "duration_ticks": 11,
+      "loop": false,
+      "markers": [],
+      "native_actions": [
+        31
+      ],
+      "native_flags": 1
+    },
+    "LANDING_HEAVY": {
+      "action": "ACHILLES_LANDING_HEAVY",
+      "duration_ticks": 11,
+      "loop": false,
+      "markers": [],
+      "native_actions": [
+        32
+      ],
+      "native_flags": 1
+    },
+    "FALL_SPECIAL": {
+      "action": "ACHILLES_FALL_SPECIAL",
+      "duration_ticks": 24,
+      "loop": true,
+      "markers": [
+        [
+          "END",
+          24
+        ]
+      ]
+    },
+    "LANDING_SPECIAL": {
+      "action": "ACHILLES_LANDING_SPECIAL",
+      "duration_ticks": 24,
+      "loop": false,
+      "markers": [
+        [
+          "END",
+          24
+        ],
+        [
+          "CONTACT",
+          0
+        ]
+      ]
+    },
+    "SPEAR_WIND_GROUND": {
+      "action": "ACHILLES_SPEAR_WIND_GROUND",
+      "duration_ticks": 5,
+      "loop": false,
+      "markers": [
+        [
+          "END",
+          5
+        ]
+      ],
+      "commands": {
+        "1": [
+          "SFX(0x2B)"
+        ]
+      }
+    },
+    "SPEAR_WIND_AIR": {
+      "action": "ACHILLES_SPEAR_WIND_AIR",
+      "duration_ticks": 5,
+      "loop": false,
+      "markers": [
+        [
+          "END",
+          5
+        ]
+      ],
+      "commands": {
+        "1": [
+          "SFX(0x2B)"
+        ]
+      }
+    },
+    "SPEAR_HOLD_GROUND": {
+      "action": "ACHILLES_SPEAR_HOLD_GROUND",
+      "duration_ticks": 12,
+      "loop": true,
+      "markers": [
+        [
+          "END",
+          12
+        ]
+      ],
+      "commands": {
+        "11": [
+          "SFX(0x528)",
+          "CREATE_GFX(16,31,0,-436,0,4,4,4)"
+        ]
+      }
+    },
+    "SPEAR_HOLD_AIR": {
+      "action": "ACHILLES_SPEAR_HOLD_AIR",
+      "duration_ticks": 12,
+      "loop": true,
+      "markers": [
+        [
+          "END",
+          12
+        ]
+      ],
+      "commands": {
+        "11": [
+          "SFX(0x528)",
+          "CREATE_GFX(16,31,0,-436,0,4,4,4)"
+        ]
+      }
+    },
+    "SPEAR_RELEASE_GROUND": {
+      "action": "ACHILLES_SPEAR_RELEASE_GROUND",
+      "duration_ticks": 19,
+      "loop": false,
+      "markers": [
+        [
+          "HIT_ON",
+          3
+        ],
+        [
+          "HIT_OFF",
+          6
+        ],
+        [
+          "END",
+          19
+        ]
+      ],
+      "commands": {
+        "0": [
+          "SFX(0x45)"
+        ],
+        "2": [
+          "CREATE_GFX(0,18,0,20,-105,20,0,25)"
+        ],
+        "3": [
+          "HITBOX(16,0,0,0,-413,0,66,1,1,10,0,0,1,28,0,78,45,5,2)",
+          "HITBOX(16,1,0,0,-252,0,123,1,1,6,0,0,1,22,0,66,49,5,2)",
+          "HITBOX(16,2,0,0,-26,0,123,1,1,6,0,0,1,22,0,66,49,5,2)",
+          "HITBOX(16,3,0,0,201,0,123,1,1,6,0,0,1,22,0,66,49,5,2)"
+        ],
+        "6": [
+          "END_HITBOXES()"
+        ]
+      }
+    },
+    "SPEAR_RELEASE_AIR": {
+      "action": "ACHILLES_SPEAR_RELEASE_AIR",
+      "duration_ticks": 19,
+      "loop": false,
+      "markers": [
+        [
+          "HIT_ON",
+          3
+        ],
+        [
+          "HIT_OFF",
+          6
+        ],
+        [
+          "END",
+          19
+        ]
+      ],
+      "commands": {
+        "0": [
+          "SFX(0x45)"
+        ],
+        "3": [
+          "HITBOX(16,0,0,0,-413,0,66,1,1,10,0,0,1,28,0,78,45,5,2)",
+          "HITBOX(16,1,0,0,-252,0,123,1,1,6,0,0,1,22,0,66,49,5,2)",
+          "HITBOX(16,2,0,0,-26,0,123,1,1,6,0,0,1,22,0,66,49,5,2)",
+          "HITBOX(16,3,0,0,201,0,123,1,1,6,0,0,1,22,0,66,49,5,2)"
+        ],
+        "6": [
+          "END_HITBOXES()"
+        ]
+      }
+    },
+    "SHIELD_GROUND": {
+      "action": "ACHILLES_SHIELD_GROUND",
+      "duration_ticks": 25,
+      "loop": false,
+      "markers": [
+        [
+          "REFLECT_ON",
+          2
+        ],
+        [
+          "HIT_ON",
+          4
+        ],
+        [
+          "HIT_OFF",
+          7
+        ],
+        [
+          "REFLECT_OFF",
+          13
+        ],
+        [
+          "END",
+          25
+        ]
+      ],
+      "commands": {
+        "2": [
+          "CREATE_GFX(10,31,9,-64,0,4,4,4)"
+        ],
+        "3": [
+          "SFX(0x2B)"
+        ],
+        "4": [
+          "CREATE_GFX(0,18,0,20,-105,20,0,25)",
+          "HITBOX(10,0,0,9,-32,0,155,1,1,6,0,0,1,44,0,57,72,0,2)"
+        ],
+        "7": [
+          "END_HITBOXES()"
+        ]
+      }
+    },
+    "SHIELD_AIR": {
+      "action": "ACHILLES_SHIELD_AIR",
+      "duration_ticks": 25,
+      "loop": false,
+      "markers": [
+        [
+          "REFLECT_ON",
+          2
+        ],
+        [
+          "HIT_ON",
+          4
+        ],
+        [
+          "HIT_OFF",
+          7
+        ],
+        [
+          "REFLECT_OFF",
+          13
+        ],
+        [
+          "END",
+          25
+        ]
+      ],
+      "commands": {
+        "2": [
+          "CREATE_GFX(10,31,9,-64,0,4,4,4)"
+        ],
+        "3": [
+          "SFX(0x2B)"
+        ],
+        "4": [
+          "HITBOX(10,0,0,9,-32,0,155,1,1,6,0,0,1,44,0,57,72,0,2)"
+        ],
+        "7": [
+          "END_HITBOXES()"
+        ]
+      }
+    },
+    "SHIELD_REACT_GROUND": {
+      "action": "ACHILLES_SHIELD_REACT_GROUND",
+      "duration_ticks": 21,
+      "loop": false,
+      "markers": [
+        [
+          "REFLECT_OFF",
+          4
+        ],
+        [
+          "HIT_ON",
+          5
+        ],
+        [
+          "HIT_OFF",
+          9
+        ],
+        [
+          "END",
+          21
+        ]
+      ],
+      "commands": {
+        "0": [
+          "CREATE_GFX(10,31,9,-64,0,4,4,4)",
+          "SFX(0x528)"
+        ],
+        "3": [
+          "CREATE_GFX(0,18,0,20,-105,20,0,25)"
+        ],
+        "4": [
+          "SFX(0x44)"
+        ],
+        "5": [
+          "CREATE_GFX(16,31,0,-436,0,4,4,4)",
+          "HITBOX(16,0,0,0,-413,0,66,1,1,15,2,0,1,41,0,88,49,5,2)",
+          "HITBOX(16,1,0,0,-252,0,123,1,1,10,2,0,1,35,0,76,53,5,2)",
+          "HITBOX(16,2,0,0,-26,0,123,1,1,10,2,0,1,35,0,76,53,5,2)",
+          "HITBOX(16,3,0,0,201,0,123,1,1,10,2,0,1,35,0,76,53,5,2)"
+        ],
+        "9": [
+          "END_HITBOXES()"
+        ]
+      }
+    },
+    "SHIELD_REACT_AIR": {
+      "action": "ACHILLES_SHIELD_REACT_AIR",
+      "duration_ticks": 21,
+      "loop": false,
+      "markers": [
+        [
+          "REFLECT_OFF",
+          4
+        ],
+        [
+          "HIT_ON",
+          5
+        ],
+        [
+          "HIT_OFF",
+          9
+        ],
+        [
+          "END",
+          21
+        ]
+      ],
+      "commands": {
+        "0": [
+          "CREATE_GFX(10,31,9,-64,0,4,4,4)",
+          "SFX(0x528)"
+        ],
+        "4": [
+          "SFX(0x44)"
+        ],
+        "5": [
+          "CREATE_GFX(16,31,0,-436,0,4,4,4)",
+          "HITBOX(16,0,0,0,-413,0,66,1,1,15,2,0,1,41,0,88,49,5,2)",
+          "HITBOX(16,1,0,0,-252,0,123,1,1,10,2,0,1,35,0,76,53,5,2)",
+          "HITBOX(16,2,0,0,-26,0,123,1,1,10,2,0,1,35,0,76,53,5,2)",
+          "HITBOX(16,3,0,0,201,0,123,1,1,10,2,0,1,35,0,76,53,5,2)"
+        ],
+        "9": [
+          "END_HITBOXES()"
+        ]
+      }
+    },
+    "JAB_1": {
+      "action": "ACHILLES_JAB_1",
+      "duration_ticks": 14,
+      "loop": false,
+      "markers": [
+        [
+          "HIT_ON",
+          2
+        ],
+        [
+          "HIT_OFF",
+          5
+        ],
+        [
+          "CHAIN",
+          6
+        ],
+        [
+          "END",
+          14
+        ]
+      ],
+      "commands": {
+        "0": [
+          "FLAG(0)"
+        ],
+        "6": [
+          "FLAG(1)"
+        ],
+        "1": [
+          "SFX(0x2B)"
+        ],
+        "2": [
+          "HITBOX(10,0,0,9,-32,0,155,1,1,3,0,0,1,0,24,100,70,0,1)"
+        ],
+        "5": [
+          "END_HITBOXES()"
+        ]
+      },
+      "action_id": 190
+    },
+    "JAB_2": {
+      "action": "ACHILLES_JAB_2",
+      "duration_ticks": 17,
+      "loop": false,
+      "markers": [
+        [
+          "HIT_ON",
+          3
+        ],
+        [
+          "HIT_OFF",
+          6
+        ],
+        [
+          "END",
+          17
+        ]
+      ],
+      "commands": {
+        "0": [
+          "FLAG(0)"
+        ],
+        "2": [
+          "SFX(0x44)"
+        ],
+        "3": [
+          "HITBOX(16,0,0,0,-413,0,66,1,1,7,0,0,1,34,0,80,45,5,1)",
+          "HITBOX(16,1,0,0,-252,0,123,1,1,5,0,0,1,30,0,71,45,5,1)",
+          "HITBOX(16,2,0,0,-26,0,123,1,1,5,0,0,1,30,0,71,45,5,1)",
+          "HITBOX(16,3,0,0,201,0,123,1,1,5,0,0,1,30,0,71,45,5,1)"
+        ],
+        "6": [
+          "END_HITBOXES()"
+        ]
+      },
+      "action_id": 191
+    },
+    "FTILT_HIGH": {
+      "action": "ACHILLES_FTILT_HIGH",
+      "duration_ticks": 19,
+      "loop": false,
+      "markers": [
+        [
+          "HIT_ON",
+          4
+        ],
+        [
+          "HIT_OFF",
+          7
+        ],
+        [
+          "END",
+          19
+        ]
+      ],
+      "commands": {
+        "3": [
+          "SFX(0x44)"
+        ],
+        "4": [
+          "HITBOX(16,0,0,0,-413,0,66,1,1,10,0,0,1,29,0,84,50,5,1)",
+          "HITBOX(16,1,0,0,-252,0,123,1,1,6,0,0,1,25,0,75,50,5,1)",
+          "HITBOX(16,2,0,0,-26,0,123,1,1,6,0,0,1,25,0,75,50,5,1)",
+          "HITBOX(16,3,0,0,201,0,123,1,1,6,0,0,1,25,0,75,50,5,1)"
+        ],
+        "7": [
+          "END_HITBOXES()"
+        ]
+      },
+      "action_id": 193
+    },
+    "FTILT": {
+      "action": "ACHILLES_FTILT",
+      "duration_ticks": 19,
+      "loop": false,
+      "markers": [
+        [
+          "HIT_ON",
+          4
+        ],
+        [
+          "HIT_OFF",
+          7
+        ],
+        [
+          "END",
+          19
+        ]
+      ],
+      "commands": {
+        "3": [
+          "SFX(0x44)"
+        ],
+        "4": [
+          "HITBOX(16,0,0,0,-413,0,66,1,1,10,0,0,1,29,0,84,38,5,1)",
+          "HITBOX(16,1,0,0,-252,0,123,1,1,6,0,0,1,25,0,75,38,5,1)",
+          "HITBOX(16,2,0,0,-26,0,123,1,1,6,0,0,1,25,0,75,38,5,1)",
+          "HITBOX(16,3,0,0,201,0,123,1,1,6,0,0,1,25,0,75,38,5,1)"
+        ],
+        "7": [
+          "END_HITBOXES()"
+        ]
+      },
+      "action_id": 195
+    },
+    "FTILT_LOW": {
+      "action": "ACHILLES_FTILT_LOW",
+      "duration_ticks": 19,
+      "loop": false,
+      "markers": [
+        [
+          "HIT_ON",
+          4
+        ],
+        [
+          "HIT_OFF",
+          7
+        ],
+        [
+          "END",
+          19
+        ]
+      ],
+      "commands": {
+        "3": [
+          "SFX(0x44)"
+        ],
+        "4": [
+          "HITBOX(16,0,0,0,-413,0,66,1,1,10,0,0,1,29,0,84,26,5,1)",
+          "HITBOX(16,1,0,0,-252,0,123,1,1,6,0,0,1,25,0,75,26,5,1)",
+          "HITBOX(16,2,0,0,-26,0,123,1,1,6,0,0,1,25,0,75,26,5,1)",
+          "HITBOX(16,3,0,0,201,0,123,1,1,6,0,0,1,25,0,75,26,5,1)"
+        ],
+        "7": [
+          "END_HITBOXES()"
+        ]
+      },
+      "action_id": 197
+    },
+    "UTILT": {
+      "action": "ACHILLES_UTILT",
+      "duration_ticks": 21,
+      "loop": false,
+      "markers": [
+        [
+          "HIT_ON",
+          4
+        ],
+        [
+          "HIT_OFF",
+          10
+        ],
+        [
+          "END",
+          21
+        ]
+      ],
+      "commands": {
+        "3": [
+          "SFX(0x2B)"
+        ],
+        "4": [
+          "HITBOX(10,0,0,9,-32,0,155,1,1,9,0,0,1,35,0,73,92,0,1)"
+        ],
+        "10": [
+          "END_HITBOXES()"
+        ]
+      },
+      "action_id": 199
+    },
+    "DTILT": {
+      "action": "ACHILLES_DTILT",
+      "duration_ticks": 18,
+      "loop": false,
+      "markers": [
+        [
+          "HIT_ON",
+          4
+        ],
+        [
+          "HIT_OFF",
+          8
+        ],
+        [
+          "END",
+          18
+        ]
+      ],
+      "commands": {
+        "3": [
+          "SFX(0x44)"
+        ],
+        "4": [
+          "HITBOX(16,0,0,0,-413,0,66,1,1,8,0,0,1,34,0,69,80,5,1)",
+          "HITBOX(16,1,0,0,-252,0,123,1,1,5,0,0,1,30,0,60,80,5,1)",
+          "HITBOX(16,2,0,0,-26,0,123,1,1,5,0,0,1,30,0,60,80,5,1)",
+          "HITBOX(16,3,0,0,201,0,123,1,1,5,0,0,1,30,0,60,80,5,1)"
+        ],
+        "8": [
+          "END_HITBOXES()"
+        ]
+      },
+      "action_id": 201
+    },
+    "FSMASH_HIGH": {
+      "action": "ACHILLES_FSMASH_HIGH",
+      "duration_ticks": 31,
+      "loop": false,
+      "markers": [
+        [
+          "HIT_ON",
+          9
+        ],
+        [
+          "HIT_OFF",
+          13
+        ],
+        [
+          "CHARGE",
+          5
+        ],
+        [
+          "END",
+          31
+        ]
+      ],
+      "commands": {
+        "4": [
+          "CREATE_GFX(23,31,25,26,0,4,4,4)",
+          "SFX(0x2B)"
+        ],
+        "8": [
+          "CREATE_GFX(0,18,0,18,-129,16,0,26)"
+        ],
+        "23": [
+          "CREATE_GFX(0,18,0,18,156,16,0,26)"
+        ],
+        "7": [
+          "SFX(0x43)"
+        ],
+        "9": [
+          "CREATE_GFX(23,31,25,26,0,4,4,4)",
+          "SCREEN_SHAKE(0)",
+          "HITBOX(23,0,0,25,13,0,84,1,1,19,6,0,1,42,0,102,47,1,2)",
+          "HITBOX(21,1,0,66,0,0,90,1,1,13,2,0,1,35,0,93,55,1,2)"
+        ],
+        "13": [
+          "END_HITBOXES()"
+        ]
+      },
+      "action_id": 202
+    },
+    "FSMASH": {
+      "action": "ACHILLES_FSMASH",
+      "duration_ticks": 31,
+      "loop": false,
+      "markers": [
+        [
+          "HIT_ON",
+          9
+        ],
+        [
+          "HIT_OFF",
+          13
+        ],
+        [
+          "CHARGE",
+          5
+        ],
+        [
+          "END",
+          31
+        ]
+      ],
+      "commands": {
+        "4": [
+          "CREATE_GFX(23,31,25,26,0,4,4,4)",
+          "SFX(0x2B)"
+        ],
+        "8": [
+          "CREATE_GFX(0,18,0,18,-129,16,0,26)"
+        ],
+        "23": [
+          "CREATE_GFX(0,18,0,18,156,16,0,26)"
+        ],
+        "7": [
+          "SFX(0x43)"
+        ],
+        "9": [
+          "CREATE_GFX(23,31,25,26,0,4,4,4)",
+          "SCREEN_SHAKE(0)",
+          "HITBOX(23,0,0,25,13,0,84,1,1,19,6,0,1,42,0,102,33,1,2)",
+          "HITBOX(21,1,0,66,0,0,90,1,1,13,2,0,1,35,0,93,41,1,2)"
+        ],
+        "13": [
+          "END_HITBOXES()"
+        ]
+      },
+      "action_id": 204
+    },
+    "FSMASH_LOW": {
+      "action": "ACHILLES_FSMASH_LOW",
+      "duration_ticks": 31,
+      "loop": false,
+      "markers": [
+        [
+          "HIT_ON",
+          9
+        ],
+        [
+          "HIT_OFF",
+          13
+        ],
+        [
+          "CHARGE",
+          5
+        ],
+        [
+          "END",
+          31
+        ]
+      ],
+      "commands": {
+        "4": [
+          "CREATE_GFX(23,31,25,26,0,4,4,4)",
+          "SFX(0x2B)"
+        ],
+        "8": [
+          "CREATE_GFX(0,18,0,18,-129,16,0,26)"
+        ],
+        "23": [
+          "CREATE_GFX(0,18,0,18,156,16,0,26)"
+        ],
+        "7": [
+          "SFX(0x43)"
+        ],
+        "9": [
+          "CREATE_GFX(23,31,25,26,0,4,4,4)",
+          "SCREEN_SHAKE(0)",
+          "HITBOX(23,0,0,25,13,0,84,1,1,19,6,0,1,42,0,102,19,1,2)",
+          "HITBOX(21,1,0,66,0,0,90,1,1,13,2,0,1,35,0,93,27,1,2)"
+        ],
+        "13": [
+          "END_HITBOXES()"
+        ]
+      },
+      "action_id": 206
+    },
+    "USMASH": {
+      "action": "ACHILLES_USMASH",
+      "duration_ticks": 32,
+      "loop": false,
+      "markers": [
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          15
+        ],
+        [
+          "CHARGE",
+          4
+        ],
+        [
+          "END",
+          32
+        ]
+      ],
+      "commands": {
+        "3": [
+          "CREATE_GFX(16,31,0,-436,0,4,4,4)",
+          "SFX(0x2B)"
+        ],
+        "6": [
+          "SFX(0x43)"
+        ],
+        "8": [
+          "CREATE_GFX(16,31,0,-436,0,4,4,4)",
+          "HITBOX(16,0,0,0,-413,0,66,1,1,17,0,0,1,38,0,99,86,5,2)",
+          "HITBOX(16,1,0,0,-252,0,123,1,1,12,0,0,1,34,0,90,86,5,2)",
+          "HITBOX(16,2,0,0,-26,0,123,1,1,12,0,0,1,34,0,90,86,5,2)",
+          "HITBOX(16,3,0,0,201,0,123,1,1,12,0,0,1,34,0,90,86,5,2)"
+        ],
+        "15": [
+          "END_HITBOXES()"
+        ]
+      },
+      "action_id": 207
+    },
+    "DSMASH": {
+      "action": "ACHILLES_DSMASH",
+      "duration_ticks": 37,
+      "loop": false,
+      "markers": [
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          11
+        ],
+        [
+          "CHARGE",
+          4
+        ],
+        [
+          "BACK_ON",
+          16
+        ],
+        [
+          "BACK_OFF",
+          20
+        ],
+        [
+          "END",
+          37
+        ]
+      ],
+      "commands": {
+        "3": [
+          "CREATE_GFX(10,31,9,-64,0,4,4,4)",
+          "SFX(0x2B)"
+        ],
+        "8": [
+          "CREATE_GFX(0,18,0,18,320,16,0,26)",
+          "CREATE_GFX(10,31,9,-64,0,4,4,4)",
+          "SCREEN_SHAKE(0)",
+          "HITBOX(10,0,0,9,-32,0,155,1,1,14,4,0,1,39,0,95,31,0,2)"
+        ],
+        "6": [
+          "SFX(0x43)"
+        ],
+        "11": [
+          "END_HITBOXES()"
+        ],
+        "14": [
+          "SFX(0x43)"
+        ],
+        "16": [
+          "CREATE_GFX(16,31,0,-436,0,4,4,4)",
+          "HITBOX(16,0,0,0,-413,0,66,1,1,15,0,0,1,37,0,96,32,5,2)",
+          "HITBOX(16,1,0,0,-252,0,123,1,1,11,0,0,1,33,0,87,32,5,2)",
+          "HITBOX(16,2,0,0,-26,0,123,1,1,11,0,0,1,33,0,87,32,5,2)",
+          "HITBOX(16,3,0,0,201,0,123,1,1,11,0,0,1,33,0,87,32,5,2)"
+        ],
+        "20": [
+          "END_HITBOXES()"
+        ]
+      },
+      "action_id": 208
+    },
+    "NAIR": {
+      "action": "ACHILLES_NAIR",
+      "duration_ticks": 23,
+      "loop": false,
+      "markers": [
+        [
+          "LAG_ON",
+          2
+        ],
+        [
+          "HIT_ON",
+          3
+        ],
+        [
+          "HIT_OFF",
+          13
+        ],
+        [
+          "LAG_OFF",
+          16
+        ],
+        [
+          "END",
+          23
+        ]
+      ],
+      "commands": {
+        "0": [
+          "FLAG(0)"
+        ],
+        "2": [
+          "FLAG(100)",
+          "SFX(0x2B)"
+        ],
+        "16": [
+          "FLAG(0)"
+        ],
+        "3": [
+          "CREATE_GFX(10,31,9,-64,0,4,4,4)",
+          "HITBOX(10,0,0,9,-32,0,155,1,1,9,0,0,1,30,0,78,55,0,1)",
+          "HITBOX(16,1,0,0,-352,0,118,1,1,9,0,0,1,30,0,78,55,5,1)",
+          "HITBOX(16,2,0,0,-84,0,165,1,1,9,0,0,1,30,0,78,55,5,1)",
+          "HITBOX(16,3,0,0,196,0,132,1,1,9,0,0,1,30,0,78,55,5,1)"
+        ],
+        "13": [
+          "END_HITBOXES()"
+        ]
+      },
+      "action_id": 209
+    },
+    "FAIR": {
+      "action": "ACHILLES_FAIR",
+      "duration_ticks": 27,
+      "loop": false,
+      "markers": [
+        [
+          "LAG_ON",
+          2
+        ],
+        [
+          "HIT_ON",
+          4
+        ],
+        [
+          "HIT_OFF",
+          6
+        ],
+        [
+          "POINT_ON",
+          9
+        ],
+        [
+          "POINT_OFF",
+          13
+        ],
+        [
+          "LAG_OFF",
+          19
+        ],
+        [
+          "END",
+          27
+        ]
+      ],
+      "commands": {
+        "0": [
+          "FLAG(0)"
+        ],
+        "2": [
+          "FLAG(100)"
+        ],
+        "19": [
+          "FLAG(0)"
+        ],
+        "3": [
+          "SFX(0x2B)"
+        ],
+        "4": [
+          "CREATE_GFX(10,31,9,-64,0,4,4,4)",
+          "HITBOX(10,0,0,9,-32,0,155,1,1,3,0,0,1,0,27,100,68,0,1)"
+        ],
+        "6": [
+          "END_HITBOXES()"
+        ],
+        "8": [
+          "SFX(0x44)"
+        ],
+        "9": [
+          "CREATE_GFX(16,31,0,-436,0,4,4,4)",
+          "HITBOX(16,0,0,0,-413,0,66,1,1,11,0,0,1,32,0,88,39,5,2)",
+          "HITBOX(16,1,0,0,-252,0,123,1,1,7,0,0,1,28,0,79,51,5,2)",
+          "HITBOX(16,2,0,0,-26,0,123,1,1,7,0,0,1,28,0,79,51,5,2)"
+        ],
+        "13": [
+          "END_HITBOXES()"
+        ]
+      },
+      "action_id": 210
+    },
+    "BAIR": {
+      "action": "ACHILLES_BAIR",
+      "duration_ticks": 24,
+      "loop": false,
+      "markers": [
+        [
+          "LAG_ON",
+          2
+        ],
+        [
+          "HIT_ON",
+          5
+        ],
+        [
+          "HIT_OFF",
+          9
+        ],
+        [
+          "LAG_OFF",
+          16
+        ],
+        [
+          "END",
+          24
+        ]
+      ],
+      "commands": {
+        "0": [
+          "FLAG(0)"
+        ],
+        "2": [
+          "FLAG(100)"
+        ],
+        "16": [
+          "FLAG(0)"
+        ],
+        "4": [
+          "SFX(0x43)"
+        ],
+        "5": [
+          "CREATE_GFX(16,31,0,310,0,4,4,4)",
+          "HITBOX(16,0,0,0,293,0,78,1,1,14,2,0,1,36,0,99,34,1,2)",
+          "HITBOX(16,1,0,0,138,0,105,1,1,9,0,0,1,29,0,85,46,1,2)",
+          "HITBOX(16,2,0,0,-14,0,86,1,1,9,0,0,1,29,0,85,46,1,2)"
+        ],
+        "9": [
+          "END_HITBOXES()"
+        ]
+      },
+      "action_id": 211
+    },
+    "UAIR": {
+      "action": "ACHILLES_UAIR",
+      "duration_ticks": 26,
+      "loop": false,
+      "markers": [
+        [
+          "LAG_ON",
+          2
+        ],
+        [
+          "HIT_ON",
+          4
+        ],
+        [
+          "HIT_OFF",
+          11
+        ],
+        [
+          "LAG_OFF",
+          19
+        ],
+        [
+          "END",
+          26
+        ]
+      ],
+      "commands": {
+        "0": [
+          "FLAG(0)"
+        ],
+        "2": [
+          "FLAG(100)"
+        ],
+        "19": [
+          "FLAG(0)"
+        ],
+        "3": [
+          "SFX(0x44)"
+        ],
+        "4": [
+          "CREATE_GFX(16,31,0,-436,0,4,4,4)",
+          "HITBOX(16,0,0,0,-413,0,66,1,1,12,0,0,1,32,0,87,83,5,2)",
+          "HITBOX(16,1,0,0,-252,0,123,1,1,8,0,0,1,28,0,78,89,5,2)",
+          "HITBOX(16,2,0,0,-26,0,123,1,1,8,0,0,1,28,0,78,89,5,2)"
+        ],
+        "8": [
+          "CREATE_GFX(16,31,0,-436,0,4,4,4)"
+        ],
+        "11": [
+          "END_HITBOXES()"
+        ]
+      },
+      "action_id": 212
+    },
+    "DAIR": {
+      "action": "ACHILLES_DAIR",
+      "duration_ticks": 32,
+      "loop": false,
+      "markers": [
+        [
+          "LAG_ON",
+          4
+        ],
+        [
+          "HIT_ON",
+          7
+        ],
+        [
+          "HIT_OFF",
+          14
+        ],
+        [
+          "LAG_OFF",
+          23
+        ],
+        [
+          "END",
+          32
+        ]
+      ],
+      "commands": {
+        "0": [
+          "FLAG(0)"
+        ],
+        "4": [
+          "FLAG(100)",
+          "CREATE_GFX(16,31,0,-436,0,4,4,4)"
+        ],
+        "23": [
+          "FLAG(0)"
+        ],
+        "6": [
+          "SFX(0x43)"
+        ],
+        "7": [
+          "CREATE_GFX(16,31,0,-436,0,4,4,4)",
+          "HITBOX(16,0,0,0,-413,0,66,1,1,16,0,0,1,27,0,89,270,5,2)",
+          "HITBOX(16,1,0,0,-252,0,123,1,1,9,0,0,1,23,0,80,68,5,2)",
+          "HITBOX(16,2,0,0,-26,0,123,1,1,9,0,0,1,23,0,80,68,5,2)"
+        ],
+        "14": [
+          "END_HITBOXES()"
+        ]
+      },
+      "action_id": 213
+    },
+    "LANDING_NAIR": {
+      "action": "ACHILLES_LANDING_NAIR",
+      "duration_ticks": 7,
+      "loop": false,
+      "markers": [
+        [
+          "IMPACT",
+          1
+        ],
+        [
+          "END",
+          7
+        ]
+      ],
+      "commands": {
+        "1": [
+          "CREATE_GFX(0,18,0,16,-40,17,0,22)"
+        ]
+      },
+      "action_id": 214
+    },
+    "LANDING_FAIR": {
+      "action": "ACHILLES_LANDING_FAIR",
+      "duration_ticks": 10,
+      "loop": false,
+      "markers": [
+        [
+          "IMPACT",
+          1
+        ],
+        [
+          "END",
+          10
+        ]
+      ],
+      "commands": {
+        "1": [
+          "CREATE_GFX(0,18,0,16,-40,17,0,22)"
+        ]
+      },
+      "action_id": 215
+    },
+    "LANDING_BAIR": {
+      "action": "ACHILLES_LANDING_BAIR",
+      "duration_ticks": 9,
+      "loop": false,
+      "markers": [
+        [
+          "IMPACT",
+          1
+        ],
+        [
+          "END",
+          9
+        ]
+      ],
+      "commands": {
+        "1": [
+          "CREATE_GFX(0,18,0,16,-40,17,0,22)"
+        ]
+      },
+      "action_id": 216
+    },
+    "LANDING_UAIR": {
+      "action": "ACHILLES_LANDING_UAIR",
+      "duration_ticks": 8,
+      "loop": false,
+      "markers": [
+        [
+          "IMPACT",
+          1
+        ],
+        [
+          "END",
+          8
+        ]
+      ],
+      "commands": {
+        "1": [
+          "CREATE_GFX(0,18,0,16,-40,17,0,22)"
+        ]
+      },
+      "action_id": 217
+    },
+    "LANDING_DAIR": {
+      "action": "ACHILLES_LANDING_DAIR",
+      "duration_ticks": 13,
+      "loop": false,
+      "markers": [
+        [
+          "IMPACT",
+          1
+        ],
+        [
+          "END",
+          13
+        ]
+      ],
+      "commands": {
+        "1": [
+          "CREATE_GFX(0,18,0,16,-40,17,0,22)",
+          "SFX(0x2B)"
+        ]
+      },
+      "action_id": 218
+    },
+    "USP_GROUND": {
+      "action": "ACHILLES_USP_GROUND",
+      "duration_ticks": 38,
+      "loop": false,
+      "markers": [
+        [
+          "SCOOP",
+          4
+        ],
+        [
+          "LAUNCH",
+          5
+        ],
+        [
+          "SCOOP_OFF",
+          7
+        ],
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          15
+        ],
+        [
+          "END",
+          38
+        ]
+      ],
+      "commands": {
+        "3": [
+          "SFX(0x2B)"
+        ],
+        "4": [
+          "CREATE_GFX(10,31,9,-64,0,4,4,4)",
+          "HITBOX(10,0,0,9,-32,0,155,1,1,4,0,0,1,0,54,100,82,0,2)"
+        ],
+        "5": [
+          "CREATE_GFX(0,18,0,20,-105,20,0,25)"
+        ],
+        "7": [
+          "END_HITBOXES()",
+          "SFX(0x43)"
+        ],
+        "8": [
+          "CREATE_GFX(16,31,0,-436,0,4,4,4)",
+          "HITBOX(16,0,0,0,-413,0,66,1,1,13,0,0,1,44,0,96,79,5,2)",
+          "HITBOX(16,1,0,0,-252,0,123,1,1,9,0,0,1,38,0,84,83,5,2)",
+          "HITBOX(16,2,0,0,-26,0,123,1,1,9,0,0,1,38,0,84,83,5,2)",
+          "HITBOX(16,3,0,0,201,0,123,1,1,9,0,0,1,38,0,84,83,5,2)"
+        ],
+        "12": [
+          "CREATE_GFX(16,31,0,-436,0,4,4,4)"
+        ],
+        "15": [
+          "END_HITBOXES()"
+        ]
+      }
+    },
+    "USP_AIR": {
+      "action": "ACHILLES_USP_AIR",
+      "duration_ticks": 38,
+      "loop": false,
+      "markers": [
+        [
+          "SCOOP",
+          4
+        ],
+        [
+          "LAUNCH",
+          5
+        ],
+        [
+          "SCOOP_OFF",
+          7
+        ],
+        [
+          "HIT_ON",
+          8
+        ],
+        [
+          "HIT_OFF",
+          15
+        ],
+        [
+          "END",
+          38
+        ]
+      ],
+      "commands": {
+        "3": [
+          "SFX(0x2B)"
+        ],
+        "4": [
+          "CREATE_GFX(10,31,9,-64,0,4,4,4)",
+          "HITBOX(10,0,0,9,-32,0,155,1,1,4,0,0,1,0,54,100,82,0,2)"
+        ],
+        "7": [
+          "END_HITBOXES()",
+          "SFX(0x43)"
+        ],
+        "8": [
+          "CREATE_GFX(16,31,0,-436,0,4,4,4)",
+          "HITBOX(16,0,0,0,-413,0,66,1,1,13,0,0,1,44,0,96,79,5,2)",
+          "HITBOX(16,1,0,0,-252,0,123,1,1,9,0,0,1,38,0,84,83,5,2)",
+          "HITBOX(16,2,0,0,-26,0,123,1,1,9,0,0,1,38,0,84,83,5,2)",
+          "HITBOX(16,3,0,0,201,0,123,1,1,9,0,0,1,38,0,84,83,5,2)"
+        ],
+        "12": [
+          "CREATE_GFX(16,31,0,-436,0,4,4,4)"
+        ],
+        "15": [
+          "END_HITBOXES()"
+        ]
+      }
+    },
+    "GRAB": {
+      "action": "ACHILLES_GRAB",
+      "duration_ticks": 20,
+      "loop": false,
+      "markers": [
+        [
+          "SEARCH_ON",
+          4
+        ],
+        [
+          "SEARCH_OFF",
+          8
+        ],
+        [
+          "END",
+          20
+        ]
+      ],
+      "action_id": 166,
+      "attachment": "shield face, joint 29",
+      "commands": {
+        "0": [
+          "END_HITBOXES()",
+          "THROW_DATA(abort_descriptor)"
+        ],
+        "3": [
+          "SFX(0x44)"
+        ],
+        "4": [
+          "HITBOX(10,0,0,9,-32,0,155,1,1,0,0,0,0,0,0,100,281,0,1)"
+        ],
+        "8": [
+          "END_HITBOXES()"
+        ]
+      },
+      "native_flags": 268435457
+    },
+    "GRAB_PULL": {
+      "action": "ACHILLES_GRAB_PULL",
+      "duration_ticks": 8,
+      "loop": false,
+      "markers": [
+        [
+          "LOCK",
+          6
+        ],
+        [
+          "END",
+          8
+        ]
+      ],
+      "action_id": 167,
+      "attachment": "shield face, joint 29",
+      "commands": {
+        "0": [
+          "END_HITBOXES()",
+          "THROW_DATA(abort_descriptor)"
+        ],
+        "3": [
+          "SFX(0x2B)",
+          "CREATE_GFX(10,31,9,-64,0,4,4,4)"
+        ]
+      },
+      "native_flags": 268435457
+    },
+    "GRAB_WAIT": {
+      "action": "ACHILLES_GRAB_WAIT",
+      "duration_ticks": 12,
+      "loop": true,
+      "markers": [
+        [
+          "HOLD",
+          0
+        ],
+        [
+          "END",
+          12
+        ]
+      ],
+      "action_id": 168,
+      "attachment": "shield face, joint 29",
+      "held_pose": "GRAB_PULL terminal",
+      "reference_only": true
+    },
+    "THROW_F": {
+      "action": "ACHILLES_THROW_F",
+      "duration_ticks": 24,
+      "loop": false,
+      "markers": [
+        [
+          "LOAD",
+          4
+        ],
+        [
+          "RELEASE",
+          9
+        ],
+        [
+          "END",
+          24
+        ]
+      ],
+      "action_id": 169,
+      "attachment": "shield face, joint 29",
+      "commands": {
+        "0": [
+          "END_HITBOXES()",
+          "THROW_DATA(throw_f_descriptor)"
+        ],
+        "4": [
+          "SFX(0x44)"
+        ],
+        "9": [
+          "SFX(0x2B)",
+          "CREATE_GFX(10,31,9,-64,0,4,4,4)",
+          "dw 0x5C000001"
+        ]
+      },
+      "native_flags": 268435457
+    },
+    "THROW_B": {
+      "action": "ACHILLES_THROW_B",
+      "duration_ticks": 29,
+      "loop": false,
+      "markers": [
+        [
+          "LOAD",
+          4
+        ],
+        [
+          "RELEASE",
+          12
+        ],
+        [
+          "END",
+          29
+        ]
+      ],
+      "action_id": 170,
+      "attachment": "shield face, joint 29",
+      "commands": {
+        "0": [
+          "END_HITBOXES()",
+          "THROW_DATA(throw_b_descriptor)"
+        ],
+        "4": [
+          "SFX(0x44)"
+        ],
+        "12": [
+          "SFX(0x2B)",
+          "CREATE_GFX(10,31,9,-64,0,4,4,4)",
+          "dw 0x5C000002"
+        ]
+      },
+      "native_flags": 268435457
+    },
+    "TAUNT": {
+      "action": "ACHILLES_TAUNT",
+      "duration_ticks": 76,
+      "loop": false,
+      "markers": [
+        [
+          "KNOCK",
+          12
+        ],
+        [
+          "ANSWER",
+          22
+        ],
+        [
+          "CRASH",
+          40
+        ],
+        [
+          "DARE",
+          54
+        ],
+        [
+          "END",
+          76
+        ]
+      ],
+      "commands": {
+        "12": [
+          "SFX(0x5BB)",
+          "CREATE_GFX(10,31,-134,-31,6,3,3,3)"
+        ],
+        "22": [
+          "SFX(0x5BB)",
+          "CREATE_GFX(10,31,-134,-31,6,3,3,3)"
+        ],
+        "40": [
+          "SFX(0x5BB)",
+          "CREATE_GFX(10,31,-132,-31,24,3,3,3)"
+        ],
+        "38": [
+          "SFX(0x43)"
+        ],
+        "51": [
+          "SFX(0x44)"
+        ]
+      },
+      "action_id": 189,
+      "native_flags": 0
+    },
+    "SPEAR_DRIVE_GROUND": {
+      "action": "ACHILLES_SPEAR_DRIVE_GROUND",
+      "duration_ticks": 23,
+      "loop": false,
+      "markers": [
+        [
+          "HIT_ON",
+          3
+        ],
+        [
+          "HIT_OFF",
+          7
+        ],
+        [
+          "END",
+          23
+        ]
+      ],
+      "commands": {
+        "0": [
+          "SFX(0x44)"
+        ],
+        "1": [
+          "CREATE_GFX(16,31,0,-436,0,4,4,4)"
+        ],
+        "2": [
+          "CREATE_GFX(0,18,0,20,-105,20,0,25)"
+        ],
+        "3": [
+          "CREATE_GFX(16,31,0,-436,0,4,4,4)",
+          "HITBOX(16,0,0,0,-413,0,66,1,1,16,2,0,1,34,0,88,39,5,2)",
+          "HITBOX(16,1,0,0,-252,0,123,1,1,10,2,0,1,28,0,76,43,5,2)",
+          "HITBOX(16,2,0,0,-26,0,123,1,1,10,2,0,1,28,0,76,43,5,2)",
+          "HITBOX(16,3,0,0,201,0,123,1,1,10,2,0,1,28,0,76,43,5,2)"
+        ],
+        "7": [
+          "END_HITBOXES()"
+        ]
+      }
+    },
+    "SPEAR_DRIVE_AIR": {
+      "action": "ACHILLES_SPEAR_DRIVE_AIR",
+      "duration_ticks": 23,
+      "loop": false,
+      "markers": [
+        [
+          "HIT_ON",
+          3
+        ],
+        [
+          "HIT_OFF",
+          7
+        ],
+        [
+          "END",
+          23
+        ]
+      ],
+      "commands": {
+        "0": [
+          "SFX(0x44)"
+        ],
+        "1": [
+          "CREATE_GFX(16,31,0,-436,0,4,4,4)"
+        ],
+        "3": [
+          "CREATE_GFX(16,31,0,-436,0,4,4,4)",
+          "HITBOX(16,0,0,0,-413,0,66,1,1,16,2,0,1,34,0,88,39,5,2)",
+          "HITBOX(16,1,0,0,-252,0,123,1,1,10,2,0,1,28,0,76,43,5,2)",
+          "HITBOX(16,2,0,0,-26,0,123,1,1,10,2,0,1,28,0,76,43,5,2)",
+          "HITBOX(16,3,0,0,201,0,123,1,1,10,2,0,1,28,0,76,43,5,2)"
+        ],
+        "7": [
+          "END_HITBOXES()"
+        ]
+      }
+    },
+    "SPEAR_FURY_GROUND": {
+      "action": "ACHILLES_SPEAR_FURY_GROUND",
+      "duration_ticks": 28,
+      "loop": false,
+      "markers": [
+        [
+          "HIT_ON",
+          4
+        ],
+        [
+          "HIT_OFF",
+          9
+        ],
+        [
+          "END",
+          28
+        ]
+      ],
+      "commands": {
+        "0": [
+          "SFX(0x43)"
+        ],
+        "1": [
+          "CREATE_GFX(16,31,0,-436,0,4,4,4)",
+          "SFX(0x528)"
+        ],
+        "2": [
+          "CREATE_GFX(0,18,0,20,-105,20,0,25)"
+        ],
+        "4": [
+          "CREATE_GFX(16,31,0,-436,0,4,4,4)",
+          "SCREEN_SHAKE(0)",
+          "HITBOX(16,0,0,0,-413,0,66,1,1,23,5,0,1,39,0,97,34,5,2)",
+          "HITBOX(16,1,0,0,-252,0,123,1,1,14,5,0,1,33,0,85,38,5,2)",
+          "HITBOX(16,2,0,0,-26,0,123,1,1,14,5,0,1,33,0,85,38,5,2)",
+          "HITBOX(16,3,0,0,201,0,123,1,1,14,5,0,1,33,0,85,38,5,2)"
+        ],
+        "9": [
+          "END_HITBOXES()"
+        ]
+      }
+    },
+    "SPEAR_FURY_AIR": {
+      "action": "ACHILLES_SPEAR_FURY_AIR",
+      "duration_ticks": 28,
+      "loop": false,
+      "markers": [
+        [
+          "HIT_ON",
+          4
+        ],
+        [
+          "HIT_OFF",
+          9
+        ],
+        [
+          "END",
+          28
+        ]
+      ],
+      "commands": {
+        "0": [
+          "SFX(0x43)"
+        ],
+        "1": [
+          "CREATE_GFX(16,31,0,-436,0,4,4,4)",
+          "SFX(0x528)"
+        ],
+        "4": [
+          "CREATE_GFX(16,31,0,-436,0,4,4,4)",
+          "SCREEN_SHAKE(0)",
+          "HITBOX(16,0,0,0,-413,0,66,1,1,23,5,0,1,39,0,97,275,5,2)",
+          "HITBOX(16,1,0,0,-252,0,123,1,1,14,5,0,1,33,0,85,55,5,2)",
+          "HITBOX(16,2,0,0,-26,0,123,1,1,14,5,0,1,33,0,85,55,5,2)",
+          "HITBOX(16,3,0,0,201,0,123,1,1,14,5,0,1,33,0,85,55,5,2)"
+        ],
+        "9": [
+          "END_HITBOXES()"
+        ]
+      }
+    },
+    "DASH_ATTACK": {
+      "action": "ACHILLES_DASH_ATTACK",
+      "duration_ticks": 40,
+      "loop": false,
+      "markers": [
+        [
+          "HIT_ON",
+          5
+        ],
+        [
+          "HIT_OFF",
+          13
+        ],
+        [
+          "TRAVEL_END",
+          40
+        ],
+        [
+          "END",
+          40
+        ]
+      ],
+      "commands": {
+        "2": [
+          "CREATE_GFX(0,18,0,18,-108,16,0,26)"
+        ],
+        "11": [
+          "CREATE_GFX(0,18,0,18,103,16,0,26)"
+        ],
+        "18": [
+          "CREATE_GFX(0,18,0,18,158,16,0,26)"
+        ],
+        "4": [
+          "SFX(0x2B)"
+        ],
+        "5": [
+          "CREATE_GFX(10,31,9,-64,0,4,4,4)",
+          "HITBOX(10,0,0,9,-32,0,155,1,1,12,4,0,1,38,0,83,46,0,2)"
+        ],
+        "13": [
+          "END_HITBOXES()"
+        ]
+      },
+      "action_id": 192,
+      "native_root_sha256": "6c0cc2f462e4782ea97987a3e261b4e47aad0f4a7ac8c214f9a350bc89cb4b8c"
+    },
+    "FTILT_MID_HIGH": {
+      "action": "ACHILLES_FTILT_MID_HIGH",
+      "duration_ticks": 19,
+      "loop": false,
+      "markers": [
+        [
+          "HIT_ON",
+          4
+        ],
+        [
+          "HIT_OFF",
+          7
+        ],
+        [
+          "END",
+          19
+        ]
+      ],
+      "commands": {
+        "3": [
+          "SFX(0x44)"
+        ],
+        "4": [
+          "HITBOX(16,0,0,0,-413,0,66,1,1,10,0,0,1,29,0,84,44,5,1)",
+          "HITBOX(16,1,0,0,-252,0,123,1,1,6,0,0,1,25,0,75,44,5,1)",
+          "HITBOX(16,2,0,0,-26,0,123,1,1,6,0,0,1,25,0,75,44,5,1)",
+          "HITBOX(16,3,0,0,201,0,123,1,1,6,0,0,1,25,0,75,44,5,1)"
+        ],
+        "7": [
+          "END_HITBOXES()"
+        ]
+      },
+      "action_id": 194
+    },
+    "FTILT_MID_LOW": {
+      "action": "ACHILLES_FTILT_MID_LOW",
+      "duration_ticks": 19,
+      "loop": false,
+      "markers": [
+        [
+          "HIT_ON",
+          4
+        ],
+        [
+          "HIT_OFF",
+          7
+        ],
+        [
+          "END",
+          19
+        ]
+      ],
+      "commands": {
+        "3": [
+          "SFX(0x44)"
+        ],
+        "4": [
+          "HITBOX(16,0,0,0,-413,0,66,1,1,10,0,0,1,29,0,84,32,5,1)",
+          "HITBOX(16,1,0,0,-252,0,123,1,1,6,0,0,1,25,0,75,32,5,1)",
+          "HITBOX(16,2,0,0,-26,0,123,1,1,6,0,0,1,25,0,75,32,5,1)",
+          "HITBOX(16,3,0,0,201,0,123,1,1,6,0,0,1,25,0,75,32,5,1)"
+        ],
+        "7": [
+          "END_HITBOXES()"
+        ]
+      },
+      "action_id": 196
+    },
+    "FSMASH_MID_HIGH": {
+      "action": "ACHILLES_FSMASH_MID_HIGH",
+      "duration_ticks": 31,
+      "loop": false,
+      "markers": [
+        [
+          "HIT_ON",
+          9
+        ],
+        [
+          "HIT_OFF",
+          13
+        ],
+        [
+          "CHARGE",
+          5
+        ],
+        [
+          "END",
+          31
+        ]
+      ],
+      "commands": {
+        "4": [
+          "CREATE_GFX(23,31,25,26,0,4,4,4)",
+          "SFX(0x2B)"
+        ],
+        "8": [
+          "CREATE_GFX(0,18,0,18,-129,16,0,26)"
+        ],
+        "23": [
+          "CREATE_GFX(0,18,0,18,156,16,0,26)"
+        ],
+        "7": [
+          "SFX(0x43)"
+        ],
+        "9": [
+          "CREATE_GFX(23,31,25,26,0,4,4,4)",
+          "SCREEN_SHAKE(0)",
+          "HITBOX(23,0,0,25,13,0,84,1,1,19,6,0,1,42,0,102,40,1,2)",
+          "HITBOX(21,1,0,66,0,0,90,1,1,13,2,0,1,35,0,93,48,1,2)"
+        ],
+        "13": [
+          "END_HITBOXES()"
+        ]
+      },
+      "action_id": 203
+    },
+    "FSMASH_MID_LOW": {
+      "action": "ACHILLES_FSMASH_MID_LOW",
+      "duration_ticks": 31,
+      "loop": false,
+      "markers": [
+        [
+          "HIT_ON",
+          9
+        ],
+        [
+          "HIT_OFF",
+          13
+        ],
+        [
+          "CHARGE",
+          5
+        ],
+        [
+          "END",
+          31
+        ]
+      ],
+      "commands": {
+        "4": [
+          "CREATE_GFX(23,31,25,26,0,4,4,4)",
+          "SFX(0x2B)"
+        ],
+        "8": [
+          "CREATE_GFX(0,18,0,18,-129,16,0,26)"
+        ],
+        "23": [
+          "CREATE_GFX(0,18,0,18,156,16,0,26)"
+        ],
+        "7": [
+          "SFX(0x43)"
+        ],
+        "9": [
+          "CREATE_GFX(23,31,25,26,0,4,4,4)",
+          "SCREEN_SHAKE(0)",
+          "HITBOX(23,0,0,25,13,0,84,1,1,19,6,0,1,42,0,102,26,1,2)",
+          "HITBOX(21,1,0,66,0,0,90,1,1,13,2,0,1,35,0,93,34,1,2)"
+        ],
+        "13": [
+          "END_HITBOXES()"
+        ]
+      },
+      "action_id": 205
+    },
+    "ENTRY_START": {
+      "action": "ACHILLES_ENTRY_START",
+      "duration_ticks": 90,
+      "loop": false,
+      "markers": [
+        [
+          "REVEAL",
+          1
+        ],
+        [
+          "TOUCH",
+          19
+        ],
+        [
+          "SKID",
+          25
+        ],
+        [
+          "GLARE",
+          46
+        ],
+        [
+          "RISE",
+          73
+        ],
+        [
+          "END",
+          90
+        ]
+      ],
+      "commands": {
+        "1": [
+          "SET_FLAG(2)"
+        ],
+        "19": [
+          "SFX(0x2B)",
+          "CREATE_GFX(0,18,0,18,94,20,0,32)"
+        ],
+        "25": [
+          "CREATE_GFX(0,18,0,18,-106,16,0,30)"
+        ]
+      },
+      "action_ids": [
+        224,
+        225
+      ],
+      "native_flags": 1073741825
+    },
+    "ENTRY_END": {
+      "action": "ACHILLES_ENTRY_END",
+      "duration_ticks": 30,
+      "loop": false,
+      "markers": [
+        [
+          "CUT",
+          9
+        ],
+        [
+          "GUARD",
+          21
+        ],
+        [
+          "END",
+          30
+        ]
+      ],
+      "commands": {
+        "5": [
+          "SFX(0x44)"
+        ]
+      },
+      "action_ids": [
+        226,
+        227
+      ],
+      "native_flags": 1073741825
+    },
+    "WIN_1": {
+      "action": "ACHILLES_WIN_1",
+      "duration_ticks": 84,
+      "loop": false,
+      "markers": [
+        [
+          "COIL",
+          13
+        ],
+        [
+          "ROAR",
+          24
+        ],
+        [
+          "CREST",
+          42
+        ],
+        [
+          "END",
+          84
+        ]
+      ],
+      "commands": {},
+      "menu_action": 1,
+      "native_flags": 1
+    },
+    "WIN_2": {
+      "action": "ACHILLES_WIN_2",
+      "duration_ticks": 78,
+      "loop": false,
+      "markers": [
+        [
+          "LIFT",
+          10
+        ],
+        [
+          "TURN",
+          21
+        ],
+        [
+          "CHALLENGE",
+          34
+        ],
+        [
+          "END",
+          78
+        ]
+      ],
+      "commands": {},
+      "menu_action": 2,
+      "native_flags": 1
+    },
+    "WIN_3": {
+      "action": "ACHILLES_WIN_3",
+      "duration_ticks": 88,
+      "loop": false,
+      "markers": [
+        [
+          "STAMP",
+          14
+        ],
+        [
+          "PLANT",
+          24
+        ],
+        [
+          "STANDARD",
+          46
+        ],
+        [
+          "END",
+          88
+        ]
+      ],
+      "commands": {},
+      "menu_action": 3,
+      "native_flags": 1
+    },
+    "SELECTED": {
+      "action": "ACHILLES_SELECTED",
+      "duration_ticks": 96,
+      "loop": false,
+      "markers": [
+        [
+          "GATHER",
+          10
+        ],
+        [
+          "STOMP",
+          20
+        ],
+        [
+          "GLARE",
+          37
+        ],
+        [
+          "LOCK",
+          62
+        ],
+        [
+          "END",
+          96
+        ]
+      ],
+      "menu_actions": [
+        4,
+        13,
+        14
+      ],
+      "menu_flags": 1
+    },
+    "LOSS": {
+      "action": "ACHILLES_LOSS",
+      "duration_ticks": 58,
+      "loop": true,
+      "markers": [
+        [
+          "INHALE",
+          16
+        ],
+        [
+          "LOOK",
+          27
+        ],
+        [
+          "EXHALE",
+          44
+        ],
+        [
+          "END",
+          58
+        ]
+      ],
+      "menu_actions": [
+        5
+      ],
+      "menu_flags": 1
+    }
+  },
+  "authored_source_actions": {
+    "ACHILLES_IDLE": "IDLE",
+    "ACHILLES_WALK_SLOW": "WALK_SLOW",
+    "ACHILLES_WALK_MEDIUM": "WALK_MEDIUM",
+    "ACHILLES_WALK_FAST": "WALK_FAST",
+    "ACHILLES_DASH": "DASH",
+    "ACHILLES_RUN": "RUN",
+    "ACHILLES_RUN_BRAKE": "RUN_BRAKE",
+    "ACHILLES_TURN": "TURN",
+    "ACHILLES_RUN_TURN": "RUN_TURN",
+    "ACHILLES_JUMP_SQUAT": "JUMP_SQUAT",
+    "ACHILLES_JUMP_F": "JUMP_F",
+    "ACHILLES_JUMP_B": "JUMP_B",
+    "ACHILLES_AIR_JUMP_F": "AIR_JUMP_F",
+    "ACHILLES_AIR_JUMP_B": "AIR_JUMP_B",
+    "ACHILLES_FALL": "FALL",
+    "ACHILLES_FALL_AERIAL": "FALL_AERIAL",
+    "ACHILLES_LANDING_LIGHT": "LANDING_LIGHT",
+    "ACHILLES_LANDING_HEAVY": "LANDING_HEAVY",
+    "ACHILLES_FALL_SPECIAL": "FALL_SPECIAL",
+    "ACHILLES_LANDING_SPECIAL": "LANDING_SPECIAL",
+    "ACHILLES_SPEAR_WIND_GROUND": "SPEAR_WIND_GROUND",
+    "ACHILLES_SPEAR_WIND_AIR": "SPEAR_WIND_AIR",
+    "ACHILLES_SPEAR_HOLD_GROUND": "SPEAR_HOLD_GROUND",
+    "ACHILLES_SPEAR_HOLD_AIR": "SPEAR_HOLD_AIR",
+    "ACHILLES_SPEAR_RELEASE_GROUND": "SPEAR_RELEASE_GROUND",
+    "ACHILLES_SPEAR_RELEASE_AIR": "SPEAR_RELEASE_AIR",
+    "ACHILLES_SHIELD_GROUND": "SHIELD_GROUND",
+    "ACHILLES_SHIELD_AIR": "SHIELD_AIR",
+    "ACHILLES_SHIELD_REACT_GROUND": "SHIELD_REACT_GROUND",
+    "ACHILLES_SHIELD_REACT_AIR": "SHIELD_REACT_AIR",
+    "ACHILLES_JAB_1": "JAB_1",
+    "ACHILLES_JAB_2": "JAB_2",
+    "ACHILLES_FTILT_HIGH": "FTILT_HIGH",
+    "ACHILLES_FTILT": "FTILT",
+    "ACHILLES_FTILT_LOW": "FTILT_LOW",
+    "ACHILLES_UTILT": "UTILT",
+    "ACHILLES_DTILT": "DTILT",
+    "ACHILLES_FSMASH_HIGH": "FSMASH_HIGH",
+    "ACHILLES_FSMASH": "FSMASH",
+    "ACHILLES_FSMASH_LOW": "FSMASH_LOW",
+    "ACHILLES_USMASH": "USMASH",
+    "ACHILLES_DSMASH": "DSMASH",
+    "ACHILLES_NAIR": "NAIR",
+    "ACHILLES_FAIR": "FAIR",
+    "ACHILLES_BAIR": "BAIR",
+    "ACHILLES_UAIR": "UAIR",
+    "ACHILLES_DAIR": "DAIR",
+    "ACHILLES_LANDING_NAIR": "LANDING_NAIR",
+    "ACHILLES_LANDING_FAIR": "LANDING_FAIR",
+    "ACHILLES_LANDING_BAIR": "LANDING_BAIR",
+    "ACHILLES_LANDING_UAIR": "LANDING_UAIR",
+    "ACHILLES_LANDING_DAIR": "LANDING_DAIR",
+    "ACHILLES_USP_GROUND": "USP_GROUND",
+    "ACHILLES_USP_AIR": "USP_AIR",
+    "ACHILLES_GRAB": "GRAB",
+    "ACHILLES_GRAB_PULL": "GRAB_PULL",
+    "ACHILLES_GRAB_WAIT": "GRAB_WAIT",
+    "ACHILLES_THROW_F": "THROW_F",
+    "ACHILLES_THROW_B": "THROW_B",
+    "ACHILLES_TAUNT": "TAUNT",
+    "ACHILLES_SPEAR_DRIVE_GROUND": "SPEAR_DRIVE_GROUND",
+    "ACHILLES_SPEAR_DRIVE_AIR": "SPEAR_DRIVE_AIR",
+    "ACHILLES_SPEAR_FURY_GROUND": "SPEAR_FURY_GROUND",
+    "ACHILLES_SPEAR_FURY_AIR": "SPEAR_FURY_AIR",
+    "ACHILLES_DASH_ATTACK": "DASH_ATTACK",
+    "ACHILLES_FTILT_MID_HIGH": "FTILT_MID_HIGH",
+    "ACHILLES_FTILT_MID_LOW": "FTILT_MID_LOW",
+    "ACHILLES_FSMASH_MID_HIGH": "FSMASH_MID_HIGH",
+    "ACHILLES_FSMASH_MID_LOW": "FSMASH_MID_LOW",
+    "ACHILLES_ENTRY_START": "ENTRY_START",
+    "ACHILLES_ENTRY_END": "ENTRY_END",
+    "ACHILLES_WIN_1": "WIN_1",
+    "ACHILLES_WIN_2": "WIN_2",
+    "ACHILLES_WIN_3": "WIN_3",
+    "ACHILLES_SELECTED": "SELECTED",
+    "ACHILLES_LOSS": "LOSS"
+  }
+}
