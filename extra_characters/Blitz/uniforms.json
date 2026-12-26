@@ -360,6 +360,6 @@
     "BALL_SHOW_BITS": 1073741824,
     "BALL_RELEASE_BITS": 1094713344
   },
-  "canonical_model_sha256": "6177c2b0e2d0f29e1794a5ff47264d070bff6f3126fb12012804439948f9a2fe",
+  "canonical_model_sha256": "c56c22c75586a9e3206ac2b6ecf88028312c7770f4693d6066fadefed1b5ddff",
   "geometry_and_actions_unchanged": true
 }

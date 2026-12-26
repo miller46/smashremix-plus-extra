@@ -84,31 +84,31 @@
     "loop": false
   },
   "FSMASH_HIGH": {
-    "action": "BLITZ_FINISH_FSMASH_HIGH",
+    "action": "BLITZ_FINISH_FSMASH_HIGH.002",
     "loop": false
   },
   "FSMASH_MID_HIGH": {
-    "action": "BLITZ_FINISH_FSMASH_MID_HIGH",
+    "action": "BLITZ_FINISH_FSMASH_MID_HIGH.002",
     "loop": false
   },
   "FSMASH": {
-    "action": "BLITZ_FINISH_FSMASH",
+    "action": "BLITZ_FINISH_FSMASH.002",
     "loop": false
   },
   "FSMASH_MID_LOW": {
-    "action": "BLITZ_FINISH_FSMASH_MID_LOW",
+    "action": "BLITZ_FINISH_FSMASH_MID_LOW.002",
     "loop": false
   },
   "FSMASH_LOW": {
-    "action": "BLITZ_FINISH_FSMASH_LOW",
+    "action": "BLITZ_FINISH_FSMASH_LOW.002",
     "loop": false
   },
   "USMASH": {
-    "action": "BLITZ_FINISH_USMASH",
+    "action": "BLITZ_FINISH_USMASH.001",
     "loop": false
   },
   "DSMASH": {
-    "action": "BLITZ_FINISH_DSMASH.001",
+    "action": "BLITZ_FINISH_DSMASH.003",
     "loop": false
   },
   "NAIR": {
@@ -188,11 +188,11 @@
     "loop": false
   },
   "NSP_GROUND": {
-    "action": "BLITZ_FINISH_NSP_GROUND",
+    "action": "BLITZ_FINISH_NSP_GROUND.001",
     "loop": false
   },
   "NSP_AIR": {
-    "action": "BLITZ_FINISH_NSP_AIR.001",
+    "action": "BLITZ_FINISH_NSP_AIR.002",
     "loop": false
   },
   "USP_GROUND": {

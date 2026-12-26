@@ -401,7 +401,7 @@ scope BlitzMovesData {
     ball_spin_step:
     float32 0.448798950513
     ball_grip:
-    float32 45.0, 0.0, 20.0
+    float32 76.0, 0.0, 32.0
     NSP_moveset:
     Moveset.END_HITBOXES()
     Moveset.END()

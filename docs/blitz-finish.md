@@ -1,5 +1,39 @@
 # Blitz finish pass
 
+## B06 · Smash attacks and a larger football
+
+**[Play Blitz B06](../artifacts/blitz/finish/B06/BLITZ-B06-SRAM32.z64)** · [Compare with B04](../artifacts/blitz/finish/B06/index.html) · [Smash reel](../artifacts/blitz/finish/B06/Smashes.gif) · [Neutral B reel](../artifacts/blitz/finish/B06/Football.gif)
+
+Cold boot this single-fighter build with 8 MB of RDRAM and fresh **SRAM32**. Select **Blitz 0x4D**. R48 remains the daily roster.
+
+The B04 up smash held a two-handed reach for its entire eight-tick hit window. Forward smash read like a longer tilt. Down smash changed direction without much commitment from the feet. B05 gave each a distinct windup and follow-through. I saw the front boot creep on the angled drives and the rear sweep peak too late. B06 corrects the plant and brings the spin around during the hit.
+
+| Move | B06 review against B04 · all four groups passed offline | Try it with two controllers |
+| --- | --- | --- |
+| All five forward smashes | Blitz lifts the lead knee, stamps, drives one palm through the block and catches his weight. The boot stays within 1.3 model units on each axis from plant through the last hit. | Charge and release high and low at the edge of P2's shield. |
+| Up smash | He sinks, drives the opposite knee up and swats at a field goal with one hand. The glove arcs behind the helmet before the landing. This is a pose change within the existing grounded move. | Have P2 jump over the helmet. Check the rear edge of the swat and the first step out. |
+| Down smash | The low glove sweeps past the knees and reaches behind him before the hit ends. The spin steps out into his normal guard. | Stand just behind Blitz, then shield at point blank. Check both facings. |
+| Ground and air Neutral B | The football is twice the original scale on the hand and in flight. The throwing arm opens to keep it clear of the helmet. | Compare the grounded and short-hop passes into a shield, an incline and a reflector. |
+
+### How the moves play
+
+The ball's stage and attack radii follow the centered model. Both grow from 49 to 94 units. The ball still releases on tick 12 at about 400 units high and 250 forward, travels at 140 units per tick and deals 9%. The smash hitboxes follow the gloves, so changes in reach matter. The original hit timers, damage and recovery lengths remain intact.
+
+### Offline review
+
+All 10 verification groups passed, including 78 tests. The 17 previous finish checks and 5 new motion and football tests passed too. The viewer played all 11 clips without errors in a desktop browser. I also checked the layout at phone width.
+
+The [comparison](../artifacts/blitz/finish/B06/index.html) shows all nine revised motions side by side on the same clock. The side view estimates the first few ticks of flight. Front view shows the grip. Sampled poses, the decoded paths and the timing checks show a clean plant, an overhead arc and a low sweep that reaches both sides during contact. The other 64 animation packets match B04. They weren't visually reassessed. Native charge holds, knockback, hitlag, terrain and two-player feel remain open in Project64 and on hardware.
+
+[Build verification](../artifacts/blitz/finish/B06/verify/validation.json) · [Change checks](../artifacts/blitz/finish/B06/power-checks.json) · [Regression checks](../artifacts/blitz/finish/B06/finish-checks.json) · [Packed ball and motion tests](../artifacts/blitz/finish/B06/power.log)
+
+[Power poses and ball fit](../scripts/blitz/power.py) were applied in Blender to B04 and then B05. All 196 prior Actions survive in the 211-Action scene. Use the saved bindings to choose the current take. The held football and projectile share the same 48 triangles and original texture. The serializer centers the projectile separately to keep its spin on axis.
+
+B06 SHA-256 `792dbfc415ec87aa7d65b003804e99c565a4c9748d2c88029f10f76202b13676`
+
+## Previous full pass · B04
+
+
 **[Play B04](../artifacts/blitz/finish/B04/BLITZ-B04-SRAM32.z64)** · **[Compare R46 and B04](../artifacts/blitz/finish/B04/index.html)** · [Six sequences](../artifacts/blitz/finish/B04/Blitz.gif) · [Down B travel estimate](../artifacts/blitz/finish/B04/Tackle.gif)
 
 Single extra fighter **0x4D**, **SRAM32**. This is a separate test from the daily roster. Open the comparison viewer locally with its adjacent frame folders intact. Start on Down B and pause at the launch, then try the down-input and rapid-A sequences.

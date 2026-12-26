@@ -18,9 +18,9 @@ R48 fixes a crash when Sub-Zero lands during airborne Down-B. It also keeps Bomb
 
 Cold boot with 8 MB and fresh **SRAM32**. Pick Rodman (**0x4D**) against Fox on Dream Land. Try Neutral B at point-blank range. Land Up B, then miss it on purpose. Watch for one weaker bounce and try shielding or swatting it. Check the first step after landing. All 19 basketball checks passed offline. Live play is open.
 
-**Separate fighter test · [Blitz B04](../artifacts/blitz/finish/B04/BLITZ-B04-SRAM32.z64)** · [Compare R46 and B04](../artifacts/blitz/finish/B04/index.html) · [Plan and checks](../docs/blitz-finish.md)
+**Separate fighter test · [Blitz B06](../artifacts/blitz/finish/B06/BLITZ-B06-SRAM32.z64)** · [Compare smashes and passes with B04](../artifacts/blitz/finish/B06/index.html) · [Checks and playtest](../docs/blitz-finish.md)
 
-Cold boot with fresh **SRAM32** and select Blitz **0x4D**. Hold down, release and tap A three times. Compare Down B from a standstill with running A, then watch the first grip on both throws. The new motion, lower jump and name call passed offline checks. Live play is open.
+Cold boot with fresh **SRAM32** and select Blitz **0x4D**. Try the angled stiff-arm, swat a jumping opponent and down smash with P2 behind you. Throw from the ground and a short hop into a shield. The football doubled in size and its collision radius grew with it. Project64 and N64 play are open.
 
 **Separate fighter test · [Zangief Z09a](../artifacts/zangief/cyclone/Z09a/ZANGIEF-Z09a-SRAM32.z64)** · [Moves and review](../docs/zangief-cyclone.md) · [Paired throws and dropkick](../artifacts/zangief/cyclone/Z09a/Ringside.html)
 
