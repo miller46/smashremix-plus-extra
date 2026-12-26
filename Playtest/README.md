@@ -4,15 +4,22 @@
 
 **December 25 · [Play R48 — full roster](EXTRA34-20261224R48-LANDING-SRAM96.z64)** · [Project64 match log](../docs/project64-stress-r46.md) · [Offline checks](../artifacts/landing-r48/candidate/qualification.json) · [Project64 profile](../artifacts/landing-r48/candidate/Project64.rdb)
 
-December 25 carries forward the verified December 24 ROM. Rodman’s new dunk and rebound remain a separate test while they await a match.
+Keep the December 24 ROM if you already have it. Its SHA-256 matches the passing receipt. Today’s newer fighter builds are separate tests.
 
-R48 fixes a crash when Sub-Zero lands during airborne Down-B. It also keeps Bomberman’s gloves and helmet ball from covering the arena. The R46 roster and save layout carry over. R47 was an intermediate test build.
+**Coming from R44?** The [expanded roster](../docs/roster-r45.md) adds Giant Dragonite, Kamek, Core, Stout and Tall. It also updates Achilles, Dr. Mundo, Scorpion and Sub-Zero. R48 fixes the airborne Down-B landing crash for Sub-Zero and stops Bomberman’s gloves and helmet ball from covering the arena.
 
-**Start with Project64** and 8 MB RDRAM. Cold boot with a separate save. Keep older saves and states separate. Boot restores four stocks and items off. Set **VS Options → Item Switch → Appearance % → High** after restarting. The ROM uses SRAM96. The test verified a 32 KiB Project64 save file. The upper banks remain unverified. Real N64 play remains unverified. The 88.4 MiB image exceeds the builder’s 64 MiB console warning.
+**Start fresh in Project64 with 8 MB RDRAM.** Keep old saves and states separate. R48 uses SRAM96 and a different save layout from R44. Project64 wrote a 32 KiB save. The upper banks and physical N64 play remain unverified. The 88.4 MiB ROM exceeds the builder’s 64 MiB console warning.
 
-**Try Meta Crystal** · Bomberman (bonus 13), Gengar (21), Sub-Zero (36) and Kamek (22). Jump and press Down-B just before touching down as Sub-Zero. The same four level-9 CPUs finished their three-minute rematch on R48. All 10 four-player matches returned to character select across seven stages. All 24 offline checks passed.
+**Next checkpoint · two controllers on Meta Crystal.** Boot resets the rules to four stocks and items off. Set **VS Options → Item Switch → Appearance % → High**. Pick Sub-Zero (bonus 36) and Bomberman (13) against Gengar (21) and Kamek (22). As Sub-Zero, press Down-B just before landing. Check that play continues and the arena stays visible through a rematch.
 
-[Archived R46](EXTRA34-20261224R46-STABILITY-SRAM96.z64) · [Earlier stability fixes](../docs/stability-r46.md) · Avoid Sub-Zero and Bomberman on R46.
+R48 passed 24 offline checks. All 10 automated four-player Project64 matches across seven stages returned to character select, including the [level-9 CPU rematch](../artifacts/landing-r48/live/s02/result.png). Two-controller play remains open.
+
+## Separate fighter tests · fresh 32 KB SRAM saves
+
+[Blitz B06](../artifacts/blitz/finish/B06/BLITZ-B06-SRAM32.z64) changes smashes and doubles the football’s size. [Rodman P5](../artifacts/rodman/foundation/P5/RODMAN-P5-SRAM32.z64) adds a rebound after a missed dunk. [Gyarados G5](../artifacts/gyarados/stadium/G5/GYARADOS-G5-SRAM32.z64) speeds up Hydro Pump. [Zangief Z09a](../artifacts/zangief/cyclone/Z09a/ZANGIEF-Z09a-SRAM32.z64) revises throws and the dropkick. These changes are outside R48.
+
+<details>
+<summary>Single-fighter matches, comparisons and checks</summary>
 
 **Separate fighter test · [Rodman P5](../artifacts/rodman/foundation/P5/RODMAN-P5-SRAM32.z64)** · [Compare the releases](../artifacts/rodman/foundation/P5/index.html) · [Phase 2 checks](../docs/rodman-rebound.md) · [Earlier P3](../artifacts/rodman/foundation/P3/RODMAN-P3-SRAM32.z64)
 
@@ -25,6 +32,19 @@ Cold boot with fresh **SRAM32** and select Blitz **0x4D**. Try the angled stiff-
 **Separate fighter test · [Zangief Z09a](../artifacts/zangief/cyclone/Z09a/ZANGIEF-Z09a-SRAM32.z64)** · [Moves and review](../docs/zangief-cyclone.md) · [Paired throws and dropkick](../artifacts/zangief/cyclone/Z09a/Ringside.html)
 
 Use fresh **SRAM32** for this single extra fighter, ID **0x4D**. Tap B beside Mario, check the 22% landing, then jump and grab again from the opposite side. The full roster above uses a different save.
+
+## Giant Gyarados · separate 32 KB SRAM save
+
+[Play G5](../artifacts/gyarados/stadium/G5/GYARADOS-G5-SRAM32.z64) | [Moves and review](../docs/gyarados-stadium.md) | [G4 vs G5 water](../artifacts/gyarados/stadium/G5/specials.gif) | [Idle tail](../artifacts/gyarados/stadium/G5/tail.gif)
+
+Choose Gyarados in the single bonus slot (0x4D). Dash, stop and check the tail through a full idle loop. Aim the faster Hydro Pump while drifting. Test the outer edge of Whirlpool and the rear scoop on Waterfall. This is a standalone test. Keep the full-roster save separate.
+
+</details>
+
+<details>
+<summary>Previous rosters · R46 crash warning, R45 additions and R44 throws</summary>
+
+**Use R48 for Sub-Zero and Bomberman.** In Project64, [R46](EXTRA34-20261224R46-STABILITY-SRAM96.z64) crashed on Sub-Zero’s airborne Down-B landing and Bomberman sometimes obscured the stage. R47 still crashed on landing and was withheld. R48 keeps the R46 roster and save layout. [Earlier stability fixes](../docs/stability-r46.md)
 
 ## Previous full roster · R45
 
@@ -50,18 +70,14 @@ The ROM’s SHA-256 matches the [offline results](../artifacts/throw-r44/candida
 
 **Avoid throws with those four on [R43](EXTRA29-20261222R43-BORIS-SRAM96.z64), R42 and R6.** [Boris](../docs/boris-r43.md) passed the [throw audit](../docs/throw-audit.md) in all three. His selection twist and December 11 throw crash remain open. The original build, platform and direction are unknown.
 
-## Original standalone builds for comparison
+</details>
 
-R45 includes these fighters. The older builds below use their own saves and IDs. Use a separate **32 KB SRAM** save for [Dragonite D7](../artifacts/dragonite/stadium/D7/DRAGONITE-D7-SRAM32.z64) or [Kamek K9](../artifacts/kamek/K9/KAMEK-K9-SRAM32.z64). [Base Human H04](../artifacts/base-human/H04-input/H04/BaseHuman-H04-SRAM96.z64) needs its own **96 KB SRAM** save.
+## Original standalone builds for comparison
 
 <details>
 <summary>Dragonite, Base Human and Kamek matches and comparisons</summary>
 
-## Giant Gyarados · separate 32 KB SRAM save
-
-[Play G5](../artifacts/gyarados/stadium/G5/GYARADOS-G5-SRAM32.z64) | [Moves and review](../docs/gyarados-stadium.md) | [G4 vs G5 water](../artifacts/gyarados/stadium/G5/specials.gif) | [Idle tail](../artifacts/gyarados/stadium/G5/tail.gif)
-
-Choose Gyarados in the single bonus slot (0x4D). Dash, stop and check the tail through a full idle loop. Aim the faster Hydro Pump while drifting. Test the outer edge of Whirlpool and the rear scoop on Waterfall. This is a standalone test. Keep the full-roster save separate.
+R48 includes these fighters. The older builds below use their own saves and IDs. Use a separate **32 KB SRAM** save for [Dragonite D7](../artifacts/dragonite/stadium/D7/DRAGONITE-D7-SRAM32.z64) or [Kamek K9](../artifacts/kamek/K9/KAMEK-K9-SRAM32.z64). [Base Human H04](../artifacts/base-human/H04-input/H04/BaseHuman-H04-SRAM96.z64) needs its own **96 KB SRAM** save.
 
 ## Giant Dragonite · separate 32 KB SRAM save
 
@@ -115,16 +131,19 @@ The [four-player Tag Team loading and Hyrule Castle fixes](../docs/cu-fall-r38.m
 
 | Pass | Last checkpoint | Next stopping point |
 | --- | --- | --- |
+| Blitz | [B06](../docs/blitz-finish.md) only. Revised smashes and a larger football. | Try a rear sweep and throw into a shield from the ground and a short hop. |
+| Rodman | [P5](../docs/rodman-rebound.md) only. A missed dunk can bounce once. | Compare a clean dunk and a miss, then try to block the rebound. |
+| Zangief | [Z09a](../docs/zangief-cyclone.md) only. Updated carries and dropkick. | Try a close B on Mario and grab again after release. |
 | Gyarados | [G5](../docs/gyarados-stadium.md) standalone. Faster jet, wider vortex, curling spray, corrected tail joints and larger attacks. | Check idle after a dash and a rematch. Test two overlapping sprays for slowdown. |
-| Dragonite | D7 in R45 at **0x58**. Larger body, matching hip colors and a lower first hit on Up Smash. | Try a close Up Smash on Mundo and Stout. Check point-blank Hyper Beam, flight into Body Slam and the camera at the ledge. |
-| Kamek | K9 in R45 at **0x5A**. | Recover on the broomstick and interrupt a spell against Dragonite. |
-| Core, Stout and Tall | H04 in R45 at **0x54**, **0x6A** and **0x6C**. | Compare taunts and try grabs against one another. |
-| Dr. Mundo | [M09](../docs/drmundo-embers.md) in R45 at **0x57**, with M08b’s grabs. | Check cleaver rotation and the rear fire arc while facing Dragonite. |
-| Achilles | [A10 throw repair](../artifacts/achilles/redesign/throw-fix/A10/ssb64asm_extra.z64) · [Cue preview](../artifacts/achilles/redesign/voice/A09/index.html) · [Name and poses](../artifacts/achilles/redesign/polish/index.html) · [Taunt and wins](../artifacts/achilles/redesign/fury/index.html) · [Throws](../artifacts/achilles/redesign/throws/index.html) · [Aerials](../artifacts/achilles/redesign/air/index.html) · [Ground](../artifacts/achilles/redesign/ground/index.html) · [Specials](../artifacts/achilles/redesign/specials/index.html). R45 includes A10 at **0x4D**. The standalone ROM uses a separate 32 KB save. | **[A09 crashed on back throw](../docs/achilles-throw-crash.md).** Cold boot R45. In Training Mode at Hyrule Castle, face left, grab Jigglypuff, flick right. Try a forward throw and grab again. No confirmed live fallback yet. |
+| Dragonite | D7 in R48 at **0x58**. Larger body, matching hip colors and a lower first hit on Up Smash. | Try a close Up Smash on Mundo and Stout. Check point-blank Hyper Beam, flight into Body Slam and the camera at the ledge. |
+| Kamek | K9 in R48 at **0x5A**. | Recover on the broomstick and interrupt a spell against Dragonite. |
+| Core, Stout and Tall | H04 in R48 at **0x54**, **0x6A** and **0x6C**. | Compare taunts and try grabs against one another. |
+| Dr. Mundo | [M09](../docs/drmundo-embers.md) in R48 at **0x57**, with M08b’s grabs. | Check cleaver rotation and the rear fire arc while facing Dragonite. |
+| Achilles | [A10 throw repair](../artifacts/achilles/redesign/throw-fix/A10/ssb64asm_extra.z64) · [Cue preview](../artifacts/achilles/redesign/voice/A09/index.html) · [Name and poses](../artifacts/achilles/redesign/polish/index.html) · [Taunt and wins](../artifacts/achilles/redesign/fury/index.html) · [Throws](../artifacts/achilles/redesign/throws/index.html) · [Aerials](../artifacts/achilles/redesign/air/index.html) · [Ground](../artifacts/achilles/redesign/ground/index.html) · [Specials](../artifacts/achilles/redesign/specials/index.html). R48 includes A10 at **0x4D**. The standalone ROM uses a separate 32 KB save. | **[A09 crashed on back throw](../docs/achilles-throw-crash.md).** Cold boot R48. In Training Mode at Hyrule Castle, face left, grab Jigglypuff, flick right. Try a forward throw and grab again. No confirmed live fallback yet. |
 | Boris | R43 updates the name, glasses and 15 animations. The 155 Boris checks used full and isolated builds. | Compare his name with Blitz’s and check the jab on both sides of Kirby. The selection twist and facing, throws, point-blank Up A and HUD emblem still need work. |
-| Scorpion | N56 in R45 at **0x67**. The spear leaves a longer opening for an uppercut. | Try both throws in R45. Compare a grab on standing Jigglypuff with one as she jumps. |
-| Sub-Zero | N56 in R45 at **0x6B**. Includes the two-handed ice ball, rising ice uppercut and longer slide. | Swap sides with Scorpion and repeat the throws. Try Up B during a fall. |
-| Bomberman | R29 expands all 15 normal attacks and grab, and adds a new stock icon. | Try running A, forward and back air, a close grab and a long grab against shield. Check both throws and the new icon after a KO. |
+| Scorpion | N56 in R48 at **0x67**. The spear leaves a longer opening for an uppercut. | Try both throws in R48. Compare a grab on standing Jigglypuff with one as she jumps. |
+| Sub-Zero | N56 in R48 at **0x6B**. The two-handed ice ball, rising uppercut and longer slide carry over. R48 repairs the airborne slide landing. | Swap sides with Scorpion and repeat the throws. Try Up B during a fall. |
+| Bomberman | R48 fixes the screen obstruction from his gloves and helmet ball. R29 expanded his attacks and grab and added a stock icon. | Try running A, forward and back air, a close grab and a long grab against shield. Check both throws and the new icon after a KO. |
 | Cú Chulainn | R38 adds a descending guard and a distinct Up B fall and landing. | Check both descents and the first step after landing. R37 rapid A and up tilt feedback is still welcome. |
 | Jack Skellington | R34 revises 19 movement clips, including both falls and the running turn. | Check a quick reversal, abrupt stop, long fall, air Up B and both landings. R33 eye and interruption checks remain open. [Notes](../docs/skellington-r34.md) |
 
