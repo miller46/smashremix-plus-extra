@@ -1,6 +1,6 @@
 """Run each R50 gate in its own interpreter and layer on R51 checks."""
 import importlib.util
-import os, sys, runpy
+import os, sys, runpy, tempfile, zipfile, shutil, json, hashlib
 from pathlib import Path
 from builder import ROOT, HERE, DEST, OUT, W, ROM, read, write, digest, inventory
 import builder as m
@@ -27,6 +27,52 @@ def matched(name):
     assert inventory(path)==files
 
 
+def cu_payloads():
+    """Reproduce the R37 and R51 actor from the same source, varying only the HUD."""
+    from smashremix_extra.character import hud_icons as h
+    pkg=W/'extra_characters/CuChulainn'
+    icons=h.HudIcons((pkg/'main.bin').read_bytes(),0x164,0,
+                     (pkg/'main_reqlist.txt').read_text().splitlines(True))
+    assert icons.ok and len(icons.luts)==6
+    for emblem in (False,True):
+        data=bytearray((pkg/'character.bin').read_bytes())
+        if emblem:
+            h.replace_emblem(icons,data,4,pkg/'hud.png')
+        palettes=h.replace_stock_icon(icons,data,4,h.stock_icon_paths(str(pkg),6))
+        h.build_palette_array(icons,data,4,6,palettes)
+        yield hashlib.sha256(data).hexdigest()
+
+
+def castle_child(before,label,cmd,cwd=ROOT):
+    capture=m.A/'cu-r37/candidate'
+    script=cmd[0]
+    source=script.read_text(encoding='utf-8')
+    root="args.base.parent/'workspace'"
+    test="if k not in ('bomb.bin','sprites.bin'):"
+    assert source.count(root)==source.count(test)==1
+    old,new=cu_payloads()
+    source=source.replace(root,f'Path({str(capture.parent/"workspace")!r})')
+    source=source.replace(test,f"""if k=='Cú':
+                need(sha256(old[k]).hexdigest()=='{old}', 'Original actor mismatch')
+                need(sha256(new[k]).hexdigest()=='{new}', 'Unexpected change outside emblem')
+                report['checks']['emblem']=['{old}','{new}']
+            elif k not in ('bomb.bin','sprites.bin'):""")
+    script.write_text(source,encoding='utf-8')
+    if (capture/ROM).exists():
+        return before(label,cmd,cwd)
+    # Rejoin the archived R37 ROM with its original symbols and IDs privately.
+    archive=m.A/'cleanup-r50-20261225'
+    assert (archive/'early-rosters.verified').exists()
+    unpack=runpy.run_path(str(archive/'restore.py'))['unpack']
+    with tempfile.TemporaryDirectory(dir=DEST) as tmp:
+        ref=Path(tmp)
+        with zipfile.ZipFile(archive/'early-rosters.zip') as z, (ref/ROM).open('xb') as f:
+            unpack(z,json.loads(z.read('index.json')),(capture/ROM).relative_to(ROOT).as_posix(),f)
+        for name in ('symbols.log','File.asm'):
+            shutil.copyfile(capture/name,ref/name)
+        return before(label,[*cmd,'--base',ref],cwd)
+
+
 def check(key):
     if key in ('blitz','gyarados','rodman','mises','zangief'):
         sys.argv=['fighters',key]
@@ -47,6 +93,9 @@ def check(key):
     spec=importlib.util.spec_from_file_location('r50checks',HERE/'check.py')
     parent=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(parent)
+    if key=='castle':
+        from functools import partial
+        parent.checks.child=partial(castle_child,parent.checks.child)
     if key=='payloads':
         parent.checks.REVISIONS.update({k:'R51' for k in read(OUT/'changed.json')})
     if key=='heap':

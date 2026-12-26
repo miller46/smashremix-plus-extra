@@ -2,6 +2,16 @@
 
 [Two-player playtest card](../output/pdf/fighter-playtest-card.pdf) | [Fighter polish checklist](../docs/fighter-polish-checklist.md)
 
+**December 25 · [Play R51 — full roster](EXTRA35-20261225R51-POLISH-SRAM96.z64)** · [Changes and match checklist](../docs/polish-r51.md) · [Offline results](../artifacts/polish-r51/candidate/qualification.json) · [Project64 profile](../artifacts/polish-r51/candidate/Project64.rdb)
+
+**Try Boris (14) against Gengar (21) first.** Hover for several seconds, then select Boris on each port. Check that he faces you through the glasses gesture. [Compare the two selection animations](../artifacts/polish-r51/Boris.html). Tap A with Gengar to check the 3% and 5% hits, lose a stock, then check the [new face and emblems](../artifacts/polish-r51/hud/index.html) after a color change and rematch.
+
+R51 also revises Bomberman’s kick, Mundo’s reactions and Stout’s rear arm. Achilles still needs his fighter recordings. All 33 offline groups passed. Project64 and N64 play are pending.
+
+**Cold boot with 8 MB RDRAM.** The 35 extra fighters use R50’s SRAM96 layout. Back up the save before testing. The 88.5 MiB image exceeds the builder’s 64 MiB console warning.
+
+## Previous full roster · R50
+
 **December 25 · [Play R50 — full roster](EXTRA35-20261225R50-UNIFIED-SRAM96.z64)** · [Changes, IDs and test results](../docs/unified-r50.md) · [Local receipt](../artifacts/roster-r50/candidate/qualification.json) · [Project64 profile](../artifacts/roster-r50/candidate/Project64.rdb)
 
 R50 puts **Zangief Z10b, Blitz B08 with B06’s bigger football, Gyarados G5, Rodman P10 and Mises L7** in the same build as R49’s fixes. It has 35 extra packages. All 24 roster checks and five incoming fighter checks passed offline. Project64 and N64 play are pending.
