@@ -2,7 +2,7 @@
 
 December 26, 2026 · [Project64 frame](../artifacts/crash-r51-20261226/window.png) · [R51K test ROM](../artifacts/crash-r51-20261226/candidate/EXTRA35-R51K-CPU-TEST-SRAM96.z64) · [Project64 profile](../artifacts/crash-r51-20261226/candidate/Project64.rdb) · [Offline replay](../artifacts/crash-r51-20261226/candidate/replay.json) · [Boot checks](../artifacts/crash-r51-20261226/candidate/boot.json)
 
-**Avoid CPU Ken and CPU Ryu on R51.** Lowering the CPU level can still trigger the crash. R50 and the December 26 R52 candidate beginning `633dd28a` also have 20 weight slots and the same oversized attack lists. No earlier build has been cleared for this matchup.
+**Use [R52 from Playtest](../Playtest/EXTRA35-20261226R52-CONTACT-SRAM96.z64) for CPU Ken and CPU Ryu.** Lowering the CPU level can still trigger the crash on R51. R50 and the discarded R52 candidate beginning `633dd28a` also have 20 weight slots and the same oversized attack lists.
 
 ## What froze
 
@@ -24,7 +24,7 @@ The [offline replay](../scripts/cpu_attack_slots/replay.py) clears the selector 
 
 ## R52 and later builds
 
-R52 candidate `ce36e81d` passed [all seven CPU replays](../artifacts/contact-r52-cpu/candidate/cpu.json) with its own compiled selector and relocated tables. The check covered 132 IDs and 66 distinct attack tables. The superseded candidate `633dd28a` still has the bug.
+R52 `ce36e81d` passed [all 33 offline groups](../artifacts/contact-r52-cpu/candidate/qualification.json) and [all seven CPU replays](../artifacts/contact-r52-cpu/candidate/cpu.json) with its own compiled selector and relocated tables. The check covered 132 IDs and 66 distinct attack tables. I verified the Playtest copy against both receipts. A live match on R52 is still pending.
 
 The [default AI source](../smashremix_overwrite/AI.asm) and [roster manifest](../scripts/roster_r50/inputs.tsv) now supply the same 24-slot selector. [The installer](../scripts/cpu_attack_slots/install.py) can upgrade a stale generated copy before assembly. Only the named R50 and R51 archive rebuilds reverse the patch to reproduce their original checksums. Run `.venv/Scripts/python.exe -B -m unittest tests.test_cpu_attack_slots` to check both paths. Check both attack lists for every registered ID before promotion. Recheck the 24-entry limit when adding moves.
 
