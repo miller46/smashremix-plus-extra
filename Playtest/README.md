@@ -14,7 +14,7 @@ R53 gives Achilles, Blitz, Kamek, Mises and Scorpion more reach on Up B. Blitz鈥
 
 **Separate fighter test 路 [Earthworm Jim J04](../artifacts/jim/J04/candidate/JIM-J04-SRAM32.z64)** 路 [Watch J02 and J04](../artifacts/jim/J04/index.html) 路 [Controls and checks](../extra_characters/EarthwormJim/README.md). Jim is the only extra (0x4D, 42b0ded5). Cold boot with 8 MB and a fresh SRAM32 save. Tap B, hold it for rapid fire, whip Kirby with Down B and steer Up B toward a ledge. Rematch with two suit colors. Project64 and N64 pending. Skip J02 and J03 due to the first-shot crash.
 
-**Separate fighter test 路 [Optimus Prime P03](../artifacts/optimus/P03/OPTIMUS-P03-SRAM32.z64)** 路 [Before and after](../artifacts/optimus/P03/index.html) 路 [Controls and offline checks](../docs/optimus.md). Optimus is the only extra. Cold boot with 8 MB and a fresh SRAM32 save. On Dream Land, Down B into Kirby, release B to stay a truck, steer, tap A to ram again, then tap B to unfold and taunt. Both cabs hit for 19% in the offline replay. Project64 and N64 pending.
+**Separate fighter test 路 [Optimus Prime P05](../artifacts/optimus/P05/OPTIMUS-P05-SRAM32.z64)** 路 [Compare P03 and P05](../artifacts/optimus/P05/changes.gif) 路 [Controls and offline checks](../docs/optimus.md). Optimus is the only extra. Cold boot with 8 MB and a fresh SRAM32 save. On Dream Land, check the axe from both sides, catch someone behind you with the two-fist down smash, throw Mario from center and try the jet recovery below each ledge. Project64 and N64 pending.
 
 <details>
 <summary>Coming from R48? What landed and what to check</summary>
