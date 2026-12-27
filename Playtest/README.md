@@ -1,5 +1,9 @@
 # Jack’s playtest builds
 
+**December 27 · [Play Cartman C04](../artifacts/cartman/C04/candidate/CARTMAN-C04-SRAM32.z64)** · [Watch three gulps](../artifacts/cartman/C04/beefcake.gif) · [Moves and checks](../extra_characters/Cartman/README.md). Cartman is the only extra (0x4D, a74139c4). Cold boot with 8 MB and fresh SRAM32. Pick two coat colors on Dream Land with items off. Use Down B three times on one player, compare baton reach with B, then interrupt a gulp. Try Up B below the ledge. KO the big Cartman and check both sizes on the next stock and rematch. Project64 and N64 pending.
+
+**December 27 full roster** · Keep R53. Cartman is a separate fighter test and has not gone through full-roster qualification.
+
 **December 26 · [Play R53 with 35 extras](EXTRA35-20261226R53-RECOVERY-SRAM96.z64)** · [Match checklist and recovery review](../docs/recovery-r53.md) · [Compare the moves](../artifacts/recovery-r53/review/index.html) · [Project64 profile](../artifacts/recovery-r53/candidate/Project64.rdb) · [Offline results](../artifacts/recovery-r53/candidate/qualification.json)
 
 **Back up your SRAM96 save.** Cold boot in Project64 with 8 MB RDRAM. R50 through R53 share a save layout. If you last played R48 or R49, use a fresh save and keep older states separate. The 88.5 MiB ROM exceeds the builder’s 64 MiB console warning.
