@@ -1,0 +1,14 @@
+{
+  "archive": "Mobile - Marvel Future Fight - Heroes - Hulk (Avengers)(1).zip",
+  "sha256": "1b2d9f2a9cedce35ac04f58b2079e310a40d17c8ebf52f520954843f2df455df",
+  "platform": "iOS",
+  "ripper": null,
+  "files": {
+    "M-FF_iOS_HERO_Robert_Banner_Hulk_Avengers.mtl": "511777b4c00f7513fd337fb7ee7a27bb98fb6c0c29faba718ff26f3deb47052d",
+    "M-FF_iOS_HERO_Robert_Banner_Hulk_Avengers.obj": "e49b23d68adb94fc20d28e672e622bbe1cb15f4801b0eb20a68c2a5e992babea",
+    "M-FF_iOS_HERO_Robert_Banner_Hulk_Avengers_Accessories_D.png": "bb1d4fc04938d4d1493eaa4519fa7249f47198b48472a032c5b75eeb841f3d81",
+    "M-FF_iOS_HERO_Robert_Banner_Hulk_Avengers_Body_D.png": "347a51b8ed2858032591b35372508cbee28092a789a1d6c406dffc07131bf6e2",
+    "M-FF_iOS_HERO_Robert_Banner_Hulk_Avengers_Body_S.png": "085b2e1d19812b29ccccaa3acbfd3ea6209396b5cef4721f5dbf39bf798ab7d9"
+  },
+  "library": "57897865aecb9db32ae491883cfa58ca05f9996dcca27b7f671a819df1093675"
+}

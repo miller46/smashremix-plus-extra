@@ -1,0 +1,75 @@
+// Generated from the saved Hulk markers.
+scope HulkAttacksData {
+    jab_1:
+    Moveset.END_HITBOXES()
+    dw 0x58000000
+    Moveset.WAIT(4)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(10,0,0,48,0,0,95,1,1,4,0,0,1,25,0,42,45,0,1)
+    Moveset.HITBOX(9,1,0,58,0,0,89,1,1,4,0,0,1,25,0,42,45,0,1)
+    Moveset.WAIT(3)
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(5)
+    dw 0x58000001
+    Moveset.END()
+    jab_2:
+    Moveset.END_HITBOXES()
+    dw 0x58000000
+    Moveset.WAIT(6)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(16,0,0,48,0,0,97,1,1,7,0,0,1,38,0,85,42,0,1)
+    Moveset.HITBOX(15,1,0,60,0,0,87,1,1,7,0,0,1,38,0,85,42,0,1)
+    Moveset.WAIT(4)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    ftilt_high:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(10)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(10,0,0,48,0,0,95,1,1,11,0,0,1,39,0,86,59,0,1)
+    Moveset.HITBOX(9,1,0,58,0,0,89,1,1,11,0,0,1,39,0,86,59,0,1)
+    Moveset.WAIT(4)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    ftilt:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(10)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(10,0,0,48,0,0,95,1,1,11,0,0,1,39,0,86,38,0,1)
+    Moveset.HITBOX(9,1,0,58,0,0,89,1,1,11,0,0,1,39,0,86,38,0,1)
+    Moveset.WAIT(4)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    ftilt_low:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(10)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(10,0,0,48,0,0,95,1,1,11,0,0,1,39,0,86,25,0,1)
+    Moveset.HITBOX(9,1,0,58,0,0,89,1,1,11,0,0,1,39,0,86,25,0,1)
+    Moveset.WAIT(4)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    utilt:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(8)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(16,0,0,48,0,0,97,1,1,10,0,0,1,41,0,79,89,0,1)
+    Moveset.HITBOX(15,1,0,60,0,0,87,1,1,10,0,0,1,41,0,79,89,0,1)
+    Moveset.HITBOX(6,2,0,0,107,36,110,1,1,10,0,0,1,41,0,79,89,0,1)
+    Moveset.WAIT(5)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    dtilt:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(10)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(10,0,0,48,0,0,95,1,1,9,0,0,1,35,0,79,72,0,1)
+    Moveset.HITBOX(9,1,0,58,0,0,89,1,1,9,0,0,1,35,0,79,72,0,1)
+    Moveset.HITBOX(0,2,0,0,95,147,105,1,1,9,0,0,1,35,0,79,72,0,1)
+    Moveset.WAIT(4)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    inactive:
+    Moveset.END_HITBOXES()
+    Moveset.END()
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hulk · Packed motion review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101817;color:#f4f7ed;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1020px;margin:auto;padding:3.5vw 22px}h1{font:bold clamp(44px,8vw,88px)/1 Impact,system-ui,sans-serif;letter-spacing:-.035em;margin:0}
+header,nav,.controls,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small{font-weight:bold;letter-spacing:.15em;text-transform:uppercase;color:#b5ef67}
+p{color:#b3c1b7;margin:.25em 0}nav{margin:28px 0 16px;justify-content:flex-start}
+select,button{font:inherit;cursor:pointer;background:#1c2b29;border:1px solid #416052;border-radius:6px;padding:9px;color:inherit}
+button:hover,select:hover{border-color:#b5ef67}#play{background:#b5ef67;color:#0f1d18;min-width:88px;font-weight:bold}
+#deck{display:flex;background:#151e2b;border:1px solid #3d514d;border-radius:14px;overflow:hidden;justify-content:center}
+figure{margin:0;text-align:center;flex:1;max-width:560px}figure+figure{border-left:1px solid #34454d}
+figcaption{padding-top:14px;color:#b9c8d5;font-size:14px}figure:last-child figcaption{color:#c3f98b}
+canvas{width:100%;display:block}input{accent-color:#b5ef67;flex:1;min-width:75px}.controls{margin:18px 0}
+output{font-variant-numeric:tabular-nums;min-width:82px;text-align:right}
+footer{font-size:14px;border-top:1px solid #334339;padding:18px 0}
+@media(max-width:620px){main{padding:18px 10px}nav{gap:6px}select,button,figcaption{font-size:13px}#deck{flex-wrap:wrap}figure{min-width:49%}}
+</style>
+<main>
+<header><div><small id="note"></small><h1>HULK</h1></div><div><strong>Avengers</strong><p>Offline motion review · 60 ticks per second</p></div></header>
+<nav>
+<select id="move" aria-label="Action"></select>
+<select id="angle" aria-label="View"><option value="-90">Facing right</option><option value="90">Facing left</option><option value="-40">Three-quarter</option><option value="0">Front</option><option value="180">Back</option></select>
+<select id="speed" aria-label="Speed"><option value="1">Normal speed</option><option value=".5">Half speed</option><option value=".25">Quarter speed</option></select>
+<button id="all">Play all</button><button id="next">Next move</button></nav>
+<div id="deck"><figure id="left"><figcaption id="before"></figcaption><canvas width="452" height="408"></canvas></figure>
+<figure><figcaption id="after"></figcaption><canvas width="452" height="408"></canvas></figure></div>
+<div class="controls"><button id="play">Pause</button><input id="time" aria-label="Frame" type="range" min="0" value="0"><output id="tick"></output></div>
+<footer><div id="events"></div><p>Local poses only. Travel, hit effects, sound and game transitions require a match.</p></footer>
+</main>
+<script>
+/*RASTER*/
+const p=/*DATA*/;
+const draw=study(p),$=id=>document.getElementById(id),select=$('move'),seek=$('time');
+const contexts=[...document.querySelectorAll('canvas')].map(c=>c.getContext('2d'));
+const frame=contexts[0].createImageData(p.width,p.height),now=p.actors[1],prior=p.actors[0];
+const names=Object.keys(now.clips);
+$('note').textContent=now.name+'   /   '+(names.length-1)+' animations';
+for (const k of names) select.add(new Option(k.replaceAll('_',' '),k));
+let t=0,playing=true,reel=false,cycles=0,since=performance.now(),count=0;
+function choose(key){
+ select.value=key;t=cycles=0;since=performance.now();
+ count=now.clips[key].n;seek.max=count-1;
+ $('left').hidden=!prior.clips[key];
+ $('before').textContent=prior.name+' · '+(prior.name==='Avengers'?'Original model':'First fit');
+ $('after').textContent=now.name+' · '+(key==='REST'?'N64 fit':key.replaceAll('_',' '));
+ $('events').textContent=p.labels[key]||'';
+ paint()
+}
+function paint(){
+ const k=select.value;
+ contexts.forEach((c,i)=>{
+   const clip=p.actors[i].clips[k];if(!clip)return;
+   draw(i,k,Math.min(Math.floor(t),clip.n-1),Number($('angle').value),frame.data);c.putImageData(frame,0,0)
+ });
+ seek.value=Math.floor(t);$('tick').textContent=seek.value+' / '+(count-1)
+}
+function toggle(v){playing=v;$('play').textContent=playing?'Pause':'Play';since=performance.now()}
+function next(){choose(names[(select.selectedIndex+1)%names.length]||'IDLE')}
+function advance(time){
+ if(playing&&count>1){
+   const old=Math.floor(t);t+=Math.max(0,time-since)*.06*Number($('speed').value);
+   if(t>=count){t%=count;cycles++;if(reel&&cycles>=(now.clips[select.value].loop?2:1)){next();if(count===1)next()}}
+   if(Math.floor(t)!==old)paint()
+ }
+ since=time;requestAnimationFrame(advance)
+}
+$('angle').onchange=paint;select.onchange=()=>{reel=false;choose(select.value)};
+$('play').onclick=()=>toggle(!playing);$('next').onclick=next;
+$('all').onclick=()=>{reel=true;choose(names[1]);toggle(true)};
+seek.oninput=()=>{toggle(false);t=Number(seek.value);paint()};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT')return;
+ if(e.code==='Space'){e.preventDefault();toggle(!playing)}
+ if(e.key.startsWith('Arrow')){e.preventDefault();toggle(false);t=(Math.floor(t)+(e.key==='ArrowLeft'?-1:1)+count)%count;paint()}});
+choose(names.includes(location.hash.slice(1))?location.hash.slice(1):'IDLE');requestAnimationFrame(advance);
+</script>
+</html>

@@ -1,0 +1,812 @@
+{
+  "JAB_1": {
+    "action": "HULK_JAB_1",
+    "loop": false,
+    "duration_ticks": 20,
+    "markers": {
+      "HIT_ON": 4,
+      "HIT_OFF": 7,
+      "COMBO_ON": 12
+    },
+    "sha256": "73633516fab28f0c2abd38146db2f6a488b61d610fa6482753716becd3e9e6f0",
+    "tolerance": 0,
+    "source": "d6e73e98ab8cccacbff87b7a1e875d5021563b9d022bd3193c1bb09f4398ff55"
+  },
+  "JAB_2": {
+    "action": "HULK_JAB_2",
+    "loop": false,
+    "duration_ticks": 26,
+    "markers": {
+      "HIT_ON": 6,
+      "HIT_OFF": 10
+    },
+    "sha256": "606ae412c5d9ff3e8333b6573895dd5fe4b7870af1d1098376bdd3c1b51b0b07",
+    "tolerance": 0,
+    "source": "129b1c868b89d20740f1c73c485254fca8ec262ff8cc952b87adb5f9f6f44c40"
+  },
+  "FTILT_HIGH": {
+    "action": "HULK_FTILT_HIGH",
+    "loop": false,
+    "duration_ticks": 32,
+    "markers": {
+      "HIT_ON": 10,
+      "HIT_OFF": 14
+    },
+    "sha256": "7b3f3d4476685731d7c6198a767a77614fdbffe44389922e5d0e20446584eaa0",
+    "tolerance": 0,
+    "source": "3c90a4d78eb7664cacb9a53eab500a02495339fa295b4d6ef784bdeba97cc571"
+  },
+  "FTILT": {
+    "action": "HULK_FTILT",
+    "loop": false,
+    "duration_ticks": 32,
+    "markers": {
+      "HIT_ON": 10,
+      "HIT_OFF": 14
+    },
+    "sha256": "21a2e550acbcc9411e95199d880cbb0b8c0ecd9343e038beef90cf224426f442",
+    "tolerance": 0,
+    "source": "d00d28714e8372a627dff0a062fcc3872b02b76ab7363d752fd32f862eb16b7c"
+  },
+  "FTILT_LOW": {
+    "action": "HULK_FTILT_LOW",
+    "loop": false,
+    "duration_ticks": 32,
+    "markers": {
+      "HIT_ON": 10,
+      "HIT_OFF": 14
+    },
+    "sha256": "9f6046b65efb0dd50742748786e00681c1aa8c1ededd2632ea54cf9f38563086",
+    "tolerance": 0,
+    "source": "c8f38bb3aeca3cded3162e98ebf6874ec92208880c8026bce5b98d066b5b6dac"
+  },
+  "UTILT": {
+    "action": "HULK_UTILT",
+    "loop": false,
+    "duration_ticks": 32,
+    "markers": {
+      "HIT_ON": 8,
+      "HIT_OFF": 13
+    },
+    "sha256": "2538dfb1454cc7214dff79c2a250049e13c7745d9b771b04a73333c09e928ef7",
+    "tolerance": 0,
+    "source": "8cf470042af484996274007c3bb4bbd73e74d36bfef844cac29cd1686d0f9f4c"
+  },
+  "DTILT": {
+    "action": "HULK_DTILT",
+    "loop": false,
+    "duration_ticks": 34,
+    "markers": {
+      "HIT_ON": 10,
+      "HIT_OFF": 14
+    },
+    "sha256": "56247df10971c61dc9316216c868b96466543f6ffdf0e4b222977909ddb58842",
+    "tolerance": 0,
+    "source": "0fadf9410d0d8e7714c0a3c1d6bf8ede39eaf635c004668e936372b7628c78dd"
+  },
+  "FSMASH": {
+    "action": "HULK_FSMASH",
+    "loop": false,
+    "duration_ticks": 44,
+    "markers": {
+      "HIT_ON": 14,
+      "HIT_OFF": 18,
+      "CHARGE_READY": 10
+    },
+    "sha256": "1b8500e70ef28ccf0b8614f7fd6fb8133d0d72aac9a0e1fe16fee47662bf0471",
+    "tolerance": 0,
+    "source": "7d96bfe79af664e0c0b8f2936a238874d4399d9d4e6f5d4179a862ed4b568c37"
+  },
+  "USMASH": {
+    "action": "HULK_USMASH",
+    "loop": false,
+    "duration_ticks": 42,
+    "markers": {
+      "HIT_ON": 12,
+      "HIT_OFF": 17,
+      "CHARGE_READY": 8
+    },
+    "sha256": "27bf6d5a96ed4612b98db6542f11df93a1a947d4b4d901d3f7ae85e01fc46586",
+    "tolerance": 0,
+    "source": "6bec19218b9d9e1f38cea94874ee8cca53009168732d3defb250c4a6f53efef2"
+  },
+  "DSMASH": {
+    "action": "HULK_DSMASH",
+    "loop": false,
+    "duration_ticks": 48,
+    "markers": {
+      "HIT_ON": 12,
+      "HIT_OFF": 16,
+      "HIT_2_ON": 24,
+      "HIT_2_OFF": 28,
+      "CHARGE_READY": 8
+    },
+    "sha256": "6cd64bb2c7baf42d58bcf845d67a82ea2278e0f3c2ceec3f1aec8b184a8a91a1",
+    "tolerance": 0,
+    "source": "22048691ea0c23a62246f597245a0c297532a74e3bc64a6c60bb9f770435b7a3"
+  },
+  "NAIR": {
+    "action": "HULK_NAIR",
+    "loop": false,
+    "duration_ticks": 36,
+    "markers": {
+      "HIT_ON": 6,
+      "HIT_OFF": 12,
+      "AUTO_CANCEL_OFF": 3,
+      "AUTO_CANCEL_ON": 24
+    },
+    "sha256": "dad27d267debe0ca4ef38b2a3281b397e52060b4765b7679baf8392582a0af75",
+    "tolerance": 0,
+    "source": "d5c396eb1b7c2209d2ec5a6633494d58db79425bea7d0758ea196cde8378c71e"
+  },
+  "FAIR": {
+    "action": "HULK_FAIR",
+    "loop": false,
+    "duration_ticks": 40,
+    "markers": {
+      "HIT_ON": 8,
+      "HIT_OFF": 14,
+      "AUTO_CANCEL_OFF": 4,
+      "AUTO_CANCEL_ON": 28
+    },
+    "sha256": "714a2974b8c01a8ba488391085587b119f0911b7b819372d9bcb783be0dc2184",
+    "tolerance": 0,
+    "source": "ae408873947894a3d5225d95e07968814a6c8bb1fdc76d07c7eed95df60f5329"
+  },
+  "BAIR": {
+    "action": "HULK_BAIR",
+    "loop": false,
+    "duration_ticks": 40,
+    "markers": {
+      "HIT_ON": 7,
+      "HIT_OFF": 13,
+      "AUTO_CANCEL_OFF": 4,
+      "AUTO_CANCEL_ON": 28
+    },
+    "sha256": "3c3319f8073a94067de55c0d9dc600b458c8bce2d0e72006cd233e02016aad81",
+    "tolerance": 0,
+    "source": "ba7226beb0fe69374abc11eb08eb032b411d6aca6d245dc00d1b3448a3404e44"
+  },
+  "UAIR": {
+    "action": "HULK_UAIR",
+    "loop": false,
+    "duration_ticks": 34,
+    "markers": {
+      "HIT_ON": 6,
+      "HIT_OFF": 12,
+      "AUTO_CANCEL_OFF": 3,
+      "AUTO_CANCEL_ON": 23
+    },
+    "sha256": "af3a03bce6e0a41d69412bb173e0e516a1db44826c95503d5ef0b10b8d63a1e5",
+    "tolerance": 0,
+    "source": "628a68f60d748d1f76bcc75a595032737646f0457b5df9e0420e29f5258046a6"
+  },
+  "DAIR": {
+    "action": "HULK_DAIR",
+    "loop": false,
+    "duration_ticks": 44,
+    "markers": {
+      "HIT_ON": 10,
+      "HIT_OFF": 17,
+      "AUTO_CANCEL_OFF": 6,
+      "AUTO_CANCEL_ON": 32
+    },
+    "sha256": "f76dbdb9d2f38cbb50d82d096a8e6e5dec30d0d0af88e3971cece990d7d891f8",
+    "tolerance": 0,
+    "source": "ef3273b6da94d759ce4456c250a17190a57429710aebf27011a4462b1bf21742"
+  },
+  "LANDING_NAIR": {
+    "action": "HULK_LANDING_NAIR",
+    "loop": false,
+    "duration_ticks": 12,
+    "markers": {
+      "CONTACT": 0,
+      "RECOVER": 12
+    },
+    "sha256": "c78dad5974cd0a43f3bb7c6a3fac54553fdb28964a2c2c24315da703e1ffeba9",
+    "tolerance": 0,
+    "source": "5b190e9761fd9b875f2b8d9578e378f49aaa385b8f1702124865445557fb998e"
+  },
+  "LANDING_FAIR": {
+    "action": "HULK_LANDING_FAIR",
+    "loop": false,
+    "duration_ticks": 14,
+    "markers": {
+      "CONTACT": 0,
+      "RECOVER": 14
+    },
+    "sha256": "3f518f7b73199c1b6cfa55174f9db3ef8de05f0c2e193db61d91edb09c28fd06",
+    "tolerance": 0,
+    "source": "d8fece302acff083f2c461ac7e78867e844c82683cb114521d7b154a1719004b"
+  },
+  "LANDING_BAIR": {
+    "action": "HULK_LANDING_BAIR",
+    "loop": false,
+    "duration_ticks": 14,
+    "markers": {
+      "CONTACT": 0,
+      "RECOVER": 14
+    },
+    "sha256": "c093b2978ca43004da3cdc8a78e32c9e897252536e4744a417f4e3fff8705d5d",
+    "tolerance": 0,
+    "source": "fbdc092f59e46f2402153ba8bd19bb9f13c6a65b299e593c5ad3ef3e5d93218c"
+  },
+  "LANDING_UAIR": {
+    "action": "HULK_LANDING_UAIR",
+    "loop": false,
+    "duration_ticks": 12,
+    "markers": {
+      "CONTACT": 0,
+      "RECOVER": 12
+    },
+    "sha256": "f7ebe0f97f1a2b62395b5a32a37669b850bf7b3fffe2592529a8f48cc790fb21",
+    "tolerance": 0,
+    "source": "da86489dc74ea8ef7481c333bf4eb7fce8865f634145360df9e0d628c1ef4a4e"
+  },
+  "LANDING_DAIR": {
+    "action": "HULK_LANDING_DAIR",
+    "loop": false,
+    "duration_ticks": 18,
+    "markers": {
+      "CONTACT": 0,
+      "RECOVER": 18
+    },
+    "sha256": "459c66316934cb658a46c29fef93c37457527db3fbda4554438f36953ecbef3e",
+    "tolerance": 0,
+    "source": "b7c1415ffa8e5bc160cb3cbda5bf1f6197927c27e108b7ba134e922e9142403d"
+  },
+  "GRAB": {
+    "action": "HULK_GRAB",
+    "loop": false,
+    "duration_ticks": 24,
+    "markers": {
+      "END": 24,
+      "SEARCH_ON": 7,
+      "SEARCH_OFF": 10
+    },
+    "sha256": "7784475b77c196282b372cc0635122f085de47796ee472b902d7b14b520cc2df",
+    "tolerance": 0,
+    "source": "1571df5733b59d2f0020c19a8ae99bc83a1ea6edeeb1a464e3e423f2b8221244"
+  },
+  "GRAB_PULL": {
+    "action": "HULK_GRAB_PULL",
+    "loop": false,
+    "duration_ticks": 14,
+    "markers": {
+      "END": 14,
+      "HELD_TERMINAL_POSE": 14
+    },
+    "sha256": "751bba26329e6da5229c255cee071a38b72c56a2388476ae6dcb7a66eba506a9",
+    "tolerance": 0,
+    "source": "471e974a128987c01b9377ab0a660b7fcc5b210aac9d4a7d91537f09bd64584c"
+  },
+  "THROW_F": {
+    "action": "HULK_THROW_F",
+    "loop": false,
+    "duration_ticks": 36,
+    "markers": {
+      "END": 36,
+      "RELEASE": 16
+    },
+    "sha256": "ca31fa97deb5fe48a1d3d8b64be62eb7fdbcdcfddac6449bea72edb7c26ec380",
+    "tolerance": 0,
+    "source": "6c8799becd607cacc5326bc2484126d7ccf6940c9f0801d5d4b74e0496576d6e"
+  },
+  "THROW_B": {
+    "action": "HULK_THROW_B",
+    "loop": false,
+    "duration_ticks": 40,
+    "markers": {
+      "END": 40,
+      "RELEASE": 18
+    },
+    "sha256": "9764bef7fe3df18d882bf6f7b3a76a2910bedf3101fd8bdac8cd369e11228935",
+    "tolerance": 0,
+    "source": "f72073ab5dc49e5732f5b87a89b0751a9656fdef6bb1f54aabeb776e45d58f1e"
+  },
+  "DASH_ATTACK": {
+    "action": "HULK_DASH_ATTACK",
+    "loop": false,
+    "duration_ticks": 40,
+    "markers": {
+      "END": 40,
+      "HIT_ON": 8,
+      "HIT_OFF": 14,
+      "INHERITED_ROOT_END": 40
+    },
+    "sha256": "47717ecbeb468c9eefeee94544af46358c17543037e34f7b66f50a39a8459777",
+    "tolerance": 0,
+    "source": "9e86a315acebe3648483ccac77b24f972998f59f8744c03f4ef78ae8b8cb3afd"
+  },
+  "IDLE": {
+    "action": "HULK_IDLE",
+    "loop": true,
+    "duration_ticks": 275,
+    "markers": {
+      "START": 0,
+      "END": 275,
+      "LOOP_JOIN": 275
+    },
+    "sha256": "7e9f60d5312e031b35f5c1ec4fd7103a7d07ff6cf1b4385fd0b3aa0ff654fb31",
+    "tolerance": 0.8,
+    "source": "bfa00eb42345fc915ceff2108a787576bbc0f1704713e585724e6624630e7315"
+  },
+  "WALK_SLOW": {
+    "action": "HULK_WALK_SLOW",
+    "loop": true,
+    "duration_ticks": 85,
+    "markers": {
+      "START": 0,
+      "END": 85,
+      "LEFT_SWING": 21,
+      "LEFT_PLANT": 42,
+      "RIGHT_SWING": 63,
+      "LOOP_JOIN": 85
+    },
+    "sha256": "602505df4e19797cd6699a244916eeedfd34202a47d1e4a39ba13a72f584a4ab",
+    "tolerance": 0.8,
+    "source": "a016bdb69449bf4b3d154e07f4d061d0ef97c381173df704e7352b9153e2246e"
+  },
+  "WALK_MEDIUM": {
+    "action": "HULK_WALK_MEDIUM",
+    "loop": true,
+    "duration_ticks": 95,
+    "markers": {
+      "START": 0,
+      "END": 95,
+      "LEFT_SWING": 23,
+      "LEFT_PLANT": 47,
+      "RIGHT_SWING": 71,
+      "LOOP_JOIN": 95
+    },
+    "sha256": "32c1d882b8bfa9354e65fddb0c1629d25b27b667a58d52822df427c169f47542",
+    "tolerance": 1.0,
+    "source": "6d11ddb3578f3d18b0498431aaa2cc4f3ec9db3d844a900201380238e83d47df"
+  },
+  "WALK_FAST": {
+    "action": "HULK_WALK_FAST",
+    "loop": true,
+    "duration_ticks": 64,
+    "markers": {
+      "START": 0,
+      "END": 64,
+      "LEFT_SWING": 16,
+      "LEFT_PLANT": 32,
+      "RIGHT_SWING": 48,
+      "LOOP_JOIN": 64
+    },
+    "sha256": "9cb560b2640d2b887d791dc6d0e1b040c8434e72ff01db98a6854498c95b647d",
+    "tolerance": 0,
+    "source": "b31f300feb2246f08a2173f2991a94eba351f93d6428b146ddf5445f67614773"
+  },
+  "DASH": {
+    "action": "HULK_DASH",
+    "loop": false,
+    "duration_ticks": 29,
+    "markers": {
+      "START": 0,
+      "DRIVE_PEAK": 8,
+      "NATIVE_RUN_JOIN": 16,
+      "NATIVE_RUN_JOIN_END": 17,
+      "COAST_BRACE": 23,
+      "END": 29
+    },
+    "sha256": "ffa9528a1ce1da8ee8c5d0b4339c0f4a53850510a26b62e74a3367b0d801badb",
+    "tolerance": 0,
+    "source": "a45fbefd3882ce7653392ee555ffe8b5730cb27ea14337150ef98149dbf10c1b"
+  },
+  "RUN": {
+    "action": "HULK_RUN",
+    "loop": true,
+    "duration_ticks": 20,
+    "markers": {
+      "START": 0,
+      "LEFT_CONTACT": 0,
+      "LEFT_TOE_OFF": 2,
+      "FLIGHT_1_START": 3,
+      "RIGHT_CONTACT": 10,
+      "RIGHT_TOE_OFF": 12,
+      "FLIGHT_2_START": 13,
+      "LOOP_JOIN": 20,
+      "END": 20
+    },
+    "sha256": "d9ff8ed36648fe180b4d8143ce3a2efae1adaf3263ccbf221fda0bb4cd2a80c8",
+    "tolerance": 0,
+    "source": "7db68b48958c3bc21a4c1da94f752e6face3153a08ae1f94d8e302cc691bc8ff"
+  },
+  "RUN_BRAKE": {
+    "action": "HULK_RUN_BRAKE",
+    "loop": false,
+    "duration_ticks": 30,
+    "markers": {
+      "START": 0,
+      "END": 30,
+      "NEUTRAL_JOIN": 30
+    },
+    "sha256": "e9ea567c92bb4ce456328aae939608d2538fffaa4e6bfcb30865bc1d9e4c70b3",
+    "tolerance": 0,
+    "source": "5f4b2a27a8f8e44f727d2a846bb8517fb1205988c3ebc43f4ea2e0cbea9402bc"
+  },
+  "TURN": {
+    "action": "HULK_TURN",
+    "loop": false,
+    "duration_ticks": 12,
+    "markers": {
+      "START": 0,
+      "END": 12,
+      "NEUTRAL_JOIN": 12
+    },
+    "sha256": "bf5052a1b64ec9d3154353cc99dfaad1b53641cad7d0f8a037d05e1bead44733",
+    "tolerance": 0,
+    "source": "0ddb1cb120922a27281ed9f352e8502e51ebc3ad1130b137944c030102051275"
+  },
+  "RUN_TURN": {
+    "action": "HULK_RUN_TURN",
+    "loop": false,
+    "duration_ticks": 28,
+    "markers": {
+      "END": 28,
+      "INHERITED_LR_FLIP": 19,
+      "NATIVE_RUN_NEXT": 28
+    },
+    "sha256": "baf175ffbb0862dfa2da6299cb45f0e9c5e17e9b51c08426411b267cf85ed6e2",
+    "tolerance": 0,
+    "source": "753f4cac83cf7c093446770e40b6d8d9cf40569f605df20f0b87a4d365314b1e"
+  },
+  "JUMP_SQUAT": {
+    "action": "HULK_JUMP_SQUAT",
+    "loop": false,
+    "duration_ticks": 11,
+    "markers": {
+      "END": 11,
+      "NATIVE_KNEE_PRIVATE_LAUNCH": 4,
+      "UNUSED_NATIVE_KNEE_TAIL": 5
+    },
+    "sha256": "156d148f1f1c0e538e71fa7f61f8c35cbd800c4e9d8045c3451245acc2ba7dc6",
+    "tolerance": 0,
+    "source": "005e158fa063b9a52dd386e131b5334acdd3c5673e7868a53b4102533f563b68"
+  },
+  "JUMP_F": {
+    "action": "HULK_JUMP_F",
+    "loop": false,
+    "duration_ticks": 35,
+    "markers": {
+      "END": 35,
+      "TUCK": 8,
+      "RECOVER": 30
+    },
+    "sha256": "b1bdadd2ea42f6a814fbed021d065e52e8db99cdeee0aa2cc8114fd47b9c4c06",
+    "tolerance": 0,
+    "source": "ae9a2f41566772c4850cca14f0d9f6a3a70899137c162b6f14ebe29c9edae179"
+  },
+  "JUMP_B": {
+    "action": "HULK_JUMP_B",
+    "loop": false,
+    "duration_ticks": 40,
+    "markers": {
+      "END": 40,
+      "TUCK": 8,
+      "RECOVER": 35
+    },
+    "sha256": "bea4318bf2fdda724efcc43cf1e86fc1424046dfd8318d4a04ae811ff81745cc",
+    "tolerance": 0,
+    "source": "2d502781d4962adf70cd40f36cd2bbbe6c42c543fb02366266f98aa2f62a3860"
+  },
+  "AIR_JUMP_F": {
+    "action": "HULK_AIR_JUMP_F",
+    "loop": false,
+    "duration_ticks": 50,
+    "markers": {
+      "END": 50,
+      "TUCK": 8,
+      "RECOVER": 45
+    },
+    "sha256": "90b46136541ad6ae9da7f0a707ac65fc4e5d23bd4518f6b440bb46966aedad48",
+    "tolerance": 0,
+    "source": "69c488b245630b8fc2dd7bb21da9fcc25c4762ce2eb9a0a430c17c1d3ef78fe8"
+  },
+  "AIR_JUMP_B": {
+    "action": "HULK_AIR_JUMP_B",
+    "loop": false,
+    "duration_ticks": 35,
+    "markers": {
+      "END": 35,
+      "INHERITED_FLIP_BEGIN": 0,
+      "INHERITED_FLIP_TUCK": 10,
+      "INHERITED_FLIP_OPEN": 25
+    },
+    "sha256": "7b79129fa54885f9f44cf6465ed496f8b9c1927dfaacbf58179038254b40d763",
+    "tolerance": 0,
+    "source": "1829aff2af7a4394599cdc7c3d2fab9fc85d2703e0523ea3af1388b12f6bbdb9"
+  },
+  "FALL": {
+    "action": "HULK_FALL",
+    "loop": true,
+    "duration_ticks": 42,
+    "markers": {
+      "END": 42,
+      "NATIVE_SELECTOR_BY_JUMP_BYTE": 0
+    },
+    "sha256": "ecc140676431a92356fc3fa7770acf60a388fe96323c7956c415032641dca798",
+    "tolerance": 0,
+    "source": "2cd8f91a89ba8898e8edc4889aba9c352ff1c0ea9c43fc04f69ee07e7d0acec2"
+  },
+  "FALL_AERIAL": {
+    "action": "HULK_FALL_AERIAL",
+    "loop": true,
+    "duration_ticks": 42,
+    "markers": {
+      "END": 42,
+      "NATIVE_SELECTOR_BY_JUMP_BYTE": 0
+    },
+    "sha256": "360208db12618ab7de425f8385f3711ed1a4f7011afb49cd75498c63571025c9",
+    "tolerance": 0,
+    "source": "0236a1e8d24658aa3dfb9654c2d2c4266c80950266d941abe900069c026f5399"
+  },
+  "LANDING_LIGHT": {
+    "action": "HULK_LANDING_LIGHT",
+    "loop": false,
+    "duration_ticks": 11,
+    "markers": {
+      "END": 11,
+      "CONTACT": 0,
+      "NATIVE_INITIALIZER_CONTROLS_RATE": 0
+    },
+    "sha256": "4ecc13b7931c9beb7b5fb83dd15e1f9eba678d1cb14732c04c370d8f238acf88",
+    "tolerance": 0,
+    "source": "466f05164d5e619c00d7d103619b4ad7362b92fc2eb93146acf5f7dd883db1ff"
+  },
+  "LANDING_HEAVY": {
+    "action": "HULK_LANDING_HEAVY",
+    "loop": false,
+    "duration_ticks": 11,
+    "markers": {
+      "END": 11,
+      "CONTACT": 0,
+      "NATIVE_INITIALIZER_CONTROLS_RATE": 0
+    },
+    "sha256": "df4547f3ef911c23148eed3bb82745c616a429668b239293d0259c2ef4eaa190",
+    "tolerance": 0,
+    "source": "8a300fac2f614a694efe6120a5e3c35ca4c85923e59561299607250af1e018c4"
+  },
+  "TAUNT": {
+    "action": "HULK_TAUNT",
+    "loop": false,
+    "duration_ticks": 60,
+    "markers": {
+      "CHEST_LEFT": 11,
+      "CHEST_RIGHT": 20,
+      "BELLOW": 32,
+      "NEUTRAL": 58,
+      "CANCEL": 60
+    },
+    "sha256": "7f9f6223b3c0de9b1a23fc623c3e262089ccd8d8b5ec728b34b41837f5918251",
+    "tolerance": 0,
+    "source": "5842d59a2e10ad34c52b9f2772302b2f403d8f4944998f87543e5495288114d8"
+  },
+  "MENU_VICTORY_1": {
+    "action": "HULK_MENU_VICTORY_1",
+    "loop": false,
+    "duration_ticks": 120,
+    "markers": {
+      "START": 0,
+      "WINDUP": 14,
+      "FIST_HIGH": 30,
+      "NEUTRAL": 109,
+      "END": 120
+    },
+    "sha256": "7720abc0cdaaebb9e98c1de71c25200737b829805556c4a7d0cf41d526c57a3e",
+    "tolerance": 0,
+    "source": "db57f15aafda0bf35e3150a7311bb223edd4c50e13d5e79432c546fc8a8b4a90"
+  },
+  "MENU_VICTORY_2": {
+    "action": "HULK_MENU_VICTORY_2",
+    "loop": false,
+    "duration_ticks": 120,
+    "markers": {
+      "START": 0,
+      "SMASH": 40,
+      "ROAR": 72,
+      "NEUTRAL": 117,
+      "END": 120
+    },
+    "sha256": "3632fa76665e355c313f33a9f919f8563f1034c88f74c9ed27b3967ad2cdea43",
+    "tolerance": 0,
+    "source": "a503af97b22c51748e52d5ea51cfcba0702169abd761f9bd89b312ee2d2a48a4"
+  },
+  "MENU_SELECTED": {
+    "action": "HULK_MENU_SELECTED",
+    "loop": false,
+    "duration_ticks": 120,
+    "markers": {
+      "START": 0,
+      "CHEST_LEFT": 22,
+      "CHEST_RIGHT": 40,
+      "BELLOW": 64,
+      "END": 120
+    },
+    "sha256": "a4de7c7c6738e467183f756581e473da3c975f82b5e69983167d9c71adc2316a",
+    "tolerance": 0.8,
+    "source": "2637c35e50760111d3ce723c25e1dd866922e4b46c77357a2149b4e4765acf1a"
+  },
+  "MENU_LOSE": {
+    "action": "HULK_MENU_LOSE",
+    "loop": true,
+    "duration_ticks": 36,
+    "markers": {
+      "START": 0,
+      "BREATH": 18,
+      "LOOP_JOIN": 36,
+      "END": 36
+    },
+    "sha256": "dd88886ac1539268b48ab61f7475b14f34f264226e076f9a5a06a556876a9564",
+    "tolerance": 0,
+    "source": "c536bddb1135ed101bc6d4c000fff2fdfafba667d6c27accd08da07934889fca"
+  },
+  "ENTRY_START": {
+    "action": "HULK_ENTRY_START",
+    "loop": false,
+    "duration_ticks": 90,
+    "markers": {
+      "START": 0,
+      "RISE": 9,
+      "BELLOW": 33,
+      "END": 90
+    },
+    "sha256": "c15269e1a22332b869485246c03a944b85163d65b3fb2b1c50b565b741a45262",
+    "tolerance": 0,
+    "source": "c514bedfd8ef38056ceb126a2a8c74abcdcbb6c2ff26c5041bc982acbe085526"
+  },
+  "ENTRY_END": {
+    "action": "HULK_ENTRY_END",
+    "loop": false,
+    "duration_ticks": 30,
+    "markers": {
+      "START": 0,
+      "SETTLE": 18,
+      "OWNED_IDLE": 30,
+      "END": 30
+    },
+    "sha256": "7529c438a6c785a32b723c105347e84ff7f19708870faaa1cf85c7d0deb9a6f9",
+    "tolerance": 0,
+    "source": "8654343217bf947fd275f4043362377ac2052f2e0470303ffa8666ac57b3410d"
+  },
+  "MENU_WAIT": {
+    "action": "HULK_MENU_WAIT",
+    "loop": true,
+    "duration_ticks": 275,
+    "markers": {
+      "START": 0,
+      "END": 275,
+      "LOOP_JOIN": 275
+    },
+    "sha256": "e939f62bb9d9a03c0aa32785fec728ee3e47118152bfbe8e0c3cd2b2633f71b2",
+    "tolerance": 0.8,
+    "source": "5e4f53ec3f12fe61d8e3024804040ef95adb33cc54876f9a3034d4f8dd3312ad"
+  },
+  "CROUCH": {
+    "action": "HULK_CROUCH",
+    "loop": false,
+    "duration_ticks": 8,
+    "markers": {},
+    "sha256": "1eefde90a11a64e61a88269925d593c3b7f3bb4751b724b13a3453a0019f5f31",
+    "tolerance": 0,
+    "source": "a2a20c7f51be8db488f75250ab4a68ace901d1539982c5489b8e4e0e3832e561"
+  },
+  "CROUCH_IDLE": {
+    "action": "HULK_CROUCH_IDLE",
+    "loop": true,
+    "duration_ticks": 72,
+    "markers": {},
+    "sha256": "76388aea47fe0fc93f16ec708fdc743bac8b496e9cfd69ade1c2a151cc22bccb",
+    "tolerance": 0,
+    "source": "6b255166163deefa30d5f8b64332274beb6370bd659065c6a79903508b22587c"
+  },
+  "CROUCH_END": {
+    "action": "HULK_CROUCH_END",
+    "loop": false,
+    "duration_ticks": 8,
+    "markers": {},
+    "sha256": "5397f767dea50b26a65fa12b13de7620322eb54bcb697c00c44d9f91256afa6d",
+    "tolerance": 0,
+    "source": "c00d57492a188df2c611f3176b00e83b83a3ee81237c5f73940ce35d667642ef"
+  },
+  "NSP_GROUND": {
+    "action": "HULK_NSP_GROUND",
+    "loop": false,
+    "duration_ticks": 44,
+    "markers": {
+      "HIT_ON": 16,
+      "HIT_OFF": 21,
+      "END": 44
+    },
+    "sha256": "a8a9a48d58bf2eb4320e1fb20cbf46cd1d5dd892676b3c716600760f8d0992c5",
+    "tolerance": 0,
+    "source": "5a2edbcd30a40d7f477e5ee933f93ca4b600cc374ef13a00d9debb822dc2ddcd"
+  },
+  "NSP_AIR": {
+    "action": "HULK_NSP_AIR",
+    "loop": false,
+    "duration_ticks": 44,
+    "markers": {
+      "HIT_ON": 16,
+      "HIT_OFF": 21,
+      "END": 44
+    },
+    "sha256": "d985e52557fc25866441da4f609caa23d169db970dd2d75aa2eb31542e7cf0b4",
+    "tolerance": 0,
+    "source": "2a202c115672fb2c4c255bad1e877e3aed4434a8a0316892f291ab8f616fa13d"
+  },
+  "USP_GROUND": {
+    "action": "HULK_USP_GROUND",
+    "loop": false,
+    "duration_ticks": 38,
+    "markers": {
+      "HIT_ON": 6,
+      "HIT_OFF": 19,
+      "END": 38,
+      "LAUNCH": 5
+    },
+    "sha256": "b57bad057f972b256848e5953d00ca26fddf3e953c94ebb3d7333567fe232790",
+    "tolerance": 0,
+    "source": "242f1d27ac96c3d7d82ade7f4eb2d469ab88563a7153c7792c7c13642505d87b"
+  },
+  "USP_AIR": {
+    "action": "HULK_USP_AIR",
+    "loop": false,
+    "duration_ticks": 38,
+    "markers": {
+      "HIT_ON": 6,
+      "HIT_OFF": 19,
+      "END": 38,
+      "LAUNCH": 5
+    },
+    "sha256": "c576d85c4916984d97ad35d772b244c9216b81c86732f8236c707cc0e39ca392",
+    "tolerance": 0,
+    "source": "0105e4006acace31bba123384d4a50778f276be10fa5dc285f71c6699db21232"
+  },
+  "DSP_GROUND": {
+    "action": "HULK_DSP_GROUND",
+    "loop": false,
+    "duration_ticks": 46,
+    "markers": {
+      "HIT_ON": 15,
+      "HIT_OFF": 21,
+      "END": 46
+    },
+    "sha256": "867ed49ebde7f575a698adb6543feb1e8bb660ebe81cf1fc259411ea4e959fa5",
+    "tolerance": 0,
+    "source": "15df4e92ff90a87a05f08a0f34fc0df9fb31f9870b7859b6d489fd89aea0d4d2"
+  },
+  "DSP_AIR": {
+    "action": "HULK_DSP_AIR",
+    "loop": false,
+    "duration_ticks": 46,
+    "markers": {
+      "HIT_ON": 15,
+      "HIT_OFF": 27,
+      "END": 46
+    },
+    "sha256": "fa16243efeaebd38754f4a6593d286839bc5eca5be4c9701868d021fd6c54dd0",
+    "tolerance": 0,
+    "source": "7ca4c1bf2cc8d68a94fc78ceb02e30cdf5c05934edfa005a1b662e550cf43005"
+  },
+  "FALL_SPECIAL": {
+    "action": "HULK_FALL_SPECIAL",
+    "loop": true,
+    "duration_ticks": 52,
+    "markers": {},
+    "sha256": "e51a97daa92266db0241720c39fd4a06035064ad4c94b7116cc8b4147dd3188b",
+    "tolerance": 0,
+    "source": "5ef52b05ea850c2fc80e648853f495ae9e98b0a1b1917e073f133aca39cbed44"
+  },
+  "LANDING_SPECIAL": {
+    "action": "HULK_LANDING_SPECIAL",
+    "loop": false,
+    "duration_ticks": 18,
+    "markers": {},
+    "sha256": "1f926d66d0d06343e1ae478aa8bdfd5c6013c8d8e6c59782c27508faa95c0202",
+    "tolerance": 0,
+    "source": "68a8a500781205e25b260accd1a4fc58ed9a874604d84cb3fcc375e52d4a60f3"
+  }
+}

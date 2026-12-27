@@ -1,0 +1,38 @@
+{
+  "effort": {
+    "provider": "OpenAI Sound",
+    "source": "monster effects",
+    "original_sha256": "620f2aecc3b96832cac752bd98d83bf802993316a813d3bad2b7a0ef3f57856e",
+    "start": 0.17,
+    "stop": 0.67,
+    "sample_rate": 16000,
+    "sha256": "344ad7581bd74a665d8c9423f4293831866ca83251c80f30a057dab2d1b76b91"
+  },
+  "hurt": {
+    "provider": "OpenAI Sound",
+    "source": "monster effects",
+    "original_sha256": "620f2aecc3b96832cac752bd98d83bf802993316a813d3bad2b7a0ef3f57856e",
+    "start": 1.29,
+    "stop": 2.29,
+    "sample_rate": 16000,
+    "sha256": "99c9ba7f695e00a4589ddff2e0484a142c11569bebeb87fbf197cf7f63f66c2c"
+  },
+  "roar": {
+    "provider": "OpenAI Sound",
+    "source": "monster effects",
+    "original_sha256": "620f2aecc3b96832cac752bd98d83bf802993316a813d3bad2b7a0ef3f57856e",
+    "start": 2.69,
+    "stop": 4.1,
+    "sample_rate": 16000,
+    "sha256": "c13ca7d989dd50fd0417267b5557d767471b2af42207ce08000791576ad1863e"
+  },
+  "announcer": {
+    "provider": "OpenAI Sound",
+    "source": "synthetic speech",
+    "original_sha256": "9304ad89c47c665e4829b70b70916e5b887e22a4a4a6c14db92eacd915b3c772",
+    "start": 0.07,
+    "stop": 1.28,
+    "sample_rate": 16000,
+    "sha256": "52176a75e1e3fe9b22b0731df3af8a23516f8bb1b4bfe370ab81d7fe3409ab86"
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "JAB_1": {
+    "action": "HULK_JAB_1",
+    "loop": false
+  },
+  "JAB_2": {
+    "action": "HULK_JAB_2",
+    "loop": false
+  },
+  "FTILT_HIGH": {
+    "action": "HULK_FTILT_HIGH",
+    "loop": false
+  },
+  "FTILT": {
+    "action": "HULK_FTILT",
+    "loop": false
+  },
+  "FTILT_LOW": {
+    "action": "HULK_FTILT_LOW",
+    "loop": false
+  },
+  "UTILT": {
+    "action": "HULK_UTILT",
+    "loop": false
+  },
+  "DTILT": {
+    "action": "HULK_DTILT",
+    "loop": false
+  },
+  "FSMASH": {
+    "action": "HULK_FSMASH",
+    "loop": false
+  },
+  "USMASH": {
+    "action": "HULK_USMASH",
+    "loop": false
+  },
+  "DSMASH": {
+    "action": "HULK_DSMASH",
+    "loop": false
+  },
+  "NAIR": {
+    "action": "HULK_NAIR",
+    "loop": false
+  },
+  "FAIR": {
+    "action": "HULK_FAIR",
+    "loop": false
+  },
+  "BAIR": {
+    "action": "HULK_BAIR",
+    "loop": false
+  },
+  "UAIR": {
+    "action": "HULK_UAIR",
+    "loop": false
+  },
+  "DAIR": {
+    "action": "HULK_DAIR",
+    "loop": false
+  },
+  "LANDING_NAIR": {
+    "action": "HULK_LANDING_NAIR",
+    "loop": false
+  },
+  "LANDING_FAIR": {
+    "action": "HULK_LANDING_FAIR",
+    "loop": false
+  },
+  "LANDING_BAIR": {
+    "action": "HULK_LANDING_BAIR",
+    "loop": false
+  },
+  "LANDING_UAIR": {
+    "action": "HULK_LANDING_UAIR",
+    "loop": false
+  },
+  "LANDING_DAIR": {
+    "action": "HULK_LANDING_DAIR",
+    "loop": false
+  },
+  "GRAB": {
+    "action": "HULK_GRAB",
+    "loop": false
+  },
+  "GRAB_PULL": {
+    "action": "HULK_GRAB_PULL",
+    "loop": false
+  },
+  "THROW_F": {
+    "action": "HULK_THROW_F",
+    "loop": false
+  },
+  "THROW_B": {
+    "action": "HULK_THROW_B",
+    "loop": false
+  },
+  "DASH_ATTACK": {
+    "action": "HULK_DASH_ATTACK",
+    "loop": false
+  },
+  "IDLE": {
+    "action": "HULK_IDLE",
+    "loop": true
+  },
+  "WALK_SLOW": {
+    "action": "HULK_WALK_SLOW",
+    "loop": true
+  },
+  "WALK_MEDIUM": {
+    "action": "HULK_WALK_MEDIUM",
+    "loop": true
+  },
+  "WALK_FAST": {
+    "action": "HULK_WALK_FAST",
+    "loop": true
+  },
+  "DASH": {
+    "action": "HULK_DASH",
+    "loop": false
+  },
+  "RUN": {
+    "action": "HULK_RUN",
+    "loop": true
+  },
+  "RUN_BRAKE": {
+    "action": "HULK_RUN_BRAKE",
+    "loop": false
+  },
+  "TURN": {
+    "action": "HULK_TURN",
+    "loop": false
+  },
+  "RUN_TURN": {
+    "action": "HULK_RUN_TURN",
+    "loop": false
+  },
+  "JUMP_SQUAT": {
+    "action": "HULK_JUMP_SQUAT",
+    "loop": false
+  },
+  "JUMP_F": {
+    "action": "HULK_JUMP_F",
+    "loop": false
+  },
+  "JUMP_B": {
+    "action": "HULK_JUMP_B",
+    "loop": false
+  },
+  "AIR_JUMP_F": {
+    "action": "HULK_AIR_JUMP_F",
+    "loop": false
+  },
+  "AIR_JUMP_B": {
+    "action": "HULK_AIR_JUMP_B",
+    "loop": false
+  },
+  "FALL": {
+    "action": "HULK_FALL",
+    "loop": true
+  },
+  "FALL_AERIAL": {
+    "action": "HULK_FALL_AERIAL",
+    "loop": true
+  },
+  "LANDING_LIGHT": {
+    "action": "HULK_LANDING_LIGHT",
+    "loop": false
+  },
+  "LANDING_HEAVY": {
+    "action": "HULK_LANDING_HEAVY",
+    "loop": false
+  },
+  "TAUNT": {
+    "action": "HULK_TAUNT",
+    "loop": false
+  },
+  "MENU_VICTORY_1": {
+    "action": "HULK_MENU_VICTORY_1",
+    "loop": false
+  },
+  "MENU_VICTORY_2": {
+    "action": "HULK_MENU_VICTORY_2",
+    "loop": false
+  },
+  "MENU_SELECTED": {
+    "action": "HULK_MENU_SELECTED",
+    "loop": false
+  },
+  "MENU_LOSE": {
+    "action": "HULK_MENU_LOSE",
+    "loop": true
+  },
+  "ENTRY_START": {
+    "action": "HULK_ENTRY_START",
+    "loop": false
+  },
+  "ENTRY_END": {
+    "action": "HULK_ENTRY_END",
+    "loop": false
+  },
+  "MENU_WAIT": {
+    "action": "HULK_MENU_WAIT",
+    "loop": true
+  },
+  "CROUCH": {
+    "action": "HULK_CROUCH",
+    "loop": false
+  },
+  "CROUCH_IDLE": {
+    "action": "HULK_CROUCH_IDLE",
+    "loop": true
+  },
+  "CROUCH_END": {
+    "action": "HULK_CROUCH_END",
+    "loop": false
+  },
+  "NSP_GROUND": {
+    "action": "HULK_NSP_GROUND",
+    "loop": false
+  },
+  "NSP_AIR": {
+    "action": "HULK_NSP_AIR",
+    "loop": false
+  },
+  "USP_GROUND": {
+    "action": "HULK_USP_GROUND",
+    "loop": false
+  },
+  "USP_AIR": {
+    "action": "HULK_USP_AIR",
+    "loop": false
+  },
+  "DSP_GROUND": {
+    "action": "HULK_DSP_GROUND",
+    "loop": false
+  },
+  "DSP_AIR": {
+    "action": "HULK_DSP_AIR",
+    "loop": false
+  },
+  "FALL_SPECIAL": {
+    "action": "HULK_FALL_SPECIAL",
+    "loop": true
+  },
+  "LANDING_SPECIAL": {
+    "action": "HULK_LANDING_SPECIAL",
+    "loop": false
+  }
+}
