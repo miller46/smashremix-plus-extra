@@ -1,0 +1,42 @@
+{
+  "effort": {
+    "provider": "OpenAI Sound",
+    "source": "synthetic speech",
+    "speed": 1.27,
+    "original_sha256": "a4a7c3e4597d177c759bf3761e2795f6b0ce43353d3317bd96a3cdee19f1ab69",
+    "start": 2.58,
+    "stop": 3.36,
+    "sample_rate": 16000,
+    "sha256": "bfd10b8bc8de9a780e2124e46dcce17f1990161fcb19c4a63eef670d8b51d2c4"
+  },
+  "hurt": {
+    "provider": "OpenAI Sound",
+    "source": "synthetic speech",
+    "speed": 1.27,
+    "original_sha256": "a4a7c3e4597d177c759bf3761e2795f6b0ce43353d3317bd96a3cdee19f1ab69",
+    "start": 1.48,
+    "stop": 2.24,
+    "sample_rate": 16000,
+    "sha256": "6587ccda1cc691eb374ddce7ba878fd4c3211334f3d9192219a0ee704f0d8178"
+  },
+  "beefcake": {
+    "provider": "OpenAI Sound",
+    "source": "synthetic speech",
+    "speed": 1.27,
+    "original_sha256": "a4a7c3e4597d177c759bf3761e2795f6b0ce43353d3317bd96a3cdee19f1ab69",
+    "start": 0.01,
+    "stop": 1.26,
+    "sample_rate": 16000,
+    "sha256": "3ed454756b0c0210f1eb80b5842af9073274fa3ebd8bf66c3148ea698e40e7ab"
+  },
+  "authority": {
+    "provider": "OpenAI Sound",
+    "source": "synthetic speech",
+    "speed": 1.27,
+    "original_sha256": "a4a7c3e4597d177c759bf3761e2795f6b0ce43353d3317bd96a3cdee19f1ab69",
+    "start": 3.54,
+    "stop": 5.86,
+    "sample_rate": 16000,
+    "sha256": "72666e87f5db4030fb01dfcb65f917f16d616e5495ea50c819fdc6ba9e39fd5f"
+  }
+}

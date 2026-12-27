@@ -1,0 +1,74 @@
+// Generated from the saved Cartman markers.
+scope CartmanAttacksData {
+    jab_1:
+    Moveset.END_HITBOXES()
+    dw 0x58000000
+    Moveset.WAIT(4)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(10,0,0,0,0,0,108,1,1,4,0,0,1,26,0,40,48,0,1)
+    Moveset.HITBOX(0,1,0,0,154,213,109,1,1,4,0,0,1,26,0,40,48,0,1)
+    Moveset.WAIT(3)
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(5)
+    dw 0x58000001
+    Moveset.END()
+    jab_2:
+    Moveset.END_HITBOXES()
+    dw 0x58000000
+    Moveset.WAIT(6)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(16,0,0,0,0,0,108,1,1,6,0,0,1,40,0,80,41,0,1)
+    Moveset.HITBOX(0,1,0,0,169,224,108,1,1,6,0,0,1,40,0,80,41,0,1)
+    Moveset.WAIT(4)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    ftilt_high:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(10)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(10,0,0,0,0,0,108,1,1,10,0,0,1,38,0,82,62,0,1)
+    Moveset.HITBOX(0,1,0,0,294,217,110,1,1,10,0,0,1,38,0,82,62,0,1)
+    Moveset.WAIT(4)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    ftilt:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(10)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(10,0,0,0,0,0,108,1,1,10,0,0,1,35,0,83,38,0,1)
+    Moveset.HITBOX(0,1,0,0,184,219,113,1,1,10,0,0,1,35,0,83,38,0,1)
+    Moveset.WAIT(4)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    ftilt_low:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(10)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(10,0,0,0,0,0,108,1,1,10,0,0,1,31,0,81,26,0,1)
+    Moveset.HITBOX(0,1,0,0,119,219,110,1,1,10,0,0,1,31,0,81,26,0,1)
+    Moveset.WAIT(4)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    utilt:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(8)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(12,0,0,0,110,0,181,1,1,10,0,0,1,40,0,80,86,0,1)
+    Moveset.HITBOX(10,1,0,0,0,0,108,1,1,10,0,0,1,40,0,80,86,0,1)
+    Moveset.HITBOX(0,2,0,0,244,201,127,1,1,10,0,0,1,40,0,80,86,0,1)
+    Moveset.WAIT(5)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    dtilt:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(10)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(23,0,0,0,0,0,130,1,1,8,0,0,1,32,0,74,66,0,1)
+    Moveset.HITBOX(0,1,0,0,64,190,114,1,1,8,0,0,1,32,0,74,66,0,1)
+    Moveset.WAIT(4)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    inactive:
+    Moveset.END_HITBOXES()
+    Moveset.END()
+}
