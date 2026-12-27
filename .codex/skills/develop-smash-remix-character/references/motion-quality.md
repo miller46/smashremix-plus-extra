@@ -18,7 +18,7 @@ as applicable to the fighter:
 | Air attacks | Every aerial, recovery and landing. |
 | Specials | Every ground/air form; startup, charge/hold/loop, contact or release, travel, recovery, landing and return. Include prop, projectile and effect timing. |
 | Grabs and throws | Reach, miss, capture, hold/pummel where present, each throw, victim alignment and release. |
-| Everyday movement | Idle, walk speeds, dash/run, starts/stops/braking, turning and direction reversal, crouch entry/hold/exit, jump preparation, forward/back and air jumps, fall and landing. |
+| Everyday movement | Idle, walk speeds, dash/run, starts/stops/braking, turning and direction reversal, crouch entry/hold/exit, jump preparation, forward/back and air jumps. Follow ordinary, aerial-jump and post-Up-B falls separately into landing. |
 | Reactions and recovery | Shield/evade, hurt, knockdown/get-up, ledge actions, helpless states, KO/rebirth and other reachable compatibility motions. |
 | Character acting | Taunt, entrance, selection, victory and losing motions. |
 
@@ -46,6 +46,12 @@ acting weaknesses from export artifacts. Use captured native/gameplay context
 when available for world movement, floor contact, camera, effects, paired actors
 and transitions. Record missing context as an open gate. The user operates the
 emulator; continue useful offline work while gameplay evidence is pending.
+
+Apply the relevant [recurring playtest checks](full-pass.md#recurring-playtest-checks)
+to the packed motion. A lively launch can still leave a fighter stranded.
+Record how it looks separately from how far it travels. For each long fall,
+confirm the installed action actually plays through the descent. A loop that
+barely moves at match size can look frozen even when every frame differs.
 
 Ask whether each motion communicates its purpose and character convincingly:
 

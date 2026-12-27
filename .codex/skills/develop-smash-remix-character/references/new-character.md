@@ -66,9 +66,11 @@ refinement, then presentation polish and the user's fix priorities.
 - [ ] Replace inherited A attacks and grabs/throws in coherent small groups,
   with appropriate aerial/landing and victim/release behavior. Major movement
   transitions should support the character's silhouette and acting style.
-- [ ] Repeat focused passes over specials, A attacks, and throws: mechanic
-  correctness, timing, pose/readability, transitions, then balance and feel.
-  Check relevant interruption, landing/floor-loss, respawn, and costume cleanup.
+- [ ] Repeat focused passes over specials, A attacks and throws. Check
+  mechanics, timing, posing and transitions, then balance and feel. Use the
+  [recurring playtest checks](full-pass.md#recurring-playtest-checks) early.
+  Try each special on a miss, a late offstage return and down smash with P2
+  behind you. Check interruption, landing, floor loss, respawn and costume cleanup.
 - [ ] Re-export the matched package after source changes. Use meaningful offline
   checks and packed-pose previews; keep rendered appearance, compiled behavior,
   and the user's observed gameplay results distinct.

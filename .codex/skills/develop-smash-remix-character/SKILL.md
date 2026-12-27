@@ -1,6 +1,6 @@
 ---
 name: develop-smash-remix-character
-description: Build or finish a Smash Remix +EXTRA fighter in this repository. Use for a full pass from concept to playtest, resuming a fighter, focused model, move or animation work, motion review, scoped builds, fighter IDs, resource-list hangs and runtime model triage.
+description: Build or finish a Smash Remix +EXTRA fighter in this repository. Use for a full pass from concept to playtest, resuming a fighter, playtest feedback, focused model, move or animation work, motion review, scoped builds, fighter IDs, resource-list hangs and runtime model triage.
 ---
 
 # Develop a Smash Remix character
@@ -31,6 +31,19 @@ Read the latest brief in [NEW_CHARACTERS.md](../../../NEW_CHARACTERS.md) and
 Follow Jack's latest direction. For a new fighter or rebuild, use the
 [source and baseline checklist](references/new-character.md). Keep one owner
 for the matched package under the [coordination rules](../../../docs/agent-coordination.md).
+
+## Catch recurring playtest problems
+
+Use the [recurring checks](references/full-pass.md#recurring-playtest-checks)
+as you design and review each group. On a full pass, give each B move,
+offstage recovery and down smash an explicit verdict before recommending
+the build. Check whether ordinary attacks land, big hits move P2 and falls
+stay animated after jumps and Up B. On a focused job, apply only the
+relevant checks and regressions.
+
+Prioritize crashes, lost control and repeated reports. Then fix what two
+people will notice in a stock. Keep convincing shared work. A move can pass
+a technical check and still need a different design.
 
 ## Review motion quality
 
