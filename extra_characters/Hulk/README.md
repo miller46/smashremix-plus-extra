@@ -47,6 +47,10 @@ Hulk's coordinator owns [the tools](../../scripts/hulk), this matched scene, pro
 | [Compatibility](../../artifacts/hulk/H04/reactions.html) | 120 clips decoded from 134 inspected routes. Sampled hurt, tech, ledge, KO, rebirth, defensive actions, throws and item use. Inherited rolls and ledge kicks still look like a lighter fighter. Item poses omit the item mesh. | The [inventory](../../artifacts/hulk/H04/candidate/inherited.json) lists 14 routes without a standalone reconstruction, including hold shield, shield stun, capture wait and heavy item hold. No complete live reaction, item or stock cycle was observed. |
 | [Presentation](../../artifacts/hulk/H04/index.html#MENU_SELECTED) | Wait, confirm, arrival, challenge, wins and slumped defeat. The two raised-arm poses are similar at a distance. The alternate win has a ground strike first. Independent costume changes on two actor records passed eight checks, including fallback for an invalid slot. | Native menu lighting, nameplate layout, announcer and effects mix, changing color after backing out, interrupting taunt, results and reselect. |
 
+The [second H04 Dream Land test](../../artifacts/hulk/H04/candidate/battle.json) used controller inputs on two Hulks. Thunderclap hit Mario for 16%, ground smash hit Kirby for 18% and Up B rose 1,569 units from rest. Hulk entered special fall, landed and returned to idle. No offstage ledge grab was simulated.
+
+The [offline receipt](../../artifacts/hulk/H04/candidate/receipt.json) ties the ROM hash to the two scenes, three package tests, 76 routes, allocation checks, both viewers and the previews. An initial viewer-only run timed out. Caching the Math binding in the test harness allowed the retry to complete all 2,940 custom and 3,762 inherited playback ticks.
+
 This is a sampled visual review supported by per-tick decoding and automated playback. The viewer can step and replay the clips at 60 ticks per second. It omits travel, the camera, sound, particle effects and engine blending. Full-speed artistic approval for every transition, Project64, and an N64 match remain open.
 
 ## Design decisions
