@@ -1,0 +1,250 @@
+{
+  "JAB_1": {
+    "action": "PRIME_JAB_1",
+    "loop": false
+  },
+  "JAB_2": {
+    "action": "PRIME_JAB_2",
+    "loop": false
+  },
+  "FTILT_HIGH": {
+    "action": "PRIME_FTILT_HIGH",
+    "loop": false
+  },
+  "FTILT": {
+    "action": "PRIME_FTILT",
+    "loop": false
+  },
+  "FTILT_LOW": {
+    "action": "PRIME_FTILT_LOW",
+    "loop": false
+  },
+  "UTILT": {
+    "action": "PRIME_UTILT",
+    "loop": false
+  },
+  "DTILT": {
+    "action": "PRIME_DTILT",
+    "loop": false
+  },
+  "FSMASH": {
+    "action": "PRIME_FSMASH",
+    "loop": false
+  },
+  "USMASH": {
+    "action": "PRIME_USMASH",
+    "loop": false
+  },
+  "DSMASH": {
+    "action": "PRIME_DSMASH",
+    "loop": false
+  },
+  "NAIR": {
+    "action": "PRIME_NAIR",
+    "loop": false
+  },
+  "FAIR": {
+    "action": "PRIME_FAIR",
+    "loop": false
+  },
+  "BAIR": {
+    "action": "PRIME_BAIR",
+    "loop": false
+  },
+  "UAIR": {
+    "action": "PRIME_UAIR",
+    "loop": false
+  },
+  "DAIR": {
+    "action": "PRIME_DAIR",
+    "loop": false
+  },
+  "LANDING_NAIR": {
+    "action": "PRIME_LANDING_NAIR",
+    "loop": false
+  },
+  "LANDING_FAIR": {
+    "action": "PRIME_LANDING_FAIR",
+    "loop": false
+  },
+  "LANDING_BAIR": {
+    "action": "PRIME_LANDING_BAIR",
+    "loop": false
+  },
+  "LANDING_UAIR": {
+    "action": "PRIME_LANDING_UAIR",
+    "loop": false
+  },
+  "LANDING_DAIR": {
+    "action": "PRIME_LANDING_DAIR",
+    "loop": false
+  },
+  "GRAB": {
+    "action": "PRIME_GRAB",
+    "loop": false
+  },
+  "GRAB_PULL": {
+    "action": "PRIME_GRAB_PULL",
+    "loop": false
+  },
+  "THROW_F": {
+    "action": "PRIME_THROW_F",
+    "loop": false
+  },
+  "THROW_B": {
+    "action": "PRIME_THROW_B",
+    "loop": false
+  },
+  "DASH_ATTACK": {
+    "action": "PRIME_DASH_ATTACK",
+    "loop": false
+  },
+  "IDLE": {
+    "action": "PRIME_IDLE",
+    "loop": true
+  },
+  "WALK_SLOW": {
+    "action": "PRIME_WALK_SLOW",
+    "loop": true
+  },
+  "WALK_MEDIUM": {
+    "action": "PRIME_WALK_MEDIUM",
+    "loop": true
+  },
+  "WALK_FAST": {
+    "action": "PRIME_WALK_FAST",
+    "loop": true
+  },
+  "DASH": {
+    "action": "PRIME_DASH",
+    "loop": false
+  },
+  "RUN": {
+    "action": "PRIME_RUN",
+    "loop": true
+  },
+  "RUN_BRAKE": {
+    "action": "PRIME_RUN_BRAKE",
+    "loop": false
+  },
+  "TURN": {
+    "action": "PRIME_TURN",
+    "loop": false
+  },
+  "RUN_TURN": {
+    "action": "PRIME_RUN_TURN",
+    "loop": false
+  },
+  "JUMP_SQUAT": {
+    "action": "PRIME_JUMP_SQUAT",
+    "loop": false
+  },
+  "JUMP_F": {
+    "action": "PRIME_JUMP_F",
+    "loop": false
+  },
+  "JUMP_B": {
+    "action": "PRIME_JUMP_B",
+    "loop": false
+  },
+  "AIR_JUMP_F": {
+    "action": "PRIME_AIR_JUMP_F",
+    "loop": false
+  },
+  "AIR_JUMP_B": {
+    "action": "PRIME_AIR_JUMP_B",
+    "loop": false
+  },
+  "FALL": {
+    "action": "PRIME_FALL",
+    "loop": true
+  },
+  "FALL_AERIAL": {
+    "action": "PRIME_FALL_AERIAL",
+    "loop": true
+  },
+  "LANDING_LIGHT": {
+    "action": "PRIME_LANDING_LIGHT",
+    "loop": false
+  },
+  "LANDING_HEAVY": {
+    "action": "PRIME_LANDING_HEAVY",
+    "loop": false
+  },
+  "TAUNT": {
+    "action": "PRIME_TAUNT",
+    "loop": false
+  },
+  "MENU_VICTORY_1": {
+    "action": "PRIME_MENU_VICTORY_1",
+    "loop": false
+  },
+  "MENU_VICTORY_2": {
+    "action": "PRIME_MENU_VICTORY_2",
+    "loop": false
+  },
+  "MENU_SELECTED": {
+    "action": "PRIME_MENU_SELECTED",
+    "loop": false
+  },
+  "MENU_LOSE": {
+    "action": "PRIME_MENU_LOSE",
+    "loop": true
+  },
+  "ENTRY_START": {
+    "action": "PRIME_ENTRY_START",
+    "loop": false
+  },
+  "ENTRY_END": {
+    "action": "PRIME_ENTRY_END",
+    "loop": false
+  },
+  "MENU_WAIT": {
+    "action": "PRIME_MENU_WAIT",
+    "loop": true
+  },
+  "CROUCH": {
+    "action": "PRIME_CROUCH",
+    "loop": false
+  },
+  "CROUCH_IDLE": {
+    "action": "PRIME_CROUCH_IDLE",
+    "loop": true
+  },
+  "CROUCH_END": {
+    "action": "PRIME_CROUCH_END",
+    "loop": false
+  },
+  "DRIVE": {
+    "loop": true,
+    "action": "PRIME_DRIVE"
+  },
+  "RAM": {
+    "loop": false,
+    "action": "PRIME_RAM"
+  },
+  "FOLD": {
+    "loop": false,
+    "action": "PRIME_FOLD"
+  },
+  "UNFOLD": {
+    "loop": false,
+    "action": "PRIME_UNFOLD"
+  },
+  "AXE": {
+    "loop": false,
+    "action": "PRIME_AXE"
+  },
+  "BOOST": {
+    "loop": false,
+    "action": "PRIME_BOOST"
+  },
+  "FALL_SPECIAL": {
+    "loop": true,
+    "action": "PRIME_FALL_SPECIAL"
+  },
+  "LANDING_SPECIAL": {
+    "loop": false,
+    "action": "PRIME_LANDING_SPECIAL"
+  }
+}

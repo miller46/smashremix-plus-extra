@@ -1,0 +1,8 @@
+*.bin binary
+*.blend binary
+*.wav binary
+*.png binary
+*.json text eol=lf
+*.asm text eol=lf
+*.yaml text eol=lf
+*.txt text eol=lf

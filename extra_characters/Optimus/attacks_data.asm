@@ -1,0 +1,68 @@
+// Generated from actual saved A Actions and packed fist/boot vertices.
+scope OptimusAttacksData {
+    jab_1:
+    Moveset.END_HITBOXES()
+    dw 0x58000000 // native motion flag1: finite two-punch chain
+    Moveset.WAIT(4)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(10,0,0,34,0,0,56,1,1,3,0,0,1,12,0,35,70,0,1)
+    Moveset.HITBOX(9,1,0,56,0,0,56,1,1,3,0,0,1,12,0,35,70,0,1)
+    Moveset.WAIT(3)
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(5)
+    dw 0x58000001 // jab1->jab2 only, after exact saved stance endpoint
+    Moveset.END()
+    jab_2:
+    Moveset.END_HITBOXES()
+    dw 0x58000000 // native motion flag1: finite two-punch chain
+    Moveset.WAIT(6)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(16,0,0,34,0,0,61,1,1,5,0,0,1,22,0,75,45,0,1)
+    Moveset.HITBOX(15,1,0,56,0,0,61,1,1,5,0,0,1,22,0,75,45,0,1)
+    Moveset.WAIT(4)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    ftilt_high:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(10)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(28,0,0,31,0,0,77,1,1,8,0,0,1,24,0,90,45,1,1)
+    Moveset.WAIT(4)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    ftilt:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(10)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(28,0,0,31,0,0,77,1,1,8,0,0,1,24,0,90,35,1,1)
+    Moveset.WAIT(4)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    ftilt_low:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(10)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(28,0,0,31,0,0,77,1,1,8,0,0,1,24,0,90,25,1,1)
+    Moveset.WAIT(4)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    utilt:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(8)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(16,0,0,34,0,0,61,1,1,10,0,0,1,28,0,90,88,0,1)
+    Moveset.WAIT(5)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    dtilt:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(10)
+    Moveset.SFX(0x002B)
+    Moveset.HITBOX(16,0,0,40,0,0,89,1,1,8,0,0,1,22,0,70,75,1,1)
+    Moveset.WAIT(4)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+    inactive:
+    Moveset.END_HITBOXES()
+    Moveset.END()
+}

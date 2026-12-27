@@ -12,6 +12,8 @@ R53 gives Achilles, Blitz, Kamek, Mises and Scorpion more reach on Up B. Blitz�
 
 **Avoid CPU Ken and Ryu on R50 and R51, and Boris grabs on R48.** R53 includes fixes for the [level 10 Ken freeze on Gym Leader Castle in Project64](../docs/cpu-attack-crash-r51.md) and [Boris’s grab and throw crashes](../docs/contact-r49.md).
 
+**Separate fighter test · [Optimus Prime P03](../artifacts/optimus/P03/OPTIMUS-P03-SRAM32.z64)** · [Before and after](../artifacts/optimus/P03/index.html) · [Controls and offline checks](../docs/optimus.md). Optimus is the only extra. Cold boot with 8 MB and a fresh SRAM32 save. On Dream Land, Down B into Kirby, release B to stay a truck, steer, tap A to ram again, then tap B to unfold and taunt. Both cabs hit for 19% in the offline replay. Project64 and N64 pending.
+
 <details>
 <summary>Coming from R48? What landed and what to check</summary>
 

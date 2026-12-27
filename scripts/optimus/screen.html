@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><title>Optimus Prime | @VERSION</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{background:#0b1220;color:#e9effb;font:16px/1.4 system-ui;margin:clamp(14px,4vw,52px) auto;padding:0 18px;max-width:900px}
+header,nav,footer{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header{border-left:6px solid #f93648;padding-left:20px;margin-bottom:20px}
+h1{margin:0;font:900 clamp(26px,5vw,48px)/1 'Arial Black',sans-serif;letter-spacing:-.04em}
+aside,small{color:#7fe0ff;font-weight:700;letter-spacing:.09em}
+section{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:16px 0}
+figure{margin:0;background:#172334}
+figcaption{padding:12px 18px;font-weight:700}
+canvas{width:100%;display:block}
+button,select{border:1px solid #425775;background:#192b45;color:white;border-radius:5px;font:inherit;padding:7px 12px;cursor:pointer}
+button{background:#b91833;min-width:86px;font-weight:700}input{accent-color:#68d9ff;flex:1}footer{justify-content:space-between}p{color:#b4c5df}output{font-variant-numeric:tabular-nums}a{color:#85d8ff}
+</style>
+<header><h1>OPTIMUS PRIME</h1><aside>@VERSION  /  SCOPED</aside></header>
+<nav><button id="toggle">Pause</button><select id="clip" aria-label="Action"></select>
+<select id="rate" aria-label="Playback rate"><option value="1">1× speed</option><option value=".5">½ speed</option><option value=".25">¼ speed</option></select>
+<label>Camera <input type="range" min="-180" max="180" value="-75" id="yaw"></label></nav>
+<section><figure><figcaption>P01 · First fit</figcaption><canvas width="432" height="400"></canvas></figure>
+<figure><figcaption>@VERSION · <span id="label"></span></figcaption><canvas width="432" height="400"></canvas></figure></section>
+<footer><button id="prev" aria-label="Previous frame">−1</button><input type="range" id="clock" min="0" value="0" aria-label="Frame">
+<button id="next" aria-label="Next frame">+1</button><output id="frame"></output></footer>
+<p>Down B folds into the cab. Steer or park with the stick, press A to ram and B to unfold. Up B launches from either form. The thumbs-up is on the robot’s right hand.</p>
+<p>Offline display lists and packed motion at 60 ticks per second. P01 holds idle for the new specials. Both views stay in place. Floor travel, opponents, sounds and effects require the game.</p>
+<script>
+/*raster*/
+const p=/*payload*/,draw=study(p),by=id=>document.getElementById(id);
+const c=[...document.querySelectorAll('canvas')].map(x=>x.getContext('2d')),im=c[0].createImageData(p.width,p.height);
+let set,at=0,playing=true,last=performance.now();
+const clip=by('clip'),time=by('clock'),toggle=by('toggle');
+for(let k of Object.keys(p.sets))clip.add(new Option(k.replaceAll('_',' '),k));
+function show(){
+ let [s,t,i,b]=set[Math.floor(at)],ang=+by('yaw').value;
+ draw(4,b,t,ang,im.data);c[0].putImageData(im,0,0);
+ draw(i,s,t,ang,im.data);c[1].putImageData(im,0,0);
+ time.value=Math.floor(at);by('frame').textContent=Math.floor(at)+' / '+(set.length-1);
+ by('label').textContent=s.replaceAll('_',' ')+' · '+t;
+}
+function load(){set=p.sets[clip.value];at=0;time.max=set.length-1;show()}
+function run(v){playing=v;toggle.textContent=playing?'Pause':'Play'}
+function step(v){run(false);at=(Math.floor(v)+set.length)%set.length;show()}
+by('prev').onclick=()=>step(at-1);by('next').onclick=()=>step(at+1);
+clip.onchange=load;toggle.onclick=()=>run(!playing);time.oninput=()=>step(+time.value);by('yaw').oninput=show;
+function loop(now){if(playing){at=(at+(now-last)*.06*Number(by('rate').value))%set.length;show()}last=now;requestAnimationFrame(loop)}
+load();requestAnimationFrame(loop)
+</script>
