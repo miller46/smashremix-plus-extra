@@ -74,6 +74,7 @@ def verify(out):
         from gearbox import test
         write(d/'gearbox.json',test(rom,labels))
         panel_checks(p,d,rom,labels,main,attrs,body)
+        contact_checks(d,rom,labels)
     hold=probe(Capture(path,rom.source),labels,fighter)
     assert not hold['recursive'] and hold['exit']=='0x0'
     for case,requests in hold['cases'].items():
@@ -97,6 +98,36 @@ def verify(out):
     write(d/'memory.json',memory)
     print('motion heap',memory['complete_motion_heap_bytes'])
     write(d/'boot.json',audit(path,sym))
+    # Run the same movement and geometry assertions on the staged export
+    # before committing time to paired match replays.
+    import unittest
+    from tests import test_optimus as regression
+    with patch.object(regression,'PACKAGE',p):
+        suite=unittest.defaultTestLoader.loadTestsFromModule(regression)
+        if not unittest.TextTestRunner().run(suite).wasSuccessful():
+            raise AssertionError('Matched Optimus package failed regression checks')
+
+def contact_checks(d,rom,labels):
+    # Decode the assembled smash stream independently of the source markers.
+    start=labels['Optimus.OptimusCombatData.dsmash']
+    word=lambda n:rom.word(start+4*n)
+    assert [word(n) for n in (0,1,3,28,29,30)]==[0x18000000,0x04000009,0x04000006,
+                                                    0x04000005,0x18000000,0]
+    assert (word(5),word(9))==(0x98503400,0x98803400)
+    boxes=[]
+    for i in range(3):
+        off=start+52+i*20
+        code,size,x,y,z,angle=struct.unpack('>IHhhhH',rom.block(off,14))
+        assert code>>26==3 and (code>>23)&7==i
+        boxes.append([code>>13&0xff,code>>5&0xff,x,y,z,size//2,angle>>6])
+    assert boxes==[[10,16,46,0,0,137,38],[16,16,46,0,0,137,142],[5,14,0,-87,0,143,68]]
+    descriptors={}
+    for key,values in [('f',[52,10,39,95,0,70,0]),('b',[52,12,38,100,0,74,0])]:
+        addr=labels['Optimus.OptimusGrabsData.throw_'+key+'_descriptor']
+        row=list(struct.unpack('>14i',rom.block(addr,56)))
+        assert row==values+[-1,0,361,0,0,20,0]
+        descriptors[key]=row
+    write(d/'contact.json',dict(hit_on=15,hit_off=20,slam=boxes,throw=descriptors))
 
 def panel_checks(p,d,rom,labels,main,attrs,body):
     r=read(p/'displays.json')
@@ -115,7 +146,10 @@ def panel_checks(p,d,rom,labels,main,attrs,body):
         q.write(fp+0x10,c,1)
         for action,t,view in [(10,0,'Robot'),(0xe6,10,'Robot'),(0xe6,11,'Truck'),(0xe7,0,'Truck'),
             (0xe8,6,'Truck'),(0xe9,5,'Truck'),(0xe9,6,'Robot'),(0xbd,9,'Robot'),(0xbd,10,'Approval'),
-            (0xbd,49,'Approval'),(0xbd,50,'Robot'),(0xe4,5,'Energon'),(0xe4,28,'Robot'),(0xe7,12,'Truck'),(0x34,2,'Robot')]:
+            (0xbd,49,'Approval'),(0xbd,50,'Robot'),(0xe4,5,'Energon'),(0xe4,28,'Robot'),(0xe7,12,'Truck'),(0x34,2,'Robot'),
+            (0xeb,6,'Robot'),(0xeb,7,'Ignition'),(0xeb,9,'Ignition'),(0xeb,10,'Jets'),
+            (0xeb,18,'Jets'),(0xeb,19,'Ignition'),(0xeb,22,'Ignition'),(0xeb,23,'Robot'),
+            (0xeb,12,'Jets'),(0x3b,0,'Robot'),(0xeb,11,'Jets'),(0x34,0,'Robot')]:
             q.write(fp+0x24,action)
             q.float_at(obj+0x78,t)
             q.run(labels['PrimeLook.update_'],a0=fp)
@@ -123,7 +157,7 @@ def panel_checks(p,d,rom,labels,main,attrs,body):
                 expected=paint.get(k,default)
                 if view=='Truck':
                     expected=paint.get('Truck',modes['Truck']['1']) if k=='1' else r['empty']
-                elif k=='12' and view!='Robot':expected=modes[view]['12']
+                elif view!='Robot' and k in modes[view]:expected=modes[view][k]
                 actual=q.read(0x81007000+int(k)*256+0x50)-model
                 assert actual==expected,(c,action,t,k,actual,expected)
                 assert bool(display_triangles(body,actual))==(expected!=r['empty'])

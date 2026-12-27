@@ -34,9 +34,16 @@ def publish(out):
     assert boot['rom_sha256'] == report('memory')['rom_sha256'] == digest
     assert boot['offline_boot_checks_passed']
     assert report('sram-layout')['profile'] == 'legacy32'
-    assert len(report('routes')) == 76 and len(report('panels')) == 60
+    assert len(report('routes')) == 76 and len(report('panels')) == 108
     assert len(report('grabs')['release']) == 4
     assert all(player['drive_ticks'] >= 1200 for player in report('gearbox')['players'])
+    distance = report('throws-distance')
+    assert distance['after']['rom'] == digest
+    for key in ('forward','back'):
+        assert distance['after'][key]['dx16'] > distance['before'][key]['dx16']
+    arcs = report('recovery')
+    for key in ('vertical','falling','diagonal'):
+        assert arcs['after'][key]['highest'] > arcs['before'][key]['highest']
     replay = report('drive')
     assert replay['rom'] == digest and replay['passed']
     ticks = replay['rows']
@@ -53,7 +60,8 @@ def publish(out):
     assert sha(target) == digest
     receipt = dict(build, file=target.name, project64_profile_sha256=sha(profile),
                    checks={k:sha(folder/(k+'.json')) for k in
-                       ('boot','drive','gearbox','grabs','memory','panels','routes','sram-layout')},
+                       ('boot','drive','gearbox','grabs','memory','panels','routes','sram-layout','contact',
+                        'recovery','outward-before','outward-after','throws-distance')},
                    live_play='Project64 and N64 pending')
     (folder/'handoff.json').write_text(json.dumps(receipt, indent=2)+'\n')
     print(target, digest)

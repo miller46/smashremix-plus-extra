@@ -17,12 +17,12 @@ button{background:#b91833;min-width:86px;font-weight:700}input{accent-color:#68d
 <nav><button id="toggle">Pause</button><select id="clip" aria-label="Action"></select>
 <select id="rate" aria-label="Playback rate"><option value="1">1× speed</option><option value=".5">½ speed</option><option value=".25">¼ speed</option></select>
 <label>Camera <input type="range" min="-180" max="180" value="-75" id="yaw"></label></nav>
-<section><figure><figcaption>P01 · First fit</figcaption><canvas width="432" height="400"></canvas></figure>
+<section><figure><figcaption>P03 · Last playtest</figcaption><canvas width="432" height="400"></canvas></figure>
 <figure><figcaption>@VERSION · <span id="label"></span></figcaption><canvas width="432" height="400"></canvas></figure></section>
 <footer><button id="prev" aria-label="Previous frame">−1</button><input type="range" id="clock" min="0" value="0" aria-label="Frame">
 <button id="next" aria-label="Next frame">+1</button><output id="frame"></output></footer>
-<p>Down B folds into the cab. Steer or park with the stick, press A to ram and B to unfold. Up B launches from either form. The thumbs-up is on the robot’s right hand.</p>
-<p>Offline display lists and packed motion at 60 ticks per second. P01 holds idle for the new specials. Both views stay in place. Floor travel, opponents, sounds and effects require the game.</p>
+<p>Compare neutral B’s blade, the two-fist down smash and Up B’s boot jets. Both throws keep their release timing with stronger knockback.</p>
+<p>Packed motion at 60 ticks per second. Both views stay in place. Travel, victims, sounds and impact effects require the game.</p>
 <script>
 /*raster*/
 const p=/*payload*/,draw=study(p),by=id=>document.getElementById(id);
@@ -32,7 +32,7 @@ const clip=by('clip'),time=by('clock'),toggle=by('toggle');
 for(let k of Object.keys(p.sets))clip.add(new Option(k.replaceAll('_',' '),k));
 function show(){
  let [s,t,i,b]=set[Math.floor(at)],ang=+by('yaw').value;
- draw(4,b,t,ang,im.data);c[0].putImageData(im,0,0);
+ draw(b,s,t,ang,im.data);c[0].putImageData(im,0,0);
  draw(i,s,t,ang,im.data);c[1].putImageData(im,0,0);
  time.value=Math.floor(at);by('frame').textContent=Math.floor(at)+' / '+(set.length-1);
  by('label').textContent=s.replaceAll('_',' ')+' · '+t;

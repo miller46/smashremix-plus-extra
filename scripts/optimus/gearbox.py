@@ -63,7 +63,7 @@ def test(rom,labels):
         q.float_at(right+0x78,i)
         call('main',right)
         if i==7:
-            assert q.float_at(right+0x104c)==89 and q.float_at(right+0x1048)==-25
+            assert q.float_at(right+0x104c)==114 and q.float_at(right+0x1048)==-39
             assert q.read(right+0x1148,1)==2
     assert status(right)==58
     for o in (left,right):

@@ -115,15 +115,13 @@
     "loop": false,
     "duration_ticks": 48,
     "markers": {
-      "HIT_ON": 12,
-      "HIT_OFF": 16,
-      "HIT_2_ON": 24,
-      "HIT_2_OFF": 28,
-      "CHARGE_READY": 8
+      "CHARGE_READY": 8,
+      "HIT_ON": 15,
+      "HIT_OFF": 20
     },
-    "sha256": "e8a5bbba8c5d0ce75fa8b2b5e9213789fe3be5da4c12b9a54f800005f8685238",
+    "sha256": "353250a0a09f21efbba5772fa903d28440dd5ee5bdb510ba40b9633d04f54f5a",
     "tolerance": 0,
-    "source": "f97b363ca179426973f6fe795026e6133fcac410518e836e944620ddc673a5e9"
+    "source": "aeab5f04013c4be259191625c8deb25e0154f7191ed0d32f7ee3d4756bb29192"
   },
   "NAIR": {
     "action": "PRIME_NAIR",
@@ -759,9 +757,9 @@
     "loop": false,
     "duration_ticks": 34,
     "markers": {},
-    "sha256": "e72db1ef2345f201caa299c2e708f2edd92f6a7b33027fca6e2d40bb71aadc15",
+    "sha256": "f931a366c128d7ad62aa15adc934e09f663b3606c55a4255ec7ed19829b40afe",
     "tolerance": 0,
-    "source": "ae5082c836b379297394358ccff7c062f4e48241935791423bb86de40a6d39f0"
+    "source": "3966b6d18923b7dfc49975f3030ea6b9d88601bf9e0ef6434a04b5e12e98264d"
   },
   "FALL_SPECIAL": {
     "action": "PRIME_FALL_SPECIAL",

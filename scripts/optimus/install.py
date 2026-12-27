@@ -27,6 +27,10 @@ constant MODEL_OFFSET({off})
 constant MODEL_LIMIT({hex(0x80800000-report['length'])})
 constant APPROVAL({looks['Approval']['12']})
 constant ENERGON({looks['Energon']['12']})
+constant IGNITION_L({looks['Ignition']['19']})
+constant IGNITION_R({looks['Ignition']['24']})
+constant JETS_L({looks['Jets']['19']})
+constant JETS_R({looks['Jets']['24']})
 constant PAINT_COUNT({len(paints)})
 OS.align(4)
 offsets:
@@ -74,7 +78,7 @@ scope PrimeMoves {
     boost:
     Moveset.END_HITBOXES()
     Moveset.WAIT(5)
-    Moveset.SFX(Optimus.FGM.DIESEL)
+    Moveset.SFX(Optimus.FGM.THRUST)
     Moveset.WAIT(2)
     Moveset.CREATE_GFX(0,13,0,0,0,0,0,0)
     Moveset.HITBOX(16,0,0,35,0,0,82,1,1,12,0,1,1,30,0,84,78,0,2)
@@ -126,6 +130,23 @@ scope PrimeMoves {
                 line=next(x for x in data.splitlines() if f'HITBOX({joint},0,0,34,0,0,' in x and f',1,1,{damage},' in x)
                 data=data.replace(line,line+'\n'+line.replace(f'{joint},0,0,34,0,0,',f'{joint-1},1,0,56,0,0,'))
         if name=='combat':
+            a=data.index('    dsmash:')
+            b=data.index('    nair:',a)
+            data=data[:a]+"""    dsmash:
+    Moveset.END_HITBOXES()
+    Moveset.WAIT(9)
+    Moveset.SFX(0x006A)
+    Moveset.WAIT(6)
+    Moveset.SFX(Optimus.FGM.STEEL)
+    Moveset.CREATE_GFX(10,13,48,0,0,0,0,0)
+    Moveset.CREATE_GFX(16,13,48,0,0,0,0,0)
+    Moveset.HITBOX(10,0,0,46,0,0,137,1,1,16,2,0,1,35,0,92,38,1,2)
+    Moveset.HITBOX(16,1,0,46,0,0,137,1,1,16,2,0,1,35,0,92,142,1,2)
+    Moveset.HITBOX(5,2,0,0,-87,0,143,1,1,14,2,0,1,34,0,85,68,1,2)
+    Moveset.WAIT(5)
+    Moveset.END_HITBOXES()
+    Moveset.END()
+"""+data[b:]
             data=data.replace('28,0,0,31,0,0,77,1,1,14','16,0,0,37,0,0,95,1,1,19')
             data=data.replace('28,0,0,31,0,0,77,1,1,10','16,0,0,37,0,0,82,1,1,13')
             data=data.replace('16,0,0,34,0,0,61,1,1,14','16,0,0,34,0,0,84,1,1,16')
@@ -133,7 +154,11 @@ scope PrimeMoves {
             data=data.replace(line,line+'\n'+line.replace('16,0,0,37,0,0,95','15,1,0,48,0,0,90'))
             data=data.replace('Moveset.SFX(0x002B)','Moveset.SFX(Optimus.FGM.STEEL)')
         if name=='dash':data=data.replace('Actual MK4 forearm/palm','Cab guard forearm and fist').replace(',10,0,0,1,25',',13,0,0,1,27')
-        if name=='grabs':data=data.replace('0x34,8,45','0x34,10,52').replace('0x34,9,45','0x34,12,42')
+        if name=='grabs':
+            for old,new in [('0x34,8,45,85,0,45,0','0x34,10,39,95,0,70,0'),
+                            ('0x34,9,45,90,0,45,0','0x34,12,38,100,0,74,0')]:
+                assert old in data,old
+                data=data.replace(old,new)
         file.write_text(data)
 
 def install(path,cfg):

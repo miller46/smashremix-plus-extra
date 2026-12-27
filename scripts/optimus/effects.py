@@ -29,6 +29,14 @@ def sound(path,cfg):
     t=np.arange(12320)/RATE
     whine=2*np.pi*(59*t+101*t*t)
     write(out/'diesel.wav',(np.sin(whine)+.34*np.sin(3.01*whine)+.34*rng.normal(size=t.size))*np.sin(np.pi*t/t[-1])**.75)
+    # A short ignition crack and accelerating turbine, separate from the cab.
+    t=np.arange(8800)/RATE
+    noise=rng.normal(size=t.size)
+    thrust=np.convolve(noise,np.ones(10)/10,'same')
+    rise=2*np.pi*(109*t+730*t*t)
+    blast=(1.5*noise+.9*np.sin(2*np.pi*85*t))*np.exp(-t*54)
+    write(out/'thrust.wav',blast+(3*thrust+.4*np.sin(rise)+.3*np.sin(1.99*rise))
+          *np.minimum(1,t*34)*np.maximum(0,1-t/.54)**.65)
     for name,line in [('announcer','Optimus Prime!'),('kind','Well done.')]:
         raw=path.parents[1]/(name+'-voice.wav')
         cmd="""$v=New-Object -ComObject SAPI.SpVoice
@@ -52,7 +60,7 @@ $f.Close()"""
             y=y+.27*np.roll(y,388)+.16*np.roll(y,786)
             if name=='kind':y*=.89+.11*np.cos(np.arange(len(y))*2*np.pi*54/RATE)
             write(out/(name+'.wav'),y)
-    cfg['sounds']={'7F41':'announcer','7F42':'kind','7F43':'steel','7F44':'diesel','7F45':'shift'}
+    cfg['sounds']={'7F41':'announcer','7F42':'kind','7F43':'steel','7F44':'diesel','7F45':'shift','7F46':'thrust'}
     cfg['announcer_fgm']='7F41'
     for k in ('death_fgm','death_fgm_2','star_ko_fgm','damaged_fgm','heavy_lift_fgm'):
         cfg['attributes'][k]='7F43'

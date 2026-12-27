@@ -9,7 +9,7 @@ scope Prime {
     constant BOOST(0xEB)
     OS.align(4)
     speed:; float32 0.0,52.0,72.0,36.0
-    launch:; float32 25.0,89.0,0.72,1.0
+    launch:; float32 39.0,114.0,0.72,1.0
 
     scope down_: {
         j enter_

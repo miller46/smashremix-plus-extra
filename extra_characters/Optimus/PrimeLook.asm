@@ -36,6 +36,8 @@ scope PrimeLook {
         li t4,models
         addu t4,t4,t3
         or t8,r0,r0
+        or v0,r0,r0
+        or v1,r0,r0
         lli t5,Prime.DRIVE
         beq t1,t5,_truck
         lli t5,Prime.RAM
@@ -76,7 +78,7 @@ scope PrimeLook {
         nop
         _axe:
         lli t5,Prime.AXE
-        bne t1,t5,_install
+        bne t1,t5,_boost
         nop
         li t5,0x40A00000
         sltu t6,t2,t5
@@ -87,6 +89,34 @@ scope PrimeLook {
         beqz t6,_install
         nop
         li t8,ENERGON
+        b _install
+        nop
+        _boost:
+        lli t5,Prime.BOOST
+        bne t1,t5,_install
+        nop
+        // 7..9 ignition, 10..18 thrust, 19..22 taper. A status change
+        // always selects the normal boot displays, including early landing.
+        li t5,0x40E00000
+        sltu t6,t2,t5
+        bnez t6,_install
+        nop
+        li t5,0x41B80000
+        sltu t6,t2,t5
+        beqz t6,_install
+        nop
+        li v0,IGNITION_L
+        li v1,IGNITION_R
+        li t5,0x41200000
+        sltu t6,t2,t5
+        bnez t6,_install
+        nop
+        li t5,0x41980000
+        sltu t6,t2,t5
+        beqz t6,_install
+        nop
+        li v0,JETS_L
+        li v1,JETS_R
         b _install
         nop
         _truck:
@@ -101,6 +131,18 @@ scope PrimeLook {
         beqz t7,_next
         nop
         lw t9,0(t4)
+        beqz v0,_hand
+        lli at,0x944
+        beq t6,at,_left
+        lli at,0x958
+        bne t6,at,_commit
+        nop
+        b _commit
+        or t9,v1,r0
+        _left:
+        b _commit
+        or t9,v0,r0
+        _hand:
         lli at,0x928
         bne t6,at,_commit
         nop
@@ -120,7 +162,6 @@ scope PrimeLook {
         jr ra
         nop
     }
-
     scope render_update_: {
         addiu sp,sp,-0x50
         sw ra,0(sp)

@@ -31,6 +31,7 @@ def form(slot,t):
     if slot in ('DRIVE','RAM','CAB') or (slot=='FOLD' and t>=11) or (slot=='UNFOLD' and t<6):return 1
     if slot=='TAUNT' and 10<=t<50:return 2
     if slot=='AXE' and 5<=t<28:return 3
+    if slot=='BOOST' and 7<=t<23:return 5 if 10<=t<19 else 4
     return 0
 
 def data(out):
@@ -42,8 +43,10 @@ def data(out):
     for slot,entry in read(path/'animation_sources.json').items():
         poses=motion(out,'Optimus',slot,entry)
         clips[slot]=dict(n=len(poses),world=floats(poses),loop=entry['loop'])
+    modes=['Robot','Truck','Approval','Energon']
+    if 'Jets' in read(path/'displays.json')['displays']:modes.extend(['Ignition','Jets'])
     return [dict(mesh=mesh(path,k),clips={s:e for s,e in clips.items() if any(form(s,t)==i for t in range(e['n']))})
-            for i,k in enumerate(('Robot','Truck','Approval','Energon'))]
+            for i,k in enumerate(modes)]
 
 def frames(actors,rows,w,h,scale,ground,studio=True):
     selected=sorted(set(form(s,t) for s,t,a in rows))

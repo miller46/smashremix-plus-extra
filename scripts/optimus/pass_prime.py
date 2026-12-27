@@ -25,7 +25,7 @@ def run(version,mode):
         result.check_returncode()
     if mode!='installed':
         stage(out)
-    if mode in ('author','reopen') and (OUT/'P01').exists():
+    if mode in ('author','reopen') and (OUT/'P03').exists():
         sys.path.insert(0,str(Path(__file__).resolve().parent))
         from reel import publish
         publish(out)

@@ -28,9 +28,9 @@ scope OptimusGrabsData {
     dw -1,0,361,0,0,20,0
     dw -1,0,361,0,0,20,0
     throw_f_descriptor:
-    dw 0x34,10,52,85,0,45,0
+    dw 0x34,10,39,95,0,70,0
     dw -1,0,361,0,0,20,0 // interrupted release: no damage
     throw_b_descriptor:
-    dw 0x34,12,42,90,0,45,0
+    dw 0x34,12,38,100,0,74,0
     dw -1,0,361,0,0,20,0 // interrupted release: no damage
 }

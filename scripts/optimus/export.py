@@ -31,6 +31,15 @@ def pack(out,path):
     displays={'Robot':rep['display_offsets']}
     for name in ('Truck','Approval','Energon'):
         displays[name]=alternate(name,armor.triangles(PROFILE,name))
+    for name in ('Ignition','Jets'):
+        plume=alternate(name,armor.triangles(PROFILE,name))[19]
+        displays[name]={}
+        for foot in (19,24):
+            # Draw the original boot, then tail-call the shared plume list.
+            displays[name][foot]=len(data)
+            ptr[len(data)+4]=displays['Robot'][foot]
+            ptr[len(data)+12]=plume
+            data.extend(struct.pack('>4I',0xde000000,0,0xde010000,0))
     from paint import liveries
     paints=liveries(data,ptr,displays)
     assert len(data)<SENTINEL

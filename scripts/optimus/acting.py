@@ -21,9 +21,9 @@ class Leader(Human):
         hand=Matrix((x,y,z)).transposed()@self.rest[j+2].to_3x3().inverted()
         self.solve(j,j+1,j+2,target,V((side*.81,-1,-.5)),hand)
 
-    def ready(self,lower,yaw=-.74,lean=.07,look=-.35,nod=0,left=None,right=None,swing=0):
+    def ready(self,lower,yaw=-.74,lean=.07,look=-.35,nod=0,left=None,right=None,swing=0,level=False):
         self.deform={1:self.world(lower)[1]}
-        self.place(2,rot(X,lean)@rot(Y,yaw))
+        self.place(2,rot(Y,yaw)@rot(X,lean) if level else rot(X,lean)@rot(Y,yaw))
         self.place(7,rot(X,.35*lean)@rot(Y,yaw*.5))
         self.place(8,rot(Y,look)@rot(X,nod))
         for s,override in ((1,left),(-1,right)):
@@ -34,6 +34,34 @@ class Leader(Human):
         for key in lower:
             if key.startswith(('hip.','thigh.','shin.','ankle.','foot.')):result[key]=lower[key]
         return result
+
+    def slam(self,t):
+        # Open the shoulders on the charge. Both fists arrive together,
+        # with feet fixed and the center of mass dropping between them.
+        load=pulse(t,0,7,10,15)
+        impact=pulse(t,9,15,18,40)
+        follow=pulse(t,15,19,21,31)
+        weight=pulse(t,0,7,28,45)
+        lower=blend(self.base,self.squat,.20*load+impact)
+        angle=-.34+1.78*load-.66*impact
+        span=174+42*impact-36*load
+        def sweep(s):
+            return ((-26,span*sin(angle),s*span*cos(angle)),
+                    (0,sin(angle),s*cos(angle)),V((0,cos(angle),-s*sin(angle))))
+        pose=self.ready(lower,-1.16-.29*impact,.07-.21*load+.67*impact,
+            -.6,.49*impact-.28*load,left=sweep(1),right=sweep(-1),level=True)
+        stance=self.world(self.base)
+        self.world(blend(self.guard,pose,weight))
+        # Move both hip guides with the pelvis before solving the legs.
+        # Otherwise the IK uses stale hip positions and sinks both soles.
+        shift=Matrix.Translation(V((0,-106*impact+19*follow,40*impact)))
+        for joint in self.deform:
+            if joint:self.deform[joint]=shift@self.deform[joint]
+        for j,s in ((19,1),(24,-1)):
+            foot=stance[j]@self.point[j]
+            for k in range(j-3,j+1):self.deform.pop(k,None)
+            self.solve(j-3,j-2,j,foot,V((s*(.48+.74*impact),.05+.82*impact,1)),stance[j].to_3x3())
+        return blend(self.guard,self.basis(),pulse(t,0,6,36,48))
 
     def truck(self,t=0,ram=False):
         # Fold the skeleton inside the cab and rail rather than leaving upright
@@ -96,10 +124,17 @@ class Leader(Human):
                 right=((-43,196*sin(a),196*cos(a)),(0,sin(a),cos(a)),
                        V((0,cos(a),-sin(a))))),pulse(t,0,7,25,n))
         if k=='BOOST':
-            arm=pulse(t,2,8,22,n)
-            pose=self.ready(self.fall,.26,-.13,-.33,-.55,right=((-28,194,82),(0,1,.28),-Z),
-                left=((36,-184,-68),(0,-1,-.15),Z))
-            return blend(blend(g,self.crouch,pulse(t,0,4,5,8)),blend(self.fall,pose,arm),ease((t-4)/5))
+            coil=pulse(t,0,4,5,8)
+            reach=pulse(t,4,9,17,30)
+            drive=pulse(t,6,12,15,28)
+            preload=self.ready(self.squat,-1.1,.81,-.2,-.48,
+                right=((-35,-160,-70),(0,-1,-.4),Z),left=((26,51,177),(0,.43,1)))
+            base=blend(self.fall,self.base,.75*drive)
+            pose=self.ready(base,.05+.65*drive,-.36+.30*drive,-.26,-.65+.25*drive,
+                right=((-27,186+25*drive,50-44*drive),(0,1,.17),-Z),
+                left=((36,-142,-135+66*drive),(0,-1,-.52),Z))
+            return blend(blend(g,preload,coil),blend(self.fall,pose,reach),ease((t-4)/4))
+        if k=='DSMASH':return self.slam(t)
         if k=='FALL_SPECIAL':return self.ready(old,lean=.31,nod=.34,swing=.17*sin(w))
         if k in ('ENTRY_START','ENTRY_END','MENU_SELECTED','MENU_VICTORY_1','MENU_VICTORY_2','MENU_LOSE'):
             if k=='ENTRY_START':return blend(self.crouch,g,ease((t-12)/38))
@@ -185,6 +220,9 @@ def direct(rig,slots):
         if row['loop']:frames[-1]=frames[0]
         row['action']='PRIME_'+k
         act=key_clip(rig,row['action'],frames)
-        if orig and src==k:
+        if k=='DSMASH':
+            for label,tick in [('CHARGE_READY',8),('HIT_ON',15),('HIT_OFF',20)]:
+                act.pose_markers.new(label).frame=tick
+        elif orig and src==k:
             for m in orig.pose_markers:act.pose_markers.new(m.name).frame=m.frame
         print('acted',k,flush=True)

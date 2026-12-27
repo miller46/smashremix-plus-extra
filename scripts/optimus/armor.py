@@ -157,17 +157,46 @@ class Trim(Model):
         self.panel(1,0,-78,314,56,57,'15243b')
         for y in range(-126,-20,13):self.panel(1,0,y,316,54,3,'c6dbea')
     def axe(self):
-        self.glove(12,False)
-        self.box(12,103,0,0,48,11,12,'ff9328')
-        for s in (-1,1):
-            for z in (-10,10):
-                self.quad(12,[(91,0,z),(74,112*s,z),(145,87*s,z),(171,0,z)],'ff8417')
-                self.quad(12,[(145,87*s,z),(74,112*s,z),(158,94*s,z),(186,0,z)],'ffe64d')
-            self.quad(12,[(145,87*s,-10),(171,0,-10),(171,0,10),(145,87*s,10)],'fff499')
+        # A wrist-mounted blade. Each bevel shares both vertices with the
+        # previous band, including the crown where the old rim pulled away.
+        self.box(12,12,0,0,23,39,38,'18418d')
+        self.box(12,37,0,0,11,36,35,'ffc029')
+        self.box(12,63,0,0,23,28,26,'ef5511')
+        def section(y,back,ridge,edge,z):
+            return [(back,y, z),(ridge,y, z),(edge,y,0),
+                    (ridge,y,-z),(back,y,-z)]
+        rings=[section(*r) for r in [
+            (-126,65,70,78,5),(-90,76,131,149,13),(-47,83,158,177,18),
+            (0,61,169,190,21),(47,83,158,177,18),(90,76,131,149,13),
+            (126,65,70,78,5)]]
+        for a,b in zip(rings,rings[1:]):
+            for i,c in enumerate(('ff8911','ffed74','fff398','ff9115','d6470e')):
+                j=(i+1)%5
+                self.quad(12,(a[i],a[j],b[j],b[i]),c)
+        for ring in (rings[0],rings[-1][::-1]):
+            for i in (1,2,3):
+                self.tri(12,(ring[0],ring[i],ring[i+1]),color('ffcd36'))
+        for z in (-1,1):
+            self.quad(12,[(44,0,z*29),(89,34,z*25),(145,0,z*25),(89,-34,z*25)],'ffbc26')
+            self.quad(12,[(58,0,z*30),(89,19,z*28),(124,0,z*28),(89,-19,z*28)],'fff492')
+
+    def jet(self,length):
+        # Both soles use local +Y for exhaust. Share one packed plume per phase.
+        from math import cos,sin,tau
+        def ring(y,r):
+            return [(10+.16*y+r*cos(i*tau/6),y,r*sin(i*tau/6)) for i in range(6)]
+        throat,lip,flare=ring(9,29),ring(28,36),ring(55,31)
+        for i in range(6):
+            j=(i+1)%6
+            self.quad(19,(throat[i],throat[j],lip[j],lip[i]),'1262ec')
+            self.quad(19,(lip[i],lip[j],flare[j],flare[i]),'80fbff')
+            self.tri(19,(flare[i],flare[j],(11+.16*length,length,0)),color('1ebcff'))
+            a,b=lip[i],lip[j]
+            self.tri(19,(a,b,(16+.16*length,.66*length,(a[2]+b[2])*.38)),color('fffbdc'))
 def side(j): return 1 if j==6 else -1
 
 def parts(out):
-    groups={k:Trim() for k in ('Robot','Truck','Approval','Energon')}
+    groups={k:Trim() for k in ('Robot','Truck','Approval','Energon','Ignition','Jets')}
     for key,rows in json.loads((out/'panels.json').read_bytes()).items():
         j,mapper,limit=fit(key)
         group=groups['Truck' if key.startswith('T') and key!='Torso' else 'Robot']
@@ -178,6 +207,8 @@ def parts(out):
     groups['Approval'].glove(12,True)
     groups['Truck'].truck()
     groups['Energon'].axe()
+    groups['Ignition'].jet(104)
+    groups['Jets'].jet(177)
     return groups
 
 def author(rig,profile,out):
