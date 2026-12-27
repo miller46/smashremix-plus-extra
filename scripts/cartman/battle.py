@@ -10,7 +10,7 @@ import check_throw_pair as native
 from tests.blitz_mips import symbols
 
 
-def run_match(out,throws=False,seat=False):
+def run_match(out,throws=False,seat=False,kick=False):
     assert os.getenv('BLITZ_HEAVY_LOCK_HELD')=='1'
     dest=out/'candidate'
     info=json.loads((dest/'build.json').read_bytes())
@@ -28,10 +28,11 @@ def run_match(out,throws=False,seat=False):
     src=src.replace('own, opponent, 0, 8','own, opponent, own, 8')
     starts=(-1350,-1010,1010,1350) if throws else (-1440,-1060,310,785)
     if seat: starts=(-680,-361,860,-992)
+    if kick: starts=(-880,-557,520,995)
     src=src.replace('(-200, -200 + separation * facing, -1500, 1500)',str(starts))
     env=dict(vars(native))
     exec(src,env)
-    q,run,players,digest=env['prepare'](working,NAME,0,480,1)
+    q,run,players,digest=env['prepare'](working,NAME,2 if kick else 0,480,1)
     assert digest==info['sha256']
     def step():
         run(0x8000a5e4)
@@ -51,8 +52,8 @@ def run_match(out,throws=False,seat=False):
         q.write(p+0x10,i+1,1)
         run(lab['CartmanUniforms.update_'],p)
         assert q.read(q.read(p+q.read(table+32,2))+0x50)==q.read(table+64+32*(i+1))
-    if seat:
-        return two_sides(q,run,players,step,digest,working,dest)
+    if seat or kick:
+        return low_attack(q,step,digest,working,dest,kick)
     if throws:
         return holds(q,run,players,step,digest,working,dest)
     def press(port,age,y):
@@ -122,8 +123,10 @@ def holds(q,run,players,step,digest,working,dest):
     native.log('Forward, back, both jump',trace[-1])
 
 
-def two_sides(q,run,players,step,digest,working,dest):
-    # Right facing P1. Place Mario in front, Kirby behind. P3 uses Down B alone.
+def low_attack(q,step,digest,working,dest,kick):
+    # Soft down against DK at combined push width, or smash between Mario and Kirby.
+    # P3 takes an uninterrupted gulp at the same time.
+    filename='kick.json' if kick else 'seat.json'
     rows=[]
     for t in range(32):
         if t<3:
@@ -131,19 +134,22 @@ def two_sides(q,run,players,step,digest,working,dest):
                 pad=0x80045228+10*port
                 for i,on in enumerate((t==0,t==0,t==0,t==1)):
                     q.write(pad+2*i,button if on else 0,2)
-                q.write(pad+9,-80 if t==0 else 0,1)
+                y=-45 if kick and port==0 else -80
+                q.write(pad+9,y if t==0 else 0,1)
         row=step()
         rows.append(row)
         if t%4==0 or t==31:
             native.log(t,[(p['action'],p['pct'],p['x'],p['size']) for p in row])
-            write(working/'seat.json',rows)
-    assert row[1]['pct']==16 and row[3]['pct']==16
-    assert row[1]['x']>rows[0][1]['x'] and row[3]['x']<rows[0][3]['x']
+            write(working/filename,rows)
+    assert rows[0][0]['action']==('0xc9' if kick else '0xd0')
+    assert row[1]['pct']==(8 if kick else 16) and row[3]['pct']==(0 if kick else 16)
+    assert row[1]['x']>rows[0][1]['x']
+    if not kick: assert row[3]['x']<rows[0][3]['x']
     assert row[0]['size']==1. and row[2]['size']==1.25
     assert abs(row[2]['scale']-.9125)<.001
-    write(dest/'seat.json',dict(sha256=digest,front=row[1]['pct'],rear=row[3]['pct'],
-                                other_size=row[2]['size'],rows=rows))
+    totals=dict(Donkey=row[1]['pct']) if kick else dict(front=row[1]['pct'],rear=row[3]['pct'])
+    write(dest/filename,dict(sha256=digest,other_size=row[2]['size'],rows=rows,**totals))
 
 
 if __name__=='__main__':
-    run_match(WORK/sys.argv[1],'--throws' in sys.argv,'--seat' in sys.argv)
+    run_match(WORK/sys.argv[1],'--throws' in sys.argv,'--seat' in sys.argv,'--kick' in sys.argv)

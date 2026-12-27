@@ -120,7 +120,6 @@ if __name__=='__main__':
         from display import preview
         preview(out)
         if mode=='preview': sys.exit()
-    if mode!='verify':
         install(out,'DSP_AIR' in json.loads((PKG/'animation_sources.json').read_bytes()))
         build(out)
     from verify import verify

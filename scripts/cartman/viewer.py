@@ -4,7 +4,8 @@ from display import RASTER, WORK, PKG, read, sheet
 
 
 def generate(out,actor):
-    baseline=WORK/('C01' if out.name in ('C01','C02') else 'C02')/'actor.json'
+    prior={'C01':'C01','C02':'C01','C03':'C02','C04':'C03'}
+    baseline=WORK/prior.get(out.name,'C04')/'actor.json'
     if baseline.exists() and out.name!='C01':
         before=read(baseline)
     elif (WORK/'source.json').exists():

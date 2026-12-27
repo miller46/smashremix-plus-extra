@@ -45,7 +45,7 @@ function choose(key){
  select.value=key;t=cycles=0;since=performance.now();
  count=now.clips[key].n;seek.max=count-1;
  $('left').hidden=!prior.clips[key];
- $('before').textContent=prior.name+' · '+(prior.name==='South Park 64'?'Original model':prior.name==='C02'?'First specials':'First fit');
+ $('before').textContent=prior.name+' · '+(prior.name==='South Park 64'?'Original model':prior.name==='C02'?'First specials':prior.name==='C01'?'First fit':'Previous build');
  $('after').textContent=now.name+' · '+(key==='REST'?'N64 fit':key.replaceAll('_',' '));
  $('events').textContent=p.labels[key]||'';
  paint()

@@ -253,7 +253,8 @@ def performance(actor,k,t,n,m):
             z=49 if jab else 78
             bank=.13*(1-2*side)
         elif k=='DTILT':
-            feet=(tween(FEET[0],(38,25,338),hit),FEET[1])
+            # Kick into the shin, leaving the trailing boot on the ground.
+            feet=(tween(FEET[0],(22,129,359),hit),FEET[1])
             h=((243,181,72),(-279,316,-85))
             d,z,p,nod=-26,0,-.24,.26
         elif k in ('UTILT','USMASH','UAIR'):

@@ -80,9 +80,9 @@
       "HIT_ON": 10,
       "HIT_OFF": 14
     },
-    "sha256": "809311b6a9448fddd6169b406b394c7b1659f5a54ace8984c17e11d86deebaa3",
+    "sha256": "455f15be349fd5a458cf6fe20d39e13d1b2ee0ed9419ba87205e12672ec5fdfb",
     "tolerance": 0,
-    "source": "67b6ffb04b2b0e8c6632e430d23ee02dab5a87fcd79fbfe57cbcab1b4faab086"
+    "source": "fe4969f5c2441afa2df07e2ad3099165828accf4f1b2c00e96e1d30e626a5766"
   },
   "FSMASH": {
     "action": "CARTMAN_FSMASH",
