@@ -30,6 +30,12 @@ R53 gives Achilles, Blitz, Kamek, Mises and Scorpion more reach on Up B. Blitz鈥
 
 </details>
 
+## Separate Boris test
+
+**[Play Boris Strikes 03](../artifacts/boris-strikes/v3/BORIS-STRIKES-03-SRAM32.z64)** 路 [Down smash comparison](../artifacts/boris-strikes/v3/sweep.gif) 路 [All 28 revised clips](../artifacts/boris-strikes/v3/index.html) 路 [Test notes and limits](../docs/boris-strikes.md)
+
+Use a **fresh 32 KB SRAM save** and cold boot with 8 MB. Boris is the only extra. On Dream Land, down smash with Kirby in front, then behind. Try tapping A and punching up close. For the optional slap, use Down B once after the throwing knife, then Neutral B. A still uses ordinary fists. Four offline match checks passed. Project64 and N64 play are open.
+
 ## Separate Clippy test
 
 **[Play C01 with 36 extras](EXTRA36-20261226C01-CLIPPY-SRAM96.z64)** 路 [Changes and controller checklist](../docs/clippy-c01.md) 路 [Project64 profile](../artifacts/clippy-c01/candidate/Project64.rdb) 路 [Offline results](../artifacts/clippy-c01/candidate/qualification.json)

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang=en>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Boris · Close combat</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:4vh 4vw;background:#0d141e;color:#edf3fa;font:16px/1.5 system-ui;max-width:1060px}
+header,nav,footer,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #344354;padding-bottom:16px}h1{font-size:clamp(26px,5vw,42px);letter-spacing:-1.5px;margin:0}
+small{color:#a7bbce;font-weight:600;letter-spacing:1.5px}b,output{color:#90e5d5}
+button,select{border:1px solid #455971;background:#1b2a39;color:#eef4fa;border-radius:7px;padding:8px 12px;font:inherit;cursor:pointer}
+button:hover,select:hover{border-color:#90e5d5}button[aria-pressed=true],#play{background:#90e5d5;color:#0e222e;border-color:#90e5d5}
+nav{margin:21px 0 12px;justify-content:flex-start}.views{display:flex;gap:10px}figure{overflow:hidden;background:#151e2b;flex:1;margin:0;border-radius:10px}
+canvas{width:100%;max-height:48vh;object-fit:contain;display:block}
+figcaption{text-align:center;font-weight:600;padding:14px 0 0}
+label{display:inline-flex;align-items:center;gap:6px}input{accent-color:#90e5d5}
+#timeline{width:100%;margin:18px 0}.controls{justify-content:flex-start}.controls label:last-child{margin-left:auto}
+#readout{font-variant-numeric:tabular-nums;min-width:80px}#note{min-height:2em;color:#d1dfed}
+footer{font-size:13px;color:#99acbf;border-top:1px solid #344354;padding-top:14px}
+</style>
+<header><div><small>OFFLINE MOTION REVIEW</small><h1>Boris · Close combat</h1></div><div>R53 &nbsp; / &nbsp; <b>Strikes 02</b></div></header>
+<nav>
+<button data-key=DSMASH>Down smash</button><button data-key=JAB1>Jab</button><button data-key=FTILT>Front kick</button><button data-key=SLAP>Slap</button>
+<select id=moves aria-label="All moves"></select>
+</nav>
+<div class=views>
+<figure id=prior><figcaption>R53</figcaption><canvas id=before></canvas></figure>
+<figure><figcaption><b>Strikes 02</b></figcaption><canvas id=after></canvas></figure>
+</div>
+<input type=range id=timeline min=0 value=0 aria-label="Animation frame">
+<div class=controls>
+<button id=play>Pause</button><button id=back aria-label="Previous frame">−1</button><button id=next aria-label="Next frame">+1</button>
+<output id=readout></output>
+<select id=rate aria-label="Playback speed"><option value=1>1× speed</option><option value=0.5>½ speed</option><option value=0.25>¼ speed</option></select>
+<label>View <input type=range id=angle min=-180 max=180 value=-90><button id=side>Side</button><button id=front>Front</button></label>
+</div>
+<p id=note></p>
+<footer>Exported model and animation · 60 ticks per second · identical camera and scale<br>Each loop holds the last pose for 18 extra ticks. Stage travel, hit pause, transitions and opponents are omitted.</footer>
+<script>
+/* RASTER */
+const meta=/* META */, moveset=/* MOVES */;
+meta.width=476;meta.height=450;meta.scale=.545;meta.ground=414;
+const draw=study(meta), $=id=>document.getElementById(id), ui=$("moves"), time=$("timeline");
+const panels=["before","after"].map(k=>{const c=$(k);c.width=meta.width;c.height=meta.height;
+ const ctx=c.getContext("2d");return [ctx,ctx.createImageData(c.width,c.height)]});
+for(const m of moveset)ui.add(new Option(m.slot==="SLAP"?"Slap · Neutral B":m.slot.replaceAll("_"," "),m.slot));
+let move,tick=0,running=true,last=performance.now();
+function choose(key){
+ move=moveset.find(m=>m.slot===key);ui.value=key;time.max=move.duration;tick=0;
+ $("prior").hidden=key==="SLAP";
+ document.querySelectorAll("[data-key]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.key===key));
+ const windows=move.hits.map(h=>move.markers[h.on]+"–"+(move.markers[h.off]-1)+" ("+h.damage+"%)");
+ $("note").textContent=({DSMASH:"Front kick, then a heel behind him.",SLAP:"Down B once after the throwing knife equips the palm. Press Neutral B on the ground or in the air. There was no separate slap special in R53."}[key]||"")
+    +(windows.length?"   Active ticks "+windows.join(" and "):"   Transition");
+ render();
+}
+function render(){
+ const t=Math.min(move.duration,Math.floor(tick)),s=move.slot,slap=s==="SLAP";
+ time.value=t;$("readout").value=t+" / "+move.duration;
+ panels.forEach(([ctx,buf],i)=>{if(i===0&&slap)return;
+ draw(i?(slap?3:2):(s.includes("SMASH")?1:0),s,t,Number($("angle").value),buf.data);ctx.putImageData(buf,0,0)});
+}
+function play(v){running=v;$("play").textContent=v?"Pause":"Play"}
+function step(delta){play(false);tick=Math.max(0,Math.min(move.duration,+time.value+delta));render()}
+document.querySelectorAll("[data-key]").forEach(x=>x.onclick=()=>choose(x.dataset.key));
+ui.onchange=()=>choose(ui.value);$("play").onclick=()=>play(!running);time.oninput=()=>step(0);
+$("back").onclick=()=>step(-1);$("next").onclick=()=>step(1);$("angle").oninput=render;
+$("front").onclick=()=>{$("angle").value=0;render()};$("side").onclick=()=>{$("angle").value=-90;render()};
+function loop(now){if(running){tick=(tick+(now-last)*.06*Number($("rate").value))%(move.duration+18);render()}last=now;requestAnimationFrame(loop)}
+choose("DSMASH");requestAnimationFrame(loop);
+</script>
+</html>

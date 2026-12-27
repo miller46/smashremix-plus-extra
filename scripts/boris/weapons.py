@@ -119,7 +119,7 @@ def float_literal(value):
     return format(value, ".9g") if value % 1 else f"{value:.1f}"
 
 
-def build_weapon_data(weapons, attachments, attribute_offsets):
+def build_weapon_data(weapons, attachments, attribute_offsets, *, slap=False):
     validate_registry({"weapons": weapons})
     keys = {weapon["key"] for weapon in weapons}
     if set(attachments) != keys or set(attribute_offsets) != keys:
@@ -129,7 +129,7 @@ def build_weapon_data(weapons, attachments, attribute_offsets):
               "SHOT_SOUND": 0x24, "SHOT_VECTORS": 0x28, "SHOT_COUNT": 0x40,
               "LAUNCH_CALLBACK": 0x44, "ACTIONS": 0x48, "FIRING_DATA": 0x4C}
     lines = ["// Generated from weapons.json and boris.blend. Do not edit.",
-             "scope BorisWeaponsData: {", f"    constant COUNT({len(weapons)})",
+             "scope BorisWeaponsData: {", f"    constant COUNT({len(weapons) + int(slap)})",
              "    constant RECORD_SIZE(0x50)"]
     lines.extend(f"    constant {key}(0x{value:02X})" for key, value in fields.items())
     lines.extend(["    OS.align(16)", "    weapons:"])
@@ -170,6 +170,14 @@ def build_weapon_data(weapons, attachments, attribute_offsets):
         report.append({**weapon, **attachment, "attribute_offset": attr,
                        "shot_count": len(vectors), "shot_vectors": vectors,
                        "ground_action": ground, "air_action": air})
+    if slap:
+        # A complete non-projectile record keeps every display and switch
+        # lookup in bounds. Its statuses never enter the burst dispatcher.
+        lines.extend([f"    constant SLAP_ID({len(weapons)})", "    slap_record:",
+                      "    dw BorisMeleeData.RIGHT_2X_DISPLAY, BorisMeleeData.RIGHT_2X_DISPLAY",
+                      "    fill 0x40, 0", "    dh 0x00EC, 0x00ED", "    dw 0",
+                      "    if (pc() - slap_record) != RECORD_SIZE {",
+                      '        error "Invalid Slapper selection record"', "    }"])
     for weapon in weapons:
         if projectile_config(weapon)['kind'] == 'knife':
             continue

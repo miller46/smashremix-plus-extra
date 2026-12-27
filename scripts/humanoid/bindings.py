@@ -27,16 +27,19 @@ OUTPUTS = ("main.bin", "main_reqlist.txt", "character.bin", *(f"animations/{slot
            "weapons_data.asm", "melee_data.asm", "BorisLedgeData.asm", "bullet.bin", "bullet_reqlist.txt",
            "taunt_data.asm", "lifecycle_data.asm", "sounds/i_am_invincible.aifc")
 TIMING_FIELDS = {"start", "end", "duration_ticks"}
-EVENT_SLOTS = {"NSP_GROUND", "NSP_AIR", "DSP_GROUND", "DSP_AIR", "USP_GROUND", "USP_AIR", "KNIFE_GROUND", "KNIFE_AIR"}
+EVENT_SLOTS = {"NSP_GROUND", "NSP_AIR", "DSP_GROUND", "DSP_AIR", "USP_GROUND", "USP_AIR", "KNIFE_GROUND", "KNIFE_AIR", "SLAP"}
 EVENT_SLOTS.update(GUN_SLOTS)
 EVENT_SLOTS.update(LIFECYCLE_SLOTS)
 
 
 def load_bindings(path: Path) -> dict:
     bindings = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(bindings, dict) or set(bindings) != set(ANIMATION_SLOTS):
-        raise ValueError("Boris requires exactly " + ", ".join(ANIMATION_SLOTS) + " source bindings")
-    for slot, loop in ANIMATION_SLOTS.items():
+    slots = dict(ANIMATION_SLOTS)
+    if isinstance(bindings, dict) and "SLAP" in bindings:
+        slots["SLAP"] = False
+    if not isinstance(bindings, dict) or set(bindings) != set(slots):
+        raise ValueError("Boris requires exactly " + ", ".join(slots) + " source bindings")
+    for slot, loop in slots.items():
         binding = bindings[slot]
         if (not isinstance(binding, dict) or not {"action", "loop"} <= set(binding)
                 or set(binding) - {"action", "loop"} - TIMING_FIELDS):
@@ -60,4 +63,4 @@ def load_bindings(path: Path) -> dict:
         # until marker conversion explicitly supports independent resampling.
         if slot in EVENT_SLOTS and TIMING_FIELDS & set(binding):
             raise ValueError(f"{slot} event timeline cannot be cropped or retimed")
-    return {slot: bindings[slot] for slot in ANIMATION_SLOTS}
+    return {slot: bindings[slot] for slot in slots}

@@ -111,10 +111,14 @@ def install_outputs(staged: Path, package: Path) -> dict:
     """Validate and prepare the whole set; restore originals if installation fails."""
     report_path = staged / "report.json"
     report = json.loads(report_path.read_text(encoding="utf-8"))
-    if not isinstance(report, dict) or set(report.get("files", {})) != set(OUTPUTS):
+    outputs = OUTPUTS
+    bindings = package / "animation_sources.json"
+    if bindings.is_file() and "SLAP" in load_bindings(bindings):
+        outputs += ("animations/SLAP.bin",)
+    if not isinstance(report, dict) or set(report.get("files", {})) != set(outputs):
         raise ValueError("Exporter report must identify exactly the complete Boris package output set")
     hashes = {}
-    for relative in OUTPUTS:
+    for relative in outputs:
         path = staged / relative
         if not path.is_file() or not path.stat().st_size:
             raise ValueError(f"Exporter did not produce a nonempty {relative}")
@@ -245,7 +249,7 @@ def export(args: argparse.Namespace) -> dict:
     ledge_data, ledge_report = build_ledge_data(rom)
     (donor / "BorisLedgeData.asm").write_bytes(ledge_data)
     (donor / "ledge-report.json").write_text(json.dumps(ledge_report, indent=2)+"\n", encoding="utf-8")
-    command = [str(executable), "--background", "--disable-autoexec", str(blend), "--python-exit-code", "1",
+    command = [str(executable), "--background", "--threads", "2", "--disable-autoexec", str(blend), "--python-exit-code", "1",
                "--python", str(exporter), "--", "--profile", str(profile_path),
                "--donor-dir", str(donor), "--output-dir", str(staged)]
     if args.action is not None:

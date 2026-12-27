@@ -209,19 +209,19 @@ December 11 playtest. Jack says Blitz is looking better and likes his running at
 
 ## Boris
 
+December 26 · [Boris Strikes 03](docs/boris-strikes.md) is the separate SRAM32 combat test. R53 still has the previous A moves. [R43](docs/boris-r43.md) introduced the selection name, glasses, idle, weapon carry, jumping, landing and Slapper poses.
+
 - [ ] **Fix the twisting body on character select.** In the December 11 playtest,
   Jack saw Boris’s lower torso rotate the wrong way relative to his head.
   Watch the whole selection animation and check the hips, chest and head turn
   together naturally. Also check the previously reported final facing direction.
 
-- [ ] **Revisit the regular A attacks.** Some attacks feel awkward after the
-  Slapper work. Explore using more kicks for regular A moves; this is a
-  direction to investigate, not a finalized replacement moveset.
-  November 26 exploration produced reviewed front-kick and low-sweep motion
-  proposals in an ignored scene copy. Installed gameplay/source are unchanged.
-  The current jab dips almost as deeply as the low tilt; the front-kick option
-  keeps its torso steadier. Slot/timing choice is pending; see
-  [the proposals and exact preview paths](extra_characters/Boris/KICK_PROPOSALS.md).
+- [ ] **Check the new punches, kicks and hand size in a match.** Jack found
+  the slaps and especially down smash too goofy. [Strikes 03](docs/boris-strikes.md)
+  uses ordinary fists, a low kick in front and a heel kick behind. Try both
+  sides against Kirby and compare tap A with rapid punches. The optional
+  slap is one Down B past the knife, then Neutral B. Confirm that A stays
+  normal while the palm is equipped and decide whether to keep that option.
 - [ ] **Keep room for more playtest feedback.** Boris feels odd in other ways
   the user cannot yet identify. They want to play more before specifying those
   problems. Do not invent extra fixes from that observation.

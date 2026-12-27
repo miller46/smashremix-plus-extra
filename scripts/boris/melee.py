@@ -1,4 +1,4 @@
-"""Slapper attack contract and native motion-script export, without Blender.
+"""Boris attack contract and native motion-script export, without Blender.
 
 JSON timing is a one-time authoring hint. Saved Action markers and the exported
 animation report own runtime timing, including the rapid-jab loop boundary.
@@ -24,6 +24,7 @@ COVERED_ACTIONS = {0x4F, 0x50, *range(0x5C, 0x60), *range(0xBE, 0xC6),
                    0xC7, 0xC9, *range(0xCA, 0xE0)}
 SMASH_ACTIONS = set(range(0xCA, 0xD1))
 HANDS = {"left": (6, 10, 0x910), "right": (12, 16, 0x928)}
+FEET = {"left": 23, "right": 28}
 # These are stable presentation classes, retained by the native display ABI.
 # The actual linear mesh scales belong to hand_scales, not these legacy IDs.
 HAND_SCALE_KEYS = {2: "normal", 4: "smash"}
@@ -55,7 +56,14 @@ def validate_melee(config):
     if [move.get("slot") for move in config["moves"]] != list(MELEE_SLOTS):
         raise ValueError("Slapper moves must cover every supported slot in contract order")
     actions = set()
-    for move in config["moves"]:
+    special = config.get("slap")
+    if "slap" in config and (
+        not isinstance(special, dict) or special.get("slot") != "SLAP"
+        or special.get("actions") != [236, 237] or special.get("size") != 2
+        or special.get("family") != "special" or len(special.get("hits") or []) != 1
+    ):
+        raise ValueError("Slap requires the dedicated ground and air statuses")
+    for move in config["moves"] + ([special] if special else []):
         slot = move["slot"]
         if not isinstance(move.get("action"), str) or not move["action"]:
             raise ValueError(f"{slot} requires an authored Action")
@@ -63,7 +71,7 @@ def validate_melee(config):
             raise ValueError(f"{slot} has an invalid looping policy")
         if move.get("flags") != 1 or move.get("native_flags") not in (0, 0x40000000):
             raise ValueError(f"{slot} must unlock the full rig without native hidden joints")
-        for action in move["actions"]:
+        for action in ([] if move is special else move["actions"]):
             if type(action) is not int or action in actions or action not in COVERED_ACTIONS - EMPTY_ACTIONS:
                 raise ValueError(f"{slot} contains an invalid/duplicate action")
             if move.get("size") != (4 if action in SMASH_ACTIONS else 2):
@@ -72,8 +80,20 @@ def validate_melee(config):
         if not isinstance(move.get("markers"), dict) or not isinstance(move.get("hits"), list):
             raise ValueError(f"{slot} requires marker hints and hitboxes")
         for hit in move["hits"]:
-            if hit.get("hand") not in HANDS:
+            if move is special and hit.get("hand") != "right":
+                raise ValueError("Slap requires the visible right palm")
+            if "foot" in hit:
+                if not special or hit["foot"] not in FEET or "hand" in hit:
+                    raise ValueError(f"{slot} invalid striking foot")
+            elif hit.get("hand") not in HANDS:
                 raise ValueError(f"{slot} hitboxes require a hand joint")
+            if "inside" in hit:
+                box = hit["inside"]
+                if (not special or not isinstance(box, list) or len(box) != 5 or any(type(x) is not int for x in box)
+                        or box[0] not in (0, 9, 10, 15, 16, 21, 26)
+                        or any(not -32768 <= x <= 32767 for x in box[1:4])
+                        or not 1 <= box[4] <= 16383):
+                    raise ValueError(f"{slot} invalid inside contact")
             for name in ("on", "off"):
                 if not re.fullmatch(r"HIT_[1-4]_(ON|OFF)", hit.get(name, "")):
                     raise ValueError(f"{slot} requires named hit window markers")
@@ -148,7 +168,8 @@ def action_schedule(move, markers, animation_report):
 
 def build_melee_data(config, schedules, model_report):
     validate_melee(config)
-    if set(schedules) != set(MELEE_SLOTS):
+    striking = "slap" in config
+    if set(schedules) != set(MELEE_SLOTS) | ({"SLAP"} if striking else set()):
         raise ValueError("Every Slapper animation requires its exported schedule")
     lines = ["// Generated together with Boris's model and Action tracks. Do not edit.",
              "scope BorisMeleeData {", "    constant LEFT_HAND_STRUCT_OFFSET(0x0910)",
@@ -174,7 +195,7 @@ def build_melee_data(config, schedules, model_report):
         lines.append("    db " + ", ".join(str(value) for value in table[index:index + 16]))
     report = {"action_sizes": {str(a): table[a] for a in sorted(COVERED_ACTIONS)},
               "hand_scales": dict(config["hand_scales"]), "moves": {}}
-    for move in config["moves"]:
+    for move in config["moves"] + ([config["slap"]] if striking else []):
         slot, schedule = move["slot"], schedules[move["slot"]]
         # Revalidate schedules independently of caller and authoring hints.
         schedule = action_schedule(move, [(k, v) for k, v in schedule.items() if k != "DURATION"],
@@ -185,17 +206,21 @@ def build_melee_data(config, schedules, model_report):
         lines.extend(("    align(4)", f"    {slot}_moveset:", "    Moveset.END_HITBOXES()"))
         if move["family"] in {"getup", "ledge", "ledge_start"}:
             lines.append("    Moveset.HURTBOXES(3)")
-        if "air" not in move["family"]:
+        if "air" not in move["family"] and slot != "SLAP":
             lines.append("    Moveset.SLOPE_CONTOUR(3)")
         events = []
         for hit in move["hits"]:
-            joint = HANDS[hit["hand"]][1]
-            x, y, z = hit["offset"]
-            command = (f"Moveset.HITBOX({joint}, 0, 0, {x}, {y}, {z}, {hit['radius']}, "
-                       f"1, 1, {hit['damage']}, 0, 0, 1, {hit['bkb']}, {hit['fkb']}, "
-                       f"{hit['kbg']}, {hit['angle']}, 0, {2 if move['size'] == 4 else 1})")
+            kick = "foot" in hit
+            joint = FEET[hit["foot"]] if kick else HANDS[hit["hand"]][1]
+            boxes = [(joint, *hit["offset"], hit["radius"])]
+            if "inside" in hit:
+                boxes.append(hit["inside"])
             events.append((schedule[hit["on"]], 2, "Moveset.SFX(0x002B)"))
-            events.append((schedule[hit["on"]], 3, command))
+            for index, (bone, x, y, z, radius) in enumerate(boxes):
+                command = (f"Moveset.HITBOX({bone}, {index}, 0, {x}, {y}, {z}, {radius}, "
+                           f"1, 1, {hit['damage']}, 0, 0, 1, {hit['bkb']}, {hit['fkb']}, "
+                           f"{hit['kbg']}, {hit['angle']}, {int(kick)}, {2 if move['size'] == 4 else 1})")
+                events.append((schedule[hit["on"]], 3 + index, command))
             events.append((schedule[hit["off"]], 0, "Moveset.END_HITBOXES()"))
         for marker, command in (("CHAIN_OPEN", "Moveset.SET_FLAG(1)"),
                                  ("LOOP_CHECK", "Moveset.SET_FLAG(1)"),
@@ -216,7 +241,8 @@ def build_melee_data(config, schedules, model_report):
         else:
             lines.append("    Moveset.END()")
         report["moves"][slot] = {"schedule": schedule, "actions": move["actions"],
-                                 "size": move["size"], "scale": hand_scale(config, move["size"]),
+                                 "size": move["size"], "scale": (1.0 if striking and slot != "SLAP"
+                                                                else hand_scale(config, move["size"])),
                                  "hits": move["hits"],
                                  "native_flags": move["native_flags"], "flags": move["flags"]}
     lines.extend(("}", ""))

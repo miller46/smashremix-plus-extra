@@ -46,6 +46,13 @@ def main():
     melee_path = args.profile.parent / "melee.json"
     melee = load_melee(melee_path)
     melee_moves = {move["slot"]: move for move in melee["moves"]}
+    if ("SLAP" in bindings) != ("slap" in melee):
+        raise ValueError("The optional slap needs both an Action and a moveset")
+    if "slap" in melee:
+        melee_moves["SLAP"] = melee["slap"]
+        for slot, move in melee_moves.items():
+            if bindings[slot]["action"] != move["action"]:
+                raise ValueError(f"{slot} melee Action does not match its binding")
     up_special_path = args.profile.parent / "up_special.json"
     up_special = load_up_special(up_special_path)
     main_data, model_data, model_report = export_model(
@@ -129,7 +136,7 @@ def main():
     files["knife_data.asm"], knife_report = build_knife_data(knife_attachment, knife_schedules, knife_weapon)
     files["melee_data.asm"], melee_report = build_melee_data(melee, melee_schedules, model_report)
     files["weapons_data.asm"], weapons_report = build_weapon_data(
-        weapons, model_report["attachments"], attribute_offsets(weapons))
+        weapons, model_report["attachments"], attribute_offsets(weapons), slap="slap" in melee)
     files["bullet.bin"] = build_projectile(weapons)
     files["bullet_reqlist.txt"] = b"END OF REQ LIST\n"
     walk_ticks = animation_reports["WALK"]["duration_ticks"]
