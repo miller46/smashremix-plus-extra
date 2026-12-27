@@ -1,26 +1,18 @@
 # Jack’s playtest builds
 
-**December 27 · [Play Cartman C04](../artifacts/cartman/C04/candidate/CARTMAN-C04-SRAM32.z64)** · [Watch three gulps](../artifacts/cartman/C04/beefcake.gif) · [Moves and checks](../extra_characters/Cartman/README.md). Cartman is the only extra (0x4D, a74139c4). Cold boot with 8 MB and fresh SRAM32. Pick two coat colors on Dream Land with items off. Use Down B three times on one player, compare baton reach with B, then interrupt a gulp. Try Up B below the ledge. KO the big Cartman and check both sizes on the next stock and rematch. Project64 and N64 pending.
+**December 27 · Keep [R53 with 35 extras](EXTRA35-20261226R53-RECOVERY-SRAM96.z64).** The five newer fighter tests are separate and haven’t passed full-roster qualification.
 
-**December 27 full roster** · Keep R53. Cartman is a separate fighter test and has not gone through full-roster qualification.
-
-**December 26 · [Play R53 with 35 extras](EXTRA35-20261226R53-RECOVERY-SRAM96.z64)** · [Match checklist and recovery review](../docs/recovery-r53.md) · [Compare the moves](../artifacts/recovery-r53/review/index.html) · [Project64 profile](../artifacts/recovery-r53/candidate/Project64.rdb) · [Offline results](../artifacts/recovery-r53/candidate/qualification.json)
+[Match checklist and recovery review](../docs/recovery-r53.md) · [Compare the moves](../artifacts/recovery-r53/review/index.html) · [Project64 profile](../artifacts/recovery-r53/candidate/Project64.rdb) · [Offline results](../artifacts/recovery-r53/candidate/qualification.json)
 
 **Back up your SRAM96 save.** Cold boot in Project64 with 8 MB RDRAM. R50 through R53 share a save layout. If you last played R48 or R49, use a fresh save and keep older states separate. The 88.5 MiB ROM exceeds the builder’s 64 MiB console warning.
 
-**On Dream Land, try Achilles (bonus 11) against Scorpion (33).** Tap A repeatedly for the spear flurry, then hold A to compare. Spend the last jump offstage and try Up B with each fighter. For a rematch, jab Kirby with Scorpion while Kirby stands and crouches.
+**Next checkpoint · two controllers on Dream Land.** Pick Achilles (bonus 11) against Scorpion (33). Tap A repeatedly for the spear flurry, then hold A to compare. Spend each fighter’s last jump offstage and check whether Up B reaches the ledge.
 
 R53 gives Achilles, Blitz, Kamek, Mises and Scorpion more reach on Up B. Blitz’s running A now hits for 19%. Gyarados strikes sooner and curls in the air. Kamek is smaller, with larger spells and a longer broom ride. Gengar’s stock icons are smaller.
 
-**All 33 offline check groups passed**, along with [seven Ken and Ryu CPU replays](../artifacts/recovery-r53/candidate/cpu.json). The ROM hash matches the receipt (`35d89bd4…`). Project64 and N64 matches remain unverified. The next checkpoint is a two-controller test of whether the fighters actually grab the ledge.
+**All 33 offline check groups passed**, along with [seven Ken and Ryu CPU replays](../artifacts/recovery-r53/candidate/cpu.json). The ROM hash matches the receipt (`35d89bd4…`). Project64 and N64 matches remain unverified.
 
 **Avoid CPU Ken and Ryu on R50 and R51, and Boris grabs on R48.** R53 includes fixes for the [level 10 Ken freeze on Gym Leader Castle in Project64](../docs/cpu-attack-crash-r51.md) and [Boris’s grab and throw crashes](../docs/contact-r49.md).
-
-**Separate fighter test · [Hulk H04](../artifacts/hulk/H04/candidate/HULK-H04-SRAM32.z64)** · [Watch the moves](../artifacts/hulk/H04/index.html) · [Controls and checks](../extra_characters/Hulk/README.md). Hulk is the only extra (0x4D, fda7fbde). Cold boot with 8 MB and fresh SRAM32. Pick two shorts colors on Dream Land. Shield Thunderclap, jump the grounded Down B shock and take turns throwing each other. Try Up B below the ledge, then rematch. Project64 and N64 pending.
-
-**Separate fighter test · [Earthworm Jim J04](../artifacts/jim/J04/candidate/JIM-J04-SRAM32.z64)** · [Watch J02 and J04](../artifacts/jim/J04/index.html) · [Controls and checks](../extra_characters/EarthwormJim/README.md). Jim is the only extra (0x4D, 42b0ded5). Cold boot with 8 MB and a fresh SRAM32 save. Tap B, hold it for rapid fire, whip Kirby with Down B and steer Up B toward a ledge. Rematch with two suit colors. Project64 and N64 pending. Skip J02 and J03 due to the first-shot crash.
-
-**Separate fighter test · [Optimus Prime P05](../artifacts/optimus/P05/OPTIMUS-P05-SRAM32.z64)** · [Compare P03 and P05](../artifacts/optimus/P05/changes.gif) · [Controls and offline checks](../docs/optimus.md). Optimus is the only extra. Cold boot with 8 MB and a fresh SRAM32 save. On Dream Land, check the axe from both sides, catch someone behind you with the two-fist down smash, throw Mario from center and try the jet recovery below each ledge. Project64 and N64 pending.
 
 <details>
 <summary>Coming from R48? What landed and what to check</summary>
@@ -38,11 +30,17 @@ R53 gives Achilles, Blitz, Kamek, Mises and Scorpion more reach on Up B. Blitz�
 
 </details>
 
-## Separate Boris test
+## Separate fighter tests · fresh SRAM32 saves
 
-**[Play Boris Strikes 03](../artifacts/boris-strikes/v3/BORIS-STRIKES-03-SRAM32.z64)** · [Down smash comparison](../artifacts/boris-strikes/v3/sweep.gif) · [All 28 revised clips](../artifacts/boris-strikes/v3/index.html) · [Test notes and limits](../docs/boris-strikes.md)
+Cold boot each with 8 MB and its own blank 32 KB save. Each adds one fighter at **0x4D**. All five ROMs match their offline receipts. Project64 and N64 play remain open.
 
-Use a **fresh 32 KB SRAM save** and cold boot with 8 MB. Boris is the only extra. On Dream Land, down smash with Kirby in front, then behind. Try tapping A and punching up close. For the optional slap, use Down B once after the throwing knife, then Neutral B. A still uses ordinary fists. Four offline match checks passed. Project64 and N64 play are open.
+| Open a ROM | One check on Dream Land | Preview and notes |
+| --- | --- | --- |
+| [Cartman C04](../artifacts/cartman/C04/candidate/CARTMAN-C04-SRAM32.z64) | Use Down B three times with one player. KO the bigger Cartman and check his size on respawn. | [Three gulps](../artifacts/cartman/C04/beefcake.gif) · [Moves](../extra_characters/Cartman/README.md) |
+| [Hulk H04](../artifacts/hulk/H04/candidate/HULK-H04-SRAM32.z64) | Shield Thunderclap, jump the Down B shock and trade throws. | [Motion](../artifacts/hulk/H04/index.html) · [Controls](../extra_characters/Hulk/README.md) |
+| [Earthworm Jim J04](../artifacts/jim/J04/candidate/JIM-J04-SRAM32.z64) | Tap B, then hold for rapid fire. **Skip J02 and J03** due to the first-shot crash. | [Compare](../artifacts/jim/J04/index.html) · [Controls](../extra_characters/EarthwormJim/README.md) |
+| [Optimus Prime P05](../artifacts/optimus/P05/OPTIMUS-P05-SRAM32.z64) | Try down smash with Mario behind you, then recover with the jets below each ledge. | [Compare](../artifacts/optimus/P05/changes.gif) · [Checks](../docs/optimus.md) |
+| [Boris Strikes 03](../artifacts/boris-strikes/v3/BORIS-STRIKES-03-SRAM32.z64) | Down smash with Kirby in front and behind. Four match simulations passed. A broader installer test timed out. | [Kicks](../artifacts/boris-strikes/v3/sweep.gif) · [28 clips](../artifacts/boris-strikes/v3/index.html) · [Limits](../docs/boris-strikes.md) |
 
 ## Separate Clippy test
 
