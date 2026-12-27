@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earthworm Jim · Suit test</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101725;color:#f3f6fa;font:16px/1.45 system-ui}main{max-width:1090px;margin:auto;padding:32px 20px}small{color:#f9cd55;font-weight:800;letter-spacing:2px}h1{font-size:clamp(32px,6vw,60px);line-height:1.1;letter-spacing:-.06em;margin:12px 0}
+p{color:#b4c4de}button,select{border:1px solid #41506d;background:#212e44;color:white;font:inherit;border-radius:8px;padding:8px 14px;cursor:pointer}
+button:hover,button.on{background:#ffce50;color:#161c28}nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:20px 0}section{display:flex;gap:10px}figure{margin:0;flex:1;min-width:0}canvas{width:100%;border-radius:10px;display:block}
+figcaption{display:flex;align-items:center;justify-content:space-between;font-size:14px;padding:9px;color:#bbcde9}input{flex:1;min-width:78px;accent-color:#ffce50}a{color:#7ce9ee}output{font-variant-numeric:tabular-nums}b{color:white}
+</style>
+<main><small id="build"></small><h1>Earthworm Jim</h1>
+<p id="note">Local motion study · 60 ticks per second. The camera stays fixed. Stage travel, projectiles, hit effects and victims require game context.</p>
+<nav id="shortcuts"></nav>
+<section><figure id="old"><canvas width="810" height="470"></canvas><figcaption>Earlier fit <b id="earlier"></b></figcaption></figure><figure><canvas width="810" height="470"></canvas><figcaption id="now"></figcaption></figure></section>
+<footer><select id="clip" aria-label="Action"></select><button id="toggle">Pause</button><button id="step">+1</button><input id="seek" aria-label="Frame" type="range" min="0" value="0"><output></output></footer>
+<footer><select id="speed" aria-label="Speed"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select>
+<button id="hold">Hold B</button><button id="auto">Play all</button><label>View <input id="yaw" type="range" min="-180" max="180" value="-90"></label>
+<a href="fit.png">Source and fit</a> · <a href="candidate/verification.json">ROM checks</a></footer>
+<p id="test"></p></main><script>
+/*raster*/
+const p=/*bundle*/;
+const $=id=>document.getElementById(id),ctx=[...document.querySelectorAll('canvas')].map(c=>c.getContext('2d')), draw=study(p),img=ctx[0].createImageData(p.width,p.height);
+const clips=p.actors[1].clips;
+const all='MENU_WAIT MENU_SELECTED ENTRY_START ENTRY_END IDLE WALK_SLOW WALK_MEDIUM WALK_FAST DASH RUN RUN_TURN RUN_BRAKE TURN CROUCH CROUCH_IDLE CROUCH_END JAB_1 JAB_2 FTILT FTILT_LOW FTILT_HIGH UTILT DTILT FSMASH USMASH DSMASH DASH_ATTACK GRAB GRAB_PULL THROW_F THROW_B JUMP_SQUAT JUMP_F AIR_JUMP_F FALL_AERIAL LANDING_HEAVY JUMP_B AIR_JUMP_B FALL LANDING_LIGHT NAIR LANDING_NAIR FAIR LANDING_FAIR BAIR LANDING_BAIR UAIR LANDING_UAIR DAIR LANDING_DAIR NSP_GROUND NSP_AIR DSP_GROUND DSP_AIR USP_GROUND USP_AIR FALL_SPECIAL LANDING_SPECIAL TAUNT MENU_VICTORY_1 MENU_VICTORY_2 MENU_LOSE'.split(' ').filter(s=>clips[s]);
+if(all.length!==Object.keys(clips).length-1)throw Error('Missing clip');
+let name,frames,tick,playing=true,cycle=false,held=false,last=performance.now(),reps=0;
+$('build').textContent=p.version+'    /    SRAM32    /    '+p.id+'    /    '+p.hash.slice(0,10)
+for(const s of all)$('clip').add(new Option(s.replaceAll('_',' '),s))
+const menu=[['B · Ray gun','NSP_GROUND'],['↓ B · Head whip','DSP_GROUND'],['↑ B · Helicopter','USP_GROUND'],['Run','RUN'],['Victory','MENU_VICTORY_2']];
+for(const [title,s] of menu){let b=document.createElement('button');b.textContent=title;b.onclick=()=>choose(s);$('shortcuts').append(b)}
+function choose(s){
+ held=false;$('hold').classList.remove('on');
+ name=s;frames=clips[s].n-1;tick=0;reps=0;$('seek').max=frames;$('clip').value=s;
+ const old=p.actors[0].clips[s];$('old').hidden=!old;
+ $('earlier').textContent=p.before;$('now').textContent=p.version+'   /   '+s.replaceAll('_',' ');
+ $('test').textContent=s.startsWith('NSP')?'Choose Hold B for the repeated recoil. Choose it again to holster. The ready pose loops from tick 12 back to tick 5.':s.startsWith('DSP')?'Watch the glove take the worm out of the collar. Test tip contact at ticks 16–20 and the return on a miss.':s.startsWith('USP')?'Watch the collar and trailing boots. In a match, steer during the lift, then check the descent.':'Compare the load, the most extended pose and the return to control.';
+ for(let [i,b] of [...$('shortcuts').children].entries())b.classList.toggle('on',menu[i][1]===s)
+}
+function pause(b){playing=!b;$('toggle').textContent=b?'Play':'Pause'}
+$('step').onclick=()=>{pause(true);tick=(Math.floor(tick)+1)%(frames+1)}
+$('toggle').onclick=()=>pause(playing)
+$('clip').onchange=e=>choose(e.target.value)
+$('seek').oninput=e=>{pause(true);tick=+e.target.value}
+$('hold').onclick=()=>{if(!held){choose(name==='NSP_AIR'?name:'NSP_GROUND');cycle=false;$('auto').classList.remove('on')}held=!held;$('hold').classList.toggle('on',held);pause(false)}
+$('auto').onclick=()=>{cycle=!cycle;$('auto').classList.toggle('on',cycle);if(cycle){choose(all[0]);pause(false)}}
+function run(time){
+ if(playing)tick+=Math.min(100,time-last)*.06*+$('speed').value;last=time
+ if(playing&&held&&tick>=12)tick=5+(tick-12)%7
+ if(playing&&tick>=frames){tick%=frames;if(cycle&&++reps>=(clips[name].loop?2:1))choose(all[(all.indexOf(name)+1)%all.length])}
+ for(let i=0;i<2;i++)if(p.actors[i].clips[name]){draw(i,name,Math.floor(tick),+$('yaw').value,img.data);ctx[i].putImageData(img,0,0)}
+ $('seek').value=Math.floor(tick);document.querySelector('output').textContent=Math.floor(tick)+' / '+frames
+ requestAnimationFrame(run)
+}
+choose('DSP_GROUND');requestAnimationFrame(run)
+</script></html>

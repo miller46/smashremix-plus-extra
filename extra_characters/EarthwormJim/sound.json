@@ -1,0 +1,20 @@
+{
+  "announcer": {
+    "source": "Sound, original synthetic spoken name",
+    "take": "0b5c3384891d6cb3d10aaf42e6ef59dd3903bbb9c63e147f2c30c1ae9a253b65",
+    "seconds": 1.575,
+    "sha256": "69c0f5a9126ed59a4835b97c67aec7c93642dc51137725ce9217a516968c1263"
+  },
+  "zap": {
+    "source": "Sound, original synthetic effect",
+    "take": "d24d3e86b53ac1161da4bdd2ac40dff6b5b7be51c915071103b1dc6dc822b3d4",
+    "seconds": 0.203,
+    "sha256": "067833fed3cb559c68d59edc97c3378f4a023f72aa5086cd43f810b7128c1d2c"
+  },
+  "crack": {
+    "source": "Sound, original synthetic effect",
+    "take": "886dc2d549149dff0af77300c94fe46346c7ddd8265053badcdab1387aac41f0",
+    "seconds": 0.37,
+    "sha256": "256d5bf1fb7a0f87b85b3bf2b8b9ee7104f24d237d1cf76d37a5a3860082b94d"
+  }
+}

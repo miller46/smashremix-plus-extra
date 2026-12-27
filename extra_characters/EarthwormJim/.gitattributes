@@ -1,0 +1,18 @@
+# Keep the working bytes used by the checked package manifest on Windows.
+*.asm text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.txt text eol=lf
+config.yaml text eol=crlf
+additions/suits.yaml text eol=crlf
+colors.json text eol=crlf
+main.asm text eol=crlf
+JimSuits.asm text eol=crlf
+Specials.asm text eol=crlf
+suit_parts.asm text eol=crlf
+main_reqlist.txt text eol=crlf
+bolt_reqlist.txt text eol=crlf
+*.aifc binary
+*.bin binary
+*.png binary
+*.blend binary

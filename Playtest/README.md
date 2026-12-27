@@ -12,6 +12,8 @@ R53 gives Achilles, Blitz, Kamek, Mises and Scorpion more reach on Up B. Blitz鈥
 
 **Avoid CPU Ken and Ryu on R50 and R51, and Boris grabs on R48.** R53 includes fixes for the [level 10 Ken freeze on Gym Leader Castle in Project64](../docs/cpu-attack-crash-r51.md) and [Boris鈥檚 grab and throw crashes](../docs/contact-r49.md).
 
+**Separate fighter test 路 [Earthworm Jim J04](../artifacts/jim/J04/candidate/JIM-J04-SRAM32.z64)** 路 [Watch J02 and J04](../artifacts/jim/J04/index.html) 路 [Controls and checks](../extra_characters/EarthwormJim/README.md). Jim is the only extra (0x4D, 42b0ded5). Cold boot with 8 MB and a fresh SRAM32 save. Tap B, hold it for rapid fire, whip Kirby with Down B and steer Up B toward a ledge. Rematch with two suit colors. Project64 and N64 pending. Skip J02 and J03 due to the first-shot crash.
+
 **Separate fighter test 路 [Optimus Prime P03](../artifacts/optimus/P03/OPTIMUS-P03-SRAM32.z64)** 路 [Before and after](../artifacts/optimus/P03/index.html) 路 [Controls and offline checks](../docs/optimus.md). Optimus is the only extra. Cold boot with 8 MB and a fresh SRAM32 save. On Dream Land, Down B into Kirby, release B to stay a truck, steer, tap A to ram again, then tap B to unfold and taunt. Both cabs hit for 19% in the offline replay. Project64 and N64 pending.
 
 <details>

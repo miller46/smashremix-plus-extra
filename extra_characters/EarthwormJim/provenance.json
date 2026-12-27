@@ -1,0 +1,30 @@
+{
+  "game": "Earthworm Jim 3D (Nintendo 64)",
+  "files": {
+    "Earthworm Jim/Earthworm Jim Image.jpg": "9eb06517e220e82709e67542454fa94adc49b553ab8eca468d527c11aa5f4141",
+    "Earthworm Jim/Earthworm Jim.blend": "a421e672143ea5df6a2ecd464b1f294e1a14dbecd6df12dac9f39639ea12a49e",
+    "Earthworm Jim/Earthworm Jim.mtl": "f04ec132608d0b540555c735e839d411627939089594187e2038ea5244eb757c",
+    "Earthworm Jim/Earthworm Jim.obj": "11a83f054eb14c0f40325b3de08508a1aa7bb1259946b8d2c0fb93faaa69436b",
+    "Earthworm Jim/Textures/Arms.png": "a917b912e893554b64e8ae46796a8644e76c3d0e7652f01052fb123a75bc6aa9",
+    "Earthworm Jim/Textures/Eye(Left).png": "2745ae7fa0032a03932c9b981eb4555569a2187c511a1e557f860c76c5695619",
+    "Earthworm Jim/Textures/Eye(Right).png": "941e437ed3182b8603d279f0342f196050464623aef4ea82a4355e24f8edfbfb",
+    "Earthworm Jim/Textures/Eyebrow+Suit.png": "918456ae8dc28ad043f9274c49d2f33eeaea73a4c6e146ba29a380a48bfbb332",
+    "Earthworm Jim/Textures/Gun.png": "fe7c86c3a3e5603f8519e2602582e345af9ceca4f7463dcb23e6a630c4539799",
+    "Earthworm Jim/Textures/Neck+EyePiece.png": "4331ef05060d561eb279621b226af09411bfd3f5da637aaf37b16d31a74e1e5c",
+    "Earthworm Jim/Textures/Neck+Hands.png": "07ee8fa32dbfe9c3cc42fb40416205c6bcfd08db777396221f93b0bcf1a39c3b",
+    "Earthworm Jim/Textures/Shoes.png": "d35e69db36bd2a382a59dbbfa080ffba96b40a25144202a3cf07ed34e3c13201",
+    "Earthworm Jim/Textures/Suit.png": "a52f22773bbecd8e90273aeb54c88412a759dafe15331615355568fb15c12c36",
+    "Nintendo 64 - Earthworm Jim 3D - Characters - Earthworm Jim.zip": "6b2736579b417d8ee67d2fccc9ad2840fb45d7315b6337f1cd3e0d694d37fca3",
+    "Blasters/Earthworm Jim's Ray Gun/Earthworm Jim's Ray Gun/Earthworm Jim's Ray Gun Image.jpg": "9ce8e5b7cbf7d54994db69cc55f70ed201f4c11b873b24878ea37f18586490d5",
+    "Blasters/Earthworm Jim's Ray Gun/Earthworm Jim's Ray Gun/Earthworm Jim's Ray Gun.blend": "2e17896ddb9c522946412c823f960d102337514c01fa1257be5bf05ff4011c17",
+    "Blasters/Earthworm Jim's Ray Gun/Earthworm Jim's Ray Gun/Earthworm Jim's Ray Gun.mtl": "173f7efe5aa883118d8cc1afe006a806c97af0641382a0f732098d87d0a7b10b",
+    "Blasters/Earthworm Jim's Ray Gun/Earthworm Jim's Ray Gun/Earthworm Jim's Ray Gun.obj": "7ed7ed336d44e9b4f52f8e6bd1c30f26243c7a859295a7d1754d38208f9e22fd",
+    "Blasters/Earthworm Jim's Ray Gun/Earthworm Jim's Ray Gun/Textures/Gun(Body).png": "0e7d98121fac590f23fa6ea0059a9c96c972cb32f9d51dfbcdb8018a2b583def",
+    "Blasters/Earthworm Jim's Ray Gun/Earthworm Jim's Ray Gun/Textures/Gun(Point).png": "6322f25dff28a232a837dc46242b9616f3d576c95f9757ce7d4eda5583f14741",
+    "Blasters/Earthworm Jim's Ray Gun/Earthworm Jim's Ray Gun/Textures/Gun(Tip).png": "b5a6d4c6b17f0705f174e75fb36ce050835a2a32a0eeba971a433a0632dea9ac",
+    "Blasters/Earthworm Jim's Ray Gun/Earthworm Jim's Ray Gun/Textures/Laser.png": "e48be7c43d5493c99f5a8952196eb60a386a6c8cfe5f6701569d164efbdf8f1f",
+    "Nintendo 64 - Earthworm Jim 3D - Weapons - Earthworm Jim's Ray Gun.zip": "5924834a2d48a5e97256ea5b8bcbe9bf7ea48e93ebcf95f14851a6b3abe0211d"
+  },
+  "source": "Local uploads from Jack. No ripper credit in the selected OBJ pair.",
+  "extraction": "ZipFile, OBJ and UVs from both archives. Plasma Blaster excluded."
+}

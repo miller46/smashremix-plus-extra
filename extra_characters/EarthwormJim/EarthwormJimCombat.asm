@@ -1,0 +1,25 @@
+// Existing native optional charge, common air physics/landing and finite own poses.
+include "./combat_data.asm"
+scope EarthwormJimCombat {
+    OS.align(4)
+    charge_frames:
+    db 10,8,8,0
+    ChargeSmashAttacks.set_charged_smash_attacks(Character.id.EARTHWORMJIM,charge_frames)
+}
+Character.edit_action_parameters(EARTHWORMJIM,Action.FSmashHigh,File.EARTHWORMJIM_ANIM_FSMASH,EarthwormJimCombatData.fsmash,0x1)
+Character.edit_action_parameters(EARTHWORMJIM,Action.FSmashMidHigh,File.EARTHWORMJIM_ANIM_FSMASH,EarthwormJimCombatData.fsmash,0x1)
+Character.edit_action_parameters(EARTHWORMJIM,Action.FSmash,File.EARTHWORMJIM_ANIM_FSMASH,EarthwormJimCombatData.fsmash,0x1)
+Character.edit_action_parameters(EARTHWORMJIM,Action.FSmashMidLow,File.EARTHWORMJIM_ANIM_FSMASH,EarthwormJimCombatData.fsmash,0x1)
+Character.edit_action_parameters(EARTHWORMJIM,Action.FSmashLow,File.EARTHWORMJIM_ANIM_FSMASH,EarthwormJimCombatData.fsmash,0x1)
+Character.edit_action_parameters(EARTHWORMJIM,Action.USmash,File.EARTHWORMJIM_ANIM_USMASH,EarthwormJimCombatData.usmash,0x1)
+Character.edit_action_parameters(EARTHWORMJIM,Action.DSmash,File.EARTHWORMJIM_ANIM_DSMASH,EarthwormJimCombatData.dsmash,0x1)
+Character.edit_action_parameters(EARTHWORMJIM,Action.AttackAirN,File.EARTHWORMJIM_ANIM_NAIR,EarthwormJimCombatData.nair,0x1)
+Character.edit_action_parameters(EARTHWORMJIM,Action.LandingAirN,File.EARTHWORMJIM_ANIM_LANDING_NAIR,EarthwormJimCombatData.landing_nair,0x1)
+Character.edit_action_parameters(EARTHWORMJIM,Action.AttackAirF,File.EARTHWORMJIM_ANIM_FAIR,EarthwormJimCombatData.fair,0x1)
+Character.edit_action_parameters(EARTHWORMJIM,Action.LandingAirF,File.EARTHWORMJIM_ANIM_LANDING_FAIR,EarthwormJimCombatData.landing_fair,0x1)
+Character.edit_action_parameters(EARTHWORMJIM,Action.AttackAirB,File.EARTHWORMJIM_ANIM_BAIR,EarthwormJimCombatData.bair,0x1)
+Character.edit_action_parameters(EARTHWORMJIM,Action.LandingAirB,File.EARTHWORMJIM_ANIM_LANDING_BAIR,EarthwormJimCombatData.landing_bair,0x1)
+Character.edit_action_parameters(EARTHWORMJIM,Action.AttackAirU,File.EARTHWORMJIM_ANIM_UAIR,EarthwormJimCombatData.uair,0x1)
+Character.edit_action_parameters(EARTHWORMJIM,Action.LandingAirU,File.EARTHWORMJIM_ANIM_LANDING_UAIR,EarthwormJimCombatData.landing_uair,0x1)
+Character.edit_action_parameters(EARTHWORMJIM,Action.AttackAirD,File.EARTHWORMJIM_ANIM_DAIR,EarthwormJimCombatData.dair,0x1)
+Character.edit_action_parameters(EARTHWORMJIM,Action.LandingAirD,File.EARTHWORMJIM_ANIM_LANDING_DAIR,EarthwormJimCombatData.landing_dair,0x1)
