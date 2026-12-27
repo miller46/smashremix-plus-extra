@@ -4,7 +4,7 @@ from display import RASTER, WORK, PKG, read, sheet
 
 
 def generate(out,actor):
-    baseline=WORK/'C01/actor.json'
+    baseline=WORK/('C01' if out.name in ('C01','C02') else 'C02')/'actor.json'
     if baseline.exists() and out.name!='C01':
         before=read(baseline)
     elif (WORK/'source.json').exists():
@@ -49,14 +49,17 @@ def generate(out,actor):
                 times=[0,max(1,m['HIT_ON']-3),m['HIT_ON'],m['HIT_OFF']-1,(m['HIT_OFF']+n)//2,n-4,n]
             rows.extend((0,k,t,-90) for t in times)
         if rows:
-            sheet([actor],rows,out/f'poses-{i}.png',columns=7,w=175,h=169,scale=.175)
+            # Preserve the local root rotation below the origin in the backflip.
+            flip=any(k=='AIR_JUMP_B' for _,k,_,_ in rows)
+            sheet([actor],rows,out/f'poses-{i}.png',columns=7,w=195 if flip else 175,
+                  h=226 if flip else 169,scale=.175,clearance=57 if flip else 0)
     if 'NSP_GROUND' in clips:
         sheet([actor],[(0,k,t,a) for k in ('NSP_GROUND','USP_AIR','DSP_GROUND','DSP_AIR')
              for t,a in [(5,-75),(10,-39),(16,-90),(16,0),(22,-90)]],out/'specials.png',5,275,254,.24)
 
 
 def player(path,before,actor,labels,initial='IDLE'):
-    meta=dict(actors=[before,actor],width=452,height=408,ground=373,scale=.375,labels=labels)
+    meta=dict(actors=[before,actor],width=452,height=408,ground=300,scale=.341,labels=labels)
     template=RASTER.parents[1]/'cartman/view.html'
     html=template.read_text(encoding='utf8').replace('/*RASTER*/',RASTER.read_text(encoding='utf8'))
     if initial!='IDLE':

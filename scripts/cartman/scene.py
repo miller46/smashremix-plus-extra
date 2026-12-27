@@ -37,7 +37,7 @@ import scripts.base_human.scene as library
 library.PROFILE = profile
 resources,native,model=read_donor(ROOT/'smashremix/roms/original.z64')
 triangles=skin.collect(profile)
-if mode in ('seed','baseline'):
+if mode=='seed':
     triangles=[t for t in triangles if t['joint'] not in (4,5,10)]
 main,body,report=build_model(profile,native,model,triangles)
 for key,blob in [('main',main),('character',body)]:
@@ -47,7 +47,7 @@ for key,blob in [('main',main),('character',body)]:
     assert entries[-1]=='END OF REQ LIST'
     assert list(r['dependencies'])==[resources['character']['file_id'] if row.startswith('$') else
                                      int(row[:4],16) for row in entries[:-1]]
-if mode!='seed' and mode!='baseline':
+if mode!='seed':
     import costumes
     main,body=costumes.assemble(profile,main,body,report)
 write(out/'model.json',report)

@@ -111,8 +111,9 @@ def cylinder(j,lo,hi,r,shade,count=10):
     for i in range(count):
         a,b,c,d=point(i,lo),point(i+1,lo),point(i+1,hi),point(i,hi)
         if shade=='tin':
-            u=(i%(count//2))/(count//2)
-            v=u+2/count
+            # Front of the label faces the match camera at -X.
+            u=1-((i+count//4)%(count//2))/(count//2)
+            v=u-2/count
             yield j,[a,d,c],shade,[(u,0),(u,1),(v,1)]
             yield j,[a,c,b],shade,[(u,0),(v,1),(v,0)]
         else:
@@ -133,4 +134,7 @@ def props():
             return (cx+r*s*math.cos(a*math.tau/7),cy+y*r,cz+r*s*math.sin(a*math.tau/7))
         for side in (-1,1):
             for k in range(7):
-                yield 5,[dot(k,0,1),dot(k+1,0,1),dot(0,side,1.e-6)],('bbdc55' if side==1 else '6dad54'),None
+                a,b=dot(k,0,1),dot(k+1,0,1)
+                c,d=dot(k,.70*side,.76),dot(k+1,.70*side,.76)
+                for tri in ([a,b,d],[a,d,c],[c,d,dot(0,side,0)]):
+                    yield 5,tri,'bbdc55' if side==1 else '6dad54',None

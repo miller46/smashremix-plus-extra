@@ -116,3 +116,6 @@ def verify(stage):
         print(name,'allocation',memory['complete_motion_heap_bytes'],flush=True)
     from scripts.cartman.checks import check
     check(stage,rom,labels,fighter,clips,matches,width)
+    if 'USP_AIR' in clips:
+        from scripts.cartman.reactions import inherited
+        inherited(stage,rom,labels,table,common)

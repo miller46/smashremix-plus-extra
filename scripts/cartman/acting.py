@@ -31,7 +31,13 @@ class Cartman(Human):
             self.place(j,r,V(xyz))
         root=V((0,224+dy+hop,z))
         part(1,root,Matrix.Identity(3))
+        # Roll up onto the hem when leaning instead of passing through the floor.
         coat=rot(Z,bank)@rot(X,pitch)@rot(Y,yaw)
+        if not hasattr(self,'hem'):
+            from source import faces,UNIT
+            self.hem=[V((x*UNIT,(y-16)*UNIT,z*UNIT)) for j,pts,*_ in faces() if j==2
+                      for x,y,z in pts if y<14]
+        root.y=max(root.y,1-min((coat@p).y for p in self.hem))
         part(2,root,coat)
         head=root+coat@V((0,196,0))
         part(8,head,rot(Z,bank*.7)@rot(Y,gaze)@rot(X,nod))
@@ -143,6 +149,14 @@ def author(profile,rig,slots,full):
         if k=='DSMASH': labels=dict(CHARGE_READY=8,HIT_ON=15,HIT_OFF=21,END=n)
         if k=='TAUNT' or k.startswith('MENU_') or k.startswith('ENTRY'): labels=dict(START=0,END=n)
         frames=[actor.pose(k,t,n,labels) for t in range(n+1)]
+        if k=='JAB_2':
+            start=performance(actor,'JAB_1',12,20,dict(HIT_ON=4,HIT_OFF=7))
+            for t in range(4):
+                frames[t]={key:start[key].lerp(v,ease(t/4)) for key,v in frames[t].items()}
+        if k in ('JUMP_F','JUMP_B'):
+            start=actor.frame()
+            for t in range(4):
+                frames[t]={key:start[key].lerp(v,ease(t/4)) for key,v in frames[t].items()}
         if b['loop']: frames[-1]=frames[0]
         if old: bpy.data.actions.remove(old)
         action=key(rig,b['action'],frames)
@@ -163,14 +177,14 @@ def performance(actor,k,t,n,m):
         gulp=arch(t,20,26,27,33)
         flex=arch(t,27,35,49,n)
         bounce=sin((t-35)*.56)*flex
-        tin=tween((0,145,269,0),(-70,293,312,-.12),lift)
-        tin=tween(tin,(-124,362+47*gulp,244,-1.21-.22*gulp),eat)
-        grip=((tin[0]+106,tin[1]-18,tin[2]-23),(tin[0]-102,tin[1]-20,tin[2]-14))
-        hands=tuple(tween(tween(b,g,lift),(s*305,434+22*bounce,77),flex)
+        tin=tween((0,145,269,0),(-85,254,337,-.08),lift)
+        tin=tween(tin,(-142,370+54*gulp,261,-1.18-.24*gulp),eat)
+        grip=((tin[0]+106,tin[1]-18,tin[2]-23),(tin[0]-102,tin[1]-20,tin[2]-52))
+        hands=tuple(tween(tween(b,g,lift),(s*131,441+28*bounce,s*337),flex)
                     for s,b,g in zip((1,-1),base,grip))
         return actor.frame(dy=-26*lift+18*gulp+12*flex+7*bounce,pitch=.1*lift-.21*flex,
-                 nod=.02+.18*lift-.57*eat-.11*flex,gaze=-.85+.34*lift-.34*flex,
-                 yaw=-.5+.25*lift-.26*flex,tin=tin,hands=hands,feet=feet)
+                 nod=.02+.18*lift-.57*eat-.11*flex,gaze=-.85+.34*lift-.57*flex,
+                 yaw=-.5+.25*lift-.62*flex,tin=tin,hands=hands,feet=feet)
     if k.startswith('NSP'):
         draw=arch(t,0,8,9,14)
         snap=arch(t,9,14,17,32)
@@ -183,7 +197,7 @@ def performance(actor,k,t,n,m):
     if k.startswith('USP'):
         coil=arch(t,0,4,5,8)
         blast=arch(t,4,8,15,31)
-        hands=reach(((296,455,88),(-297,469,-39)),blast)
+        hands=reach(((148,435,297),(-160,415,-286)),blast)
         feet=tuple(tween(f,(s*160,104,153*s),blast) for s,f in zip((1,-1),feet))
         result=actor.frame(dy=-33*coil+24*blast,nod=.02+.31*coil-.48*blast,bank=.09*blast,
                pitch=.21*coil-.17*blast,hands=hands,puff=95*blast+17*sin(t),feet=feet)
@@ -194,7 +208,7 @@ def performance(actor,k,t,n,m):
         rise=arch(t,3,10,11,16)
         land=arch(t,12,15,19,36)
         rebound=arch(t,18,24,25,32)
-        ft=tuple((s*93,90*rise+33*land,s*(62+74*rise+206*land)) for s in (1,-1))
+        ft=tuple((s*93,90*rise+15*land,s*(62+74*rise+248*land)) for s in (1,-1))
         return actor.frame(hop=122*rise,dy=-38*land+24*rebound,pitch=-.28*rise-.15*land,
              nod=.02-.19*rise+.34*land-.15*rebound,feet=ft,
              hands=reach(((164,238,312),(-146,207,-312)),land+.8*rise*(1-land)))
@@ -243,11 +257,11 @@ def performance(actor,k,t,n,m):
             h=((243,181,72),(-279,316,-85))
             d,z,p,nod=-26,0,-.24,.26
         elif k in ('UTILT','USMASH','UAIR'):
-            h=((129,622,187),(-97,598,214) if k!='UTILT' else RIGHT)
+            h=((117,596,266),(-72,568,-222) if k!='UTILT' else RIGHT)
             d,z,p,nod=(29 if k=='USMASH' else 9),29,-.16,-.51
         elif k in ('FAIR','DASH_ATTACK'):
             h=((252,231,-150),(-281,210,-112))
-            d,z,p,nod=-22,107,.72,.73
+            d,z,p,nod=-18,94,.55,.57
         elif k=='FSMASH':
             h=((115,203,341),(-97,226,373))
             d,z,p,nod=-18,103,-.16,-.21
@@ -258,7 +272,7 @@ def performance(actor,k,t,n,m):
             h=((240,312,167),(-267,344,92))
             d,z,p,nod=3,-134,.6,.35
         elif k=='DAIR':
-            h=((293,463,41),(-312,446,-75))
+            h=((188,390,212),(-216,392,-207))
             feet=tuple(tween(f,(s*82,0,s*31),hit) for s,f in zip((1,-1),feet))
             d,z,p,nod=-46,0,-.13,.37
         else: raise ValueError(k)

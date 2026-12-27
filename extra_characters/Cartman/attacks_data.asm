@@ -64,7 +64,7 @@ scope CartmanAttacksData {
     Moveset.WAIT(10)
     Moveset.SFX(0x002B)
     Moveset.HITBOX(23,0,0,0,0,0,130,1,1,8,0,0,1,32,0,74,66,0,1)
-    Moveset.HITBOX(0,1,0,0,64,190,114,1,1,8,0,0,1,32,0,74,66,0,1)
+    Moveset.HITBOX(0,1,0,0,96,273,123,1,1,8,0,0,1,32,0,74,66,0,1)
     Moveset.WAIT(4)
     Moveset.END_HITBOXES()
     Moveset.END()

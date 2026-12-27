@@ -34,8 +34,8 @@ def build(out):
         shutil.copytree(PKG,p)
     assert list(target.parent.iterdir())==[target]
     start=time.time()
-    for label,cmd in [('append',[sys.executable,'-u','character_appender.py','--single_character',NAME]),
-                      ('assemble',['cmd.exe','/d','/c','patch_extra.bat'])]:
+    for label,cmd in [('append',[sys.executable,'-u',str(work/'character_appender.py'),'--single_character',NAME]),
+                      ('assemble',['cmd.exe','/d','/c',str(work/'patch_extra.bat')])]:
         print(label,flush=True)
         log=dest/(label+'.log')
         with log.open('wb') as f:
@@ -87,8 +87,9 @@ def install(out,full):
 
 
 if __name__=='__main__':
-    from source import ARCHIVE,prepare as extract
+    from source import prepare as extract
     from pathlib import Path
+    ARCHIVE = Path(r'C:\Users\jack\.codex\codex-remote-attachments\01a2b992-6bec-7132-826f-6623a23328c5\94DFF079-6CE5-43B0-B070-E8C2420CB3D1\1-Nintendo-64-South-Park-Playable-Characters-Cartman.zip')
     assert os.getenv('BLITZ_HEAVY_LOCK_HELD')=='1'
     version,mode=sys.argv[1:3]
     assert mode in ('seed','author','export','compile','verify','preview')
@@ -97,6 +98,8 @@ if __name__=='__main__':
     out.mkdir(exist_ok=True,parents=True)
     if mode not in ('verify','preview') and (out/'candidate/build.json').exists():
         raise FileExistsError('Use a fresh version')
+    if mode=='seed' and (PKG/'cartman.blend').exists():
+        raise FileExistsError('The fitted scene already exists. Reopen with export or rebuild with author.')
     if mode in ('seed','author','export'):
         if mode in ('seed','author'):
             extract(Path(sys.argv[3]) if len(sys.argv)>3 else ARCHIVE)
@@ -107,7 +110,13 @@ if __name__=='__main__':
         if result.returncode:
             print((out/'blender.log').read_text(errors='replace')[-1600:])
             result.check_returncode()
-    if mode not in ('verify','compile'):
+    if mode=='compile':
+        # Rebuild the checked-in package directly. No Blender inputs are required.
+        cfg=json.loads((PKG/'manifest.json').read_bytes())
+        assert all(sha(PKG/k)==v for k,v in cfg['files'].items())
+        build(out)
+        sys.exit()
+    if mode!='verify':
         from display import preview
         preview(out)
         if mode=='preview': sys.exit()

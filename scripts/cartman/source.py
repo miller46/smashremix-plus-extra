@@ -10,7 +10,6 @@ NAME = 'Cartman'
 WORK = ROOT/'artifacts/cartman'
 PKG = ROOT/'extra_characters'/NAME
 BASE = PKG.parent/'_BaseHuman'
-ARCHIVE = Path(r'C:\Users\jack\.codex\codex-remote-attachments\01a2b992-6bec-7132-826f-6623a23328c5\94DFF079-6CE5-43B0-B070-E8C2420CB3D1\1-Nintendo-64-South-Park-Playable-Characters-Cartman.zip')
 SOURCE = WORK/'input/Cartman'
 UNIT = 14
 SCALE = .73
@@ -97,7 +96,3 @@ def prepare(archive):
     font=ImageFont.truetype('ariblk.ttf',18)
     d.text((32,15),'4000',anchor='mm',font=font,fill='#13244c')
     im.save(WORK/'tin.png')
-
-
-if __name__=='__main__':
-    prepare(ARCHIVE)

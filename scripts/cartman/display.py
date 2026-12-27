@@ -64,7 +64,8 @@ def gallery(out):
     mesh=geometry(out)
     clips={}
     raw_matrices={}
-    for slot,b in read(PKG/'animation_sources.json').items():
+    bindings=read(PKG/'animation_sources.json')
+    for slot,b in bindings.items():
         data=(out/(b['action']+'.body')).read_bytes()
         native=data
         if slot in MIXED:
@@ -76,7 +77,7 @@ def gallery(out):
         assert all(t.duration==n-1 and t.loop==b['loop'] for t in tr.values())
         pose=with_parent(slot,np.array([worlds(tr,t,PROFILE)[:25] for t in range(n)]))
         raw_matrices[slot]=pose[:,:,:3].copy()
-        if 'DSP_AIR' in read(PKG/'animation_sources.json'):
+        if 'DSP_AIR' in bindings:
             for tick,frame in enumerate(pose):
                 tin=slot.startswith('DSP') and 6<=tick<29
                 gas=slot.startswith('USP') and 5<=tick<20
@@ -89,16 +90,17 @@ def gallery(out):
                 if not tin: frame[10]=0
                 if not gas: frame[5]=0
                 if not club: frame[4]=0
+        if slot=='MENU_WAIT': first=floats(pose[0,:,:3])
         clips[slot]=dict(n=n,world=floats(pose[:,:,:3]),loop=b['loop'])
     np.savez_compressed(out/'joints.npz',**raw_matrices)
     # First fitted pose, one frame of 25 packed 3x4 transforms.
-    clips={'REST':dict(world=clips['MENU_WAIT']['world'][:25*12*4*4//3],n=1),**clips}
+    clips={'REST':dict(world=first,n=1),**clips}
     return dict(name=out.name,mesh=mesh,clips=clips)
 
 
-def sheet(actors,rows,path,columns=4,w=308,h=323,scale=.331):
+def sheet(actors,rows,path,columns=4,w=308,h=323,scale=.331,clearance=0):
     from math import ceil
-    pics=render(dict(actors=actors,width=w,height=h,ground=h-27,scale=scale,studio=True),rows)
+    pics=render(dict(actors=actors,width=w,height=h,ground=h-27-clearance,scale=scale,studio=True),rows)
     plate=Image.new('RGB',(w*columns,h*ceil(len(rows)/columns)),'#151e2b')
     for k,(pic,(i,slot,t,angle)) in enumerate(zip(pics,rows)):
         ImageDraw.Draw(pic).text((10,h-23),f'{actors[i]["name"]}   {slot}   {t}',font=ImageFont.truetype('arial.ttf',14))
