@@ -1,6 +1,6 @@
 # Jack’s playtest builds
 
-**December 27 · Keep [R53 with 35 extras](EXTRA35-20261226R53-RECOVERY-SRAM96.z64).** The five newer fighter tests are separate and haven’t passed full-roster qualification.
+**December 28 · Keep [R53 with 35 extras](EXTRA35-20261226R53-RECOVERY-SRAM96.z64).** Cartman C05 is a separate test. R53 remains the latest full roster to pass offline qualification.
 
 [Match checklist and recovery review](../docs/recovery-r53.md) · [Compare the moves](../artifacts/recovery-r53/review/index.html) · [Project64 profile](../artifacts/recovery-r53/candidate/Project64.rdb) · [Offline results](../artifacts/recovery-r53/candidate/qualification.json)
 
