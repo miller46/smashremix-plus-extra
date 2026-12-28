@@ -43,7 +43,7 @@ def callback(rom,labels,fighter,k,status,facing,duration):
         assert c.float_at(size)==(1.25 if k.startswith('DSP') and t>=26 else 1.)
     assert exits==['special fall' if leap else 'wait/fall']
     if leap:
-        assert trace[3]==[5,33*facing,105]
+        assert trace[3]==[5,44*facing,126]
         assert sum(address==0x800DEEC8 for address,_ in c.calls)==1
 
     c.run(cleanup,a0=obj)
@@ -235,6 +235,25 @@ def check(stage,rom,labels,fighter,clips,matches,width):
             assert cpu.read(cpu.read(fp+0x8e8+(4+j)*4)+0x50)==body+ptr,(status,tick,j)
         results.append([hex(status),tick,prop,face])
     write(dest/'props.json',results)
+    from expressions import beats, expression
+    checks=[]
+    for key,status,timing in beats():
+        start,cut,end,*_=timing
+        for tick in (start-.25,start,cut-.25,cut,end-.25,end):
+            if tick<0: continue
+            cpu.write(fp+0x24,status)
+            cpu.float_at(obj+0x78,tick)
+            cpu.run(labels['CartmanUniforms.update_'],a0=fp)
+            name=expression(timing,tick)
+            off=info['faces'][name]['displays']['8'] if name else info['display_offsets']['8']
+            assert cpu.read(cpu.read(fp+0x918)+0x50)==body+off,(key,tick,name)
+            for j in slots:
+                assert cpu.read(cpu.read(fp+0x8e8+(4+j)*4)+0x50)==body+info['empty_display']
+            p2=actors[1]
+            assert cpu.read(cpu.read(p2+0x918)+0x50)==body+expected[p2]['8']
+            checks.append([key,hex(status),tick,name])
+    write(dest/'expressions.json',checks)
+    print(len(checks),'face and restoration checks')
 
 
 def sizes(rom,labels,fighter,dest):

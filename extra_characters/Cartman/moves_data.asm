@@ -6,9 +6,9 @@ scope CartmanMovesData {
     constant BULK_DURATION(62)
     constant GULP(26)
     leap_lift:
-    float32 33.0,105.0
+    float32 44.0,126.0
     fall_drift:
-    float32 0.86
+    float32 1.0
     landing_speed:
     float32 1.0
     nsp_ground:
@@ -16,10 +16,10 @@ scope CartmanMovesData {
     Moveset.WAIT(13)
     Moveset.VOICE(Cartman.FGM.EFFORT)
     Moveset.SFX(0x002B)
-    Moveset.HITBOX(8,0,0,0,256,0,101,1,1,14,0,0,1,44,0,91,42,0,2)
-    Moveset.HITBOX(8,1,0,0,100,0,109,1,1,14,0,0,1,44,0,91,42,0,2)
-    Moveset.HITBOX(16,2,0,0,0,0,108,1,1,14,0,0,1,44,0,91,42,0,2)
-    Moveset.HITBOX(0,3,0,0,185,216,114,1,1,14,0,0,1,44,0,91,42,0,2)
+    Moveset.HITBOX(8,0,0,0,256,0,113,1,1,14,0,0,1,44,0,91,42,0,2)
+    Moveset.HITBOX(8,1,0,0,100,0,122,1,1,14,0,0,1,44,0,91,42,0,2)
+    Moveset.HITBOX(16,2,0,0,0,0,121,1,1,14,0,0,1,44,0,91,42,0,2)
+    Moveset.HITBOX(0,3,0,0,185,216,128,1,1,14,0,0,1,44,0,91,42,0,2)
     Moveset.WAIT(6)
     Moveset.END_HITBOXES()
     Moveset.END()
@@ -27,10 +27,10 @@ scope CartmanMovesData {
     Moveset.END_HITBOXES()
     Moveset.WAIT(13)
     Moveset.SFX(0x002B)
-    Moveset.HITBOX(8,0,0,0,256,0,101,1,1,12,0,0,1,41,0,87,41,0,2)
-    Moveset.HITBOX(8,1,0,0,100,0,109,1,1,12,0,0,1,41,0,87,41,0,2)
-    Moveset.HITBOX(16,2,0,0,0,0,108,1,1,12,0,0,1,41,0,87,41,0,2)
-    Moveset.HITBOX(0,3,0,0,184,220,111,1,1,12,0,0,1,41,0,87,41,0,2)
+    Moveset.HITBOX(8,0,0,0,256,0,113,1,1,12,0,0,1,41,0,87,41,0,2)
+    Moveset.HITBOX(8,1,0,0,100,0,122,1,1,12,0,0,1,41,0,87,41,0,2)
+    Moveset.HITBOX(16,2,0,0,0,0,121,1,1,12,0,0,1,41,0,87,41,0,2)
+    Moveset.HITBOX(0,3,0,0,184,220,124,1,1,12,0,0,1,41,0,87,41,0,2)
     Moveset.WAIT(6)
     Moveset.END_HITBOXES()
     Moveset.END()
@@ -39,9 +39,9 @@ scope CartmanMovesData {
     Moveset.WAIT(6)
     Moveset.SFX(0x002B)
     Moveset.CREATE_GFX(0,18,0,15,-80,20,0,23)
-    Moveset.HITBOX(12,0,0,0,110,0,181,1,1,11,0,0,1,51,0,78,82,0,1)
-    Moveset.HITBOX(0,1,0,0,180,100,158,1,1,11,0,0,1,51,0,78,82,0,1)
-    Moveset.HITBOX(0,2,0,0,44,-75,155,1,1,11,0,0,1,51,0,78,82,0,1)
+    Moveset.HITBOX(12,0,0,0,110,0,215,1,1,11,0,0,1,51,0,78,82,0,1)
+    Moveset.HITBOX(0,1,0,0,191,108,193,1,1,11,0,0,1,51,0,78,82,0,1)
+    Moveset.HITBOX(0,2,0,0,12,-75,184,1,1,11,0,0,1,51,0,78,82,0,1)
     Moveset.WAIT(13)
     Moveset.END_HITBOXES()
     Moveset.END()
@@ -49,9 +49,9 @@ scope CartmanMovesData {
     Moveset.END_HITBOXES()
     Moveset.WAIT(6)
     Moveset.SFX(0x002B)
-    Moveset.HITBOX(12,0,0,0,110,0,181,1,1,11,0,0,1,51,0,78,82,0,1)
-    Moveset.HITBOX(0,1,0,0,180,100,158,1,1,11,0,0,1,51,0,78,82,0,1)
-    Moveset.HITBOX(0,2,0,0,44,-75,155,1,1,11,0,0,1,51,0,78,82,0,1)
+    Moveset.HITBOX(12,0,0,0,110,0,215,1,1,11,0,0,1,51,0,78,82,0,1)
+    Moveset.HITBOX(0,1,0,0,191,108,193,1,1,11,0,0,1,51,0,78,82,0,1)
+    Moveset.HITBOX(0,2,0,0,12,-75,184,1,1,11,0,0,1,51,0,78,82,0,1)
     Moveset.WAIT(13)
     Moveset.END_HITBOXES()
     Moveset.END()

@@ -34,7 +34,9 @@ def assemble(profile,main,model,info):
         assert value%4==0 and value<SENTINEL
         struct.pack_into('>I',buf,field,value//4)
         reloc.append(field)
-    header=append(bytes(64+len(COLORS)*32+24))
+    from expressions import FACES, OFFSET, table
+    assert OFFSET==0xe8
+    header=append(bytes(OFFSET)+table())
     struct.pack_into('>7I',buf,header,0x43544D31,0,1,len(COLORS),len(PARTS),0,32)
     link(header+4,header+64)
     for i,j in enumerate(PARTS):
@@ -72,8 +74,11 @@ def assemble(profile,main,model,info):
             struct.pack_into('>H',buf,field+2,empty//4)
     link(header+204,empty)
     expressions={}
-    for i,(name,keys) in enumerate([('Shout',{'mouth':'mouth_8','eyes':'eyes_5'}),('Grin',{'mouth':'mouth_11'})]):
-        tiles={find(key):append(packed(repl)) for key,repl in keys.items()}
+    shared={}
+    for i,(name,(_,keys)) in enumerate(FACES.items()):
+        for repl in keys.values():
+            if repl not in shared: shared[repl]=append(packed(repl))
+        tiles={find(key):shared[repl] for key,repl in keys.items()}
         face=clone(8,tiles)
         link(header+208+4*i,face)
         expressions[name]=dict(displays={8:face},tiles=tiles)

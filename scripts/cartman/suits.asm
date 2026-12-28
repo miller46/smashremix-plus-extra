@@ -54,7 +54,7 @@ scope CartmanUniforms {
         bne     t1, at, _return
         nop
         lw      t1, 0x0014(t0)
-        sltiu   at, t1, (0x58 + (CartmanUniformData.COSTUME_COUNT << CartmanUniformData.COSTUME_SHIFT))
+        sltiu   at, t1, (0xE8 + 0xD6 * 8)
         bnez    at, _return
         nop
         li      at, 0x0003FFFC
@@ -108,10 +108,34 @@ scope CartmanUniforms {
         lli     at, 0xEE
         beq     t1, at, _clock
         lli     at, 0xBD
-        bne     t1, at, _props
+        bne     t1, at, _expression
         nop
         b       _props
         lw      t5, 0xD0(t9)
+        _expression:
+        // The normal face was restored for this actor by the costume loop.
+        sltiu   at, t1, 0xD6
+        beqz    at, _props
+        sll     t7, t1, 3
+        addu    t7, t7, t9
+        lhu     t8, 0xEC(t7)             // end (exclusive), zero for ordinary states
+        beqz    t8, _props
+        lw      t6, 4(a0)
+        beqz    t6, _props
+        nop
+        lhu     t6, 0x78(t6)             // upper half of the float clock
+        sltu    at, t6, t8
+        beqz    at, _props
+        lhu     t8, 0xE8(t7)
+        sltu    at, t6, t8
+        bnez    at, _props
+        lhu     t8, 0xEA(t7)
+        sltu    at, t6, t8
+        subu    t7, t7, at
+        lbu     t8, 0xEF(t7)             // 0xEE first expression, 0xEF second
+        addu    t8, t8, t9
+        b       _props
+        lw      t5, 0(t8)
         _clock:
         lw      t6, 4(a0)
         beqz    t6, _props

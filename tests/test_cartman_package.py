@@ -67,12 +67,40 @@ class CartmanPackageTests(unittest.TestCase):
         for rel in ('additions/suits.yaml', 'suits.asm'):
             self.assertEqual(digest(ROOT / 'scripts/cartman' / rel), digest(PKG / rel))
 
-    def test_down_smash(self):
-        data = (PKG / 'combat_data.asm').read_text().split('dsmash:')[1].split('Moveset.END()')[0]
-        contacts = [line.split('(')[1].split(',') for line in data.splitlines() if 'Moveset.HITBOX(' in line]
-        self.assertEqual(len(contacts), 3)
-        self.assertEqual(sorted(int(box[5]) for box in contacts), [-335, 0, 335])
-        self.assertEqual({int(box[9]) for box in contacts}, {16})
+    def test_smash_contacts(self):
+        data = (PKG / 'combat_data.asm').read_text()
+        clips = read('animation_sources.json')
+        for key, joints, damage, window in (
+            ('FSMASH', [6, 0], 18, (14, 20)),
+            ('USMASH', [12, 12, 0], 16, (11, 19)),
+            ('DSMASH', [23, 28, 0], 16, (12, 31)),
+        ):
+            body = data.split(key.lower() + ':')[1].split('Moveset.END()')[0]
+            boxes = [line.split('(')[1].split(',') for line in body.splitlines() if 'Moveset.HITBOX(' in line]
+            self.assertEqual([int(box[0]) for box in boxes], joints)
+            self.assertEqual({int(box[9]) for box in boxes}, {damage})
+            self.assertTrue(all(int(box[6]) >= 160 for box in boxes))
+            markers = clips[key]['markers']
+            self.assertLess(markers['CHARGE_READY'], markers['HIT_ON'])
+            self.assertEqual((markers['HIT_ON'], markers['HIT_OFF']), window)
+
+    def test_expressions_and_recovery(self):
+        from scripts.cartman.expressions import BEATS, COUNT, FACES, OFFSET, table
+        import struct
+        self.assertEqual(OFFSET, 0xe8)
+        raw = (PKG/'character.bin').read_bytes()
+        start = raw.index(b'CTM1') + OFFSET
+        self.assertEqual(raw[start:start + COUNT*8], table())
+        clips = read('animation_sources.json')
+        self.assertNotIn('TAUNT', BEATS)
+        self.assertEqual(len(FACES), 6)
+        for key, (_, first, switch, stop, a, b) in BEATS.items():
+            self.assertTrue(0 <= first < switch < stop <= clips[key]['duration_ticks'], key)
+            self.assertTrue(a in FACES and b in FACES)
+        for status in range(0xca, 0xcf):
+            self.assertEqual(struct.unpack_from('>HHHBB',table(),status*8),
+                             struct.unpack_from('>HHHBB',table(),0xcc*8))
+        self.assertIn('float32 44.0,126.0', (PKG/'moves_data.asm').read_text())
 
     def test_menu_and_sound(self):
         cfg = yaml.safe_load((PKG / 'config.yaml').read_text())

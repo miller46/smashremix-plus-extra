@@ -34,7 +34,8 @@ def author(rig,profile):
         groups[j].add([i],1.,'REPLACE')
     layer=mesh.uv_layers.new(name='Cartman')
     palette={}
-    for key in ('body_blue','body_green','body_yellow','mouth_8','eyes_5','mouth_11'):
+    from expressions import EXTRA_TILES
+    for key in ('body_blue','body_green','body_yellow',*EXTRA_TILES):
         image=bpy.data.images.load(str(WORK/f'{key}.png'))
         image.pack()
         image.use_fake_user=True

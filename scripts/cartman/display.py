@@ -4,6 +4,7 @@ import struct
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 from source import ROOT, WORK, BASE, PKG, SCALE, sha
+from expressions import BEATS, FACES, expression
 from review import (render, read, encode, floats, decode_tracks, with_parent,
                     worlds, PROFILE, MIXED, body_scripts, serialize_tracks, RASTER)
 from scripts.scorpion.source_contract import display_triangles
@@ -22,7 +23,7 @@ def geometry(out,variant=None):
         indices[p]=len(atlas)
         atlas.append(dict(w=tex['width'],h=tex['height'],rgb=encode(rgb.tobytes())))
     vs,ids,cs,ms=[],{},[],[]
-    # Two spare viewer slots carry the alternate head display lists.
+    # Unused review slots carry the alternate head display lists.
     extra=report.get('faces',{})
     for key in [*extra]+([variant] if variant else []):
         replacement=extra[key] if key in extra else report['costumes'][key]
@@ -34,11 +35,11 @@ def geometry(out,variant=None):
             indices[offset]=len(atlas)
             atlas.append(dict(w=old['w'],h=old['h'],rgb=encode(rgb.tobytes())))
         if key in extra:
-            report['display_offsets']['7' if key=='Shout' else '9']=replacement['displays']['8']
+            report['display_offsets'][str(FACES[key][0])]=replacement['displays']['8']
         else:
             report['display_offsets'].update(replacement['displays'])
     for joint,start in report['display_offsets'].items():
-        for detail in (() if variant or int(joint) in (4,5,7,9,10) else ('high_offset','low_offset')):
+        for detail in (() if variant or int(joint) in (4,5,10,*(v[0] for v in FACES.values())) else ('high_offset','low_offset')):
             ptr=PROFILE['descriptor'][detail]+int(joint)*44+4
             assert (struct.unpack_from('>I',raw,ptr)[0]&65535)*4==start
         mat=0
@@ -84,9 +85,11 @@ def gallery(out):
                 club=slot.startswith('NSP') and tick<30
                 shout=tin or gas or club or slot=='TAUNT'
                 grin=slot.startswith('DSP') and 29<=tick<54
-                frame[7]=frame[8] if shout else 0
-                frame[9]=frame[8] if grin else 0
-                if shout or grin: frame[8]=0
+                face='Shout' if shout else 'Grin' if grin else None
+                if slot in BEATS: face=expression(BEATS[slot][1:],tick)
+                for name,(j,_) in FACES.items():
+                    frame[j]=frame[8] if name==face else 0
+                if face: frame[8]=0
                 if not tin: frame[10]=0
                 if not gas: frame[5]=0
                 if not club: frame[4]=0

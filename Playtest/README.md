@@ -36,7 +36,7 @@ Cold boot each with 8 MB and its own blank 32 KB save. Each adds one fighter at 
 
 | Open a ROM | One check on Dream Land | Preview and notes |
 | --- | --- | --- |
-| [Cartman C04](../artifacts/cartman/C04/candidate/CARTMAN-C04-SRAM32.z64) | Use Down B three times with one player. KO the bigger Cartman and check his size on respawn. | [Three gulps](../artifacts/cartman/C04/beefcake.gif) · [Moves](../extra_characters/Cartman/README.md) |
+| [Cartman C05](../artifacts/cartman/C05/candidate/CARTMAN-C05-SRAM32.z64) | Try the belly bump, rising headbutt and spinning kicks on both sides. Spend your jump below the stage, then use Up B. Repeat after three gulps. | [Compare C04](../artifacts/cartman/C05/smashes.gif) · [Up B](../artifacts/cartman/C05/recovery.gif) · [Moves](../extra_characters/Cartman/README.md) |
 | [Hulk H04](../artifacts/hulk/H04/candidate/HULK-H04-SRAM32.z64) | Shield Thunderclap, jump the Down B shock and trade throws. | [Motion](../artifacts/hulk/H04/index.html) · [Controls](../extra_characters/Hulk/README.md) |
 | [Earthworm Jim J04](../artifacts/jim/J04/candidate/JIM-J04-SRAM32.z64) | Tap B, then hold for rapid fire. **Skip J02 and J03** due to the first-shot crash. | [Compare](../artifacts/jim/J04/index.html) · [Controls](../extra_characters/EarthwormJim/README.md) |
 | [Optimus Prime P05](../artifacts/optimus/P05/OPTIMUS-P05-SRAM32.z64) | Try down smash with Mario behind you, then recover with the jets below each ledge. | [Compare](../artifacts/optimus/P05/changes.gif) · [Checks](../docs/optimus.md) |

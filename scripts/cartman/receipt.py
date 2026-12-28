@@ -25,7 +25,8 @@ def collect(version):
     layout=read('sram-layout')
     assert layout['identity_subject']['ordered_extra_roster']==['Cartman']
     checks={}
-    for test,fields in [('kick',['Donkey','other_size']),('seat',['front','rear','other_size']),
+    for test,fields in [('pair',['Mario','Kirby']),('spin',['Mario','Kirby','rise','travel']),
+                        ('kick',['Donkey','other_size']),('seat',['front','rear','other_size']),
                         ('battle',['Mario','grown_baton','rise']),('throws',['passed'])]:
         if (dest/(test+'.json')).exists():
             data=read(test)
@@ -45,7 +46,7 @@ def collect(version):
     report=dict(**build,save=layout['profile'],bytes=(dest/build['rom']).stat().st_size,
                 offline_boot_audit=True,heap_bytes=read('Cartman-heap')['complete_motion_heap_bytes'],
                 clips=len(motion['clips']),joins=motion['raw_joint_gap'],bindings=len(routes['actions']),
-                compiled={k:len(read(k)) for k in ('contacts','costumes','props','specials','paired','release')},
+                compiled={k:len(read(k)) for k in ('contacts','costumes','props','expressions','specials','paired','release')},
                 grip_samples=sum(v['ticks'] for v in read('paired')),hold_exits=len(routes['hold']['cases']),
                 inherited_reconstructed=sum('frames' in v for v in inherited.values()),
                 inherited_unresolved=[k for k,v in inherited.items() if 'frames' not in v],

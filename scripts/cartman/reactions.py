@@ -4,6 +4,7 @@ import json
 import numpy as np
 from source import ROOT,write
 from display import floats,read,sheet
+from expressions import FACES
 
 
 def inherited(stage,rom,labels,table,common):
@@ -41,7 +42,7 @@ def inherited(stage,rom,labels,table,common):
                     curves=track['values'].get(f'joint_{j.index:02d}')
                     m=ja.matrix({c:v[t] for c,v in curves.items()} if curves else ja.rest_values(j))
                     w.append(w[j.parent]@m if j.parent is not None else m)
-                for j in (4,5,7,9,10): w[j]=np.zeros((4,4))
+                for j in (4,5,10,*(v[0] for v in FACES.values())): w[j]=np.zeros((4,4))
                 frames.append(np.array(w)[:,:3])
             assert np.isfinite(frames).all()
             gallery[name]=dict(world=floats(frames),n=len(frames),loop=track['loop'])

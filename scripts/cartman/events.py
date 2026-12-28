@@ -20,9 +20,9 @@ POWER={
     'UTILT':(10,86,40,80,[HEAD,LEFT,(0,0,244,201,127)]),
     'DTILT':(8,66,32,74,[BOOT,(0,0,96,273,123)]),
     'DASH_ATTACK':(13,53,44,87,[BELLY,HEAD,(0,0,148,246,145)]),
-    'FSMASH':(18,38,43,93,[BELLY,LEFT,RIGHT,(0,0,174,295,151)]),
-    'USMASH':(16,86,40,91,[HEAD,LEFT,RIGHT,(0,0,311,188,133)]),
-    'DSMASH':(16,53,45,90,[(0,0,114,335,172),(0,0,114,-335,172),(0,0,95,0,162)]),
+    'FSMASH':(18,38,43,93,[(6,0,-48,174,221),(0,0,205,391,179)]),
+    'USMASH':(16,86,40,91,[(12,0,88,75,222),(12,0,155,-58,181),(0,0,342,202,160)]),
+    'DSMASH':(16,53,45,90,[(23,0,0,0,191),(28,0,0,0,191),(0,0,105,0,186)]),
     'NAIR':(9,51,28,77,[LEFT,RIGHT,BELLY,(0,0,153,-216,122)]),
     'FAIR':(13,42,40,88,[HEAD,BELLY,(0,0,198,255,135)]),
     'BAIR':(14,39,42,88,[(0,0,175,-292,162),(0,0,182,-116,130)]),
@@ -30,8 +30,8 @@ POWER={
     'DAIR':(15,270,28,79,[BOOT,(28,0,0,0,132),(0,0,29,0,166)]),
     'NSP_GROUND':(14,42,44,91,[(8,0,256,0,101),(8,0,100,0,109),RIGHT,(0,0,185,216,114)]),
     'NSP_AIR':(12,41,41,87,[(8,0,256,0,101),(8,0,100,0,109),RIGHT,(0,0,184,220,111)]),
-    'USP_GROUND':(11,82,51,78,[HEAD,(0,0,180,100,158),(0,0,44,-75,155)]),
-    'USP_AIR':(11,82,51,78,[HEAD,(0,0,180,100,158),(0,0,44,-75,155)])
+    'USP_GROUND':(11,82,51,78,[(12,0,110,0,215),(0,0,191,108,193),(0,0,12,-75,184)]),
+    'USP_AIR':(11,82,51,78,[(12,0,110,0,215),(0,0,191,108,193),(0,0,12,-75,184)])
 }
 
 
@@ -68,6 +68,10 @@ def events(k,clips):
         if k in ('FSMASH','USMASH','USP_GROUND'):
             cmds.append('Moveset.CREATE_GFX(0,18,0,15,-80,20,0,23)')
         for i,(bone,x,y,z,r) in enumerate(boxes):
+            # The smashes and Up B have dedicated radii above. Add 12% to
+            # the other damaging moves without altering grabs or hurtboxes.
+            if not key.endswith('SMASH') and not key.startswith('USP'):
+                r=round(1.12*r)
             air=1
             shield=3 if damage>=16 else 0
             level=2 if damage>=12 else 1
@@ -107,8 +111,8 @@ def install():
         '    constant LEAP_DURATION(%d)' % clips['USP_AIR']['duration_ticks'],
         '    constant BATON_DURATION(%d)' % clips['NSP_AIR']['duration_ticks'],
         '    constant BULK_DURATION(%d)' % clips['DSP_AIR']['duration_ticks'],
-        '    constant GULP(%d)' % clips['DSP_AIR']['markers']['GULP'],'    leap_lift:','    float32 33.0,105.0',
-        '    fall_drift:','    float32 0.86','    landing_speed:','    float32 1.0'])
+        '    constant GULP(%d)' % clips['DSP_AIR']['markers']['GULP'],'    leap_lift:','    float32 44.0,126.0',
+        '    fall_drift:','    float32 1.0','    landing_speed:','    float32 1.0'])
     cfg=yaml.safe_load((PKG/'config.yaml').read_text())
     cfg.update(sounds={'7FA0':'effort','7FA1':'hurt','7FA2':'beefcake','7FA3':'authority'})
     cfg['attributes'].update(death_fgm='7FA1',death_fgm_2='7FA1',star_ko_fgm='7FA1',damaged_fgm='7FA1',

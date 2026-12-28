@@ -67,7 +67,8 @@ def prepare(archive):
           files={p.relative_to(SOURCE).as_posix():sha(p) for p in sorted(SOURCE.rglob('*')) if p.is_file()}))
     atlas=[]
     keys=['body','chin','eyes','mouth']
-    for key in keys+['mouth_8','eyes_5','mouth_11','body_blue','body_green','body_yellow']:
+    from expressions import EXTRA_TILES
+    for key in keys+[*EXTRA_TILES,'body_blue','body_green','body_yellow']:
         suffix='_1' if key in ('mouth','eyes') else ''
         f=(SOURCE/'Alt Colors' if key.startswith('body_') else SOURCE)/('cartman_'+key+suffix+'.png')
         im=Image.open(f).convert('RGB')

@@ -10,7 +10,7 @@ import check_throw_pair as native
 from tests.blitz_mips import symbols
 
 
-def run_match(out,throws=False,seat=False,kick=False):
+def run_match(out,throws=False,seat=False,kick=False,review=None):
     assert os.getenv('BLITZ_HEAVY_LOCK_HELD')=='1'
     dest=out/'candidate'
     info=json.loads((dest/'build.json').read_bytes())
@@ -29,6 +29,8 @@ def run_match(out,throws=False,seat=False,kick=False):
     starts=(-1350,-1010,1010,1350) if throws else (-1440,-1060,310,785)
     if seat: starts=(-680,-361,860,-992)
     if kick: starts=(-880,-557,520,995)
+    if review=='pair': starts=(-1110,-710,450,772)
+    if review=='spin': starts=(-680,-361,400,-992)
     src=src.replace('(-200, -200 + separation * facing, -1500, 1500)',str(starts))
     env=dict(vars(native))
     exec(src,env)
@@ -52,6 +54,8 @@ def run_match(out,throws=False,seat=False,kick=False):
         q.write(p+0x10,i+1,1)
         run(lab['CartmanUniforms.update_'],p)
         assert q.read(q.read(p+q.read(table+32,2))+0x50)==q.read(table+64+32*(i+1))
+    if review:
+        return smashes(q,step,digest,working,dest,review)
     if seat or kick:
         return low_attack(q,step,digest,working,dest,kick)
     if throws:
@@ -151,5 +155,44 @@ def low_attack(q,step,digest,working,dest,kick):
     write(dest/filename,dict(sha256=digest,other_size=row[2]['size'],rows=rows,**totals))
 
 
+def smashes(q,step,digest,working,dest,review):
+    # A single tap, from idle. P1 and P3 face right in both fixtures.
+    spin=review=='spin'
+    inputs=[(0,0x8000,0,-80),(2,0x4000,0,80)] if spin else [
+            (0,0x8000,80,0),(2,0x8000,0,80)]
+    rows=[]
+    for t in range(45 if spin else 31):
+        if t<3:
+            for port,button,x,y in inputs:
+                pad=0x80045228+port*10
+                for i,pressed in enumerate((t==0,t==0,t==0,t==1)):
+                    q.write(pad+2*i,button if pressed else 0,2)
+                q.write(pad+8,x if t==0 else 0,1)
+                q.write(pad+9,y if t==0 else 0,1)
+        row=step()
+        rows.append(row)
+        if t%5==0 or t==44:
+            native.log(review,t,[(p['action'],p['pct'],p['x'],p['y']) for p in row])
+            write(working/(review+'.json'),rows)
+    assert [r['action'] for r in rows[0][::2]]==(['0xd0','0xeb'] if spin else ['0xcc','0xcf'])
+    assert [p['pct'] for p in row]==[0,16 if spin else 18,0,16],row
+    assert row[1]['x']>rows[0][1]['x']
+    result=dict(sha256=digest,rows=rows,Mario=row[1]['pct'],Kirby=row[3]['pct'])
+    if spin:
+        assert row[3]['x']<rows[0][3]['x']
+        apex=max(rows,key=lambda r:r[2]['y'])[2]
+        result.update(rise=apex['y']-rows[0][2]['y'],travel=round(apex['x']-rows[0][2]['x'],2))
+        assert result['rise']>1569 and result['travel']>0 and any(r[2]['action']=='0x3a' for r in rows)
+    else:
+        assert row[3]['y']>rows[0][3]['y']
+    write(dest/(review+'.json'),result)
+
+
 if __name__=='__main__':
-    run_match(WORK/sys.argv[1],'--throws' in sys.argv,'--seat' in sys.argv,'--kick' in sys.argv)
+    if '--smashes' in sys.argv:
+        for test in ('pair','spin'):
+            run_match(WORK/sys.argv[1],review=test)
+    elif '--spin' in sys.argv:
+        run_match(WORK/sys.argv[1],review='spin')
+    else:
+        run_match(WORK/sys.argv[1],'--throws' in sys.argv,'--seat' in sys.argv,'--kick' in sys.argv)

@@ -25,9 +25,14 @@ def arch(t,a,b,c,d):
 
 class Cartman(Human):
     def frame(self, dy=0, z=0, pitch=0, bank=0, yaw=-.50, nod=.02, gaze=-.85,
-              hands=ARMS, feet=FEET, tin=(0,210,0,0), club=0, puff=0, hop=0):
+              hands=ARMS, feet=FEET, tin=(0,210,0,0), club=0, puff=0, hop=0,
+              turn=0, chin=0):
         self.deform={}
+        spin=rot(Y,turn) if turn else None
         def part(j,xyz,r):
+            if spin is not None and j!=1:
+                xyz=spin@V(xyz)
+                r=spin@r
             self.place(j,r,V(xyz))
         root=V((0,224+dy+hop,z))
         part(1,root,Matrix.Identity(3))
@@ -39,7 +44,7 @@ class Cartman(Human):
                       for x,y,z in pts if y<14]
         root.y=max(root.y,1-min((coat@p).y for p in self.hem))
         part(2,root,coat)
-        head=root+coat@V((0,196,0))
+        head=root+coat@V((0,196+chin,0))
         part(8,head,rot(Z,bank*.7)@rot(Y,gaze)@rot(X,nod))
         for i,s in enumerate((1,-1)):
             x,h,f=feet[i]
@@ -146,7 +151,9 @@ def author(profile,rig,slots,full):
         if k.startswith('NSP'): labels=dict(HIT_ON=13,HIT_OFF=19,END=n)
         if k.startswith('USP'): labels=dict(LAUNCH=5,HIT_ON=6,HIT_OFF=19,END=n)
         if k.startswith('DSP'): labels=dict(LIFT=6,GULP=26,FLEX=35,END=n)
-        if k=='DSMASH': labels=dict(CHARGE_READY=8,HIT_ON=15,HIT_OFF=21,END=n)
+        if k=='FSMASH': labels=dict(CHARGE_READY=10,HIT_ON=14,HIT_OFF=20,END=n)
+        if k=='USMASH': labels=dict(CHARGE_READY=8,HIT_ON=11,HIT_OFF=19,END=n)
+        if k=='DSMASH': labels=dict(CHARGE_READY=8,HIT_ON=12,HIT_OFF=31,END=n)
         if k=='TAUNT' or k.startswith('MENU_') or k.startswith('ENTRY'): labels=dict(START=0,END=n)
         frames=[actor.pose(k,t,n,labels) for t in range(n+1)]
         if k=='JAB_2':
@@ -203,15 +210,41 @@ def performance(actor,k,t,n,m):
                pitch=.21*coil-.17*blast,hands=hands,puff=95*blast+17*sin(t),feet=feet)
         return {b:v.lerp(actor.pose('FALL_SPECIAL',0,52,{})[b],ease((t-21)/17))
                 for b,v in result.items()} if t>21 else result
+    if k=='FSMASH':
+        # Let the parka hit first. Brace on the leading shoe, then rock back on the heels.
+        load=arch(t,0,9,10,15)
+        slam=arch(t,10,15,18,31)
+        recoil=arch(t,20,30,31,n)
+        brace=arch(t,8,14,24,39)
+        ft=(tween(FEET[0],(116,0,236),brace),tween(FEET[1],(-116,0,17),brace))
+        hands=tuple(tween(tween(h,(s*246,197,211),load),(s*240,305,-225),slam)
+                    for h,s in zip(ARMS,(1,-1)))
+        return actor.frame(z=-104*load+206*slam-39*recoil,pitch=.42*load-.59*slam+.28*recoil,
+              nod=.02+.36*load-.28*slam+.31*recoil,yaw=-.50+.3*slam,
+              gaze=-.85-.25*slam,chin=-27*load,feet=ft,hands=hands)
+    if k=='USMASH':
+        # Hide his chin, then drive the hat up in a front-to-back arc.
+        coil=arch(t,0,7,8,13)
+        lift=arch(t,8,14,15,24)
+        snap=arch(t,10,16,17,26)
+        settle=arch(t,19,25,26,n)
+        tuck=arch(t,4,9,18,32)
+        ft=tuple(tween(f,(s*117,28,118*s),lift) for s,f in zip((1,-1),FEET))
+        return actor.frame(pitch=.64*coil+.48*lift-.84*snap+.27*settle,
+              nod=.02+.81*coil-.89*snap+.39*settle,chin=-66*coil+14*lift-20*settle,
+              gaze=-.85-.21*lift,z=-26*coil+117*lift-22*settle,hop=105*lift,
+              hands=reach(((262,141,-104),(-263,164,-161)),tuck),feet=ft)
     if k=='DSMASH':
-        # Tuck, show both soles, and squash the floor on both sides in one sitting.
-        rise=arch(t,3,10,11,16)
-        land=arch(t,12,15,19,36)
-        rebound=arch(t,18,24,25,32)
-        ft=tuple((s*93,90*rise+15*land,s*(62+74*rise+248*land)) for s in (1,-1))
-        return actor.frame(hop=122*rise,dy=-38*land+24*rebound,pitch=-.28*rise-.15*land,
-             nod=.02-.19*rise+.34*land-.15*rebound,feet=ft,
-             hands=reach(((164,238,312),(-146,207,-312)),land+.8*rise*(1-land)))
+        # Wind against the sweep. Keep the soles extended for two full revolutions.
+        wind=arch(t,0,7,8,12)
+        kick=arch(t,8,12,30,38)
+        brake=arch(t,30,34,35,n)
+        angle=-.81*wind+2*tau*max(0,min(1,(t-12)/18))+.62*brake
+        ft=tuple(tween(f,(s*38,44,368*s),kick) for s,f in zip((1,-1),FEET))
+        return actor.frame(turn=angle,feet=ft,pitch=.32*wind-.095*kick+.22*brake,
+             chin=-37*kick-24*wind,bank=.11*wind-.12*brake,
+             nod=.02+.33*wind+.10*kick+.20*brake,
+             hands=reach(((244,331,128),(-245,344,-145)),kick))
     if k in ('GRAB','GRAB_PULL','THROW_F','THROW_B'):
         caught=((113,241,307),(-63,236,335))
         held=((105,237,304),(-59,257,341))
@@ -257,15 +290,12 @@ def performance(actor,k,t,n,m):
             feet=(tween(FEET[0],(22,129,359),hit),FEET[1])
             h=((243,181,72),(-279,316,-85))
             d,z,p,nod=-26,0,-.24,.26
-        elif k in ('UTILT','USMASH','UAIR'):
+        elif k in ('UTILT','UAIR'):
             h=((117,596,266),(-72,568,-222) if k!='UTILT' else RIGHT)
-            d,z,p,nod=(29 if k=='USMASH' else 9),29,-.16,-.51
+            d,z,p,nod=9,29,-.16,-.51
         elif k in ('FAIR','DASH_ATTACK'):
             h=((252,231,-150),(-281,210,-112))
             d,z,p,nod=-18,94,.55,.57
-        elif k=='FSMASH':
-            h=((115,203,341),(-97,226,373))
-            d,z,p,nod=-18,103,-.16,-.21
         elif k=='NAIR':
             h=((73,227,365),(-64,221,-372))
             bank=.2
