@@ -9,7 +9,7 @@ from review import (render, read, encode, floats, bind, decode_tracks, with_pare
 from scripts.scorpion.source_contract import display_triangles
 
 
-def geometry(out,variant=None):
+def geometry(out,variant=None,clap=0):
     raw=(PKG/'character.bin').read_bytes()
     report=read(out/'model.json')
     assert sha(PKG/'character.bin')==report['character_sha256']
@@ -21,6 +21,8 @@ def geometry(out,variant=None):
         rgb=np.stack([((tile>>i)&31)*255//31 for i in (11,6,1)],axis=1).astype('u1')
         indices[p]=len(atlas)
         atlas.append(dict(w=tex['width'],h=tex['height'],rgb=encode(rgb.tobytes())))
+        if tex.get('alpha'):
+            atlas[-1]['mask']=encode((tile&1).astype('u1').tobytes())
     vs,ids,cs,ms=[],{},[],[]
     if variant:
         replacement=report['costumes'][variant]
@@ -32,8 +34,10 @@ def geometry(out,variant=None):
             indices[offset]=len(atlas)
             atlas.append(dict(w=old['w'],h=old['h'],rgb=encode(rgb.tobytes())))
         report['display_offsets'].update(replacement['displays'])
+    if clap:
+        report['display_offsets'].update(report['clap'][clap])
     for joint,start in report['display_offsets'].items():
-        for detail in (() if variant else ('high_offset','low_offset')):
+        for detail in (() if variant or clap else ('high_offset','low_offset')):
             ptr=PROFILE['descriptor'][detail]+int(joint)*44+4
             assert (struct.unpack_from('>I',raw,ptr)[0]&65535)*4==start
         mat=0
@@ -51,7 +55,7 @@ def geometry(out,variant=None):
                     ids[key]=len(vs)
                     vs.append(key)
                 cs.extend((ids[key],s/32,t/32,r,g,b))
-    assert len(ms)==report['triangles']
+    assert len(ms)==report['triangles']+2*bool(clap)
     return dict(verts=floats(vs),corners=floats(cs),material=encode(bytes(ms)),atlas=atlas,scale=SCALE)
 
 
@@ -70,7 +74,41 @@ def gallery(out):
         assert all(t.duration==n-1 and t.loop==b['loop'] for t in tr.values())
         pose=with_parent(slot,np.array([worlds(tr,t,PROFILE)[:25] for t in range(n)]))
         clips[slot]=dict(n=n,world=floats(pose[:,:,:3]),loop=b['loop'])
-    return dict(name=out.name,mesh=mesh,clips=clips)
+    actor=dict(name=out.name,mesh=mesh,clips=clips)
+    if 'clap' in read(out/'model.json'):
+        m=read(PKG/'animation_sources.json')['NSP_GROUND']['markers']
+        actor.update(palms=[geometry(out,clap=i) for i in (1,2)],window=[m['CALL'],m['CLOSE']])
+    return actor
+
+
+def raster(out):
+    # Extend the local preview only. The shared viewer assumes opaque meshes.
+    import review
+    src=RASTER.read_text(encoding='utf8')
+    for marker,extra in [
+        ('for(const actor of p.actors) {', '''for(const actor of [...p.actors]) {
+        if(actor.palms){
+            actor.open=p.actors.length;
+            for(const mesh of actor.palms) p.actors.push({mesh,clips:{}});
+        }
+    }
+    for(const actor of p.actors) {'''),
+        ('const actor=p.actors[id],g=actor.mesh,clip=actor.clips[slot];','''const owner=p.actors[id];
+        if(owner.palms && slot.startsWith('NSP_') && tick>=owner.window[0] && tick<owner.window[1])
+            id=owner.open+Number(angle>0);
+        const actor=p.actors[id],g=actor.mesh,clip=owner.clips[slot];'''),
+        ('tile.rgb=bytes(tile.rgb);','{ tile.rgb=bytes(tile.rgb); if(tile.mask)tile.mask=bytes(tile.mask); }'),
+        ('buf[at]=z;', '''if(tile.mask) {
+                        const sx=Math.min(tw-1,Math.max(0,Math.floor(u*tri[i+1]+v*tri[i+7]+r*tri[i+13])));
+                        const sy=Math.min(th-1,Math.max(0,Math.floor(u*tri[i+2]+v*tri[i+8]+r*tri[i+14])));
+                        if(!tile.mask[sy*tw+sx])continue;
+                    }
+                    buf[at]=z;''')]:
+        assert src.count(marker)==1
+        src=src.replace(marker,extra)
+    review.RASTER=out/'raster.js'
+    review.RASTER.write_text(src,encoding='utf8')
+    return src
 
 
 def sheet(actors,rows,path,columns=4,w=308,h=323,scale=.331):
@@ -141,6 +179,7 @@ def continuity(actor,out):
 
 
 def preview(out):
+    raster(out)
     actor=gallery(out)
     continuity(actor,out)
     (out/'actor.json').write_text(json.dumps(actor,separators=(',',':')))

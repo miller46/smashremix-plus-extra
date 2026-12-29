@@ -718,11 +718,14 @@
     "markers": {
       "HIT_ON": 16,
       "HIT_OFF": 21,
-      "END": 44
+      "END": 44,
+      "CALL": 4,
+      "CONTACT": 16,
+      "CLOSE": 34
     },
-    "sha256": "a8a9a48d58bf2eb4320e1fb20cbf46cd1d5dd892676b3c716600760f8d0992c5",
+    "sha256": "33a2157dd48f0b2971f0d2415a0de0b93300077c3ec903d9750d42d371f9b3d3",
     "tolerance": 0,
-    "source": "5a2edbcd30a40d7f477e5ee933f93ca4b600cc374ef13a00d9debb822dc2ddcd"
+    "source": "445694759b4cfca8463f91d0bad4999c6ceed652024c9e326491748d5255eeba"
   },
   "NSP_AIR": {
     "action": "HULK_NSP_AIR",
@@ -731,11 +734,14 @@
     "markers": {
       "HIT_ON": 16,
       "HIT_OFF": 21,
-      "END": 44
+      "END": 44,
+      "CALL": 4,
+      "CONTACT": 16,
+      "CLOSE": 34
     },
-    "sha256": "d985e52557fc25866441da4f609caa23d169db970dd2d75aa2eb31542e7cf0b4",
+    "sha256": "3d70ccd12d57c6de64000932ea567660bc9a353843e4e730b1c77e15458fd43b",
     "tolerance": 0,
-    "source": "2a202c115672fb2c4c255bad1e877e3aed4434a8a0316892f291ab8f616fa13d"
+    "source": "c72e221760b4e3bdfdcf07c1c45f27f4c79d70bcd3ed2aa69497d769bdcdda23"
   },
   "USP_GROUND": {
     "action": "HULK_USP_GROUND",

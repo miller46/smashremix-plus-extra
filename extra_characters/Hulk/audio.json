@@ -34,5 +34,15 @@
     "stop": 1.28,
     "sample_rate": 16000,
     "sha256": "52176a75e1e3fe9b22b0731df3af8a23516f8bb1b4bfe370ab81d7fe3409ab86"
+  },
+  "clap": {
+    "provider": "OpenAI Sound",
+    "source": "handclap effect",
+    "original_sha256": "9c5ce1b388f4db6eb7a7a47bada95437a87b2ca7ad3a9dce23c8c982f0437f39",
+    "start": 0.212,
+    "stop": 0.785,
+    "sample_rate": 16000,
+    "peak": 26300,
+    "sha256": "33bfaab07e88fba86b33b658f03c6d6542d48b9611968b0e0ad1870a6e0925fa"
   }
 }

@@ -32,11 +32,34 @@ def run_match(out,throws=False):
     exec(src,env)
     q,run,players,digest=env['prepare'](working,NAME,0,480,1)
     assert digest==info['sha256']
+    sounds=[]
+    # The scheduler has no audio device. Observe the FGM calls before its
+    # normal silent audio stub. A request is distinct from mixer playback.
+    stub=q.traps[0x800269C0]
+    def sound(cpu):
+        sounds.append([step.tick,hex(cpu.r[4])])
+        return stub(cpu)
+    q.traps[0x800269C0]=sound
     def step():
+        step.tick+=1
         run(0x8000a5e4)
-        return [dict(action=hex(q.read(p+0x24)),pct=q.read(p+0x2c),
+        state=[dict(action=hex(q.read(p+0x24)),pct=q.read(p+0x2c),
                 x=round(q.float_at(q.read(o+0x74)+0x1c),2),y=round(q.float_at(q.read(o+0x74)+0x20),2),
                 t=q.float_at(o+0x78),air=q.read(p+0x14c)) for o,p in players]
+        for i in (0,2):
+            _,p=players[i]
+            row=state[i]
+            if row['action'] in ('0xe4','0xe5'):
+                run(lab['HulkUniforms.update_'],p)
+                table=q.read(q.read(q.read(p+0x9c8)+0x348)+28)
+                carried=[q.read(q.read(p+x)+0x50) for x in (0x8f8,0x910,0x928)]
+                row['flag']=q.read(p+0x180)
+                row['facing']=1 if q.read(p+0x44)==1 else -1
+                if row['flag']:
+                    index=1 if row['facing']==1 else 2
+                    assert carried==[q.read(table+12*index+4*j) for j in range(3)]
+        return state
+    step.tick=0
     for i in range(25):
         ready=step()
         if i>1 and all(r['action']=='0xa' for r in ready): break
@@ -49,8 +72,10 @@ def run_match(out,throws=False):
         q.write(p+0x10,i+1,1)
         run(lab['HulkUniforms.update_'],p)
         assert q.read(q.read(p+q.read(table+32,2))+0x50)==q.read(table+64+32*(i+1))
+    step.tick=0
+    sounds.clear()
     if throws:
-        return holds(q,run,players,step,digest,working,dest)
+        return holds(q,run,players,step,digest,working,dest,sounds)
     def press(port,age,y):
         pad=0x80045228+10*port
         for i,on in enumerate((age==0,age==0,age==0,age==1)):
@@ -70,16 +95,17 @@ def run_match(out,throws=False):
             write(working/'samples.json',rows)
         if tick>100 and all(p['action']=='0xa' for p in row[::2]):break
     delta=max(r[0]['y'] for r in rows)-ready[0]['y']
-    result=dict(sha256=digest,rows=rows,rise=delta,Mario=rows[65][1]['pct'],Kirby=rows[65][3]['pct'])
+    result=dict(sha256=digest,rows=rows,rise=delta,Mario=rows[65][1]['pct'],Kirby=rows[65][3]['pct'],sounds=sounds)
     write(working/'trace.json',result)
     assert result['Mario']==16 and result['Kirby']==18,rows[65]
+    assert rows[17][0]['t']==16 and rows[17][0]['flag']==1
     assert delta>750 and any(r[0]['action']=='0x3a' for r in rows)
     assert all(p['action']=='0xa' for p in row[::2]),row
     write(dest/'battle.json',result)
     native.log('Clap, smash and recovery',row,delta)
 
 
-def holds(q,run,players,step,digest,working,dest):
+def holds(q,run,players,step,digest,working,dest,sounds):
     for o,p in players[::2]:
         run(0x80149ba8,o)
         assert q.read(p+0x24)==0xa6
@@ -112,6 +138,25 @@ def holds(q,run,players,step,digest,working,dest):
     assert all(p['air'] and p['y']>0 for p in trace[-1][::2])
     write(dest/'throws.json',dict(sha256=digest,issued=issued,rows=trace,passed=True))
     native.log('Forward, back, both jump',trace[-1])
+    air=[]
+    sounds.clear()
+    step.tick=0
+    for tick in range(80):
+        if tick<=4:
+            for port in (0,2):
+                for i,on in enumerate((tick==2,tick==2,tick==2,tick==3)):
+                    q.write(0x80045228+port*10+2*i,0x4000 if on else 0,2)
+        air.append(step())
+        if tick%10==0:
+            native.log('Air B',tick,air[-1][::2])
+        if tick>16 and all(r['action']=='0xa' for r in air[-1][::2]):
+            break
+    write(working/'air.json',dict(rows=air,sounds=sounds))
+    for i in (0,2):
+        assert any(r[i]['action']=='0xe5' and r[i]['air'] and r[i]['flag']==1
+                   and r[i]['t']==16 for r in air)
+        assert air[-1][i]['action']=='0xa'
+    write(dest/'air.json',dict(sha256=digest,rows=air,sounds=sounds))
 
 
 if __name__=='__main__':

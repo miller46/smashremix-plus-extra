@@ -18,7 +18,7 @@ def color(pixel,tint):
     return (red<<11)|(green<<6)|(blue<<1)|1
 
 
-def assemble(profile,main,model,info):
+def assemble(profile,main,model,info,variants_data):
     buf=bytearray(model)
     reloc=chain(buf,4)
     before=len(reloc)
@@ -64,6 +64,9 @@ def assemble(profile,main,model,info):
             link(header+64+slot*32+4*i,display)
             displays[j]=display
         variants[name]=dict(displays=displays,tiles=tiles)
+    import clap
+    assert [profile['joints'][j]['engine_id'] for j in (0,6,12)]==[4,10,16]
+    clap.attach(append,link,header,info,variants_data)
     assert len(buf)<SENTINEL
     for a,b in zip(reloc[before-1:],reloc[before:]+[SENTINEL]):
         struct.pack_into('>H',buf,a,b//4)
@@ -81,7 +84,7 @@ def assemble(profile,main,model,info):
 
 
 def install(out):
-    from source import BASE, PKG
+    from source import BASE, PKG, ROOT
     import yaml
     import json
     info=json.loads((out/'model.json').read_bytes())
@@ -91,6 +94,13 @@ def install(out):
         file=file.replace('MISES','HULK').replace('Mises','Hulk').replace('mises','hulk')
         file=file.replace('4D495331','484C4B31').replace('Vienna','Charcoal')
         file=file.replace('JOINT_COUNT(6)',f'JOINT_COUNT({len(PARTS)})')
+        if rel=='suits.asm':
+            before='        addiu   t4, t0, 0x0020'
+            assert file.count(before)==1
+            file=file.replace(before,'        lw      t9, 0x001C(t0)              // Thunderclap table\n'+before)
+            marker='        _return:\n        jr      ra'
+            assert file.count(marker)==1
+            file=file.replace(marker,(ROOT/'scripts/hulk/palms.asm').read_text().rstrip()+'\n'+marker,1)
         assert info['attribute']==0x348
         (PKG/rel).write_text(file,newline='\n')
     req=(BASE/'rules/main_reqlist.txt').read_text()

@@ -50,14 +50,20 @@ def events(k,clips):
     if 'AUTO_CANCEL_OFF' in m:
         at(m['AUTO_CANCEL_OFF'])
         cmds.append('dw 0x58000064')
+    if k.startswith('NSP'):
+        assert m['CONTACT']==m['HIT_ON']
+        at(m['CALL'])
+        cmds.extend(['Moveset.SET_FLAG(1)','Moveset.VOICE_2(Hulk.FGM.EFFORT)'])
     def punch(key,start,end):
         damage,angle,base,scaling,boxes=POWER[key]
         at(start)
-        if damage>=13:
-            cmds.append('Moveset.VOICE(Hulk.FGM.EFFORT)')
-        cmds.append('Moveset.SFX(0x002B)')
         if k.startswith('NSP'):
-            cmds.extend(['Moveset.CREATE_GFX(0,31,0,335,475,12,16,20)','Moveset.SCREEN_SHAKE(0)'])
+            cmds.extend(['Moveset.SFX(Hulk.FGM.CLAP)','Moveset.CREATE_GFX(0,31,0,335,475,12,16,20)',
+                         'Moveset.SCREEN_SHAKE(0)'])
+        else:
+            if damage>=13:
+                cmds.append('Moveset.VOICE(Hulk.FGM.EFFORT)')
+            cmds.append('Moveset.SFX(0x002B)')
         if k=='DSP_GROUND':
             cmds.extend(['Moveset.CREATE_GFX(0,18,0,14,279,18,0,23)',
                          'Moveset.CREATE_GFX(0,18,0,14,-279,18,0,23)','Moveset.SCREEN_SHAKE(1)'])
@@ -71,6 +77,9 @@ def events(k,clips):
         at(end)
         cmds.append('Moveset.END_HITBOXES()')
     punch(k,m['HIT_ON'],m['HIT_OFF'])
+    if k.startswith('NSP'):
+        at(m['CLOSE'])
+        cmds.append('dw 0x58000000')
     if k=='DSMASH':
         punch('DSMASH_BACK',m['HIT_2_ON'],m['HIT_2_OFF'])
     if 'COMBO_ON' in m:
@@ -107,7 +116,7 @@ def install(full):
         '    constant DIVE(11)','    leap_lift:','    float32 33.0,105.0',
         '    fall_drift:','    float32 0.86','    landing_speed:','    float32 1.0'])
     cfg=yaml.safe_load((PKG/'config.yaml').read_text())
-    cfg.update(sounds={'7FA0':'effort','7FA1':'hurt','7FA2':'roar','7FA3':'announcer'},announcer_fgm='7FA3')
+    cfg.update(sounds={'7FA0':'effort','7FA1':'hurt','7FA2':'roar','7FA3':'announcer','7FA4':'clap'},announcer_fgm='7FA3')
     cfg['attributes'].update(death_fgm='7FA1',death_fgm_2='7FA2',star_ko_fgm='7FA2',damaged_fgm='7FA1',
                    attack_sfx_1='7FA0',attack_sfx_2='7FA0',attack_sfx_3='7FA0',heavy_lift_fgm='7FA0')
     (PKG/'config.yaml').write_text(yaml.safe_dump(cfg,sort_keys=False),newline='\n')

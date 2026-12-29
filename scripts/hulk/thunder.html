@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hulk · Thunderclap</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101817;color:#f2f5ec;font:16px/1.45 system-ui,sans-serif}
+main{width:min(100%,1000px);margin:3vh auto;padding:16px}header,nav,.timeline{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+header{justify-content:space-between}h1{margin:0;font:italic clamp(38px,7vw,76px)/1 Impact,sans-serif;letter-spacing:.01em}
+small{color:#b9ef75;font-weight:750;text-transform:uppercase;letter-spacing:.14em}
+p{margin:.5em 0;color:#c4d5cc}#stage{display:flex;background:#151e2b;border:1px solid #3d514d;border-radius:12px;overflow:hidden}
+figure{margin:0;text-align:center;width:50%}figure+figure{border-left:1px solid #34454d}
+figcaption{padding:14px 0 0;color:#bacbde}figure+figure figcaption{color:#ffe285}
+canvas{width:100%;display:block}button,select{padding:.65em .95em;color:#f4f7ed;background:#223432;border:1px solid #475e54;border-radius:6px;font:inherit;cursor:pointer}
+button:hover,select:hover{border-color:#b9ef75}button#play{background:#b9ef75;font-weight:bold;color:#172413}
+nav,.timeline{margin:1.25em 0}input{accent-color:#b9ef75;flex:1;min-width:70px}output{font-variant-numeric:tabular-nums;min-width:68px}
+a{color:#b9ef75}footer{font-size:.9em;border-top:1px solid #375148;padding-top:.6em}
+@media(max-width:600px){main{margin:0 auto;padding:12px}nav,.timeline{gap:6px}button,select,figcaption{font-size:13px}p{font-size:14px}}
+</style>
+<main>
+<header><div><small>Hulk &nbsp; / &nbsp; Neutral B</small><h1>THUNDERCLAP!</h1></div>
+<p>Tap <strong>B</strong> with the stick centered.<br>Try it on the ground or after a jump.</p></header>
+<nav>
+<button id="play">Play with sound</button><button id="slow">Slow motion</button>
+<select id="action" aria-label="Action"><option value="NSP_GROUND">Ground · 16%</option><option value="NSP_AIR">Air · 14%</option></select>
+<select id="angle" aria-label="Camera"><option value="-90">Facing right</option><option value="90">Facing left</option><option value="-45">Three-quarter</option><option value="0">Front</option></select>
+</nav>
+<div id="stage"><figure><figcaption>H04 · Previous</figcaption><canvas></canvas></figure>
+<figure><figcaption>/*VERSION*/ · Open palms</figcaption><canvas></canvas></figure></div>
+<div class="timeline"><button id="hit">Palm contact</button><input type="range" id="time" aria-label="Tick" min="0" max="44" value="16"><output id="tick"></output></div>
+<footer><p id="phase"></p>
+<p>Both panels use exported poses at the same scale. Sound plays the new grunt and handclap cues. The words appear above Hulk in the side views. Slow motion is silent.</p>
+<p>Game movement, hit effects and hit pause are excluded. <a href="index.html#NSP_GROUND">All moves</a></p></footer>
+</main>
+<script>
+/*RASTER*/
+const p=/*DATA*/;
+const draw=study(p), $=id=>document.getElementById(id);
+const panels=[...document.querySelectorAll('canvas')].map(c=>{
+ c.width=p.width;c.height=p.height;return c.getContext('2d')
+});
+const pixels=panels[0].createImageData(p.width,p.height);
+const audio=new Audio(p.wav), seek=$('time'),view=$('angle'),action=$('action');
+const m=p.markers;
+let generation=0;
+function paint(t){
+ seek.value=t;
+ panels.forEach((c,i)=>{draw(i,action.value,t,Number(view.value),pixels.data);c.putImageData(pixels,0,0)});
+ $('tick').textContent=t+' / '+m.END;
+ $('phase').textContent=t<m.CALL?'Windup':t<m.CONTACT?'Arms spread · Hulk calls out':t<m.HIT_OFF?'Palms together · hit active':t<m.CLOSE?'Recoil · hands separate':'Back to guard';
+}
+function stop(){++generation;audio.pause();$('play').textContent='Play with sound'}
+function start(slow){
+ stop();const token=generation;let began=performance.now();
+ paint(0);
+ function update(now){
+  if(token!==generation)return;
+  let t=Math.min(m.END,Math.floor(slow?(now-began)*.015:audio.currentTime*60));
+  if(t!==Number(seek.value))paint(t);
+  if(slow?t===m.END:audio.ended){paint(m.END);stop();return}
+  requestAnimationFrame(update)
+ }
+ if(!slow){
+  audio.currentTime=0;
+  audio.play().catch(()=>{if(token===generation){stop();$('phase').textContent='Playback unavailable. Use Slow motion to review the poses.'}});
+  $('play').textContent='Replay with sound'
+ }
+ requestAnimationFrame(update)
+}
+$('play').onclick=()=>start(false);$('slow').onclick=()=>start(true);
+view.onchange=()=>paint(Number(seek.value));action.onchange=()=>{stop();paint(m.CONTACT)};
+seek.oninput=()=>{stop();paint(Number(seek.value))};$('hit').onclick=()=>{stop();paint(m.CONTACT)};
+paint(m.CONTACT);
+</script>
+</html>

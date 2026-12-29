@@ -34,7 +34,7 @@ def showcase(out):
         n=actor['clips'][k]['n']-1
         end={'IDLE':56,'RUN':60,'JAB_1':12,'FALL_SPECIAL':17}.get(k,n)
         w,h=356,300
-        pics=render(dict(actors=[actor],width=w,height=h,ground=284,scale=.276),
+        pics=render(dict(actors=[actor],width=w,height=h,ground=284,scale=.235 if k.startswith('NSP') else .276),
                     [(0,k,i%n,angle) for i in range(end)])
         for i,pic in enumerate(pics):
             card=Image.new('RGB',(w,h+48),'#15201d')

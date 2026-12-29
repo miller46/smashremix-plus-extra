@@ -16,7 +16,7 @@ def limb(p, start, end, length, radius):
     return d.dot(x)*length/axis.length, d.dot(y)*radius, d.dot(z)*radius
 
 
-def fit(component, triangle):
+def fit(component, triangle, opened=False):
     x,y,z = sum(map(Vector, triangle),Vector())/3
     s = 1 if x>0 else -1
     arm,leg = (4,16) if s>0 else (10,21)
@@ -40,6 +40,11 @@ def fit(component, triangle):
     if abs(x)>.8:
         def knuckle(p):
             u,v,w=limb(p,(s*.946,1.295,-.004),(s*1.063,1.015,.025),88,306)
+            if opened:
+                # Extend the source fingers. Flatten the thumb and turn the
+                # pads slightly inward to meet the other palm on contact.
+                pad=max(0,min(1,(u-72)/24))
+                return u*1.09,v,.62*w-s*25*pad
             # Fold the four fingertips toward the palm, preserving the nails' UVs.
             fold=max(0,min(1,(u-60)/55))
             return u-34*fold*fold,v*.91,w*.95-s*52*fold*fold
@@ -135,7 +140,41 @@ def author(rig,profile):
                 layer.data[i].uv=st
 
 
-def collect(profile):
+def palms(profile):
+    """Register a second hand shape against the original skin's cut rings."""
+    obj=bpy.data.objects['Hulk']
+    mesh=obj.data
+    if mesh.shape_keys and 'Thunderclap' in mesh.shape_keys.key_blocks:
+        return
+    obj.shape_key_add(name='Basis')
+    key=obj.shape_key_add(name='Thunderclap')
+    opened={}
+    for i,tri,_ in read_obj():
+        j,closed=fit(i,tri)
+        if j in (6,12):
+            for p,q in zip(closed,fit(i,tri,True)[1]):
+                opened[j,tuple(round(x,2) for x in p)]=q
+    axis=Matrix(profile['authoring_to_runtime']).to_4x4()
+    rest=[axis.inverted()@m for m in runtime_world_matrices(profile)]
+    used=set()
+    for v in mesh.vertices:
+        j=v.groups[0].group
+        if j not in (6,12):
+            continue
+        p=rest[j].inverted()@v.co
+        # Inverse bind rounding is below .001 unit. The two joint caps are
+        # part of the hand as well and narrow with the palm.
+        match=next((k for k in opened if k[0]==j and (Vector(k[1])-p).length<.011),None)
+        if match:
+            used.add(match)
+            p=Vector(opened[match])
+        else:
+            p.z*=.72
+        key.data[v.index].co=rest[j]@p
+    assert used==set(opened),len(set(opened)-used)
+
+
+def collect(profile,opened=False):
     obj=bpy.data.objects['Hulk']
     assert obj.parent.name=='HumanoidRig' and obj.matrix_local==Matrix.Identity(4)
     mesh=obj.data
@@ -147,7 +186,10 @@ def collect(profile):
         vs=[mesh.vertices[i] for i in face.vertices]
         assert len(vs)==3 and all(len(v.groups)==1 and v.groups[0].weight==1. for v in vs)
         j,={groups[v.groups[0].group] for v in vs}
-        row=dict(joint=j,vertices=[tuple(rest[j]@v.co) for v in vs],**mats[face.material_index])
+        if opened and j not in (6,12):
+            continue
+        points=mesh.shape_keys.key_blocks['Thunderclap'].data if opened else mesh.vertices
+        row=dict(joint=j,vertices=[tuple(rest[j]@points[v.index].co) for v in vs],**mats[face.material_index])
         if 'texture' in row:
             row.update(uv=[tuple(mesh.uv_layers.active.data[i].uv) for i in face.loop_indices])
         result.append(row)

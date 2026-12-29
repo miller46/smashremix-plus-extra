@@ -1,8 +1,10 @@
 # Hulk · Avengers
 
-**December 26 · [H04 scoped ROM](../../artifacts/hulk/H04/candidate/HULK-H04-SRAM32.z64) · [Comparison](../../artifacts/hulk/H04/index.html) · [Short reel](../../artifacts/hulk/H04/reel.gif) · [Build receipt](../../artifacts/hulk/H04/candidate/build.json)**
+**December 29 · [H05 scoped ROM](../../artifacts/hulk/H05/candidate/HULK-H05-SRAM32.z64) · [Play Thunderclap with sound](../../artifacts/hulk/H05/thunderclap.html) · [Compare H04](../../artifacts/hulk/H05/index.html#NSP_GROUND) · [Offline receipt](../../artifacts/hulk/H05/candidate/receipt.json)**
 
-Hulk is the only extra, 0x4D. Cold boot with 8 MB RDRAM and a fresh SRAM32 save. Keep this save separate from the daily roster and other scoped ROMs. SHA256 `fda7fbde51d00bf3abb6fa4932ea37f967e1a8479a5b08c87c51c63c02632301`.
+Hulk is the only extra, 0x4D. Cold boot with 8 MB RDRAM and a fresh SRAM32 save. Keep this save separate from the daily roster and other scoped ROMs. SHA256 `7437d0191b230321f5fe0ef6317a2f8f7396a4121957d1c44a3f42dc26bb4f90`.
+
+**Tap B with the stick centered.** Hulk spreads his palms, grunts and claps them together. “THUNDERCLAP!” appears above him during the move. The spoken line is still missing. Sound blocked the voice clip. The new impact sound is a separate handclap.
 
 Pick contrasting shorts. Confirm Hulk to see the chest beat. On Dream Land, have P2 shield the clap, then step in during recovery. Jump over the ground shock, take turns throwing each other, and use Up B just below a ledge. Rematch with the colors swapped. Listen for the name and check that neither player loses control after an interrupted move.
 
@@ -16,19 +18,31 @@ Pick contrasting shorts. Confirm Hulk to see the chest beat. On Dream Land, have
 | Down B | Both hands overhead, then an 18% ground shock on both sides. In air he dives once and swings downward for 16%. | Jump clear of the low shock. Leave room for the fists. |
 | Grab and stick forward or back | Catch on ticks 7–9. The lift releases forward on 16 for 8% or back on 18 for 9%. | Sidestep the reach or jump before the catch. |
 
+## Thunderclap · H05
+
+The two neutral B actions changed. The other 60 animation files match [H04](../../artifacts/hulk/H04/candidate/HULK-H04-SRAM32.z64). The open hands come from the same Avengers mesh, with their own Thunderclap shape key in the saved scene. The render routine switches the root lettering and both hand displays for each Hulk separately, with opposite lettering orientations for left and right.
+
+The [ground](../../artifacts/hulk/H05/candidate/NSP_GROUND.json) and [air](../../artifacts/hulk/H05/candidate/NSP_AIR.json) scripts use the same markers. The grunt, hands and lettering start on tick 4. The handclap, flash, shake and hitboxes start on tick 16. The hands stay together through tick 20. The lettering clears and the fists return on tick 34. An interruption or landing also clears the effect. [Display and contact checks](../../artifacts/hulk/H05/candidate/thunderclap.json) cover two actors, both directions, interruption, landing and the gap between the closest vertices of the exported hands.
+
+**Offline match.** In the [ground sequence](../../artifacts/hulk/H05/candidate/battle.json) Mario took 16% on contact. The engine requested one clap, even through nine extra frames of hit pause. Hulk returned to idle, took Up B, landed and returned to idle again. The other Hulk hit Kirby with Down B for 18%. After [two throws](../../artifacts/hulk/H05/candidate/throws.json), the two Hulks jumped and used [air B](../../artifacts/hulk/H05/candidate/air.json) together. Both were out of range. The 14% air value comes from the compiled hitboxes. The offline scheduler captures sound requests. It does not play the game mix.
+
+**Motion review.** Compare the [ground](../../artifacts/hulk/H05/NSP_GROUND.png) and [air](../../artifacts/hulk/H05/NSP_AIR.png) samples with H04 at the same scale. The broad windup, open fingers, short contact hold and outward recoil read most clearly at three-quarter view. From directly beside Hulk the palms overlap, so the lettering and crack help sell the impact. The air pose keeps the knees tucked. H05 review focused on these two moves. The broader motion notes below cover H04.
+
+For the live check, face each other with two Hulks and press B. Swap sides, jump, then tap B again. Check the lettering at match distance, whether the clap cuts through the hit sound and whether the fingers close after landing. Interrupt one player during the windup and check the other keeps his own callout. Project64 and N64 results are open.
+
 ## Source and rebuild
 
 Jack supplied the Marvel Future Fight iOS Avengers OBJ. No prior Hulk delivery or move brief was found. Keep the scowl, enormous shoulders, bare feet and torn dark shorts. The separate scenery mesh and specular map stay with the local originals. The archive has no skeleton, motion or audio credit.
 
-The archive came from Jack's Downloads folder. [Source hashes](source.json) cover the selected ZIP and its contents. No ripper is credited in the archive. The full mesh is fitted to the Base Human Captain-compatible rig, with closed joints, tucked fingers and a brighter diffuse map split into twelve RGBA16 tiles. The packed character resource contains 2,096 triangles. [Source and fit](../../artifacts/hulk/H04/fit.png) · [Four costumes](../../artifacts/hulk/H04/lineup.png) · [Menu assets](../../artifacts/hulk/H04/menu.png)
+The archive came from Jack's Downloads folder. [Source hashes](source.json) cover the selected ZIP and its contents. No ripper is credited in the archive. The full mesh is fitted to the Base Human Captain-compatible rig, with closed joints, tucked fingers and a brighter diffuse map split into twelve RGBA16 tiles. The body uses 2,096 triangles. During Thunderclap the display adds two triangles for the lettering. [Source and fit](../../artifacts/hulk/H05/fit.png) · [Four costumes](../../artifacts/hulk/H05/lineup.png) · [Menu assets](../../artifacts/hulk/H05/menu.png)
 
 Keep [hulk.blend](hulk.blend), the profile, bindings, animations, rules and sounds together. The model, keyframes, markers and packed images live in the scene. No extra music. OpenAI Sound supplied new synthetic speech for the name and monster sounds for exertion, hurt and the bellow. [Audio provenance](audio.json) records source hashes and cuts. I listened to the decoded 16 kHz cues in isolation. The announcer is short with a light accent. Actual mix and pronunciation on the select screen need a live check.
 
-Use the locked environment from the repository root. For edits to the saved scene, replace H05 below with a fresh version. The export path reopens the scene and retains the current event tables. When changing timings, update the rule generator and regenerate events in the same pass. The authoring path `replaycombat` regenerates the keyed performances from [acting.py](../../scripts/hulk/acting.py) and [combat.py](../../scripts/hulk/combat.py) before exporting and is how H04 was made. Preserve hand edits before using it. The one-time seed importer expects the original ZIP and its extracted directory. It is unnecessary for ordinary builds.
+Use the locked environment from the repository root. Use a fresh version for each build. The export path reopens the scene and retains the current event tables. For H05 I used `clap` in place of `export` to rekey only the two neutral B actions, regenerate events and export the matched set. The authoring path `replaycombat` regenerates the keyed performances from [acting.py](../../scripts/hulk/acting.py) and [combat.py](../../scripts/hulk/combat.py) before exporting and is how H04 was made. Preserve hand edits before using it. The one-time seed importer expects the original ZIP and its extracted directory. It is unnecessary for ordinary builds.
 
 ```powershell
 .venv/Scripts/python.exe -B -m unittest -v tests.test_hulk_package
-.venv/Scripts/python.exe -B scripts/heavy_resource.py --task "Hulk replay" --timeout 7200 -- .venv/Scripts/python.exe -B -u scripts/hulk/candidate.py H05 export --throws --battle
+.venv/Scripts/python.exe -B scripts/heavy_resource.py --task "Hulk replay" --timeout 7200 -- .venv/Scripts/python.exe -B -u scripts/hulk/candidate.py H06 export --throws --battle
 ```
 
 The local Base Human tools use `scripts/ninja_gait_export.py`, `scripts/ninja_gait_pose.py` and `scripts/ninja_rebuild/raster.js`. Those files are present but untracked in this checkout. Keep them locally for Blender replay and previews. The compiled fighter package can be appended without them.

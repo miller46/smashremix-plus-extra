@@ -39,6 +39,8 @@ if mode not in ('seed','export'):
     if mode!='refit':
         import acting
         acting.author(mode,profile,rig,slots,key_clip)
+    if mode=='clap' or 'combat' in mode or mode=='refit':
+        skin.palms(profile)
     write(PKG/'bindings.json',slots)
     sample(rig,bpy.context.scene,bpy.data.actions['HULK_IDLE'],0)
     rig=save(scene)
@@ -53,8 +55,9 @@ for key,blob in [('main',main),('character',body)]:
     assert list(r['dependencies'])==[resources['character']['file_id'] if row.startswith('$') else
                                      int(row[:4],16) for row in entries[:-1]]
 if 'combat' in mode or (PKG/'suits.asm').exists():
-    import costumes
-    main,body=costumes.assemble(profile,main,body,report)
+    import costumes,clap
+    variants=clap.variants(profile,native,model,skin.collect(profile,opened=True))
+    main,body=costumes.assemble(profile,main,body,report,variants)
 write(out/'model.json',report)
 print('Mesh',len(body),len(triangles),flush=True)
 anim=PKG/'animations'

@@ -58,7 +58,7 @@ def callback(rom,labels,fighter,k,status,facing,duration):
     return dict(action=k,side=facing,exit=exits[0],interruption=7,landing='0x3b',velocities=trace)
 
 
-def windows(rom,address):
+def windows(rom,address,cues=None):
     active=[]
     result=[]
     tick=0
@@ -85,7 +85,9 @@ def windows(rom,address):
         elif op==38:
             address+=12
         else:
-            assert op in (14,17,22),hex(value)
+            assert op in (14,17,18,22),hex(value)
+            if cues is not None:
+                cues.append((tick,op,value&0xffff))
         address+=4
     raise ValueError('Unterminated attack')
 
@@ -148,7 +150,16 @@ def check(stage,rom,labels,fighter,clips,matches,width):
         m=clips[k]['markers']
         if 'HIT_ON' not in m or token in ('0xDC','0xDD','0xDE','0xDF'):
             continue
-        rows=windows(rom,rom.word(int(pointer,16)+4))
+        cues=[]
+        rows=windows(rom,rom.word(int(pointer,16)+4),cues)
+        if k.startswith('NSP') and 'CONTACT' in m:
+            import re
+            asm=(stage.parent/'workspace/build/extra_characters/Hulk/main.asm').read_text()
+            def sound(name):
+                return int(re.search(r'constant '+name+r'\((0x[0-9A-Fa-f]+)\)',asm)[1],16)
+            assert cues==[(m['CALL'],22,1),(m['CALL'],18,sound('EFFORT')),
+                          (m['CONTACT'],14,sound('CLAP')),(m['CLOSE'],22,0)],cues
+            write(dest/(k+'.json'),dict(events=cues,markers=m))
         expected=[(m['HIT_ON'],m['HIT_OFF'])]
         if 'HIT_2_ON' in m:
             expected.append((m['HIT_2_ON'],m['HIT_2_OFF']))
@@ -208,3 +219,56 @@ def check(stage,rom,labels,fighter,clips,matches,width):
         tests.append([port,slot])
     write(dest/'costumes.json',tests)
     print(len(tests),'costume changes on two actors')
+    if 'clap' in info:
+        check_clap(stage,info,labels,cpu,actors,profile,body,clips)
+
+
+def check_clap(stage,info,labels,cpu,actors,profile,body,clips):
+    """Evaluate the relocated display list switch and the packed hand trajectories."""
+    import base64
+    import numpy as np
+    rows=info['clap']
+    changes=[]
+    offsets={j:0x8e8+4*profile['joints'][int(j)]['engine_id'] for j in rows[0]}
+    for fp in actors:
+        for i,(j,offset) in enumerate(offsets.items()):
+            node=fp+0x2000+0x120*i
+            cpu.write(fp+offset,node)
+            cpu.write(node+0x50,body+rows[0][j])
+    active=[0,0]
+    for port,action,direction,flag,target in [
+            (0,0xe4,1,0,0),(0,0xe4,1,1,1),(1,0xe5,-1,1,2),
+            (0,0x48,1,1,0),(1,0xe5,-1,0,0),(1,0xe4,-1,1,2),
+            (0,0xe5,1,1,1),(1,0x3b,-1,1,0),(0,0xa,1,0,0),(1,0xe7,-1,1,0)]:
+        fp=actors[port]
+        cpu.write(fp+0x24,action)
+        cpu.write(fp+0x44,direction)
+        cpu.write(fp+0x180,flag)
+        cpu.run(labels['HulkUniforms.update_'],a0=fp)
+        active[port]=target
+        for owner,row in zip(actors,active):
+            for j,offset in offsets.items():
+                dl=cpu.read(cpu.read(owner+offset)+0x50)
+                assert dl==body+rows[row][j],(action,port,row,j,hex(dl))
+        changes.append([port,hex(action),direction,flag,list(active)])
+    actor=json.loads((stage/'actor.json').read_bytes())
+    def unpack(data,shape):
+        return np.frombuffer(base64.b64decode(data),'<f4').reshape(shape)
+    v=unpack(actor['palms'][0]['verts'],(-1,4))
+    gaps={}
+    for k in ('NSP_GROUND','NSP_AIR'):
+        m=clips[k]['markers']
+        motion=unpack(actor['clips'][k]['world'],(-1,25,3,4))
+        assert actor['window']==[m['CALL'],m['CLOSE']]
+        values=[]
+        for t in range(m['CALL'],m['CLOSE']):
+            a,b=[(motion[t,j,:,:3]@v[v[:,0]==j,1:].T+motion[t,j,:,3:]).T for j in (6,12)]
+            gap=float(np.linalg.norm(a[:,None]-b,axis=2).min())
+            values.append([t,round(gap,2)])
+            if m['HIT_ON']<=t<m['HIT_OFF']:
+                assert gap<2 and a[:,0].min()>-3 and b[:,0].max()<3
+            else:
+                assert gap>15,(k,t,gap)
+        gaps[k]=values
+    write(stage/'candidate/thunderclap.json',dict(switches=changes,nearest_vertices=gaps))
+    print('Two-way callout, interruption and palm contact checked')

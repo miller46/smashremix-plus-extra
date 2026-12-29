@@ -21,8 +21,8 @@ REAR=(51,-166,94)
 FLOAT=((72,-71,135),(108,-125,23))
 OVER=((43,185,95),(52,171,98))
 LOW=((12,-209,69),(27,-208,67))
-WIDE=((169,-12,-106),(170,-27,-107))
-CLAP=((-54,-73,205),(-54,-73,205))
+WIDE=((195,16,-73),(194,3,-80))
+CLAP=((-68,-68,200),(-68,-68,200))
 DOWN=((28,-194,85),(34,-195,-64))
 GUARD=(LEAD,REAR)
 
@@ -38,7 +38,8 @@ class Actor(Human):
                 self.feet[j].extend(self.rest[j].to_3x3()@V(p) for p in face['vertices'])
 
     def frame(self, *, hands=GUARD, height=382, reach=0, lean=.42, yaw=-.46,
-              head=.055, look=-.18, shift=0, bank=0, stride=None, air=0, tuck=0, reverse=1):
+              head=.055, look=-.18, shift=0, bank=0, stride=None, air=0, tuck=0, reverse=1,
+              palms=0,spread=0):
         self.deform={}
         hips=rot(Y,.43*yaw)@rot(Z,bank*.38)
         root=V((shift,height,-20+reach))
@@ -81,7 +82,14 @@ class Actor(Human):
             if bend.cross(line.normalized()).length<.21:
                 bend=V((s*.45,-1,-.2))
             self.solve(j,j+1,j+2,h+line,bend,Matrix.Identity(3))
-            self.place(j+2,self.deform[j+1].to_3x3())
+            wrist_rot=self.deform[j+1].to_3x3()
+            if palms:
+                # Fingers along +Z and slightly raised, thumb edges up. Turn both
+                # palms in as the arms close, independently of forearm roll.
+                aim=rot(Y,s*spread)@rot(X,-.33)@Matrix(((0,0,1),(0,-1,0),(1,0,0)))
+                target=aim@self.rest[j+2].to_3x3().transposed()
+                wrist_rot=wrist_rot.to_quaternion().slerp(target.to_quaternion(),palms).to_matrix()
+            self.place(j+2,wrist_rot)
         return self.basis()
 
     def move(self,k,t,n):
@@ -158,15 +166,24 @@ class Actor(Human):
     def special(self,k,t,n):
         air=k.endswith('_AIR')
         if k.startswith('NSP'):
-            draw=envelope(t,0,11,12,17)
-            clap=envelope(t,12,16,20,37)
-            follow=envelope(t,16,24,26,43)
+            draw=envelope(t,0,9,11,16)
+            clap=envelope(t,11,16,20,35)
+            follow=envelope(t,16,23,25,42)
+            rebound=envelope(t,20,25,26,38)
             base=FLOAT if air else GUARD
-            hands=tuple(tween(tween(tween(q,w,draw),p,clap),r,follow*.46)
-                        for q,w,p,r in zip(base,WIDE,CLAP,LOW))
+            # Arc around the ribs, brake heel to heel, then bounce apart.
+            sweep=ease((t-10)/6)
+            hands=[]
+            for q,w,p in zip(base,WIDE,CLAP):
+                goal=tween(q,w,ease(t/9))
+                x,y,z=tween(goal,p,sweep)
+                z+=99*sin(pi*sweep)
+                x+=42*sin(pi*sweep)
+                hands.append(tween(tween((x,y,z),(88,-113,157),rebound),q,ease((t-25)/18)))
             return self.frame(hands=hands,height=382+29*draw-46*clap-24*follow,
                 lean=.42-.40*draw+.30*clap+.16*follow,yaw=-.46*(1-clap)*(1-draw),
-                reach=-28*draw+62*clap,head=.055-.17*draw+.17*clap,air=air)
+                reach=-28*draw+62*clap,head=.055-.17*draw+.17*clap,air=air,
+                palms=envelope(t,0,8,26,39),spread=1.21*(1-sweep)+.52*rebound)
         if k.startswith('USP'):
             coil=envelope(t,0,4,5,9)
             rush=envelope(t,4,8,16,33)
@@ -201,11 +218,14 @@ def author(mode,profile,rig,slots,key_clip):
     for k in [*SPECIALS,'FALL_SPECIAL','LANDING_SPECIAL']:
         slots[k]=dict(action='HULK_'+k,loop=k=='FALL_SPECIAL')
     for k,b in slots.items():
+        if mode=='clap' and not k.startswith('NSP'):
+            continue
         old=bpy.data.actions.get(b['action'])
         labels={} if not old else {m.name:m.frame for m in old.pose_markers}
         if k in SPECIALS:
             n,on,off=SPECIALS[k]
             labels=dict(HIT_ON=on,HIT_OFF=off,END=n)
+            if k.startswith('NSP'): labels.update(CALL=4,CONTACT=on,CLOSE=34)
             if k.startswith('USP'): labels['LAUNCH']=5
             f=actor.special
         elif k.startswith(('WALK','CROUCH','JUMP','AIR_JUMP','FALL','LANDING')) or k in (

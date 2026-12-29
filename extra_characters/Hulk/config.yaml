@@ -166,4 +166,5 @@ sounds:
   7FA1: hurt
   7FA2: roar
   7FA3: announcer
+  7FA4: clap
 announcer_fgm: 7FA3

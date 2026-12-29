@@ -13,9 +13,11 @@ scope HulkMovesData {
     float32 1.0
     nsp_ground:
     Moveset.END_HITBOXES()
-    Moveset.WAIT(16)
-    Moveset.VOICE(Hulk.FGM.EFFORT)
-    Moveset.SFX(0x002B)
+    Moveset.WAIT(4)
+    Moveset.SET_FLAG(1)
+    Moveset.VOICE_2(Hulk.FGM.EFFORT)
+    Moveset.WAIT(12)
+    Moveset.SFX(Hulk.FGM.CLAP)
     Moveset.CREATE_GFX(0,31,0,335,475,12,16,20)
     Moveset.SCREEN_SHAKE(0)
     Moveset.HITBOX(10,0,0,45,0,0,128,1,1,16,3,0,1,50,0,88,37,0,2)
@@ -24,12 +26,16 @@ scope HulkMovesData {
     Moveset.HITBOX(0,3,0,0,334,488,151,1,1,16,3,0,1,50,0,88,37,0,2)
     Moveset.WAIT(5)
     Moveset.END_HITBOXES()
+    Moveset.WAIT(13)
+    dw 0x58000000
     Moveset.END()
     nsp_air:
     Moveset.END_HITBOXES()
-    Moveset.WAIT(16)
-    Moveset.VOICE(Hulk.FGM.EFFORT)
-    Moveset.SFX(0x002B)
+    Moveset.WAIT(4)
+    Moveset.SET_FLAG(1)
+    Moveset.VOICE_2(Hulk.FGM.EFFORT)
+    Moveset.WAIT(12)
+    Moveset.SFX(Hulk.FGM.CLAP)
     Moveset.CREATE_GFX(0,31,0,335,475,12,16,20)
     Moveset.SCREEN_SHAKE(0)
     Moveset.HITBOX(10,0,0,45,0,0,128,1,1,14,0,0,1,44,0,84,39,0,2)
@@ -38,6 +44,8 @@ scope HulkMovesData {
     Moveset.HITBOX(0,3,0,0,334,488,151,1,1,14,0,0,1,44,0,84,39,0,2)
     Moveset.WAIT(5)
     Moveset.END_HITBOXES()
+    Moveset.WAIT(13)
+    dw 0x58000000
     Moveset.END()
     usp_ground:
     Moveset.END_HITBOXES()

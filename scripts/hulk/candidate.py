@@ -27,7 +27,9 @@ def install(out,mode):
         import events, voice, costumes
         if not (PKG/'audio.json').exists():
             voice.install()
-        full='combat' in mode
+        if not (PKG/'sounds/clap.aifc').exists():
+            voice.impact()
+        full='combat' in mode or mode=='clap'
         events.install(full)
         if full:
             costumes.install(out)
@@ -90,8 +92,8 @@ def build(out):
 if __name__=='__main__':
     assert os.getenv('BLITZ_HEAVY_LOCK_HELD')=='1'
     version,mode=sys.argv[1:3]
-    assert mode in ('seed','special','combat','replaycombat','refit','refitcombat','compile','export','verify','preview')
-    assert all(flag in ('--battle','--throws') for flag in sys.argv[3:])
+    assert mode in ('seed','special','combat','replaycombat','refit','refitcombat','compile','export','verify','preview','clap')
+    assert all(flag in ('--battle','--throws','--preview') for flag in sys.argv[3:])
     assert re.fullmatch('H[0-9]+[a-z]?',version)
     out=WORK/version
     out.mkdir(exist_ok=True,parents=True)
@@ -113,7 +115,7 @@ if __name__=='__main__':
     if mode not in ('verify','compile'):
         from display import preview
         preview(out)
-        if mode=='preview':
+        if mode=='preview' or '--preview' in sys.argv:
             sys.exit()
     if mode!='verify':
         install(out,mode)

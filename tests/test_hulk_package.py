@@ -1,6 +1,8 @@
 """Fast source-package checks. Candidate verification also probes the assembled ROM."""
 import hashlib
 import json
+import re
+import struct
 from pathlib import Path
 import unittest
 
@@ -69,6 +71,52 @@ class HulkPackageTests(unittest.TestCase):
         self.assertEqual(cfg['sounds'][cfg['announcer_fgm']], 'announcer')
         for name, audio in sounds.items():
             self.assertEqual(audio['sha256'], digest(PKG / 'sounds' / (name + '.aifc')))
+
+    def test_thunderclap_timing(self):
+        from smashremix_extra.audio.vadpcm import decode_aifc
+        pcm,rate=decode_aifc((PKG/'sounds/clap.aifc').read_bytes())
+        self.assertEqual(rate,16000)
+        self.assertLess(next(i for i,s in enumerate(pcm) if abs(s)>3000),rate//100)
+        self.assertLess(max(map(abs,pcm)),32767)
+        text=(PKG/'moves_data.asm').read_text()
+        for k,damage in [('NSP_GROUND',16),('NSP_AIR',14)]:
+            m=read('animation_sources.json')[k]['markers']
+            self.assertEqual(m,dict(CALL=4,CONTACT=16,HIT_ON=16,HIT_OFF=21,CLOSE=34,END=44))
+            lines=text.split(k.lower()+':',1)[1].split('Moveset.END()',1)[0].splitlines()
+            tick=0
+            cues=[]
+            for line in lines:
+                wait=re.search(r'Moveset.WAIT\((\d+)\)',line)
+                if wait:
+                    tick+=int(wait[1])
+                elif 'Moveset.HITBOX(' in line:
+                    self.assertEqual((tick,int(line.split(',')[9])),(m['CONTACT'],damage))
+                elif 'Hulk.FGM.' in line or 'SET_FLAG' in line or '58000000' in line:
+                    cues.append((tick,line.strip()))
+            self.assertEqual(cues,[(4,'Moveset.SET_FLAG(1)'),(4,'Moveset.VOICE_2(Hulk.FGM.EFFORT)'),
+                                   (16,'Moveset.SFX(Hulk.FGM.CLAP)'),(34,'dw 0x58000000')])
+
+    def test_clap_mesh(self):
+        from scripts.hulk.clap import lettering
+        from scripts.blitz_humanoid.profile import chain,target
+        blob=(PKG/'character.bin').read_bytes()
+        tile=lettering()
+        self.assertEqual(blob.count(tile['rgba16']),1)
+        main=(PKG/'main.bin').read_bytes()
+        profile=read('profile.json')
+        base=profile['engine']['attribute_offset']
+        header=target(main,base+0x348)
+        self.assertEqual(blob[header:header+4],b'HLK1')
+        links=set(chain(blob,4))
+        self.assertIn(header+28,links)
+        start=target(blob,header+28)
+        self.assertTrue(set(range(start,start+36,4))<=links)
+        rows=[[target(blob,start+i*12+j*4) for j in range(3)] for i in range(3)]
+        self.assertEqual(struct.unpack_from('>I',blob,rows[0][0])[0],0xdf000000)
+        self.assertEqual(len(set(r[0] for r in rows)),3)
+        self.assertEqual(rows[1][1:],rows[2][1:])
+        for j in (1,2):
+            self.assertNotEqual(rows[0][j],rows[1][j])
 
 
 if __name__ == '__main__':
