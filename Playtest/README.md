@@ -1,6 +1,6 @@
 # Jack’s playtest builds
 
-**December 28 · Keep [R53 with 35 extras](EXTRA35-20261226R53-RECOVERY-SRAM96.z64).** Cartman C05 is a separate test. R53 remains the latest full roster to pass offline qualification.
+**December 29 · Keep [R53 with 35 extras](EXTRA35-20261226R53-RECOVERY-SRAM96.z64).** Hulk H05 and Cartman C05 are separate tests. R53 remains the latest full roster to pass offline qualification.
 
 [Match checklist and recovery review](../docs/recovery-r53.md) · [Compare the moves](../artifacts/recovery-r53/review/index.html) · [Project64 profile](../artifacts/recovery-r53/candidate/Project64.rdb) · [Offline results](../artifacts/recovery-r53/candidate/qualification.json)
 
@@ -37,7 +37,7 @@ Cold boot each with 8 MB and its own blank 32 KB save. Each adds one fighter at 
 | Open a ROM | One check on Dream Land | Preview and notes |
 | --- | --- | --- |
 | [Cartman C05](../artifacts/cartman/C05/candidate/CARTMAN-C05-SRAM32.z64) | Try the belly bump, rising headbutt and spinning kicks on both sides. Spend your jump below the stage, then use Up B. Repeat after three gulps. | [Compare C04](../artifacts/cartman/C05/smashes.gif) · [Up B](../artifacts/cartman/C05/recovery.gif) · [Moves](../extra_characters/Cartman/README.md) |
-| [Hulk H04](../artifacts/hulk/H04/candidate/HULK-H04-SRAM32.z64) | Shield Thunderclap, jump the Down B shock and trade throws. | [Motion](../artifacts/hulk/H04/index.html) · [Controls](../extra_characters/Hulk/README.md) |
+| [Hulk H05](../artifacts/hulk/H05/candidate/HULK-H05-SRAM32.z64) | Tap B with the stick centered, then try it in the air. Watch for “THUNDERCLAP!” and listen for the grunt and handclap. The spoken line is still missing. | [Compare with sound](../artifacts/hulk/H05/thunderclap.html) · [Controls](../extra_characters/Hulk/README.md) |
 | [Earthworm Jim J04](../artifacts/jim/J04/candidate/JIM-J04-SRAM32.z64) | Tap B, then hold for rapid fire. **Skip J02 and J03** due to the first-shot crash. | [Compare](../artifacts/jim/J04/index.html) · [Controls](../extra_characters/EarthwormJim/README.md) |
 | [Optimus Prime P05](../artifacts/optimus/P05/OPTIMUS-P05-SRAM32.z64) | Try down smash with Mario behind you, then recover with the jets below each ledge. | [Compare](../artifacts/optimus/P05/changes.gif) · [Checks](../docs/optimus.md) |
 | [Boris Strikes 03](../artifacts/boris-strikes/v3/BORIS-STRIKES-03-SRAM32.z64) | Down smash with Kirby in front and behind. Four match simulations passed. A broader installer test timed out. | [Kicks](../artifacts/boris-strikes/v3/sweep.gif) · [28 clips](../artifacts/boris-strikes/v3/index.html) · [Limits](../docs/boris-strikes.md) |
