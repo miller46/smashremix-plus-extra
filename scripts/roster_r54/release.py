@@ -118,9 +118,12 @@ def portraits():
 
 
 def stage():
-    assert digest(ROOT/'src/InputDelay.asm') == digest(ROOT/'smashremix/src/InputDelay.asm')
+    # A clean clone has no generated src/ yet. Check every existing copy
+    # against the pinned submodule, including the newly staged input.
+    b.delay()
     b.stage = parent.rebuild.stage
     m.prepare()
+    b.delay()
     import moves
     roster.original = moves.changes
     with patch.object(moves,'changes',overlay):
