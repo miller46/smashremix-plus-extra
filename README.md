@@ -6,7 +6,7 @@
 
 ## Local playtest
 
-Open [Jack’s playtest builds](Playtest/README.md) for the current ROM, what changed, what to try and the next stopping point. The ROMs live in the `Playtest` folder in this checkout.
+Open [Jack’s playtest builds](Playtest/README.md) for the current ROM and match checklist. [Rebuild R54 with 40 extras](docs/roster-r54.md#rebuild-from-git) to play Hulk, Cartman, Optimus Prime, Earthworm Jim and Clippy together. The cartridges and saves stay local.
 
 [Fighter progress](docs/character-finishing-status-20261211.md) · [Playtest fixes](CHARACTER_PRIORITIES.md) · [New character briefs](NEW_CHARACTERS.md)
 

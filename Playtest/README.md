@@ -1,6 +1,27 @@
 # Jack’s playtest builds
 
-**December 29 · Keep [R53 with 35 extras](EXTRA35-20261226R53-RECOVERY-SRAM96.z64).** Hulk H05 and Cartman C05 are separate tests. R53 remains the latest full roster to pass offline qualification.
+**December 29 · [Play R54 with 40 extras](EXTRA40-20261229R54-ROSTER-SRAM96.z64)** · [Full notes and rebuild](../docs/roster-r54.md) · [Project64 profile](../artifacts/roster-r54/candidate/Project64.rdb) · [Offline results](../artifacts/roster-r54/candidate/qualification.json)
+
+**Cold boot with 8 MB RDRAM and a fresh SRAM96 save.** Keep older saves and states separate. The save layout changed. The 92.7 MiB ROM exceeds the builder’s 64 MiB console warning.
+
+R54 keeps the R53 roster and adds five fighters. Age of Empires stays separate. Cycle the bonus portrait with Z or R.
+
+| New pick | Bonus | ID | Try in a match |
+| --- | ---: | --- | --- |
+| Cartman C05 | 15 | `0x53` | Finish three Down B gulps, try a spinning down smash, then check size after a KO. |
+| Clippy C01 | 16 | `0x54` | Throw a paper airplane and check that the sheet returns. |
+| Earthworm Jim J04 | 23 | `0x5B` | Tap B once, then hold for rapid fire. |
+| Hulk H05 | 26 | `0x5E` | Try neutral B on the ground and in the air. Expect a grunt and clap, with the spoken word still missing. |
+| Optimus Prime P05 | 34 | `0x69` | Use Down B to ram in truck form and again to unfold. |
+
+**Two controllers on Dream Land.** Pick Hulk against Cartman. Interrupt a gulp, take a stock and return to selection. Rematch as Optimus against Jim and check that both players have control.
+
+All 42 offline check groups passed on `5a39411c…`, including [four newcomers in one match](../artifacts/roster-r54/candidate/mixed.json) and [13 Tag Team lineups](../artifacts/roster-r54/candidate/tag.json). Project64 and hardware play remain open.
+
+<details>
+<summary>Previous full roster · R53 with 35 extras</summary>
+
+[Play R53](EXTRA35-20261226R53-RECOVERY-SRAM96.z64) with its own save.
 
 [Match checklist and recovery review](../docs/recovery-r53.md) · [Compare the moves](../artifacts/recovery-r53/review/index.html) · [Project64 profile](../artifacts/recovery-r53/candidate/Project64.rdb) · [Offline results](../artifacts/recovery-r53/candidate/qualification.json)
 
@@ -30,9 +51,11 @@ R53 gives Achilles, Blitz, Kamek, Mises and Scorpion more reach on Up B. Blitz�
 
 </details>
 
+</details>
+
 ## Separate fighter tests · fresh SRAM32 saves
 
-Cold boot each with 8 MB and its own blank 32 KB save. Each adds one fighter at **0x4D**. All five ROMs match their offline receipts. Project64 and N64 play remain open.
+Cold boot each with 8 MB and its own blank 32 KB save. Each adds one fighter at **0x4D**. Project64 and N64 play remain open.
 
 | Open a ROM | One check on Dream Land | Preview and notes |
 | --- | --- | --- |
@@ -42,7 +65,7 @@ Cold boot each with 8 MB and its own blank 32 KB save. Each adds one fighter at 
 | [Optimus Prime P05](../artifacts/optimus/P05/OPTIMUS-P05-SRAM32.z64) | Try down smash with Mario behind you, then recover with the jets below each ledge. | [Compare](../artifacts/optimus/P05/changes.gif) · [Checks](../docs/optimus.md) |
 | [Boris Strikes 03](../artifacts/boris-strikes/v3/BORIS-STRIKES-03-SRAM32.z64) | Down smash with Kirby in front and behind. Four match simulations passed. A broader installer test timed out. | [Kicks](../artifacts/boris-strikes/v3/sweep.gif) · [28 clips](../artifacts/boris-strikes/v3/index.html) · [Limits](../docs/boris-strikes.md) |
 
-## Separate Clippy test
+## Earlier Clippy test
 
 **[Play C01 with 36 extras](EXTRA36-20261226C01-CLIPPY-SRAM96.z64)** · [Changes and controller checklist](../docs/clippy-c01.md) · [Project64 profile](../artifacts/clippy-c01/candidate/Project64.rdb) · [Offline results](../artifacts/clippy-c01/candidate/qualification.json)
 
