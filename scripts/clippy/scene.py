@@ -13,7 +13,8 @@ def play(out):
     env=dict(globals(),info=info,OUT=out)
     exec(compile(body,str(path),'exec'),env)
     q,run,players,ready,step=env['pair']('Clippy','Clippy',0,'jab')
-    assert [x['kind'] for x in ready]==[0x53,0,0x53,8]
+    kind=int(info['packages']['CLIPPY'],16)
+    assert [x['kind'] for x in ready]==[kind,0,kind,8]
     for o,p in players[::2]:
         run(0x8014ea44,o)
         assert q.read(p+0x24)==0xbe

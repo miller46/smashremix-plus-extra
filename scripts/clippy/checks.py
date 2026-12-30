@@ -3,27 +3,37 @@ from scripts.clippy.roster import C,W,ROM,read,write,digest,m,A,D,R51,ROOT
 import shutil,sys
 
 
-def adjust(module,key,changes):
+def adjust(module,key,changes,*,slots=133,hosts=(0x2cfd8,),extra_teams=()):
+    # The original table had 132 slots, 30 distinct custom tiles, and
+    # 40 bonus entries. Each added fighter owns one of the reused flashes.
+    assert slots == 132+len(hosts)
     changes=dict(changes)
     if key in ('verify','dispatch','heap'):
         assert changes['==131']=='==132'
-        changes['==131']='==133'
+        changes['==131']=f'=={slots}'
     elif key=='data_screen':
         for old,new in list(changes.items()):
             if 'limit=132' in new:
-                changes[old]=new.replace('limit=132','limit=133').replace('131,132,255','131,132,133,255')
+                limits=','.join(map(str,range(131,slots+1)))
+                changes[old]=new.replace('limit=132',f'limit={slots}').replace('131,132,255',limits+',255')
     elif key=='queue_cases':
         old,=changes
-        changes[old]=changes[old].replace('(0x83000000,131)]','(0x83000000,131),(0x84000000,132)]')
+        assert changes[old].endswith(']')
+        changes[old]=changes[old][:-1]+''.join(f',({i<<24},{i})' for i in range(132,slots))+']'
     elif key=='tag':
         old,=changes
         changes[old]+=', [[132],[131],[130],[129]], [[int(ids["CLIPPY"],16),8],[8,int(ids["CLIPPY"],16)],[a,b],[k,c]]'
+        for teams in extra_teams:
+            changes[old]+=', '+repr(teams)
     elif key=='payloads':
-        changes["'0x80','0x81','0x82'"]="'0x82','0x83','0x84'"
+        changes["'0x80','0x81','0x82'"]=','.join(repr(hex(i)) for i in range(slots-3,slots))
     elif key=='portraits':
-        changes.update({'==28':'==31',"bonus_chars'],39":"bonus_chars'],41",'==39':'==41',
-            '0x30208,':'0x30208,0x2cfd8,0x2e090,0x2f148,',
-            'ref<0x312c0':'ref<0x312c0 and ref not in (0x2cfd8,0x2d838,0x2e090,0x2f148,0x2e8f0,0x2f9a8)',
+        shared=tuple(hosts)+(0x2e090,0x2f148)
+        refs=shared+tuple(offset+0x860 for offset in shared)
+        bonus=40+len(hosts)
+        changes.update({'==28':f'=={30+len(hosts)}',"bonus_chars'],39":f"bonus_chars'],{bonus}",'==39':f'=={bonus}',
+            '0x30208,':f'0x30208,*{shared!r},',
+            'ref<0x312c0':f'ref<0x312c0 and ref not in {refs!r}',
             "        pix,w,h=get_image_data(W/'extra_characters'/src/'portrait.png')":"""        if n=='Clippy':
             assert ref==0x2d838
             art,w,h=get_image_data(W/'extra_characters/Clippy/stock_icon_0.png')
@@ -42,7 +52,7 @@ def adjust(module,key,changes):
 original=m.adapt
 
 
-def cpu_checks():
+def cpu_checks(C=C,count=133):
     """Replay the captured decision with the candidate's code, IDs and AI tables."""
     from scripts.cpu_attack_slots import replay as test
     from tests.test_css_preview_runtime import CssRom
@@ -58,7 +68,7 @@ def cpu_checks():
     end=symbols['custom_heap']
     assert 0x80400000<end<0x80800000
     ram[0x400000:end-test.BASE]=image.block(0x80400000,end-0x80400000)
-    tables=test.attack_tables(ram,symbols,133)
+    tables=test.attack_tables(ram,symbols,count)
     # Supply the exact compiled stack offsets to the replay helper, which
     # uses this map to enable its postconditions for the repaired version.
     offsets={}
@@ -76,6 +86,22 @@ def cpu_checks():
             assert 'routine' in row and 'address' not in row
             rows.append(row)
     return dict(**tables,cases=rows)
+
+
+def clippy_idle(W):
+    # Clippy's idle moves the clip as a unit. Require its complete
+    # animation and joint layout rather than inferring a missing pose.
+    folder=ROOT/'scripts/dragonite/stadium'
+    sys.path[:0]=[str(folder),str(ROOT/'tests')]
+    import roster as opponents
+    assert opponents.__file__==str(folder/'roster.py')
+    opponents.clippy_idle=(W/'extra_characters/Clippy/animations/ReviveWait.bin').read_bytes()
+    m.adapt(opponents,'roster',{'            assert len(tracks)>2':"""            if name=='CLIPPY':
+                assert blob==clippy_idle and len(joints)==25 and flags==0
+                assert set(tracks)=={2} and scripts==[None,None,96]+[None]*21
+                assert any(np.ptp(values)>0 for values in tracks[2].values())
+            else:
+                assert len(tracks)>2"""})
 
 
 def check(key):
@@ -99,19 +125,7 @@ def check(key):
         q=old.read_bytes()
         assert len(p)==len(q) and p[:0x2d028]==q[:0x2d028] and p[0x2d828:]==q[0x2d828:]
     if key=='dragon':
-        # Clippy's idle moves the clip as a unit. Require its complete
-        # animation and joint layout rather than inferring a missing pose.
-        folder=ROOT/'scripts/dragonite/stadium'
-        sys.path[:0]=[str(folder),str(ROOT/'tests')]
-        import roster as opponents
-        assert opponents.__file__==str(folder/'roster.py')
-        opponents.clippy_idle=(W/'extra_characters/Clippy/animations/ReviveWait.bin').read_bytes()
-        m.adapt(opponents,'roster',{'            assert len(tracks)>2':"""            if name=='CLIPPY':
-                assert blob==clippy_idle and len(joints)==25 and flags==0
-                assert set(tracks)=={2} and scripts==[None,None,96]+[None]*21
-                assert any(np.ptp(values)>0 for values in tracks[2].values())
-            else:
-                assert len(tracks)>2"""})
+        clippy_idle(W)
     if key=='motion':
         # The R51 motion regression compares the revised clips with their
         # original R50 poses. The Clippy build imports the finished clips.

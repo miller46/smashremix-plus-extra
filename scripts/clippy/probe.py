@@ -116,7 +116,7 @@ def callbacks(image,labels,kind,count):
                 falls=falls,sound_cases=4*count+2)
 
 
-def verify(work,out,count):
+def verify(work,out,count,expected_id=0x53):
     remote=work==out
     r=out/'ssb64asm_extra.z64'
     s=out/('logfile.log' if remote else 'symbols.log')
@@ -131,7 +131,7 @@ def verify(work,out,count):
     ids=dict(re.findall(r'^([A-Z0-9_]+) ID: (0x[0-9A-Fa-f]+)',(out/'output.log').read_text(errors='replace'),re.M))
     base=labels['Character.CLIPPY_character_struct']
     kind=image.fighter_id(base)
-    assert kind==int(ids['CLIPPY'],16)==0x53
+    assert kind==int(ids['CLIPPY'],16)==expected_id
     table=compiled_file_table(image)
     def file(i):return bytes(table[i].extract('data'))
     for off,key in [(0,'main.bin'),(12,'character.bin')]:
